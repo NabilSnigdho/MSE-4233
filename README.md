@@ -76,6 +76,7 @@ Figures link to image files in `parts/images/`. Save there every image the JSON 
 | `gupta` | Gupta, *Steel Rolling: Principle, Process & Application* | `steel-rolling` |
 | `wusatowski` | Wusatowski, *Fundamentals of Rolling* | `fundamentals-of-rolling` |
 | `wright` | Wright, *Wire Technology: Process Engineering and Metallurgy* | `wire-technology` |
+| `ferrous` | Dove (ed.), *Ferrous Wire*, Vol. 1 | `ferrous-wire` |
 
 Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converters need PyMuPDF, pikepdf and lxml:
 
@@ -83,6 +84,7 @@ Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converter
 python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler, Gupta, Wright; or name one
 python3 textbooks/mineru2md.py altan wusatowski      # need MinerU JSON and images in parts/, like Dieter
 python3 textbooks/metal-forming-processes/epub2md.py
+python3 textbooks/ferrous-wire/pdf2md.py
 qmd collection add textbooks/<folder>/md --name <collection>
 qmd embed
 ```
