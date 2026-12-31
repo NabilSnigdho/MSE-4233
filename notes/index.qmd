@@ -13,3 +13,4 @@ Everything from the course slides, book chapters and lecture notes on a topic, m
 3. [Rolling and roll pass design](merged/03-rolling.qmd)
 4. [Extrusion](merged/04-extrusion.qmd)
 5. [Wire drawing](merged/05-wire-drawing.qmd)
+6. [Sheet metal and superplastic forming](merged/06-sheet-metal.qmd)
