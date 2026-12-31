@@ -3,3 +3,9 @@ title: "Notes"
 ---
 
 Notes will be added here by topic.
+
+## Merged course notes
+
+Everything from the course slides, book chapters and lecture notes on a topic, merged into one page.
+
+1. [Fundamentals of elasticity and plasticity](merged/01-fundamentals.qmd)
