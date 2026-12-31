@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Forging – MSE-4233 Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">MSE-4233 Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../notes/index.html" aria-current="page"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/02-forging.html">Forging</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Notes">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Merged</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/02-forging.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Forging</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-forging-is" id="toc-what-forging-is" class="nav-link active" data-scroll-target="#what-forging-is"><span class="header-section-number">1</span> What forging is</a>
+  <ul class="collapse">
+  <li><a href="#why-forge" id="toc-why-forge" class="nav-link" data-scroll-target="#why-forge"><span class="header-section-number">1.1</span> Why forge?</a></li>
+  </ul></li>
+  <li><a href="#forgeability-of-metals" id="toc-forgeability-of-metals" class="nav-link" data-scroll-target="#forgeability-of-metals"><span class="header-section-number">2</span> Forgeability of metals</a>
+  <ul class="collapse">
+  <li><a href="#hot-forging-temperatures" id="toc-hot-forging-temperatures" class="nav-link" data-scroll-target="#hot-forging-temperatures"><span class="header-section-number">2.1</span> Hot-forging temperatures</a></li>
+  <li><a href="#forging-force-needed" id="toc-forging-force-needed" class="nav-link" data-scroll-target="#forging-force-needed"><span class="header-section-number">2.2</span> Forging force needed</a></li>
+  <li><a href="#light-weight-materials" id="toc-light-weight-materials" class="nav-link" data-scroll-target="#light-weight-materials"><span class="header-section-number">2.3</span> Light-weight materials</a>
+  <ul class="collapse">
+  <li><a href="#aluminium-alloys" id="toc-aluminium-alloys" class="nav-link" data-scroll-target="#aluminium-alloys"><span class="header-section-number">2.3.1</span> Aluminium alloys</a></li>
+  <li><a href="#titanium-alloys" id="toc-titanium-alloys" class="nav-link" data-scroll-target="#titanium-alloys"><span class="header-section-number">2.3.2</span> Titanium alloys</a></li>
+  <li><a href="#magnesium-alloys" id="toc-magnesium-alloys" class="nav-link" data-scroll-target="#magnesium-alloys"><span class="header-section-number">2.3.3</span> Magnesium alloys</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#forging-operations" id="toc-forging-operations" class="nav-link" data-scroll-target="#forging-operations"><span class="header-section-number">3</span> Forging operations</a></li>
+  <li><a href="#types-of-forging" id="toc-types-of-forging" class="nav-link" data-scroll-target="#types-of-forging"><span class="header-section-number">4</span> Types of forging</a>
+  <ul class="collapse">
+  <li><a href="#smith-forging" id="toc-smith-forging" class="nav-link" data-scroll-target="#smith-forging"><span class="header-section-number">4.1</span> Smith forging</a></li>
+  <li><a href="#drop-forging" id="toc-drop-forging" class="nav-link" data-scroll-target="#drop-forging"><span class="header-section-number">4.2</span> Drop forging</a>
+  <ul class="collapse">
+  <li><a href="#energy-of-the-blow" id="toc-energy-of-the-blow" class="nav-link" data-scroll-target="#energy-of-the-blow"><span class="header-section-number">4.2.1</span> Energy of the blow</a></li>
+  <li><a href="#blow-efficiency" id="toc-blow-efficiency" class="nav-link" data-scroll-target="#blow-efficiency"><span class="header-section-number">4.2.2</span> Blow efficiency</a></li>
+  <li><a href="#sec-cogging" id="toc-sec-cogging" class="nav-link" data-scroll-target="#sec-cogging"><span class="header-section-number">4.2.3</span> Cogging</a></li>
+  </ul></li>
+  <li><a href="#die-drop-forging" id="toc-die-drop-forging" class="nav-link" data-scroll-target="#die-drop-forging"><span class="header-section-number">4.3</span> Die drop forging</a></li>
+  <li><a href="#sec-upset" id="toc-sec-upset" class="nav-link" data-scroll-target="#sec-upset"><span class="header-section-number">4.4</span> Upset forging</a>
+  <ul class="collapse">
+  <li><a href="#the-three-rules" id="toc-the-three-rules" class="nav-link" data-scroll-target="#the-three-rules"><span class="header-section-number">4.4.1</span> The three rules</a></li>
+  </ul></li>
+  <li><a href="#press-forging" id="toc-press-forging" class="nav-link" data-scroll-target="#press-forging"><span class="header-section-number">4.5</span> Press forging</a></li>
+  <li><a href="#press-forging-against-drop-forging" id="toc-press-forging-against-drop-forging" class="nav-link" data-scroll-target="#press-forging-against-drop-forging"><span class="header-section-number">4.6</span> Press forging against drop forging</a></li>
+  </ul></li>
+  <li><a href="#die-design-and-forging-load" id="toc-die-design-and-forging-load" class="nav-link" data-scroll-target="#die-design-and-forging-load"><span class="header-section-number">5</span> Die design and forging load</a>
+  <ul class="collapse">
+  <li><a href="#designing-the-finisher-die" id="toc-designing-the-finisher-die" class="nav-link" data-scroll-target="#designing-the-finisher-die"><span class="header-section-number">5.1</span> Designing the finisher die</a></li>
+  <li><a href="#flash-design-and-forging-load" id="toc-flash-design-and-forging-load" class="nav-link" data-scroll-target="#flash-design-and-forging-load"><span class="header-section-number">5.2</span> Flash design and forging load</a></li>
+  </ul></li>
+  <li><a href="#structure-and-grain-flow" id="toc-structure-and-grain-flow" class="nav-link" data-scroll-target="#structure-and-grain-flow"><span class="header-section-number">6</span> Structure and grain flow</a>
+  <ul class="collapse">
+  <li><a href="#impact-and-press-forging" id="toc-impact-and-press-forging" class="nav-link" data-scroll-target="#impact-and-press-forging"><span class="header-section-number">6.1</span> Impact and press forging</a></li>
+  <li><a href="#fibre-flow-lines" id="toc-fibre-flow-lines" class="nav-link" data-scroll-target="#fibre-flow-lines"><span class="header-section-number">6.2</span> Fibre flow lines</a></li>
+  </ul></li>
+  <li><a href="#friction-in-forging" id="toc-friction-in-forging" class="nav-link" data-scroll-target="#friction-in-forging"><span class="header-section-number">7</span> Friction in forging</a>
+  <ul class="collapse">
+  <li><a href="#effects-of-friction" id="toc-effects-of-friction" class="nav-link" data-scroll-target="#effects-of-friction"><span class="header-section-number">7.1</span> Effects of friction</a></li>
+  <li><a href="#sliding-or-sticking" id="toc-sliding-or-sticking" class="nav-link" data-scroll-target="#sliding-or-sticking"><span class="header-section-number">7.2</span> Sliding or sticking?</a></li>
+  <li><a href="#setting-up-the-friction-hill" id="toc-setting-up-the-friction-hill" class="nav-link" data-scroll-target="#setting-up-the-friction-hill"><span class="header-section-number">7.3</span> Setting up the friction hill</a></li>
+  <li><a href="#sliding-friction" id="toc-sliding-friction" class="nav-link" data-scroll-target="#sliding-friction"><span class="header-section-number">7.4</span> Sliding friction</a></li>
+  <li><a href="#sticking-friction" id="toc-sticking-friction" class="nav-link" data-scroll-target="#sticking-friction"><span class="header-section-number">7.5</span> Sticking friction</a></li>
+  <li><a href="#sec-a-warning" id="toc-sec-a-warning" class="nav-link" data-scroll-target="#sec-a-warning"><span class="header-section-number">7.6</span> Which <span class="math inline">\(a\)</span>?</a></li>
+  <li><a href="#what-the-friction-hill-tells-us" id="toc-what-the-friction-hill-tells-us" class="nav-link" data-scroll-target="#what-the-friction-hill-tells-us"><span class="header-section-number">7.7</span> What the friction hill tells us</a></li>
+  <li><a href="#upsetting-a-cylinder-the-shape-factor" id="toc-upsetting-a-cylinder-the-shape-factor" class="nav-link" data-scroll-target="#upsetting-a-cylinder-the-shape-factor"><span class="header-section-number">7.8</span> Upsetting a cylinder: the shape factor</a></li>
+  </ul></li>
+  <li><a href="#forging-defects" id="toc-forging-defects" class="nav-link" data-scroll-target="#forging-defects"><span class="header-section-number">8</span> Forging defects</a>
+  <ul class="collapse">
+  <li><a href="#incomplete-forging-penetration" id="toc-incomplete-forging-penetration" class="nav-link" data-scroll-target="#incomplete-forging-penetration"><span class="header-section-number">8.1</span> Incomplete forging penetration</a></li>
+  <li><a href="#surface-cracking-and-hot-shortness" id="toc-surface-cracking-and-hot-shortness" class="nav-link" data-scroll-target="#surface-cracking-and-hot-shortness"><span class="header-section-number">8.2</span> Surface cracking and hot shortness</a></li>
+  <li><a href="#cracking-at-the-flash" id="toc-cracking-at-the-flash" class="nav-link" data-scroll-target="#cracking-at-the-flash"><span class="header-section-number">8.3</span> Cracking at the flash</a></li>
+  <li><a href="#cold-shut-fold" id="toc-cold-shut-fold" class="nav-link" data-scroll-target="#cold-shut-fold"><span class="header-section-number">8.4</span> Cold shut (fold)</a></li>
+  <li><a href="#scale-pockets-and-underfills" id="toc-scale-pockets-and-underfills" class="nav-link" data-scroll-target="#scale-pockets-and-underfills"><span class="header-section-number">8.5</span> Scale pockets and underfills</a></li>
+  <li><a href="#internal-cracks" id="toc-internal-cracks" class="nav-link" data-scroll-target="#internal-cracks"><span class="header-section-number">8.6</span> Internal cracks</a></li>
+  <li><a href="#buckling" id="toc-buckling" class="nav-link" data-scroll-target="#buckling"><span class="header-section-number">8.7</span> Buckling</a></li>
+  <li><a href="#residual-stresses-flakes-and-die-shift" id="toc-residual-stresses-flakes-and-die-shift" class="nav-link" data-scroll-target="#residual-stresses-flakes-and-die-shift"><span class="header-section-number">8.8</span> Residual stresses, flakes and die shift</a></li>
+  </ul></li>
+  <li><a href="#worked-problems" id="toc-worked-problems" class="nav-link" data-scroll-target="#worked-problems"><span class="header-section-number">9</span> Worked problems</a>
+  <ul class="collapse">
+  <li><a href="#problem-1-drop-height-of-a-board-hammer" id="toc-problem-1-drop-height-of-a-board-hammer" class="nav-link" data-scroll-target="#problem-1-drop-height-of-a-board-hammer"><span class="header-section-number">9.1</span> Problem 1: drop height of a board hammer</a></li>
+  <li><a href="#sec-problem-2" id="toc-sec-problem-2" class="nav-link" data-scroll-target="#sec-problem-2"><span class="header-section-number">9.2</span> Problem 2: hot forging a long billet</a></li>
+  <li><a href="#problem-3-maximum-and-mean-pressure-on-a-plate" id="toc-problem-3-maximum-and-mean-pressure-on-a-plate" class="nav-link" data-scroll-target="#problem-3-maximum-and-mean-pressure-on-a-plate"><span class="header-section-number">9.3</span> Problem 3: maximum and mean pressure on a plate</a></li>
+  <li><a href="#problem-4-upsetting-a-cylinder-with-strain-hardening" id="toc-problem-4-upsetting-a-cylinder-with-strain-hardening" class="nav-link" data-scroll-target="#problem-4-upsetting-a-cylinder-with-strain-hardening"><span class="header-section-number">9.4</span> Problem 4: upsetting a cylinder with strain hardening</a></li>
+  <li><a href="#problem-5-hot-upsetting" id="toc-problem-5-hot-upsetting" class="nav-link" data-scroll-target="#problem-5-hot-upsetting"><span class="header-section-number">9.5</span> Problem 5: hot upsetting</a></li>
+  <li><a href="#problem-6-cold-heading-a-nail" id="toc-problem-6-cold-heading-a-nail" class="nav-link" data-scroll-target="#problem-6-cold-heading-a-nail"><span class="header-section-number">9.6</span> Problem 6: cold heading a nail</a></li>
+  </ul></li>
+  <li><a href="#forged-products-in-high-tech-applications" id="toc-forged-products-in-high-tech-applications" class="nav-link" data-scroll-target="#forged-products-in-high-tech-applications"><span class="header-section-number">10</span> Forged products in high-tech applications</a></li>
+  <li><a href="#formula-summary" id="toc-formula-summary" class="nav-link" data-scroll-target="#formula-summary"><span class="header-section-number">11</span> Formula summary</a></li>
+  <li><a href="#questions-asked-in-class" id="toc-questions-asked-in-class" class="nav-link" data-scroll-target="#questions-asked-in-class">Questions asked in class</a></li>
+  <li><a href="#sources-and-coverage" id="toc-sources-and-coverage" class="nav-link" data-scroll-target="#sources-and-coverage"><span class="header-section-number">12</span> Sources and coverage</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/02-forging.html">Forging</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Forging</h1>
+<p class="subtitle lead">Merged from the course slides, book chapter and lecture notes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page merges the course material on forging. Each section ends with its sources, using these short names:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Short name</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Book</strong></td>
+<td><em>Forging</em>, Chapter 3 of the course book (printed page). Our scan stops at p.&nbsp;33</td>
+</tr>
+<tr class="even">
+<td><strong>Book ink</strong></td>
+<td>Handwritten notes in the margins of that scan</td>
+</tr>
+<tr class="odd">
+<td><strong>S26</strong></td>
+<td><em>Forging</em> slides by Pabitro Prosad Mondal (PPM), 52-slide version of November 2026 (slide number)</td>
+</tr>
+<tr class="even">
+<td><strong>S22</strong></td>
+<td>The older 32-slide version of the same deck (slide number)</td>
+</tr>
+<tr class="odd">
+<td><strong>FN</strong></td>
+<td><em>Forging notes</em>, 20 series, PPM (PDF page)</td>
+</tr>
+<tr class="even">
+<td><strong>FD</strong></td>
+<td><em>Friction Derivation</em>, PPM, September 2026 (PDF page)</td>
+</tr>
+<tr class="odd">
+<td><strong>LN</strong></td>
+<td>Handwritten notes of PPM’s lectures, October 2026 (photo number)</td>
+</tr>
+<tr class="even">
+<td><strong>HW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Sep–Dec 2023 (PDF page)</td>
+</tr>
+<tr class="odd">
+<td><strong>IMW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Mar–Aug 2023 (PDF page)</td>
+</tr>
+</tbody>
+</table>
+<p>Boxes marked <strong>Correction</strong> show where a source has an error and what was changed. Boxes marked <strong>Sources disagree</strong> show where two sources say different things.</p>
+<p><strong>Symbols.</strong> <span class="math inline">\(\sigma_0\)</span> is the yield (flow) stress in simple tension or compression, and <span class="math inline">\(k\)</span> is the critical shear stress. <span class="math inline">\(K\)</span> is only the strength coefficient in <span class="math inline">\(\sigma = K\varepsilon^n\)</span>; the sources also use <span class="math inline">\(K\)</span> for the shear stress. In the friction hill, <span class="math inline">\(a\)</span> is <strong>half</strong> the width, so the workpiece is <span class="math inline">\(2a\)</span> wide. Some sources use <span class="math inline">\(a\)</span> for the full width; see <a href="#sec-a-warning">the warning there</a>.</p>
+<section id="what-forging-is" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> What forging is</h1>
+<p>Forging is perhaps the oldest metal working process. It was known in prehistoric times, when metallic tools were made by heating and hammering.</p>
+<ul>
+<li>The metal is usually heated, and a force is then applied to bring it to the required final shape.</li>
+<li>The work piece is compressed between two dies, using either an <strong>impact</strong> load or a <strong>gradual</strong> (hydraulic) load.</li>
+<li>The compressive stress must exceed the <strong>flow stress</strong> of the metal, so that it deforms plastically.</li>
+<li>It can be done hot or cold. The choice depends on whether ease and cheapness of deformation, certain mechanical properties, or surface finish matters most. Over 90% of forging is hot.</li>
+</ul>
+<p><span class="small">Sources: Book 1, 6; S26 2; HW 11; IMW 15.</span></p>
+<section id="why-forge" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="why-forge"><span class="header-section-number">1.1</span> Why forge?</h2>
+<p><strong>1. Stronger components.</strong> Forging gives better mechanical properties, ductility, and fatigue and impact resistance, because it refines the grains and directs the grain flow along the shape of the piece. Among casting, rolling and forging, forging gives the best properties and the highest strength.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/grain-refinement.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Grain refinement in hot forging: coarse grains are elongated, then recrystallize into fine equiaxed grains. Book Fig. 1, p.&nbsp;1.</figcaption>
+</figure>
+</div>
+<p>Strength normally rises at the cost of ductility, yet forging improves both. The reason given in the lecture is that internal defects such as cracks are pressed together and welded during forging. Without defects the metal reaches a higher ultimate strength and a larger area under the stress–strain curve.</p>
+<p><strong>2. Usable for a wide range of metals.</strong> Almost all metals, ferrous and non-ferrous, can be forged, including carbon, alloy and stainless steels and superalloys. Their forgeability is not the same.</p>
+<p><strong>3. Significant savings.</strong> There is little metal loss, and little or no cutting, grinding or finishing. Pieces have less excess metal, so they need fewer machining hours. Precision forging can now give net or near-net shapes.</p>
+<p><strong>4. Wide range of shapes and sizes.</strong> Anything from simple bars and rings to complex pieces can be forged, from about 1 gram to several tons.</p>
+<p>Forged products are also reliable, with few defects, so demand is growing for load-bearing parts where safety matters. A margin note gives a typical comparison: a cast part may last 2 years and the forged one 20.</p>
+<p><span class="small">Sources: Book 1–3 and ink; S26 3; FN 1; HW 11; IMW 15.</span></p>
+</section>
+</section>
+<section id="forgeability-of-metals" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Forgeability of metals</h1>
+<section id="hot-forging-temperatures" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="hot-forging-temperatures"><span class="header-section-number">2.1</span> Hot-forging temperatures</h2>
+<p>The metals are listed in order of <strong>decreasing</strong> forgeability.</p>
+<table class="caption-top table">
+<caption>Book p.&nbsp;2.</caption>
+<colgroup>
+<col style="width: 60%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metal or alloy</th>
+<th style="text-align: right;">Approximate hot-forging range (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aluminium alloys</td>
+<td style="text-align: right;">400–550</td>
+</tr>
+<tr class="even">
+<td>Magnesium alloys</td>
+<td style="text-align: right;">250–350</td>
+</tr>
+<tr class="odd">
+<td>Copper alloys</td>
+<td style="text-align: right;">600–900</td>
+</tr>
+<tr class="even">
+<td>Carbon and low-alloy steels</td>
+<td style="text-align: right;">850–1150</td>
+</tr>
+<tr class="odd">
+<td>Martensitic stainless steels</td>
+<td style="text-align: right;">1100–1250</td>
+</tr>
+<tr class="even">
+<td>Austenitic stainless steels</td>
+<td style="text-align: right;">1100–1250</td>
+</tr>
+<tr class="odd">
+<td>Titanium alloys</td>
+<td style="text-align: right;">700–950</td>
+</tr>
+<tr class="even">
+<td>Iron-based superalloys</td>
+<td style="text-align: right;">1050–1180</td>
+</tr>
+<tr class="odd">
+<td>Cobalt-based superalloys</td>
+<td style="text-align: right;">1180–1250</td>
+</tr>
+<tr class="even">
+<td>Tantalum alloys</td>
+<td style="text-align: right;">1050–1350</td>
+</tr>
+<tr class="odd">
+<td>Molybdenum alloys</td>
+<td style="text-align: right;">1150–1350</td>
+</tr>
+<tr class="even">
+<td>Nickel-based superalloys</td>
+<td style="text-align: right;">1050–1200</td>
+</tr>
+<tr class="odd">
+<td>Tungsten alloys</td>
+<td style="text-align: right;">1200–1300</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>S26 slide 5 gives 350–550 °C for aluminium alloys and 950–1250 °C for carbon and low-alloy steels.</p>
+</div>
+</div>
+<p>There are more than 2,500 types of steel to choose from. Common groups, again in order of decreasing forgeability:</p>
+<table class="caption-top table">
+<caption>Book p.&nbsp;2.</caption>
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Steel group</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mild steels</td>
+<td>DIN EN 10222-1, DIN EN 10250-1/-2</td>
+</tr>
+<tr class="even">
+<td>Heat-treating steels</td>
+<td>DIN EN 10083-1/-2/-3</td>
+</tr>
+<tr class="odd">
+<td>Case-hardening steels</td>
+<td>DIN EN 10084</td>
+</tr>
+<tr class="even">
+<td>Nitriding steels</td>
+<td>DIN EN 10085</td>
+</tr>
+<tr class="odd">
+<td>Steels for flame and induction hardening</td>
+<td>DIN EN 10083-1/-2/-3 (hard to read in the scan)</td>
+</tr>
+<tr class="even">
+<td>Ball and roller bearing steels</td>
+<td>DIN EN ISO 683-17</td>
+</tr>
+<tr class="odd">
+<td>High-temperature steels</td>
+<td>DIN EN 10269, DIN EN 10222-1/-2</td>
+</tr>
+<tr class="even">
+<td>Tough-at-low-temperature steels</td>
+<td>DIN EN 10269, DIN EN 10222-1/-2/-3</td>
+</tr>
+<tr class="odd">
+<td>Stainless steels</td>
+<td>DIN EN 10222-5, DIN EN 10250-1/-4</td>
+</tr>
+<tr class="even">
+<td>AFP steels</td>
+<td>DIN EN 10267</td>
+</tr>
+</tbody>
+</table>
+<p>In smith forging, low and medium carbon steels are the easiest to work. High carbon and alloy steels are harder and need great care. Most non-ferrous metals forge well.</p>
+<p><span class="small">Sources: Book 1–2, 7.</span></p>
+</section>
+<section id="forging-force-needed" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="forging-force-needed"><span class="header-section-number">2.2</span> Forging force needed</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/forgeability-map.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Forgeability against forging force for various alloys. S26 slide 4; the same chart is Book Fig. 4, p.&nbsp;6.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Aluminium alloys</strong> need the lowest pressures and loads of the major structural metals when properly heated. Cold forging them needs more, because of their higher initial yield strength.</li>
+<li><strong>Copper and brass</strong> need low to moderate pressure, less than the same shape in low-carbon steel.</li>
+<li><strong>Carbon and low-alloy steels</strong> are the baseline: moderate to high forces at hot working temperatures.</li>
+<li><strong>Stainless steels</strong> need more pressure than carbon steels, because they keep more strength when hot.</li>
+<li><strong>Titanium alloys</strong> need special temperature control and higher loads than aluminium or basic steel.</li>
+<li><strong>Nickel-based superalloys</strong> need the highest forces (presses of over 50,000 tons, or special isothermal forging), because they stay very strong at high temperature.</li>
+</ul>
+<p><strong>Free-cutting steels</strong> forge badly. Sulfur is added to them to form MnS, which makes them easy to machine. In hot forging this leads to hot shortness, and in cold forging cracks form wherever there is MnS.</p>
+<p><span class="small">Sources: Book 5–6 and ink; S26 4–5.</span></p>
+</section>
+<section id="light-weight-materials" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="light-weight-materials"><span class="header-section-number">2.3</span> Light-weight materials</h2>
+<p>The common ones are aluminium and titanium. Interest in magnesium is growing.</p>
+<section id="aluminium-alloys" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="aluminium-alloys"><span class="header-section-number">2.3.1</span> Aluminium alloys</h3>
+<p>Of the structural metals, these are the most readily forged to precise, intricate shapes, because</p>
+<ol type="i">
+<li>they are ductile;</li>
+<li>they can be forged in dies heated to essentially the same temperature as the work piece;</li>
+<li>they do not develop scale during heating;</li>
+<li>they need low forging pressures.</li>
+</ol>
+<p>Proper lubrication is needed to prevent galling and seizure. <strong>Galling</strong> is wear caused by adhesion between two sliding surfaces. <strong>Seizure</strong> is cold welding at contact points under high pressure.</p>
+<ul>
+<li>The deformation rate and the solidus temperature have the most influence on forgeability. Most alloys are forged about 55 °C (100 °F) below the solidus.</li>
+<li>Forging itself raises the temperature, and in large forgings the rise can be too rapid. The forging temperature is therefore often lowered for larger or faster reductions.</li>
+<li>The two main things to consider are grain flow and final grain size.</li>
+<li>Wrought bars have <strong>directional ductility</strong>: highest along the bar and lowest across it. Making the metal flow in the transverse direction improves the transverse ductility.</li>
+<li>Heat-treatable alloys are strengthened slightly by hot forging, through finer grains and some precipitation hardening. Full strength comes later from solution treatment, quenching and ageing.</li>
+</ul>
+</section>
+<section id="titanium-alloys" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="titanium-alloys"><span class="header-section-number">2.3.2</span> Titanium alloys</h3>
+<ul>
+<li>They can be forged into various shapes, with forgeability similar to steels. It varies with composition: forging temperature range, pressure, strain rate sensitivity and tendency to crack.</li>
+<li>They need more power than alloy steels for the same metal flow. Ti-6Al-4V needs 1.5 to 2 times the machine capacity of low-alloy steel for a similar shape.</li>
+<li>As the temperature falls, the pressure needed rises faster than it does for alloy steel. Temperature and pressure must have high priority in both open-die and impression-die forging.</li>
+<li>Forging pressure increases about linearly with the logarithm of the strain rate. Hammer forging therefore needs more energy than press forging at the same temperature. On the other hand, fast machines lose less heat, so the work piece temperature is better controlled.</li>
+</ul>
+</section>
+<section id="magnesium-alloys" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="magnesium-alloys"><span class="header-section-number">2.3.3</span> Magnesium alloys</h3>
+<ul>
+<li>Forgeability depends on <strong>solidus temperature, deformation rate and grain size</strong>.</li>
+<li>The high-zinc alloy ZK60 sometimes contains a little low-melting eutectic from solidification. This melts above about 300 °C (600 °F) and can cause severe fracturing. Suppliers homogenise the ingots at high temperature for a long time to re-dissolve the eutectic and restore the solidus.</li>
+<li>Commercial alloys with aluminium, zirconium and thorium do not form low-melting eutectics.</li>
+<li>Forging at temperatures as low as 100 °C may not be favourable, and the ductility then depends strongly on the procedure.</li>
+<li>Longitudinal and transverse ductility both improve with smaller grains and more working. As much transverse flow as possible should be given during forging.</li>
+<li>Ductility also depends on <strong>die temperature</strong>. If the die is much colder than the forging temperature, the surface may crack. If it is hotter, the metal flows past the impression and underfills it.</li>
+</ul>
+<p><span class="small">Sources: Book 4–5 and ink.</span></p>
+</section>
+</section>
+</section>
+<section id="forging-operations" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Forging operations</h1>
+<p><strong>Upsetting</strong> increases the cross-section at the expense of length. <strong>Drawing down</strong> (drawing out) is the reverse: the length increases and the cross-section is reduced.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/upsetting-drawing-down.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Upsetting (left) and drawing down (right). S26 slide 6.</figcaption>
+</figure>
+</div>
+<p><strong>Punching</strong> forces a punch through the work piece to make a rough hole. <strong>Drifting</strong> usually follows: a drift is forced through the punched hole to improve its size and finish (<a href="https://www.youtube.com/watch?v=pAFDX92joLQ">video linked in the slides</a>).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/punching-drifting.png" class="img-fluid figure-img"></p>
+<figcaption>Punching (a–c) and drifting (d). S26 slide 7.</figcaption>
+</figure>
+</div>
+<p><strong>Cutting</strong> removes extra metal with chisels, by shear, before the job is finished. The metal is usually heated first (hot chisels).</p>
+<p><strong>Bending</strong> of bars, flats and similar stock is often done by a blacksmith.</p>
+<p><strong>Forge welding</strong> joins two pieces. The ends are heated to white heat (1050–1150 °C), having first been given a slightly convex shape, and are then hammered together.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/forge-welding.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Forge welds: (a) butt, (b) scarf, (c) V or splice. S26 slide 9.</figcaption>
+</figure>
+</div>
+<p>Other operations are twisting, extrusion, piercing and indenting. In the shop, dies are used for these:</p>
+<ul>
+<li><strong>Edging</strong> shapes the ends of bars and gathers metal. The die stops horizontal flow but lets the metal flow laterally to fill the die.</li>
+<li><strong>Fullering</strong> reduces the cross-section of <em>part</em> of the stock. The metal flows outward, away from the centre of the die. Example: forging a connecting rod.</li>
+<li><strong>Swaging</strong> is drawing down with concave dies to make a bar of smaller diameter. The shaft is rotated.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/edging-fullering-drawing.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Edging, fullering and drawing. Part of Book Fig. 11, p.&nbsp;12.</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: Book 7, 11–12; S26 6–9; FN 1–2; HW 11–12; IMW 16.</span></p>
+</section>
+<section id="types-of-forging" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Types of forging</h1>
+<p>The book divides forging by how the load is applied:</p>
+<ul>
+<li><strong>Impact forging:</strong> the load is applied by impact and deformation takes a very short time. It includes smith, drop and upset forging.</li>
+<li><strong>Press forging:</strong> the pressure builds up gradually and is applied for a relatively long time.</li>
+</ul>
+<p>The slides list four types:</p>
+<ol type="1">
+<li><strong>Smith forging:</strong> the traditional work of the village blacksmith, done in open dies by hand or power hammer.</li>
+<li><strong>Drop forging:</strong> done in closed impression dies with drop hammers.</li>
+<li><strong>Press forging:</strong> similar to drop forging, but the force comes from a hydraulic press.</li>
+<li><strong>Machine (upset) forging:</strong> in drop and press forging the material is drawn out; in machine forging it is upset.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>All versions of the slides leave the fourth sentence unfinished: “Unlike the drop or press forging where the materials is drawn out in machine forging”. It is completed above.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 6; S26 10; FN 2; HW 12; IMW 16.</span></p>
+<section id="smith-forging" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="smith-forging"><span class="header-section-number">4.1</span> Smith forging</h2>
+<p>This is the oldest type and is now relatively uncommon. The blacksmith supplies the impact by hand with a hammer.</p>
+<ul>
+<li>The metal is heated in a forge and placed on an <strong>anvil</strong>, a heavy mass of steel. The anvil has a flat top, a curved horn for making curves, and a square hole that takes various fittings.</li>
+<li>The work is held with tongs.</li>
+<li><strong>Formers</strong> have handles. The smith holds one on the work while a helper strikes the other end with a sledgehammer, giving the work the former’s shape.</li>
+<li>A <strong>fuller</strong> is a former with a well-rounded chisel edge. It concentrates the blow, so the metal lengthens much faster than under a flat hammer. Fullers are also made as anvil fittings, so that the work is drawn out between a top and a bottom fuller.</li>
+<li>Chisels cut the metal, and punches with a holed block make holes.</li>
+</ul>
+<p><span class="small">Source: Book 6–7.</span></p>
+</section>
+<section id="drop-forging" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="drop-forging"><span class="header-section-number">4.2</span> Drop forging</h2>
+<p>Drop forging is the modern equivalent of smith forging: a mechanical or steam hammer replaces the limited force of the blacksmith. In <strong>open</strong> (open-die) forging, a tup replaces the hammer and the metal is moved by hand on the anvil. The quality depends very much on the skill of the forger.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/hammers.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Board hammer (left) and steam hammer (right). S26 slide 19; Book Figs. 6–7.</figcaption>
+</figure>
+</div>
+<p><strong>Board hammer.</strong> Rolls grip a board and raise the ram and upper die. When released, the ram falls under gravity only. Board hammers are rated by the weight of the falling part, from 400 lb with a 35 in fall to 7,500 lb with a 75 in fall.</p>
+<p><strong>Steam hammer.</strong> Steam enters the bottom of a cylinder to raise the ram, and the top to drive it down. This gives a greater capacity, 1,000 to 50,000 lb.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HW 13 gives 1,500–10,000 lb for the gravity hammer and 10,000–50,000 lb for the hydraulic one. The figures above are from the book and S26 slide 13; IMW 17 has the same range for the gravity hammer.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 7–8; S26 11–13, 15; HW 13; IMW 17.</span></p>
+<section id="energy-of-the-blow" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="energy-of-the-blow"><span class="header-section-number">4.2.1</span> Energy of the blow</h3>
+<p>The potential energy of the hammer becomes kinetic energy, and then deformation energy:</p>
+<p><span class="math display">\[
+mgh = \frac12 mv^2 = V\int K\varepsilon^n\,d\varepsilon
+\]</span></p>
+<p>Here <span class="math inline">\(m\)</span> is the mass of the hammer, <span class="math inline">\(h\)</span> the height of fall, <span class="math inline">\(v\)</span> the velocity just before impact, <span class="math inline">\(V\)</span> the volume of the work piece, <span class="math inline">\(\varepsilon\)</span> the required strain, <span class="math inline">\(K\)</span> the strength coefficient and <span class="math inline">\(n\)</span> the strain hardening exponent.</p>
+<p>In hot forging there is no strain hardening (<span class="math inline">\(n = 0\)</span>), so</p>
+<p><span class="math display">\[
+\boxed{mgh = \frac12mv^2 \approx \sigma\varepsilon V}
+\]</span></p>
+<p>For the steam hammer the steam pressure adds to gravity:</p>
+<p><span class="math display">\[
+\boxed{E = (w + PA)H}
+\]</span></p>
+<p>where <span class="math inline">\(w\)</span> is the weight of the die and ram, <span class="math inline">\(P\)</span> the steam or air pressure on the downward stroke, <span class="math inline">\(A\)</span> the piston area and <span class="math inline">\(H\)</span> the drop height.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Corrections
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>The book calls <span class="math inline">\(v\)</span> the velocity “just before fall”. It is the velocity just before <em>impact</em>, as S26 slide 14 says.</li>
+<li>S26 slide 14 prints the integral as “<span class="math inline">\(V\,\sigma\!\int\varepsilon\,K\varepsilon^n\,d\varepsilon\)</span>”. The extra <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(\varepsilon\)</span> do not belong.</li>
+<li>IMW 17 writes <span class="math inline">\(E = w + P\)</span> before the correct <span class="math inline">\((w+PA)H\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: Book 8–9; S26 14–15; HW 13–14; IMW 17.</span></p>
+</section>
+<section id="blow-efficiency" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="blow-efficiency"><span class="header-section-number">4.2.2</span> Blow efficiency</h3>
+<p>The blow energy goes into noise, heat, foundation shock and deformation of the work piece. The <strong>blow efficiency</strong> is the fraction that deforms the work piece:</p>
+<p><span class="math display">\[
+\eta = \frac{E_\text{strain}}{E_\text{hammer}}
+\qquad\Rightarrow\qquad
+E_\text{hammer} = \frac{\sigma_f\varepsilon V}{\eta}
+\]</span></p>
+<p>It depends on the type of blow: <span class="math inline">\(\eta \ge 0.3\)</span> for a hard blow and <span class="math inline">\(\eta \le 0.9\)</span> for a soft blow.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A margin note on Book p.&nbsp;9 says that a hard blow transfers <em>more</em> energy and a soft blow less. The printed values say the opposite, and they are right: a soft blow (small load, large displacement) is the efficient one.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 9; S26 16; HW 14; IMW 17.</span></p>
+</section>
+<section id="sec-cogging" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="sec-cogging"><span class="header-section-number">4.2.3</span> Cogging</h3>
+<p><strong>Cogging</strong> (drawing out) is open-die forging in which the thickness of a bar is reduced step by step, by repeated blows, as the metal gradually passes under the forge.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/cogging.png" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Cogging. The shaded area, of length <span class="math inline">\(b\)</span>, is about to be deformed; the work piece moves to the right. Book Fig. 8, p.&nbsp;10; S26 slide 17.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Several passes may be needed. <strong>Edging</strong> is used to control the width.</li>
+<li>As the thickness falls, the bar both <strong>elongates</strong> and <strong>spreads</strong>.</li>
+<li>The shares of elongation and spread cannot be calculated theoretically. Experiments on mild steel show that they depend on the <strong>bite ratio</strong> <span class="math inline">\(b/w_0\)</span>, the tool length over the metal width.</li>
+</ul>
+<p>Using true strains, because the deformation is large:</p>
+<p><span class="math display">\[
+\text{Coefficient of spread}\quad S = \frac{\text{width increase}}{\text{thickness contraction}} = \frac{\ln(w_1/w_0)}{\ln(h_0/h_1)}
+\]</span></p>
+<p><span class="math display">\[
+\text{Coefficient of elongation}\quad 1 - S = \frac{\text{length increase}}{\text{thickness contraction}} = \frac{\ln(l_1/l_0)}{\ln(h_0/h_1)}
+\]</span></p>
+<p>The two add up to 1 because the volume is constant: <span class="math inline">\(\ln(w_1/w_0) + \ln(l_1/l_0) = \ln(h_0/h_1)\)</span>.</p>
+<ul>
+<li><span class="math inline">\(S = 1\)</span>: all of the thickness decrease appears as spread.</li>
+<li><span class="math inline">\(S = 0\)</span>: no spread; it all appears as elongation.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Book p.&nbsp;10 prints <span class="math inline">\(S = \ln(w_1/w_0)\)</span> only. The denominator <span class="math inline">\(\ln(h_0/h_1)\)</span> is missing; S26 slide 18 and the formula sheet have it.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 9–10; S26 12, 17–19; Formulas (PPM), Chapter Three.</span></p>
+</section>
+</section>
+<section id="die-drop-forging" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="die-drop-forging"><span class="header-section-number">4.3</span> Die drop forging</h2>
+<p>This is a <strong>closed-die</strong> process: the tup and anvil are replaced by matching upper and lower dies. It is used for mass production.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/closed-die.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Closed-die drop forging, before and after the blow. S26 slide 20; Book Fig. 9.</figcaption>
+</figure>
+</div>
+<p>The dies have a series of impressions, and the work piece passes through them in sequence.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/impressions.png" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>A die with several impressions, and the shape of the stock after each. S26 slide 21.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Fullering impression.</strong> Drop forging mainly reduces the cross-section, with no upsetting, so the first step is to reduce the stock to near the size needed.</li>
+<li><strong>Edging impression</strong> (preform). Gathers the exact amount of material needed at each cross-section of the finished part. This is the most important stage.</li>
+<li><strong>Bending impression.</strong> Needed only for parts with a bend. It comes after edging and improves the grain flow.</li>
+<li><strong>Blocking impression</strong> (semi-finishing). Metal does not flow easily into deep pockets and sharp corners, so one or more blocking impressions bring it very near the final shape. They have large corner radii and fillets, but <strong>no flash</strong>.</li>
+<li><strong>Finishing impression.</strong> Gives the actual shape. A little extra metal is added to make sure the cavity fills. The extra forms the <strong>flash</strong>, a thin fin around the forging at the parting line. Flash coming out shows that the cavity is full.</li>
+<li><strong>Trimming.</strong> The flash is cut off to give a usable forging.</li>
+</ol>
+<p>When there are several stages, the metal must not get too cold before the last station.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/drop-forging-dies.jpg" class="img-fluid figure-img"></p>
+<figcaption>Dies used in drop forging. Book Fig. 10, p.&nbsp;11.</figcaption>
+</figure>
+</div>
+<p>A crankshaft, for example, is made in these stages: cutting the steel blank, making a pre-formed blank, rough shaping, and final shaping.</p>
+<p><span class="small">Sources: Book 10–12; S26 20–21; FN 3–4; HW 12, 14; IMW 17–18.</span></p>
+</section>
+<section id="sec-upset" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-upset"><span class="header-section-number">4.4</span> Upset forging</h2>
+<p>Upset forging increases the diameter of the work piece by compressing its length (<a href="https://www.youtube.com/watch?v=UIPcEWNFcx0">video linked in the slides</a>). By number of pieces produced, it is the most widely used forging process.</p>
+<ul>
+<li>It is done in special high-speed machines, usually set up in the horizontal plane so that work pieces move quickly from one station to the next.</li>
+<li>The stock is usually wire or rod, but some machines accept bars up to 25 cm (10 in) in diameter.</li>
+<li>The standard machine has <strong>split dies</strong> with several cavities. The dies open so that the work can move to the next cavity. They then close, and the heading tool (ram) moves along the bar and upsets it into the cavity.</li>
+<li>If every cavity is used on every cycle, each cycle gives a finished part, so the process is ideal for mass production.</li>
+<li>Products: engine valves, couplings, bolts, screws and other fasteners.</li>
+</ul>
+<section id="the-three-rules" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="the-three-rules"><span class="header-section-number">4.4.1</span> The three rules</h3>
+<p>These keep the bar from buckling. <span class="math inline">\(L\)</span> is the unsupported length and <span class="math inline">\(d\)</span> the bar diameter.</p>
+<p><strong>Rule 1.</strong> The unsupported length that can be upset in one blow without buckling is at most <strong>three times the bar diameter</strong>: <span class="math inline">\(L \le 3d\)</span>.</p>
+<p><strong>Rule 2.</strong> If <span class="math inline">\(L &gt; 3d\)</span>, the bar can still be upset in one blow, provided the diameter of the upset (the die cavity) is <strong>not more than 1.5 times</strong> the bar diameter: <span class="math inline">\(D \le 1.5d\)</span>.</p>
+<p><strong>Rule 3.</strong> If <span class="math inline">\(L &gt; 3d\)</span> and <span class="math inline">\(D \le 1.5d\)</span>, the unsupported length <strong>beyond the face of the die</strong> must not exceed the bar diameter <span class="math inline">\(d\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/upset-rules-1-2.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Rule 1 (left) and rule 2 (right). S26 slides 23–24.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/upset-buckling.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>What happens when the rules are kept (a) and broken (b). Top: rule 1. Bottom: rule 2, with <span class="math inline">\(0.5d\)</span> outside the die. S26 slides 23–24.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree on rule 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Length beyond the die:</strong> the book (p.&nbsp;13) says at most <span class="math inline">\(1d\)</span>. All the slides, FN and the lecture notes say <span class="math inline">\(1.5d\)</span>. The book’s value is the standard one and is used above. If your answer must match the slides, write <span class="math inline">\(1.5d\)</span>.</li>
+<li><strong>Upset diameter:</strong> S22 slide 14, FN and the book say “<em>not more</em> than <span class="math inline">\(1.5d\)</span>”. The 20-series slides and S26 slide 25 say “<em>more</em> than <span class="math inline">\(1.5d\)</span>”, which would contradict rule 2.</li>
+<li>A picture on S26 slide 25 shows a different version, for a tapered cavity in the <em>heading tool</em>. It allows a free length of up to <span class="math inline">\(2.5d\)</span> if the cavity is at most <span class="math inline">\(1.5d\)</span> wide at its mouth and <span class="math inline">\(1.25d\)</span> at its bottom, and the recess is at least ⅔ of the length.</li>
+<li>Book p.&nbsp;31 gives a stricter form of rule 1: the unsupported length should be no more than <em>two to three</em> times the diameter.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: Book 12–13, 31; S26 22–25; S22 14; FN 5; HW 15; IMW 18.</span></p>
+</section>
+</section>
+<section id="press-forging" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="press-forging"><span class="header-section-number">4.5</span> Press forging</h2>
+<p>Press forging puts the metal between two dies and applies mechanical or hydraulic pressure <strong>slowly and continuously</strong>. The shape is usually formed by a single stroke at each die station.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/press.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Forging presses. S26 slide 26.</figcaption>
+</figure>
+</div>
+<ul>
+<li>It can be open-die or closed-die. In open-die press forging the die does not enclose the metal. In closed-die forging the metal is enclosed in a mould and fills its cavity. The forging is pushed out by an <strong>ejector</strong>.</li>
+<li><strong>Mechanical presses</strong> are faster but give less force, and are used for light work. <strong>Hydraulic presses</strong> are used for heavy work.</li>
+<li>The die contact time is measured in <strong>seconds</strong>, against milliseconds in drop forging.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/press-ejector.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Closed-die press forging with ejectors. S26 slide 27.</figcaption>
+</figure>
+</div>
+<p><strong>Main advantage:</strong> it deforms the <em>complete</em> work piece. A drop hammer mostly deforms the surfaces in contact with the hammer and anvil, and the interior stays relatively undeformed.</p>
+<p><strong>Disadvantages</strong> come from the long contact with the dies:</p>
+<ul>
+<li>The work piece cools faster, because the dies take away much more heat than the air.</li>
+<li>As it cools it becomes stronger and less ductile, and may crack if deformation continues.</li>
+<li><strong>Heated dies</strong> are therefore usually used. They reduce heat loss, promote surface flow, and allow finer details and closer tolerances. The work may also need reheating.</li>
+</ul>
+<p>Impression-die press forging needs less draft than drop forging and has better dimensional accuracy. It can often be done in one closing of the dies, so it is easy to automate. Too large a force applied too quickly gives defects or fracture.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HW 23 says the metal deforms <em>elastically</em> in press forging. The deformation must be plastic, as IMW 19 and the slides say.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 13–14; S26 26–28; FN 5–6; HW 23; IMW 19.</span></p>
+</section>
+<section id="press-forging-against-drop-forging" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="press-forging-against-drop-forging"><span class="header-section-number">4.6</span> Press forging against drop forging</h2>
+<table class="caption-top table">
+<caption>S26 slides 29–30.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Press forging</th>
+<th>Drop forging</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stroke</td>
+<td>Single and continuous</td>
+<td>A series of blows</td>
+</tr>
+<tr class="even">
+<td>Pressure</td>
+<td>Slow, steady, one squeezing action</td>
+<td>Impact, many strokes</td>
+</tr>
+<tr class="odd">
+<td>Deformation</td>
+<td>Uniform, simultaneous and deep, reaching the centre</td>
+<td>More at the surface than at the centre</td>
+</tr>
+<tr class="even">
+<td>Impressions</td>
+<td>Clean</td>
+<td>Jarred</td>
+</tr>
+<tr class="odd">
+<td>Draft angles</td>
+<td>Smaller</td>
+<td>Larger</td>
+</tr>
+<tr class="even">
+<td>Tong holds</td>
+<td>Not required</td>
+<td>Normally required</td>
+</tr>
+<tr class="odd">
+<td>Initial cost</td>
+<td>Higher (hydraulic maintenance is costly too)</td>
+<td>Lower</td>
+</tr>
+<tr class="even">
+<td>Suited to</td>
+<td>High machine utilisation</td>
+<td>Almost all medium-size forgings</td>
+</tr>
+<tr class="odd">
+<td>Production rate</td>
+<td>Higher</td>
+<td>Moderate</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The slides call press forging the <em>faster</em> process with the higher production rate. The book (p.&nbsp;17) and S26 slide 39 say it is “much slower” and that press forgings cost more. Both can hold: each stroke is slower, but one stroke may replace many blows.</p>
+</div>
+</div>
+<p><span class="small">Sources: S26 29–30, 39; FN 6; HW 23–24; IMW 19; Book 17.</span></p>
+</section>
+</section>
+<section id="die-design-and-forging-load" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Die design and forging load</h1>
+<section id="designing-the-finisher-die" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="designing-the-finisher-die"><span class="header-section-number">5.1</span> Designing the finisher die</h2>
+<p>In closed-die forging the deformation cannot be seen once it has started, so die design is critical.</p>
+<ol type="1">
+<li>From the shape complexity and the material, the engineer sets the forging sequence (the number of operations) and designs the dies for each, <strong>starting with the finisher</strong>.</li>
+<li>The most important information is the <strong>geometry</strong> and the <strong>material</strong> of the forging. The geometry comes from the drawing of the machined part, modified to make forging easier.</li>
+<li>The designer then
+<ol type="a">
+<li>selects the die block size and the flash dimensions;</li>
+<li>estimates the forging load and stresses, to make sure the dies are not overloaded.</li>
+</ol></li>
+</ol>
+<p>The finisher die has the geometry of the finished forging plus the flash. The flash dimensions are a <strong>compromise</strong>:</p>
+<ul>
+<li>a <strong>thinner and wider</strong> flash restricts the flow, raises the pressure in the die and helps fill the cavity;</li>
+<li>but the pressure must not rise so high that the die breaks by <strong>mechanical fatigue</strong>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/flash-gutter.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Flash and flash gutter in closed-die forging. Part of Book Fig. 15, p.&nbsp;15.</figcaption>
+</figure>
+</div>
+<p>The metal leaves through the narrow <strong>flash land</strong> into the <strong>flash gutter</strong>. The lecture advice is to put the gutter where the stress is lowest, and to calculate its size.</p>
+<p>The stresses are analysed by the <strong>slab method</strong> or by finite-element (FEM) simulation. By changing the flash dimensions, die and material temperatures, press speed and friction factor, the designer can see their effect on stress and load and choose the best conditions. The results also give the local die stresses (by elastic FEM) and the <strong>centre of loading</strong>. The cavities are placed around that centre to reduce off-centre loading.</p>
+<p><span class="small">Sources: Book 14–15 and ink; S26 31–33.</span></p>
+</section>
+<section id="flash-design-and-forging-load" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="flash-design-and-forging-load"><span class="header-section-number">5.2</span> Flash design and forging load</h2>
+<p>The flash and billet dimensions influence the flash allowance, forging load, forging energy, die life and quality of the part. The forging pressure increases with</p>
+<ol type="a">
+<li><strong>decreasing flash thickness</strong>, and</li>
+<li><strong>increasing flash-land width</strong>,</li>
+</ol>
+<p>because of more restriction, more friction and lower metal temperature at the flash gap.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/load-stroke.svg" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Forging load against stroke in impression-die forging. Redrawn from Book Fig. 16, p.&nbsp;16.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Up to <span class="math inline">\(P_1\)</span>:</strong> loads are low. At <span class="math inline">\(P_1\)</span> the harder details are partly filled and the metal reaches the flash opening. About 95% of the shape is formed. Two conditions must be met here:
+<ul>
+<li>enough metal is trapped in the die to fill the remaining cavities;</li>
+<li>squeezing metal out through the flash gap is <em>harder</em> than filling the most intricate detail.</li>
+</ul></li>
+<li><strong><span class="math inline">\(P_1\)</span> to <span class="math inline">\(P_2\)</span>:</strong> the load rises sharply. At <span class="math inline">\(P_2\)</span> the cavity is completely filled. Ideally the forging should end here.</li>
+<li><strong><span class="math inline">\(P_2\)</span> to <span class="math inline">\(P_3\)</span>:</strong> <span class="math inline">\(P_3\)</span> is the final load used in normal practice, to be sure that the cavity is full and the dimensions are right. All the flow is now in or near the flash gap, which becomes more restrictive as the dies close. Too much extra load can damage the die.</li>
+</ul>
+<p>The <strong>forging energy</strong> is the area under the curve.</p>
+<p>The detail that is hardest to fill sets the <em>minimum</em> load for a full forging, and the flash dimensions set the <em>final</em> load for closing the dies. The excess metal in the cavity fixes the height of the flash at each instant, and so the die stresses.</p>
+<p>The same cavity can be filled with a <strong>thicker, less restrictive flash at a lower load</strong>, provided there is enough excess metal or the work piece is properly preformed. With excess metal, the lower load and die stress are paid for by more scrap.</p>
+<p><span class="small">Sources: Book 16–17 and ink; S26 34–37.</span></p>
+</section>
+</section>
+<section id="structure-and-grain-flow" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Structure and grain flow</h1>
+<section id="impact-and-press-forging" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="impact-and-press-forging"><span class="header-section-number">6.1</span> Impact and press forging</h2>
+<p>Forgings are almost always made hot, and this controls their structure and properties. The technique still makes a large difference:</p>
+<table class="caption-top table">
+<caption>S26 slide 39 and Book p.&nbsp;17.</caption>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Impact forging</th>
+<th>Press forging</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Time under stress</td>
+<td>Very short</td>
+<td>Longer</td>
+</tr>
+<tr class="even">
+<td>Penetration</td>
+<td>Concentrated in the surface layers</td>
+<td>Total, into the centre</td>
+</tr>
+<tr class="odd">
+<td>Structure</td>
+<td>Can be inhomogeneous</td>
+<td>More homogeneous, very high quality</td>
+</tr>
+<tr class="even">
+<td>Severity on the metal</td>
+<td>More</td>
+<td>Less</td>
+</tr>
+<tr class="odd">
+<td>Size and cost</td>
+<td>Small work pieces, smaller equipment</td>
+<td>Larger equipment, more expensive</td>
+</tr>
+</tbody>
+</table>
+<p>After a blow the stress is removed so quickly that the metal relaxes before the effect has reached the centre. A large as-cast piece forged by impact therefore ends up with a hot-worked structure outside and a cast structure in the centre. Raising the impact load to get deeper penetration usually causes <strong>internal cracking</strong>. This is why impact forging is limited to relatively small work pieces.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/hammer-vs-press-structure.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Structure after hammer forging (left) and press forging (right). S26 slide 40; Book Fig. 17, p.&nbsp;17.</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: Book 17; S26 38–40; FN 7; IMW 19.</span></p>
+</section>
+<section id="fibre-flow-lines" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="fibre-flow-lines"><span class="header-section-number">6.2</span> Fibre flow lines</h2>
+<p><strong>Grain flow</strong> (fibre flow) is the directional orientation of the metal grains, and of any inclusions, produced by forging. The grains are elongated in the direction of metal flow.</p>
+<ul>
+<li>A <strong>single-phase</strong> metal that has been hot worked has equiaxed grains. Its properties are the same in all directions: it is <strong>isotropic</strong>.</li>
+<li>In a <strong>duplex</strong> metal, some or all of the second phase may elongate along the major strain. The metal is then <strong>anisotropic</strong>.</li>
+<li>Forging stock usually comes from a rolling mill. Hot rolling elongates the grains and strings out small particles of carbide, sulfide and nitride. The bar then has fibres along its length, like wood.</li>
+<li>As in wood, strength and toughness are greater along the fibres than across them.</li>
+</ul>
+<p>Anisotropy is usually seen as harmful, but it can be used. The stress in service is usually triaxial with one component much larger than the others (<span class="math inline">\(\sigma_1 &gt; \sigma_2 &gt; \sigma_3\)</span>). If the fibres follow the largest stress, the metal is used efficiently. In an isotropic part, the strength in the other two directions is wasted.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/grain-flow.png" class="img-fluid figure-img"></p>
+<figcaption>Left: grain flow in cast, machined and forged parts. Centre: strength of cold-forged, hot-forged and machined bolts. Right: an etched forging. S26 slide 41.</figcaption>
+</figure>
+</div>
+<p><strong>Why is a forged bolt stronger than a machined one?</strong></p>
+<ul>
+<li>In a forged or rolled bolt the grain flow follows the contour of the head and thread. In a machined bolt the cut goes across the fibres, so they end at the surface.</li>
+<li>Machining also leaves sharp edges and small sections, where stress concentrates and the bolt breaks.</li>
+<li>If the risk is <strong>shear of the shank</strong>, the blank is forged to give a high-strength shank. If tension may <strong>shear off the head</strong>, the head is upset to make it strong, while the shank stays in its original condition.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/grain-flow-bolt-hook.png" class="img-fluid figure-img"></p>
+<figcaption>Machined and rolled threads, and grain flow in forged and machined parts and a hook. S26 slide 42.</figcaption>
+</figure>
+</div>
+<p><strong>Cold and hot forging.</strong> Cold forging gives a more complex pattern of flow lines and the maximum strength. In hot forging the metal softens during the process (dynamic recovery), so the flow lines are simpler.</p>
+<p><strong>Control of fibre flow is the main advantage of forging over all other working processes.</strong> Rolling (apart from some cross rolling), wire drawing and extrusion have only one main axis of deformation.</p>
+<ul>
+<li><strong>Crane hooks</strong> lift heavy loads and carry a three-dimensional stress. They may have a trapezoidal, circular, rectangular or triangular section. Forged hooks perform excellently because their fibre flow is also three-dimensional.</li>
+<li><strong>Damascus steel</strong> swords were hand-forged from about 300 BC to 1700 AD. The billet was drawn out and folded many times (the book says up to 300), giving patterns like flowing water. They were known for being tough and for keeping a sharp edge. The book attributes the strength to pearlite turned into carbon nanofibres; a margin note says nanotubes.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/damascus.jpg" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Patterns on Damascus steel blades. S26 slide 43.</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: Book 18–22 and ink; S26 41–43; FN 7–8; HW 24–25; LN 1; IMW 20.</span></p>
+</section>
+</section>
+<section id="friction-in-forging" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Friction in forging</h1>
+<p>In tension there is little friction between die and work piece. In every compressive process friction exists. It is sometimes useful but often a problem.</p>
+<section id="effects-of-friction" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="effects-of-friction"><span class="header-section-number">7.1</span> Effects of friction</h2>
+<p><strong>1. Barrelling and redundant work.</strong> Friction holds back the metal at the top and bottom faces, while the middle is free to move. The middle deforms more and the piece becomes barrel shaped. The deformation is <strong>inhomogeneous</strong>, so it needs a higher load and more energy than homogeneous deformation. This extra energy is the <strong>redundant work</strong>. An effective lubricant reduces barrelling.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/barrelling.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Barrelling of a cylinder in open-die forging. Redrawn from Book Fig. 23, p.&nbsp;23.</figcaption>
+</figure>
+</div>
+<p><strong>2. A higher deformation load.</strong> The tool is loaded below its yield point while the work piece is above its own, so the contact is one of elastic/plastic friction. This has a large effect on the friction stress. If small load cells were placed along the interface, they would show the pressure rising from the edges to the centre.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/load-cells.png" class="img-fluid figure-img" style="width:42.0%"></p>
+<figcaption>Load cells along the interface during compression. Part of Book Fig. 24, p.&nbsp;23.</figcaption>
+</figure>
+</div>
+<p>The pressure is symmetrical about the centre line. It rises smoothly from the flow stress at the edges to a maximum at the centre. This distribution is the <strong>friction hill</strong>, and it is present in all working operations with friction.</p>
+<p><span class="small">Sources: Book 23–24; S26 19, 44; FN 8; HW 16; LN 1; IMW 20.</span></p>
+</section>
+<section id="sliding-or-sticking" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sliding-or-sticking"><span class="header-section-number">7.2</span> Sliding or sticking?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Sliding (slipping, Coulomb) friction</th>
+<th>Sticking friction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Condition</td>
+<td><span class="math inline">\(\mu &lt; 0.5\)</span>; friction stress below the shear strength <span class="math inline">\(k\)</span></td>
+<td><span class="math inline">\(\mu \ge 0.5\)</span>; friction stress reaches <span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td>Friction stress</td>
+<td><span class="math inline">\(\mu P\)</span></td>
+<td><span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="odd">
+<td>What happens</td>
+<td>The surface slides over the die</td>
+<td>The surface sticks to the die, and shearing takes place inside the metal</td>
+</tr>
+<tr class="even">
+<td>Typical of</td>
+<td><strong>Cold</strong> working</td>
+<td><strong>Hot</strong> working</td>
+</tr>
+</tbody>
+</table>
+<p>The limit of 0.5 comes from the shear strength. The friction stress cannot exceed <span class="math inline">\(k = \sigma_0/2\)</span>, and <span class="math inline">\(\bar P\)</span> is at least <span class="math inline">\(\sigma_0\)</span>, so <span class="math inline">\(\mu = 0.5\)</span> is already enough to reach it. In hot working the soft metal bonds to the die and friction is high.</p>
+<p>Because shearing takes place below the surface, sticking friction can leave <strong>subcutaneous shear cracks</strong>. They lie at about 45°, where the shear stress is greatest. Capus and Cockcroft studied this in hot rolling.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/shear-crack-rolled.jpg" class="img-fluid figure-img"></p>
+<figcaption>Shearing crack in rolled sheet. Book Fig. 28, p.&nbsp;27.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/shear-crack-forged.jpg" class="img-fluid figure-img"></p>
+<figcaption>Shearing cracks on the surface of a forged product. Book Fig. 29, p.&nbsp;27.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>IMW 26–27 has these the wrong way round (“hot forged → sliding”, “cold forging → sticking”), and IMW 25 labels the sticking formula “sliding condition”. The book, FN and LN agree on the table above.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 24, 26–27 and ink; FN 9–12; HW 19; LN 1, 5.</span></p>
+</section>
+<section id="setting-up-the-friction-hill" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="setting-up-the-friction-hill"><span class="header-section-number">7.3</span> Setting up the friction hill</h2>
+<p>A piece of thickness <span class="math inline">\(h\)</span>, width <span class="math inline">\(2a\)</span> and length <span class="math inline">\(l\)</span> is compressed between parallel platens in <strong>plane strain</strong>. Take a vertical element of width <span class="math inline">\(dx\)</span> at a distance <span class="math inline">\(x\)</span> from the centre line.</p>
+<ul>
+<li><span class="math inline">\(P\)</span> is the pressure from the die (major principal stress).</li>
+<li><span class="math inline">\(Q\)</span> is the horizontal stress from the metal resisting outward flow (minor principal stress). It is <span class="math inline">\(Q + dQ\)</span> on the inner face and <span class="math inline">\(Q\)</span> on the outer face.</li>
+<li><span class="math inline">\(F\)</span> is the friction force on the top and on the bottom, directed towards the centre.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/friction-element.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Forces on an element of the work piece. Redrawn from Book Fig. 25, p.&nbsp;24.</figcaption>
+</figure>
+</div>
+<p>The element is in equilibrium, so</p>
+<p><span class="math display">\[
+(Q + dQ)hl - Qhl - 2F = 0 \qquad\Rightarrow\qquad h\,l\,dQ = 2F \tag{1}
+\]</span></p>
+<p>Here <span class="math inline">\(dQ\)</span> is the increase <em>towards the centre</em>. Measured outwards along <span class="math inline">\(+x\)</span>, <span class="math inline">\(Q\)</span> falls, so the gradient is negative:</p>
+<p><span class="math display">\[
+h\,l\,\frac{dQ}{dx} = -\frac{2F}{dx} \tag{2}
+\]</span></p>
+<p><strong>Yield condition.</strong> The element is at the point of yielding. By Tresca’s criterion</p>
+<p><span class="math display">\[
+P - Q = \sigma_0 \qquad\Rightarrow\qquad dP - dQ = 0 \qquad\Rightarrow\qquad dP = dQ \tag{3}
+\]</span></p>
+<p><strong>Value of the yield stress.</strong></p>
+<ul>
+<li>Homogeneous strain: <span class="math inline">\(P - Q = \sigma_0 = 2k\)</span>.</li>
+<li>Plane strain (von Mises): <span class="math inline">\(P - Q = \dfrac{2}{\sqrt3}\sigma_0 = 1.155\,\sigma_0 = 2k\)</span>.</li>
+</ul>
+<p>The derivation is the same for both. For plane strain, put <span class="math inline">\(1.155\,\sigma_0\)</span> in place of <span class="math inline">\(\sigma_0\)</span> in the results.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Corrections
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Sign.</strong> The book, FN, HW and IMW write <span class="math inline">\(h\,dQ = +2\mu P\,dx\)</span> and then repair the sign with <span class="math inline">\(\pm\)</span>, ending with <span class="math inline">\((a \pm x)\)</span>. FD and LN use the minus sign from the start, as here. For the right half (<span class="math inline">\(x &gt; 0\)</span>) the result is <span class="math inline">\((a - x)\)</span>; for the left half it is <span class="math inline">\((a + x)\)</span>.</li>
+<li><strong>Plane strain factor.</strong> FN, HW 17 and IMW 22 and 26 write 1.115. It is <span class="math inline">\(2/\sqrt3 = 1.155\)</span>.</li>
+<li>LN 2 attaches <span class="math inline">\(2/\sqrt3\)</span> to homogeneous strain. It belongs to plane strain, as LN 3 and 5 have it.</li>
+<li>LN 2 defines <span class="math inline">\(\mu\)</span> as normal force over friction force. It is friction force over normal force, as its next line <span class="math inline">\(F = \mu P\)</span> requires.</li>
+<li>LN 2 notes that a slide had <span class="math inline">\(dP = -dQ\)</span>. That is wrong: <span class="math inline">\(dP = dQ\)</span>.</li>
+<li>IMW 22, IMW 24 and FN write <span class="math inline">\(P + Q = 2k\)</span>. With <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> both compressive it is <span class="math inline">\(P - Q = 2k\)</span>. The result is unaffected, since <span class="math inline">\(Q = 0\)</span> at the edge.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: Book 24–25; FN 9–10; FD 1; HW 16–17; LN 1–2; IMW 21–22.</span></p>
+</section>
+<section id="sliding-friction" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sliding-friction"><span class="header-section-number">7.4</span> Sliding friction</h2>
+<p>With Coulomb friction, the friction stress is <span class="math inline">\(\mu P\)</span> over the area <span class="math inline">\(l\,dx\)</span>:</p>
+<p><span class="math display">\[
+F = \mu P\,l\,dx
+\]</span></p>
+<p>Put this in (2), and use <span class="math inline">\(dQ = dP\)</span>:</p>
+<p><span class="math display">\[
+h\,\frac{dP}{dx} = -2\mu P
+\qquad\Rightarrow\qquad
+\int\frac{dP}{P} = -\frac{2\mu}{h}\int dx
+\qquad\Rightarrow\qquad
+\ln P = -\frac{2\mu x}{h} + C \tag{4}
+\]</span></p>
+<p><strong>Boundary condition.</strong> At the edge <span class="math inline">\(x = a\)</span> there is nothing to resist the flow, so <span class="math inline">\(Q = 0\)</span> and <span class="math inline">\(P = \sigma_0\)</span>:</p>
+<p><span class="math display">\[
+C = \ln\sigma_0 + \frac{2\mu a}{h}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\ln\frac{P}{\sigma_0} = \frac{2\mu}{h}(a - x)
+\qquad\Rightarrow\qquad
+\boxed{P = \sigma_0\exp\left[\frac{2\mu}{h}(a-x)\right]} \tag{5}
+\]</span></p>
+<p><strong>Simplification.</strong> Expand <span class="math inline">\(e^y = 1 + y + \dfrac{y^2}{2!} + \dfrac{y^3}{3!} + \dots\)</span> When <span class="math inline">\(\mu\)</span> is small, the higher terms can be dropped:</p>
+<p><span class="math display">\[
+\boxed{P = \sigma_0\left[1 + \frac{2\mu}{h}(a - x)\right]} \tag{6}
+\]</span></p>
+<ul>
+<li><strong>Minimum</strong>, at the edges <span class="math inline">\(x = \pm a\)</span>: <span class="math inline">\(P_\text{min} = \sigma_0\)</span></li>
+<li><strong>Maximum</strong>, at the centre <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(P_\text{max} = \sigma_0\left(1 + \dfrac{2\mu a}{h}\right)\)</span>, or <span class="math inline">\(\sigma_0\,e^{2\mu a/h}\)</span> without the approximation</li>
+<li><strong>Mean</strong>, treating the sides of the hill as straight lines:</li>
+</ul>
+<p><span class="math display">\[
+\boxed{\bar P = \frac{P_\text{min}+P_\text{max}}{2} = \sigma_0\left(1 + \frac{\mu a}{h}\right)} \tag{7}
+\]</span></p>
+<p>The approximation is good only when <span class="math inline">\(2\mu a/h\)</span> is small. For wide, thin pieces it gives too low a pressure, as the dashed line in the figure below shows.</p>
+<p><span class="small">Sources: Book 24–26; FN 9–11; FD 1–2; HW 17–18; LN 2–3; IMW 21–23.</span></p>
+</section>
+<section id="sticking-friction" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sticking-friction"><span class="header-section-number">7.5</span> Sticking friction</h2>
+<p>When <span class="math inline">\(\mu \ge 0.5\)</span> the friction stress equals the critical shear stress of the metal:</p>
+<p><span class="math display">\[
+\mu\bar P = k = \frac{\sigma_0}{2}
+\qquad\Rightarrow\qquad F = k\,l\,dx
+\]</span></p>
+<p>Put this in (2), again with <span class="math inline">\(dQ = dP\)</span>:</p>
+<p><span class="math display">\[
+h\,\frac{dP}{dx} = -2k
+\qquad\Rightarrow\qquad
+\int\frac{dP}{2k} = -\int\frac{dx}{h}
+\qquad\Rightarrow\qquad
+\frac{P}{2k} = -\frac{x}{h} + C \tag{8}
+\]</span></p>
+<p>At the edge <span class="math inline">\(x = a\)</span>, <span class="math inline">\(Q = 0\)</span> and <span class="math inline">\(P = \sigma_0 = 2k\)</span>, so <span class="math inline">\(C = 1 + \dfrac{a}{h}\)</span>. Then</p>
+<p><span class="math display">\[
+\boxed{\frac{P}{2k} = 1 + \frac{a-x}{h}} \tag{9}
+\]</span></p>
+<ul>
+<li><strong>Minimum</strong>, at the edges: <span class="math inline">\(P_\text{min} = 2k\)</span></li>
+<li><strong>Maximum</strong>, at the centre: <span class="math inline">\(P_\text{max} = 2k\left(1 + \dfrac{a}{h}\right)\)</span></li>
+<li><strong>Mean:</strong></li>
+</ul>
+<p><span class="math display">\[
+\boxed{\bar P = 2k\left(1 + \frac{a}{2h}\right)} \tag{10}
+\]</span></p>
+<p>The hill has straight sides, so this mean is exact.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/friction-hills.svg" class="img-fluid figure-img"></p>
+<figcaption>Friction hills for <span class="math inline">\(a/h = 4\)</span>. The lower band is the pressure for homogeneous deformation; the part above it is due to friction. Drawn from equations (5), (6) and (9), after Book Fig. 26 and FD pp.&nbsp;2–4.</figcaption>
+</figure>
+</div>
+<p>FD p.&nbsp;4 draws both hills together, with sliding near the edges and sticking in the middle. The exponential curve cannot be followed all the way to the centre: once <span class="math inline">\(\mu P\)</span> reaches <span class="math inline">\(k\)</span>, the metal sticks and the pressure rises only linearly.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Book p.&nbsp;27 and FN write <span class="math inline">\(F = \mu\bar P = k\)</span>. This is the friction <em>stress</em>. The force on the element is <span class="math inline">\(F = k\,l\,dx\)</span>.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 27–28; FN 12–13; FD 2–4; HW 19–20; LN 3–4; IMW 24–25.</span></p>
+</section>
+<section id="sec-a-warning" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-a-warning"><span class="header-section-number">7.6</span> Which <span class="math inline">\(a\)</span>?</h2>
+<p>The sticking formulas look different from source to source only because <span class="math inline">\(a\)</span> means different things:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>This page, FN, FD, HW, LN: width <span class="math inline">\(= 2a\)</span></th>
+<th>Book, IMW, formula sheet: width <span class="math inline">\(= a\)</span> (or <span class="math inline">\(b\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sliding, <span class="math inline">\(P_\text{max}\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{2\mu a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{\mu a}{h}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td>Sliding, <span class="math inline">\(\bar P\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{\mu a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{\mu a}{2h}\right)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Sticking, <span class="math inline">\(P_\text{max}\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{a}{2h}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td>Sticking, <span class="math inline">\(\bar P\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{a}{2h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left(1 + \dfrac{a}{4h}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The book and the formula sheet change meaning partway: <span class="math inline">\(a\)</span> is the <em>half</em> width for sliding, and the <em>full</em> width for sticking. Check which one is meant before putting in numbers.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After its sticking result <span class="math inline">\(\bar P = 2k(1 + a/4h)\)</span>, Book p.&nbsp;28 says “for sticking friction, this compares with <span class="math inline">\(\bar P = 2k[1 + a/2h]\)</span> (7)”. Equation (7) is the <em>sliding</em> result, and the printed form has lost its <span class="math inline">\(\mu\)</span>: with full width <span class="math inline">\(a\)</span> it should read <span class="math inline">\(2k(1 + \mu a/2h)\)</span>.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 26–28; HW 20, 52; IMW 24–25; Formulas (PPM), Chapter Three.</span></p>
+</section>
+<section id="what-the-friction-hill-tells-us" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="what-the-friction-hill-tells-us"><span class="header-section-number">7.7</span> What the friction hill tells us</h2>
+<ul>
+<li><strong>The ratio <span class="math inline">\(a/h\)</span> matters most.</strong> The wider and thinner the piece, the higher the hill and the larger the load. The mean pressure rises steeply with <span class="math inline">\(a/h\)</span> (Book Fig. 27).</li>
+<li>A rougher interface has a larger <span class="math inline">\(\mu\)</span>, and so a larger <span class="math inline">\(\bar P\)</span>.</li>
+<li>The area below <span class="math inline">\(\sigma_0\)</span> represents the work of homogeneous plastic deformation. The area above it is the work done against friction. It depends on <span class="math inline">\(\mu\)</span>, so it can be reduced.</li>
+<li>The load is the mean pressure times the contact area. Use the sticking formula for hot working and the sliding formula for cold working.</li>
+</ul>
+<p><strong>Forging compared with rolling.</strong> Rolling also has a friction hill, with the arc of contact <span class="math inline">\(L_p = \sqrt{R\,\Delta h}\)</span> in place of the width <span class="math inline">\(2a\)</span>, and the mean thickness <span class="math inline">\(\bar h = h_1 - \Delta h/2\)</span> in place of <span class="math inline">\(h\)</span>.</p>
+<table class="caption-top table">
+<caption>HW 52.</caption>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 33%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Forging (width <span class="math inline">\(2a\)</span>)</th>
+<th>Rolling (<span class="math inline">\(2a = L_p\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Position of the peak</td>
+<td>At the centre</td>
+<td>At the neutral point</td>
+</tr>
+<tr class="even">
+<td>Sliding, <span class="math inline">\(\bar P\)</span></td>
+<td><span class="math inline">\(2k\left(1+\dfrac{\mu a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left[1+\dfrac{\mu\sqrt{R\Delta h}}{2(h_1-\Delta h/2)}\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td>Sliding, <span class="math inline">\(P_\text{max}\)</span></td>
+<td><span class="math inline">\(2k\left(1+\dfrac{2\mu a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left[1+\dfrac{\mu\sqrt{R\Delta h}}{h_1-\Delta h/2}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td>Sticking, <span class="math inline">\(\bar P\)</span></td>
+<td><span class="math inline">\(2k\left(1+\dfrac{a}{2h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left[1+\dfrac{\sqrt{R\Delta h}}{4(h_1-\Delta h/2)}\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td>Sticking, <span class="math inline">\(P_\text{max}\)</span></td>
+<td><span class="math inline">\(2k\left(1+\dfrac{a}{h}\right)\)</span></td>
+<td><span class="math inline">\(2k\left[1+\dfrac{\sqrt{R\Delta h}}{2(h_1-\Delta h/2)}\right]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Sources: Book 26, 28; HW 18, 51–52; LN 4.</span></p>
+</section>
+<section id="upsetting-a-cylinder-the-shape-factor" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="upsetting-a-cylinder-the-shape-factor"><span class="header-section-number">7.8</span> Upsetting a cylinder: the shape factor</h2>
+<p>For open-die upsetting of a cylinder of diameter <span class="math inline">\(D\)</span> and height <span class="math inline">\(h\)</span>, friction and barrelling are allowed for with a <strong>shape factor</strong> <span class="math inline">\(K_f\)</span>:</p>
+<p><span class="math display">\[
+\boxed{F = K_f\,Y_f\,A}, \qquad K_f = 1 + \frac{0.4\,\mu D}{h}, \qquad Y_f = K\varepsilon^n, \qquad \varepsilon = \ln\frac{h_0}{h}
+\]</span></p>
+<p><span class="math inline">\(A\)</span> and <span class="math inline">\(D\)</span> are the values at the height <span class="math inline">\(h\)</span>, found from constant volume: <span class="math inline">\(D_0^2h_0 = D^2h\)</span>. <span class="math inline">\(K_f\)</span> is slightly more than 1. The 0.4 comes from the analysis of barrelling in open dies.</p>
+<p><span class="small">Sources: Book 32–33; HW 20–22; IMW 27–28.</span></p>
+</section>
+</section>
+<section id="forging-defects" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Forging defects</h1>
+<p>For each defect, learn the problem, the cause and the remedy.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 40%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Defect</th>
+<th>Cause</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Incomplete forging penetration</td>
+<td>Light, rapid hammer blows</td>
+<td>Forge slowly; if that fails, use a press</td>
+</tr>
+<tr class="even">
+<td>2. Surface cracking</td>
+<td>Too much surface working at too low a temperature; hot shortness (high sulfur); sticking friction</td>
+<td>Raise the working temperature; stress relieve; control sulfur; use clean stock</td>
+</tr>
+<tr class="odd">
+<td>3. Cracking at the flash</td>
+<td>Very thin flash</td>
+<td>Thicker flash; move the flash to a less critical place; hot trimming; stress relieving</td>
+</tr>
+<tr class="even">
+<td>4. Cold shut (fold)</td>
+<td>Sharp corners, chilling, high friction, oxidised surface</td>
+<td>Larger fillet radius on the die</td>
+</tr>
+<tr class="odd">
+<td>5. Scale pockets and underfills</td>
+<td>Incomplete descaling</td>
+<td>Descale properly before forging</td>
+</tr>
+<tr class="even">
+<td>6. Internal cracks</td>
+<td>Secondary tensile stresses</td>
+<td>Proper die design; less friction; concave dies</td>
+</tr>
+<tr class="odd">
+<td>7. Residual stresses</td>
+<td>Inhomogeneous deformation; quenching of the forging</td>
+<td>Cool slowly in a furnace or under ash</td>
+</tr>
+<tr class="even">
+<td>8. Buckling in upsetting</td>
+<td>Unsupported length too large</td>
+<td>Follow <a href="#sec-upset">the three rules</a></td>
+</tr>
+<tr class="odd">
+<td>9. Scale pits</td>
+<td>Badly cleaned stock</td>
+<td>Clean the stock</td>
+</tr>
+<tr class="even">
+<td>10. Die shift</td>
+<td>Misaligned die halves</td>
+<td>Align the dies</td>
+</tr>
+<tr class="odd">
+<td>11. Flakes</td>
+<td>Rapid cooling of a large forging</td>
+<td>Proper cooling practice</td>
+</tr>
+<tr class="even">
+<td>12. Improper grain flow</td>
+<td>Improper die design</td>
+<td>Correct the die design</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Sources: Book 29–32; S26 46–52; S22 25–29; FN 8–9; HW 25; IMW 20.</span></p>
+<section id="incomplete-forging-penetration" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="incomplete-forging-penetration"><span class="header-section-number">8.1</span> Incomplete forging penetration</h2>
+<p>The deformation is limited to the surface layers, so the dendritic ingot structure in the interior is not broken down. The core is inadequately worked, and the part is less uniform and less reliable.</p>
+<ul>
+<li><strong>Cause:</strong> light, rapid hammer blows. The metal relaxes before the effect of the blow reaches the centre.</li>
+<li><strong>Detection:</strong> macroetching a cross-section. Examining a deep-etched disk for segregation, dendritic structure and cracks is a standard quality check for large forgings.</li>
+<li><strong>Remedy:</strong> forge slowly. If that does not solve it, use a forging press instead of a drop hammer.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The picture on S22 slide 25 shows incomplete penetration of a <em>weld</em>, which is a different defect. S26 slide 47 replaces it with a macro-etched forging.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 29 and ink; S26 47–48; S22 25; HW 25.</span></p>
+</section>
+<section id="surface-cracking-and-hot-shortness" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="surface-cracking-and-hot-shortness"><span class="header-section-number">8.2</span> Surface cracking and hot shortness</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/surface-cracking.jpg" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Surface cracks in forged blocks. S26 slide 49.</figcaption>
+</figure>
+</div>
+<p><strong>Causes</strong></p>
+<ul>
+<li>Too much working of the surface at too low a temperature.</li>
+<li><strong>Hot shortness:</strong> low-melting constituents or trace elements take away the hot ductility. High sulfur in the furnace atmosphere causes this in steel and nickel. In steel, sulfur forms FeS at the grain boundaries, and it melts early.</li>
+<li>Sticking friction, which gives high local shear stress at the interface.</li>
+</ul>
+<p><strong>Remedies</strong></p>
+<ul>
+<li>Raise the working temperature, and stress relieve.</li>
+<li>Identify sulfur and other low-melting elements before forging, and use stock with controlled impurities.</li>
+<li>Use cold forging instead, where the material and shape allow it.</li>
+</ul>
+<p><span class="small">Sources: Book 29–30; S26 49; S22 26; HW 25.</span></p>
+</section>
+<section id="cracking-at-the-flash" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="cracking-at-the-flash"><span class="header-section-number">8.3</span> Cracking at the flash</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/flash-cracking.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Cracks at the flash of a closed-die forging. S26 slide 50; Book Fig. 32.</figcaption>
+</figure>
+</div>
+<p>The crack penetrates into the body of the forging when the flash is trimmed off. It is more common the thinner the flash is compared with the original metal thickness.</p>
+<ul>
+<li><strong>Remedy:</strong> increase the flash thickness, move the flash to a less critical region, trim hot, and stress relieve.</li>
+</ul>
+<p><span class="small">Sources: Book 30; S26 50; S22 27.</span></p>
+</section>
+<section id="cold-shut-fold" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="cold-shut-fold"><span class="header-section-number">8.4</span> Cold shut (fold)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/cold-shut.jpg" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Cold shuts in forged parts. S26 slide 51; right: Book Fig. 33.</figcaption>
+</figure>
+</div>
+<p>Two surfaces of metal fold against each other without welding completely.</p>
+<ul>
+<li>A flash or fin made in one operation is pressed into the surface in a later one.</li>
+<li>The temperature is too low for the surfaces to weld, or they are oxidised. Scale keeps them apart even under a high force.</li>
+<li>Sharp corners (small fillets), excessive chilling and high friction all help it to form.</li>
+<li><strong>Remedy:</strong> increase the fillet radius on the die.</li>
+</ul>
+<p><span class="small">Sources: Book 30–31 and ink; S26 51; S22 28; IMW 20.</span></p>
+</section>
+<section id="scale-pockets-and-underfills" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="scale-pockets-and-underfills"><span class="header-section-number">8.5</span> Scale pockets and underfills</h2>
+<p>Loose scale and lubricant residue collect in the deep recesses of the die, so the metal cannot fill them. The cause is incomplete descaling, and the remedy is proper descaling before forging.</p>
+<p><strong>Scale pits</strong> are related: oxide and scale from badly cleaned stock are embedded in the surface. When the forging is pickled, they show as irregular depressions.</p>
+<p><span class="small">Sources: Book 32; S26 52; S22 28.</span></p>
+</section>
+<section id="internal-cracks" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="internal-cracks"><span class="header-section-number">8.6</span> Internal cracks</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/internal-cracks.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Internal cracks caused by circumferential tension when a cylinder or a round is upset. S22 slide 28; Book Fig. 35.</figcaption>
+</figure>
+</div>
+<p>When a cylinder or round is upset, it bulges, and <strong>circumferential tensile stresses</strong> develop. These secondary tensile stresses can crack the interior.</p>
+<ul>
+<li><strong>Remedies:</strong> proper die design; less friction at the interface (lubricant, smooth surface), to reduce bulging; and concave dies.</li>
+<li>They are less common in <strong>closed-die</strong> forging, because the die wall pushes back and puts the metal in lateral compression.</li>
+</ul>
+<p><span class="small">Sources: Book 31–32 and ink; S26 52; S22 29.</span></p>
+</section>
+<section id="buckling" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="buckling"><span class="header-section-number">8.7</span> Buckling</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/buckling.png" class="img-fluid figure-img" style="width:35.0%"></p>
+<figcaption>Buckling of a bar in upsetting. Book Fig. 34, p.&nbsp;31.</figcaption>
+</figure>
+</div>
+<p>A long unsupported bar bends instead of upsetting. For a single operation, keep the unsupported length within two to three times the diameter.</p>
+<p><span class="small">Source: Book 31.</span></p>
+</section>
+<section id="residual-stresses-flakes-and-die-shift" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="residual-stresses-flakes-and-die-shift"><span class="header-section-number">8.8</span> Residual stresses, flakes and die shift</h2>
+<ul>
+<li><strong>Residual stresses</strong> come from inhomogeneous deformation and from improper cooling (quenching). Cool the forging slowly in a furnace, or under a cover of ash, over a period of time.</li>
+<li><strong>Flakes</strong> are internal ruptures in large forgings. If the outside cools too quickly, the inside fractures.</li>
+<li><strong>Die shift</strong> is misalignment of the two die halves, which gives the wrong shape.</li>
+<li><strong>Improper grain flow</strong> comes from a die design that does not make the metal flow in the intended direction.</li>
+</ul>
+<p>The fibre structure itself is <strong>not</strong> a defect. It is found in all forgings: second phases and inclusions line up with the greatest deformation and show as flow lines at low magnification. To balance longitudinal and transverse ductility, the deformation is often limited to a 50–70% reduction in cross-section.</p>
+<p><span class="small">Sources: Book 31–32; S26 52; S22 29.</span></p>
+</section>
+</section>
+<section id="worked-problems" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Worked problems</h1>
+<p>The numbers follow Chapter 3 of the book.</p>
+<section id="problem-1-drop-height-of-a-board-hammer" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="problem-1-drop-height-of-a-board-hammer"><span class="header-section-number">9.1</span> Problem 1: drop height of a board hammer</h2>
+<p><strong>A brass work piece of 3 in diameter and 1 in thickness is to be forged to ½ in in one step at 1100 °F. The die and ram together weigh 5000 lb. The flow stress of the brass is 20 ksi and <span class="math inline">\(\eta\)</span> = 0.8. Find the drop height.</strong></p>
+<p><span class="math display">\[
+V = \frac{\pi}{4}(3)^2(1) = 7.07\ \text{in}^3, \qquad \varepsilon = \ln\frac{1}{1/2} = 0.69
+\]</span></p>
+<p><span class="math display">\[
+E_\text{hammer} = \frac{\sigma_f\varepsilon V}{\eta} = \frac{20\,000\times0.69\times7.07}{0.8} = 121\,958\ \text{in·lb}
+\]</span></p>
+<p><span class="math display">\[
+wH = E_\text{hammer} \;\Rightarrow\; H = \frac{121\,958}{5000} = \mathbf{24.4\ in}
+\]</span></p>
+<p>If the hammer falls from higher, the piece ends up thinner than ½ in. From lower, one blow is not enough.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The book gives the drop height as 13 in, which does not follow from its own energy. IMW 106 has 24.39 in. The book also calls 121,958 in·lb the <em>strain</em> energy. It is the <em>hammer</em> energy, since 25,000 = 20,000/0.8 already includes <span class="math inline">\(\eta\)</span>.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 9 and ink; IMW 106.</span></p>
+</section>
+<section id="sec-problem-2" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-problem-2"><span class="header-section-number">9.2</span> Problem 2: hot forging a long billet</h2>
+<p><strong>A steel billet 20 m long, 0.9 m wide and 0.2 m thick is hot forged. Calculate and compare the loads at the start and at the end of forging. Assume plane strain, so that the width stays constant. The tool bite is 0.3 m. The tensile yield stress is 50 MN/m² at the start and 150 MN/m² at completion.</strong></p>
+<p>The <strong>tool bite</strong> is the length of the billet that the tool covers at one time. The tool covers the whole width.</p>
+<ul>
+<li>Hot forging, so <strong>sticking</strong> friction.</li>
+<li>Plane strain, so <span class="math inline">\(2k = 1.155\,\sigma_0\)</span>.</li>
+<li>The width does not change, so the metal flows along the <em>length</em>. The dimension in the friction hill is therefore the bite: <span class="math inline">\(2a = 0.3\)</span> m, so <span class="math inline">\(a = 0.15\)</span> m.</li>
+<li>The contact area is <span class="math inline">\(0.3\times0.9\)</span> m².</li>
+</ul>
+<p><span class="math display">\[
+F = \bar P A = 1.155\,\sigma_0\left(1 + \frac{a}{2h}\right)A
+\]</span></p>
+<p><em>At the start</em>, <span class="math inline">\(h\)</span> = 0.2 m:</p>
+<p><span class="math display">\[
+F_1 = 1.155\times50\left(1+\frac{0.15}{2\times0.2}\right)(0.3\times0.9) = \mathbf{21.44\ MN}
+\]</span></p>
+<p><em>At completion.</em> The final thickness is not given. Assuming a 50% reduction, <span class="math inline">\(h\)</span> = 0.1 m:</p>
+<p><span class="math display">\[
+F_2 = 1.155\times150\left(1+\frac{0.15}{2\times0.1}\right)(0.3\times0.9) = \mathbf{81.86\ MN}
+\]</span></p>
+<p>The final load is about 3.8 times the initial one: the yield stress is three times higher, and the friction term grows as the billet gets thinner.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Method.</strong> LN 5–6 (October 2026) says the book’s solution is wrong. It takes <span class="math inline">\(2a\)</span> as the billet <em>width</em>, 0.9 m, so <span class="math inline">\(a\)</span> = 0.45 m, and the final height as 0.15 m. This gives</p>
+<p><span class="math display">\[
+F_1 = \frac{2}{\sqrt3}\times50\left(1+\frac{0.45}{2\times0.2}\right)(0.27) = 33.1\ \text{MN}
+\]</span></p>
+<p><span class="math display">\[
+F_2 = \frac{2}{\sqrt3}\times150\left(1+\frac{0.45}{2\times0.15}\right)(0.27) = 116.9\ \text{MN}
+\]</span></p>
+<p>(LN stops before the numbers; they are worked out here.) The method treats the metal as flowing across the <em>width</em>. That does not fit the statement that the width stays constant, so the book’s method is kept above. The lecturer may still expect the newer one, so ask before the exam.</p>
+<p><strong>Data.</strong> The slides (S22 slide 31) and FN give the starting yield stress as 500 MN/m². The book’s 50 is right for hot steel. They also print “compare the flash: This loads”, which should read “compare the loads”.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The book and IMW 26 print the factor as 1.115, but their answers use 1.155.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 28–29; S22 31; FN 13; LN 5–6; IMW 26.</span></p>
+</section>
+<section id="problem-3-maximum-and-mean-pressure-on-a-plate" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="problem-3-maximum-and-mean-pressure-on-a-plate"><span class="header-section-number">9.3</span> Problem 3: maximum and mean pressure on a plate</h2>
+<p><strong>(a) Find the maximum stress for forging a plate of uniform thickness in plane strain with slipping friction. <span class="math inline">\(k\)</span> is the critical shear stress, <span class="math inline">\(b\)</span> the width and <span class="math inline">\(h\)</span> the thickness. (b) How does it change with sticking friction? (c) Find the mean pressure for a steel plate 150 mm thick and 600 mm wide under sticking friction. The plate is long enough for plane strain, and the tensile yield stress is 460 MN/m².</strong></p>
+<p><strong>(a)</strong> From equation (6) at <span class="math inline">\(x = 0\)</span>, with <span class="math inline">\(2a = b\)</span> and <span class="math inline">\(2k\)</span> for the plane strain yield stress:</p>
+<p><span class="math display">\[
+P_\text{max} = 2k\left(1+\frac{2\mu a}{h}\right) = 2k\left(1 + \frac{\mu b}{h}\right)
+\]</span></p>
+<p><strong>(b)</strong> For sticking friction, from (9) and (10):</p>
+<p><span class="math display">\[
+P_\text{max} = 2k\left(1+\frac{b}{2h}\right), \qquad \bar P = 2k\left(1+\frac{b}{4h}\right)
+\]</span></p>
+<p><strong>(c)</strong></p>
+<p><span class="math display">\[
+\bar P = 1.155\times460\left(1+\frac{600}{4\times150}\right) = 531\times2 = \mathbf{1062\ MN/m^2}
+\]</span></p>
+<p>Per metre of length, the load is <span class="math inline">\(1062\times0.6 = 637\)</span> MN.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Corrections
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>The book asks for a proof that <span class="math inline">\(P_\text{max} = 2k(1 + \mu b/2h)\)</span>. That is the <em>mean</em> pressure for sliding. The maximum is <span class="math inline">\(2k(1+\mu b/h)\)</span>, as the book’s own derivation gives.</li>
+<li>In (c) the book puts <span class="math inline">\(b = 1\)</span> (“the bite is one unit length”) while <span class="math inline">\(h\)</span> stays in millimetres, and gets 532 MN/m². The width is 600 mm, so the friction term is 1, not 1/600, and the answer doubles.</li>
+<li>The book writes “<span class="math inline">\(1.115\,(2k)\)</span>” and then uses <span class="math inline">\(1.115\times460\)</span>. The factor is 1.155 and is already contained in <span class="math inline">\(2k\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Source: Book 29.</span></p>
+</section>
+<section id="problem-4-upsetting-a-cylinder-with-strain-hardening" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="problem-4-upsetting-a-cylinder-with-strain-hardening"><span class="header-section-number">9.4</span> Problem 4: upsetting a cylinder with strain hardening</h2>
+<p><strong>A cylinder of initial diameter 45 mm and height 40 mm is warm upset forged in an open die to a height of 25 mm. <span class="math inline">\(\mu\)</span> = 0.20, yield strength 285 MPa, <span class="math inline">\(K\)</span> = 600 MPa, <span class="math inline">\(n\)</span> = 0.12. Find the force (a) just as it yields (strain 0.002), (b) at 35 mm, (c) at 30 mm, and (d) at 25 mm.</strong></p>
+<p>The volume is <span class="math inline">\(V = \dfrac{\pi}{4}(45)^2(40) = 63\,617\)</span> mm³.</p>
+<p>At yield, <span class="math inline">\(0.002 = \dfrac{40-h}{40}\)</span>, so <span class="math inline">\(h\)</span> = 39.92 mm. For each height use</p>
+<p><span class="math display">\[
+\varepsilon = \ln\frac{40}{h}, \quad Y_f = 600\,\varepsilon^{0.12}, \quad A = \frac{V}{h}, \quad D = \sqrt{\frac{4A}{\pi}}, \quad K_f = 1+\frac{0.4(0.2)D}{h}, \quad F = K_fY_fA
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;"><span class="math inline">\(h\)</span> (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(\varepsilon\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Y_f\)</span> (MPa)</th>
+<th style="text-align: right;"><span class="math inline">\(A\)</span> (mm²)</th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span> (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(K_f\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(F\)</span> (kN)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a)</td>
+<td style="text-align: right;">39.92</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">284.7</td>
+<td style="text-align: right;">1594</td>
+<td style="text-align: right;">45.05</td>
+<td style="text-align: right;">1.090</td>
+<td style="text-align: right;"><strong>495</strong></td>
+</tr>
+<tr class="even">
+<td>(b)</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.1335</td>
+<td style="text-align: right;">471.2</td>
+<td style="text-align: right;">1818</td>
+<td style="text-align: right;">48.11</td>
+<td style="text-align: right;">1.110</td>
+<td style="text-align: right;"><strong>951</strong></td>
+</tr>
+<tr class="odd">
+<td>(c)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.2877</td>
+<td style="text-align: right;">516.7</td>
+<td style="text-align: right;">2121</td>
+<td style="text-align: right;">51.96</td>
+<td style="text-align: right;">1.139</td>
+<td style="text-align: right;"><strong>1247</strong></td>
+</tr>
+<tr class="even">
+<td>(d)</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.4700</td>
+<td style="text-align: right;">548.0</td>
+<td style="text-align: right;">2545</td>
+<td style="text-align: right;">56.92</td>
+<td style="text-align: right;">1.182</td>
+<td style="text-align: right;"><strong>1649</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The force rises through the stroke, because the flow stress, the area and the shape factor all increase.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The slides (S22 slide 32) and FN leave out <span class="math inline">\(\mu\)</span> = 0.20, without which <span class="math inline">\(K_f\)</span> cannot be found. The book rounds a little differently in (a) and gets 494,400 N.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 32; S22 32; FN 13; HW 21–22; IMW 27–30.</span></p>
+</section>
+<section id="problem-5-hot-upsetting" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="problem-5-hot-upsetting"><span class="header-section-number">9.5</span> Problem 5: hot upsetting</h2>
+<p><strong>A part with <span class="math inline">\(D_0\)</span> = 25 mm and <span class="math inline">\(h_0\)</span> = 50 mm is hot upset in an open die to a diameter of 50 mm. The metal yields at 85 MPa (<span class="math inline">\(n\)</span> = 0), and <span class="math inline">\(\mu\)</span> = 0.40. Find (a) the final height and (b) the maximum force.</strong></p>
+<p><strong>(a)</strong></p>
+<p><span class="math display">\[
+V = \frac{\pi}{4}(25)^2(50) = 24\,544\ \text{mm}^3, \qquad A_f = \frac{\pi}{4}(50)^2 = 1963.5\ \text{mm}^2, \qquad h_f = \frac{24\,544}{1963.5} = \mathbf{12.5\ mm}
+\]</span></p>
+<p><strong>(b)</strong> The force is greatest at the end, where the area is largest. With <span class="math inline">\(n = 0\)</span> the flow stress stays at 85 MPa, although <span class="math inline">\(\varepsilon = \ln(50/12.5) = 1.386\)</span>.</p>
+<p><span class="math display">\[
+K_f = 1 + \frac{0.4(0.4)(50)}{12.5} = 1.64, \qquad F = 1.64\times85\times1963.5 = \mathbf{273\,700\ N}
+\]</span></p>
+<p><span class="small">Source: Book 33.</span></p>
+</section>
+<section id="problem-6-cold-heading-a-nail" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="problem-6-cold-heading-a-nail"><span class="header-section-number">9.6</span> Problem 6: cold heading a nail</h2>
+<p><strong>The head of a steel nail is made by cold heading. <span class="math inline">\(K\)</span> = 600 MPa, <span class="math inline">\(n\)</span> = 0.22, <span class="math inline">\(\mu\)</span> = 0.14. The wire is 5.00 mm in diameter. The head is 9.5 mm in diameter and 1.6 mm thick. The finished nail is 120 mm long. (a) What length of wire must project from the die? (b) What is the maximum force on the punch?</strong></p>
+<p><strong>(a)</strong></p>
+<p><span class="math display">\[
+V = \frac{\pi}{4}(9.5)^2(1.6) = 113.4\ \text{mm}^3, \qquad A_0 = \frac{\pi}{4}(5)^2 = 19.6\ \text{mm}^2, \qquad h_0 = \frac{113.4}{19.6} = \mathbf{5.78\ mm}
+\]</span></p>
+<p><strong>(b)</strong></p>
+<p><span class="math display">\[
+\varepsilon = \ln\frac{5.78}{1.6} = 1.284, \qquad Y_f = 600(1.284)^{0.22} = 634\ \text{MPa}
+\]</span></p>
+<p><span class="math display">\[
+A_f = \frac{\pi}{4}(9.5)^2 = 70.9\ \text{mm}^2, \qquad K_f = 1 + \frac{0.4(0.14)(9.5)}{1.6} = 1.33
+\]</span></p>
+<p><span class="math display">\[
+F = 1.33\times634\times70.9 \approx \mathbf{59\,900\ N}
+\]</span></p>
+<p>The projecting length is only <span class="math inline">\(1.16d\)</span>, well inside rule 1. The nail length is not needed.</p>
+<p><span class="small">Source: Book 33.</span></p>
+</section>
+</section>
+<section id="forged-products-in-high-tech-applications" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Forged products in high-tech applications</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/02-forging/products.jpg" class="img-fluid figure-img"></p>
+<figcaption>Gearbox, suspension, valve train and jet engine. S22 slide 30.</figcaption>
+</figure>
+</div>
+<p><strong>Engine gearboxes</strong> drive the timing, balance shaft or auxiliary systems. Their complex geometry suits forging. Net or near-net shape teeth, weight reduction and net shape drive features give forging an advantage over other metal working processes.</p>
+<p>The book’s section breaks off here, because our scan ends at p.&nbsp;33.</p>
+<p><span class="small">Sources: Book 33; S22 30.</span></p>
+</section>
+<section id="formula-summary" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Formula summary</h1>
+<p>Half width <span class="math inline">\(a\)</span> (width <span class="math inline">\(2a\)</span>). For plane strain <span class="math inline">\(2k = 1.155\,\sigma_0\)</span>, otherwise <span class="math inline">\(2k = \sigma_0\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Drop hammer</td>
+<td><span class="math inline">\(mgh = \frac12mv^2 = V\int K\varepsilon^n d\varepsilon \approx \sigma\varepsilon V\)</span> (hot)</td>
+</tr>
+<tr class="even">
+<td>Steam hammer</td>
+<td><span class="math inline">\(E = (w+PA)H\)</span></td>
+</tr>
+<tr class="odd">
+<td>Blow efficiency</td>
+<td><span class="math inline">\(\eta = E_\text{strain}/E_\text{hammer}\)</span></td>
+</tr>
+<tr class="even">
+<td>Coefficient of spread</td>
+<td><span class="math inline">\(S = \ln(w_1/w_0)/\ln(h_0/h_1)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Coefficient of elongation</td>
+<td><span class="math inline">\(1-S = \ln(l_1/l_0)/\ln(h_0/h_1)\)</span></td>
+</tr>
+<tr class="even">
+<td>Sliding friction hill</td>
+<td><span class="math inline">\(P = 2k\,e^{2\mu(a-x)/h} \approx 2k\left[1+\frac{2\mu}{h}(a-x)\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td>Sliding, maximum and mean</td>
+<td><span class="math inline">\(P_\text{max} = 2k\left(1+\frac{2\mu a}{h}\right)\)</span>, <span class="math inline">\(\quad\bar P = 2k\left(1+\frac{\mu a}{h}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td>Sticking friction hill</td>
+<td><span class="math inline">\(P = 2k\left(1+\frac{a-x}{h}\right)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Sticking, maximum and mean</td>
+<td><span class="math inline">\(P_\text{max} = 2k\left(1+\frac{a}{h}\right)\)</span>, <span class="math inline">\(\quad\bar P = 2k\left(1+\frac{a}{2h}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td>Forging load</td>
+<td><span class="math inline">\(F = \bar P A\)</span></td>
+</tr>
+<tr class="odd">
+<td>Upsetting a cylinder</td>
+<td><span class="math inline">\(F = K_fY_fA\)</span>, <span class="math inline">\(\quad K_f = 1+0.4\mu D/h\)</span></td>
+</tr>
+<tr class="even">
+<td>Upsetting rules</td>
+<td><span class="math inline">\(L \le 3d\)</span>; if not, <span class="math inline">\(D \le 1.5d\)</span> and at most <span class="math inline">\(d\)</span> beyond the die</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="questions-asked-in-class" class="level1 unnumbered">
+<h1 class="unnumbered">Questions asked in class</h1>
+<p><strong>CT-01, 2023</strong> (30 minutes, 20 marks; IMW 1)</p>
+<ol type="1">
+<li>Why is a forged bolt stronger than a machined bolt? (2)</li>
+<li>What are the causes and remedies of cold shut and cracking in forging? (3)</li>
+<li>Discuss different types of operations in die drop forging. (5)</li>
+<li>What are the effects of friction in forging? Derive an expression of the friction hill for sticking friction. (10)</li>
+</ol>
+<p><strong>Marked for the exam or viva in the lecture notes</strong></p>
+<ul>
+<li>What is a friction hill? (viva; HW 16)</li>
+<li>Derive the equation for sticking friction, sliding friction or both, and draw the diagram for forging. (HW 20)</li>
+<li>What is the significance of the friction hill in rolling and in forging? Differentiate between them. (HW 51, LN 4)</li>
+<li>For 6 marks, give the derivation with the picture. For 2 marks, give the final equation and the curves. (LN 4)</li>
+</ul>
+</section>
+<section id="sources-and-coverage" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Sources and coverage</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ch 3 Forging (book).pdf</td>
+<td>Used, all 33 pages. The chapter continues past the end of the scan. Fig. 3 (market shares) is too dark to read: only “system suppliers 36%” is clear</td>
+</tr>
+<tr class="even">
+<td>Forging (PPM, modified 2026-11).pptx</td>
+<td>Used, all 52 slides. Slide 45 only lists reference books</td>
+</tr>
+<tr class="odd">
+<td>Forging (PPM).pptx</td>
+<td>Used, all 32 slides: products (30), problems (31–32), internal cracks figure (28)</td>
+</tr>
+<tr class="even">
+<td>Forging (PPM 20 series).pptx</td>
+<td>Adds nothing new beyond the wording of rule 3; the rest is in the 2026-11 version</td>
+</tr>
+<tr class="odd">
+<td>Forging (PPM 16 series).pptx, Forging (PPM 16 series).pdf</td>
+<td>Add nothing new: same slides as Forging (PPM).pptx, with small spelling differences</td>
+</tr>
+<tr class="even">
+<td>Forging (PPM).pdf, Forging slides (PPM).pdf</td>
+<td>Add nothing new: PDF copies of the same 32 slides</td>
+</tr>
+<tr class="odd">
+<td>Forging notes (PPM 20 series).pdf</td>
+<td>Used, all 13 pages. The first part repeats the slides; the friction derivations are its own</td>
+</tr>
+<tr class="even">
+<td>Friction Derivation (PPM).pdf</td>
+<td>Used, all 4 pages</td>
+</tr>
+<tr class="odd">
+<td>Friction Derivation (PPM).one</td>
+<td>Adds nothing new, as far as could be checked: the OneNote original of the PDF. Only its text could be read, not the ink</td>
+</tr>
+<tr class="even">
+<td>Handwritten derivation photos (PPM), 1–6</td>
+<td>Used, all 6</td>
+</tr>
+<tr class="odd">
+<td>Metal Working handwritten notes (PPM).pdf</td>
+<td>Used, pp.&nbsp;11–25 and 51–52</td>
+</tr>
+<tr class="even">
+<td>MSE 4233 Industrial Metal Working (PPM).pdf</td>
+<td>Used, pp.&nbsp;1, 15–30 and 106</td>
+</tr>
+<tr class="odd">
+<td>Formulas (PPM).md, Formulas (Mazed).pdf</td>
+<td>Chapter Three used to check the formulas; adds nothing new</td>
+</tr>
+</tbody>
+</table>
+<p>The slides name these books: P. N. Rao, <em>Manufacturing Technology</em>; V. Vladimirov, <em>Dies, Moulds and Jigs</em>; Kalpakjian and Schmid, <em>Manufacturing Engineering and Technology</em>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/NabilSnigdho\.github\.io\/MSE-4233\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

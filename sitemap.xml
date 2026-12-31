@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://NabilSnigdho.github.io/MSE-4233/notes/merged/01-fundamentals.html</loc>
-    <lastmod>2026-12-31T22:02:12.636Z</lastmod>
-  </url>
-  <url>
-    <loc>https://NabilSnigdho.github.io/MSE-4233/index.html</loc>
-    <lastmod>2026-12-31T22:02:12.628Z</lastmod>
+    <loc>https://NabilSnigdho.github.io/MSE-4233/notes/merged/02-forging.html</loc>
+    <lastmod>2026-12-31T22:19:16.628Z</lastmod>
   </url>
   <url>
     <loc>https://NabilSnigdho.github.io/MSE-4233/notes/index.html</loc>
-    <lastmod>2026-12-31T22:02:12.636Z</lastmod>
+    <lastmod>2026-12-31T22:19:16.627Z</lastmod>
+  </url>
+  <url>
+    <loc>https://NabilSnigdho.github.io/MSE-4233/index.html</loc>
+    <lastmod>2026-12-31T22:19:16.612Z</lastmod>
+  </url>
+  <url>
+    <loc>https://NabilSnigdho.github.io/MSE-4233/notes/merged/01-fundamentals.html</loc>
+    <lastmod>2026-12-31T22:19:16.628Z</lastmod>
   </url>
 </urlset>

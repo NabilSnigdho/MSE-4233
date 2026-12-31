@@ -1,5 +1,515 @@
 [
   {
+    "objectID": "notes/merged/02-forging.html",
+    "href": "notes/merged/02-forging.html",
+    "title": "Forging",
+    "section": "",
+    "text": "This page merges the course material on forging. Each section ends with its sources, using these short names:\nBoxes marked Correction show where a source has an error and what was changed. Boxes marked Sources disagree show where two sources say different things.\nSymbols. \\(\\sigma_0\\) is the yield (flow) stress in simple tension or compression, and \\(k\\) is the critical shear stress. \\(K\\) is only the strength coefficient in \\(\\sigma = K\\varepsilon^n\\); the sources also use \\(K\\) for the shear stress. In the friction hill, \\(a\\) is half the width, so the workpiece is \\(2a\\) wide. Some sources use \\(a\\) for the full width; see the warning there.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#why-forge",
+    "href": "notes/merged/02-forging.html#why-forge",
+    "title": "Forging",
+    "section": "1.1 Why forge?",
+    "text": "1.1 Why forge?\n1. Stronger components. Forging gives better mechanical properties, ductility, and fatigue and impact resistance, because it refines the grains and directs the grain flow along the shape of the piece. Among casting, rolling and forging, forging gives the best properties and the highest strength.\n\n\n\nGrain refinement in hot forging: coarse grains are elongated, then recrystallize into fine equiaxed grains. Book Fig. 1, p. 1.\n\n\nStrength normally rises at the cost of ductility, yet forging improves both. The reason given in the lecture is that internal defects such as cracks are pressed together and welded during forging. Without defects the metal reaches a higher ultimate strength and a larger area under the stress–strain curve.\n2. Usable for a wide range of metals. Almost all metals, ferrous and non-ferrous, can be forged, including carbon, alloy and stainless steels and superalloys. Their forgeability is not the same.\n3. Significant savings. There is little metal loss, and little or no cutting, grinding or finishing. Pieces have less excess metal, so they need fewer machining hours. Precision forging can now give net or near-net shapes.\n4. Wide range of shapes and sizes. Anything from simple bars and rings to complex pieces can be forged, from about 1 gram to several tons.\nForged products are also reliable, with few defects, so demand is growing for load-bearing parts where safety matters. A margin note gives a typical comparison: a cast part may last 2 years and the forged one 20.\nSources: Book 1–3 and ink; S26 3; FN 1; HW 11; IMW 15.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#hot-forging-temperatures",
+    "href": "notes/merged/02-forging.html#hot-forging-temperatures",
+    "title": "Forging",
+    "section": "2.1 Hot-forging temperatures",
+    "text": "2.1 Hot-forging temperatures\nThe metals are listed in order of decreasing forgeability.\n\nBook p. 2.\n\n\n\n\n\n\nMetal or alloy\nApproximate hot-forging range (°C)\n\n\n\n\nAluminium alloys\n400–550\n\n\nMagnesium alloys\n250–350\n\n\nCopper alloys\n600–900\n\n\nCarbon and low-alloy steels\n850–1150\n\n\nMartensitic stainless steels\n1100–1250\n\n\nAustenitic stainless steels\n1100–1250\n\n\nTitanium alloys\n700–950\n\n\nIron-based superalloys\n1050–1180\n\n\nCobalt-based superalloys\n1180–1250\n\n\nTantalum alloys\n1050–1350\n\n\nMolybdenum alloys\n1150–1350\n\n\nNickel-based superalloys\n1050–1200\n\n\nTungsten alloys\n1200–1300\n\n\n\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nS26 slide 5 gives 350–550 °C for aluminium alloys and 950–1250 °C for carbon and low-alloy steels.\n\n\nThere are more than 2,500 types of steel to choose from. Common groups, again in order of decreasing forgeability:\n\nBook p. 2.\n\n\n\n\n\n\nSteel group\nStandard\n\n\n\n\nMild steels\nDIN EN 10222-1, DIN EN 10250-1/-2\n\n\nHeat-treating steels\nDIN EN 10083-1/-2/-3\n\n\nCase-hardening steels\nDIN EN 10084\n\n\nNitriding steels\nDIN EN 10085\n\n\nSteels for flame and induction hardening\nDIN EN 10083-1/-2/-3 (hard to read in the scan)\n\n\nBall and roller bearing steels\nDIN EN ISO 683-17\n\n\nHigh-temperature steels\nDIN EN 10269, DIN EN 10222-1/-2\n\n\nTough-at-low-temperature steels\nDIN EN 10269, DIN EN 10222-1/-2/-3\n\n\nStainless steels\nDIN EN 10222-5, DIN EN 10250-1/-4\n\n\nAFP steels\nDIN EN 10267\n\n\n\nIn smith forging, low and medium carbon steels are the easiest to work. High carbon and alloy steels are harder and need great care. Most non-ferrous metals forge well.\nSources: Book 1–2, 7.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#forging-force-needed",
+    "href": "notes/merged/02-forging.html#forging-force-needed",
+    "title": "Forging",
+    "section": "2.2 Forging force needed",
+    "text": "2.2 Forging force needed\n\n\n\nForgeability against forging force for various alloys. S26 slide 4; the same chart is Book Fig. 4, p. 6.\n\n\n\nAluminium alloys need the lowest pressures and loads of the major structural metals when properly heated. Cold forging them needs more, because of their higher initial yield strength.\nCopper and brass need low to moderate pressure, less than the same shape in low-carbon steel.\nCarbon and low-alloy steels are the baseline: moderate to high forces at hot working temperatures.\nStainless steels need more pressure than carbon steels, because they keep more strength when hot.\nTitanium alloys need special temperature control and higher loads than aluminium or basic steel.\nNickel-based superalloys need the highest forces (presses of over 50,000 tons, or special isothermal forging), because they stay very strong at high temperature.\n\nFree-cutting steels forge badly. Sulfur is added to them to form MnS, which makes them easy to machine. In hot forging this leads to hot shortness, and in cold forging cracks form wherever there is MnS.\nSources: Book 5–6 and ink; S26 4–5.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#light-weight-materials",
+    "href": "notes/merged/02-forging.html#light-weight-materials",
+    "title": "Forging",
+    "section": "2.3 Light-weight materials",
+    "text": "2.3 Light-weight materials\nThe common ones are aluminium and titanium. Interest in magnesium is growing.\n\n2.3.1 Aluminium alloys\nOf the structural metals, these are the most readily forged to precise, intricate shapes, because\n\nthey are ductile;\nthey can be forged in dies heated to essentially the same temperature as the work piece;\nthey do not develop scale during heating;\nthey need low forging pressures.\n\nProper lubrication is needed to prevent galling and seizure. Galling is wear caused by adhesion between two sliding surfaces. Seizure is cold welding at contact points under high pressure.\n\nThe deformation rate and the solidus temperature have the most influence on forgeability. Most alloys are forged about 55 °C (100 °F) below the solidus.\nForging itself raises the temperature, and in large forgings the rise can be too rapid. The forging temperature is therefore often lowered for larger or faster reductions.\nThe two main things to consider are grain flow and final grain size.\nWrought bars have directional ductility: highest along the bar and lowest across it. Making the metal flow in the transverse direction improves the transverse ductility.\nHeat-treatable alloys are strengthened slightly by hot forging, through finer grains and some precipitation hardening. Full strength comes later from solution treatment, quenching and ageing.\n\n\n\n2.3.2 Titanium alloys\n\nThey can be forged into various shapes, with forgeability similar to steels. It varies with composition: forging temperature range, pressure, strain rate sensitivity and tendency to crack.\nThey need more power than alloy steels for the same metal flow. Ti-6Al-4V needs 1.5 to 2 times the machine capacity of low-alloy steel for a similar shape.\nAs the temperature falls, the pressure needed rises faster than it does for alloy steel. Temperature and pressure must have high priority in both open-die and impression-die forging.\nForging pressure increases about linearly with the logarithm of the strain rate. Hammer forging therefore needs more energy than press forging at the same temperature. On the other hand, fast machines lose less heat, so the work piece temperature is better controlled.\n\n\n\n2.3.3 Magnesium alloys\n\nForgeability depends on solidus temperature, deformation rate and grain size.\nThe high-zinc alloy ZK60 sometimes contains a little low-melting eutectic from solidification. This melts above about 300 °C (600 °F) and can cause severe fracturing. Suppliers homogenise the ingots at high temperature for a long time to re-dissolve the eutectic and restore the solidus.\nCommercial alloys with aluminium, zirconium and thorium do not form low-melting eutectics.\nForging at temperatures as low as 100 °C may not be favourable, and the ductility then depends strongly on the procedure.\nLongitudinal and transverse ductility both improve with smaller grains and more working. As much transverse flow as possible should be given during forging.\nDuctility also depends on die temperature. If the die is much colder than the forging temperature, the surface may crack. If it is hotter, the metal flows past the impression and underfills it.\n\nSources: Book 4–5 and ink.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#smith-forging",
+    "href": "notes/merged/02-forging.html#smith-forging",
+    "title": "Forging",
+    "section": "4.1 Smith forging",
+    "text": "4.1 Smith forging\nThis is the oldest type and is now relatively uncommon. The blacksmith supplies the impact by hand with a hammer.\n\nThe metal is heated in a forge and placed on an anvil, a heavy mass of steel. The anvil has a flat top, a curved horn for making curves, and a square hole that takes various fittings.\nThe work is held with tongs.\nFormers have handles. The smith holds one on the work while a helper strikes the other end with a sledgehammer, giving the work the former’s shape.\nA fuller is a former with a well-rounded chisel edge. It concentrates the blow, so the metal lengthens much faster than under a flat hammer. Fullers are also made as anvil fittings, so that the work is drawn out between a top and a bottom fuller.\nChisels cut the metal, and punches with a holed block make holes.\n\nSource: Book 6–7.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#drop-forging",
+    "href": "notes/merged/02-forging.html#drop-forging",
+    "title": "Forging",
+    "section": "4.2 Drop forging",
+    "text": "4.2 Drop forging\nDrop forging is the modern equivalent of smith forging: a mechanical or steam hammer replaces the limited force of the blacksmith. In open (open-die) forging, a tup replaces the hammer and the metal is moved by hand on the anvil. The quality depends very much on the skill of the forger.\n\n\n\nBoard hammer (left) and steam hammer (right). S26 slide 19; Book Figs. 6–7.\n\n\nBoard hammer. Rolls grip a board and raise the ram and upper die. When released, the ram falls under gravity only. Board hammers are rated by the weight of the falling part, from 400 lb with a 35 in fall to 7,500 lb with a 75 in fall.\nSteam hammer. Steam enters the bottom of a cylinder to raise the ram, and the top to drive it down. This gives a greater capacity, 1,000 to 50,000 lb.\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nHW 13 gives 1,500–10,000 lb for the gravity hammer and 10,000–50,000 lb for the hydraulic one. The figures above are from the book and S26 slide 13; IMW 17 has the same range for the gravity hammer.\n\n\nSources: Book 7–8; S26 11–13, 15; HW 13; IMW 17.\n\n4.2.1 Energy of the blow\nThe potential energy of the hammer becomes kinetic energy, and then deformation energy:\n\\[\nmgh = \\frac12 mv^2 = V\\int K\\varepsilon^n\\,d\\varepsilon\n\\]\nHere \\(m\\) is the mass of the hammer, \\(h\\) the height of fall, \\(v\\) the velocity just before impact, \\(V\\) the volume of the work piece, \\(\\varepsilon\\) the required strain, \\(K\\) the strength coefficient and \\(n\\) the strain hardening exponent.\nIn hot forging there is no strain hardening (\\(n = 0\\)), so\n\\[\n\\boxed{mgh = \\frac12mv^2 \\approx \\sigma\\varepsilon V}\n\\]\nFor the steam hammer the steam pressure adds to gravity:\n\\[\n\\boxed{E = (w + PA)H}\n\\]\nwhere \\(w\\) is the weight of the die and ram, \\(P\\) the steam or air pressure on the downward stroke, \\(A\\) the piston area and \\(H\\) the drop height.\n\n\n\n\n\n\nWarningCorrections\n\n\n\n\nThe book calls \\(v\\) the velocity “just before fall”. It is the velocity just before impact, as S26 slide 14 says.\nS26 slide 14 prints the integral as “\\(V\\,\\sigma\\!\\int\\varepsilon\\,K\\varepsilon^n\\,d\\varepsilon\\)”. The extra \\(\\sigma\\) and \\(\\varepsilon\\) do not belong.\nIMW 17 writes \\(E = w + P\\) before the correct \\((w+PA)H\\).\n\n\n\nSources: Book 8–9; S26 14–15; HW 13–14; IMW 17.\n\n\n4.2.2 Blow efficiency\nThe blow energy goes into noise, heat, foundation shock and deformation of the work piece. The blow efficiency is the fraction that deforms the work piece:\n\\[\n\\eta = \\frac{E_\\text{strain}}{E_\\text{hammer}}\n\\qquad\\Rightarrow\\qquad\nE_\\text{hammer} = \\frac{\\sigma_f\\varepsilon V}{\\eta}\n\\]\nIt depends on the type of blow: \\(\\eta \\ge 0.3\\) for a hard blow and \\(\\eta \\le 0.9\\) for a soft blow.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nA margin note on Book p. 9 says that a hard blow transfers more energy and a soft blow less. The printed values say the opposite, and they are right: a soft blow (small load, large displacement) is the efficient one.\n\n\nSources: Book 9; S26 16; HW 14; IMW 17.\n\n\n4.2.3 Cogging\nCogging (drawing out) is open-die forging in which the thickness of a bar is reduced step by step, by repeated blows, as the metal gradually passes under the forge.\n\n\n\nCogging. The shaded area, of length \\(b\\), is about to be deformed; the work piece moves to the right. Book Fig. 8, p. 10; S26 slide 17.\n\n\n\nSeveral passes may be needed. Edging is used to control the width.\nAs the thickness falls, the bar both elongates and spreads.\nThe shares of elongation and spread cannot be calculated theoretically. Experiments on mild steel show that they depend on the bite ratio \\(b/w_0\\), the tool length over the metal width.\n\nUsing true strains, because the deformation is large:\n\\[\n\\text{Coefficient of spread}\\quad S = \\frac{\\text{width increase}}{\\text{thickness contraction}} = \\frac{\\ln(w_1/w_0)}{\\ln(h_0/h_1)}\n\\]\n\\[\n\\text{Coefficient of elongation}\\quad 1 - S = \\frac{\\text{length increase}}{\\text{thickness contraction}} = \\frac{\\ln(l_1/l_0)}{\\ln(h_0/h_1)}\n\\]\nThe two add up to 1 because the volume is constant: \\(\\ln(w_1/w_0) + \\ln(l_1/l_0) = \\ln(h_0/h_1)\\).\n\n\\(S = 1\\): all of the thickness decrease appears as spread.\n\\(S = 0\\): no spread; it all appears as elongation.\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook p. 10 prints \\(S = \\ln(w_1/w_0)\\) only. The denominator \\(\\ln(h_0/h_1)\\) is missing; S26 slide 18 and the formula sheet have it.\n\n\nSources: Book 9–10; S26 12, 17–19; Formulas (PPM), Chapter Three.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#die-drop-forging",
+    "href": "notes/merged/02-forging.html#die-drop-forging",
+    "title": "Forging",
+    "section": "4.3 Die drop forging",
+    "text": "4.3 Die drop forging\nThis is a closed-die process: the tup and anvil are replaced by matching upper and lower dies. It is used for mass production.\n\n\n\nClosed-die drop forging, before and after the blow. S26 slide 20; Book Fig. 9.\n\n\nThe dies have a series of impressions, and the work piece passes through them in sequence.\n\n\n\nA die with several impressions, and the shape of the stock after each. S26 slide 21.\n\n\n\nFullering impression. Drop forging mainly reduces the cross-section, with no upsetting, so the first step is to reduce the stock to near the size needed.\nEdging impression (preform). Gathers the exact amount of material needed at each cross-section of the finished part. This is the most important stage.\nBending impression. Needed only for parts with a bend. It comes after edging and improves the grain flow.\nBlocking impression (semi-finishing). Metal does not flow easily into deep pockets and sharp corners, so one or more blocking impressions bring it very near the final shape. They have large corner radii and fillets, but no flash.\nFinishing impression. Gives the actual shape. A little extra metal is added to make sure the cavity fills. The extra forms the flash, a thin fin around the forging at the parting line. Flash coming out shows that the cavity is full.\nTrimming. The flash is cut off to give a usable forging.\n\nWhen there are several stages, the metal must not get too cold before the last station.\n\n\n\nDies used in drop forging. Book Fig. 10, p. 11.\n\n\nA crankshaft, for example, is made in these stages: cutting the steel blank, making a pre-formed blank, rough shaping, and final shaping.\nSources: Book 10–12; S26 20–21; FN 3–4; HW 12, 14; IMW 17–18.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sec-upset",
+    "href": "notes/merged/02-forging.html#sec-upset",
+    "title": "Forging",
+    "section": "4.4 Upset forging",
+    "text": "4.4 Upset forging\nUpset forging increases the diameter of the work piece by compressing its length (video linked in the slides). By number of pieces produced, it is the most widely used forging process.\n\nIt is done in special high-speed machines, usually set up in the horizontal plane so that work pieces move quickly from one station to the next.\nThe stock is usually wire or rod, but some machines accept bars up to 25 cm (10 in) in diameter.\nThe standard machine has split dies with several cavities. The dies open so that the work can move to the next cavity. They then close, and the heading tool (ram) moves along the bar and upsets it into the cavity.\nIf every cavity is used on every cycle, each cycle gives a finished part, so the process is ideal for mass production.\nProducts: engine valves, couplings, bolts, screws and other fasteners.\n\n\n4.4.1 The three rules\nThese keep the bar from buckling. \\(L\\) is the unsupported length and \\(d\\) the bar diameter.\nRule 1. The unsupported length that can be upset in one blow without buckling is at most three times the bar diameter: \\(L \\le 3d\\).\nRule 2. If \\(L &gt; 3d\\), the bar can still be upset in one blow, provided the diameter of the upset (the die cavity) is not more than 1.5 times the bar diameter: \\(D \\le 1.5d\\).\nRule 3. If \\(L &gt; 3d\\) and \\(D \\le 1.5d\\), the unsupported length beyond the face of the die must not exceed the bar diameter \\(d\\).\n\n\n\nRule 1 (left) and rule 2 (right). S26 slides 23–24.\n\n\n\n\n\nWhat happens when the rules are kept (a) and broken (b). Top: rule 1. Bottom: rule 2, with \\(0.5d\\) outside the die. S26 slides 23–24.\n\n\n\n\n\n\n\n\nNoteSources disagree on rule 3\n\n\n\n\nLength beyond the die: the book (p. 13) says at most \\(1d\\). All the slides, FN and the lecture notes say \\(1.5d\\). The book’s value is the standard one and is used above. If your answer must match the slides, write \\(1.5d\\).\nUpset diameter: S22 slide 14, FN and the book say “not more than \\(1.5d\\)”. The 20-series slides and S26 slide 25 say “more than \\(1.5d\\)”, which would contradict rule 2.\nA picture on S26 slide 25 shows a different version, for a tapered cavity in the heading tool. It allows a free length of up to \\(2.5d\\) if the cavity is at most \\(1.5d\\) wide at its mouth and \\(1.25d\\) at its bottom, and the recess is at least ⅔ of the length.\nBook p. 31 gives a stricter form of rule 1: the unsupported length should be no more than two to three times the diameter.\n\n\n\nSources: Book 12–13, 31; S26 22–25; S22 14; FN 5; HW 15; IMW 18.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#press-forging",
+    "href": "notes/merged/02-forging.html#press-forging",
+    "title": "Forging",
+    "section": "4.5 Press forging",
+    "text": "4.5 Press forging\nPress forging puts the metal between two dies and applies mechanical or hydraulic pressure slowly and continuously. The shape is usually formed by a single stroke at each die station.\n\n\n\nForging presses. S26 slide 26.\n\n\n\nIt can be open-die or closed-die. In open-die press forging the die does not enclose the metal. In closed-die forging the metal is enclosed in a mould and fills its cavity. The forging is pushed out by an ejector.\nMechanical presses are faster but give less force, and are used for light work. Hydraulic presses are used for heavy work.\nThe die contact time is measured in seconds, against milliseconds in drop forging.\n\n\n\n\nClosed-die press forging with ejectors. S26 slide 27.\n\n\nMain advantage: it deforms the complete work piece. A drop hammer mostly deforms the surfaces in contact with the hammer and anvil, and the interior stays relatively undeformed.\nDisadvantages come from the long contact with the dies:\n\nThe work piece cools faster, because the dies take away much more heat than the air.\nAs it cools it becomes stronger and less ductile, and may crack if deformation continues.\nHeated dies are therefore usually used. They reduce heat loss, promote surface flow, and allow finer details and closer tolerances. The work may also need reheating.\n\nImpression-die press forging needs less draft than drop forging and has better dimensional accuracy. It can often be done in one closing of the dies, so it is easy to automate. Too large a force applied too quickly gives defects or fracture.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nHW 23 says the metal deforms elastically in press forging. The deformation must be plastic, as IMW 19 and the slides say.\n\n\nSources: Book 13–14; S26 26–28; FN 5–6; HW 23; IMW 19.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#press-forging-against-drop-forging",
+    "href": "notes/merged/02-forging.html#press-forging-against-drop-forging",
+    "title": "Forging",
+    "section": "4.6 Press forging against drop forging",
+    "text": "4.6 Press forging against drop forging\n\nS26 slides 29–30.\n\n\n\n\n\n\n\n\nPress forging\nDrop forging\n\n\n\n\nStroke\nSingle and continuous\nA series of blows\n\n\nPressure\nSlow, steady, one squeezing action\nImpact, many strokes\n\n\nDeformation\nUniform, simultaneous and deep, reaching the centre\nMore at the surface than at the centre\n\n\nImpressions\nClean\nJarred\n\n\nDraft angles\nSmaller\nLarger\n\n\nTong holds\nNot required\nNormally required\n\n\nInitial cost\nHigher (hydraulic maintenance is costly too)\nLower\n\n\nSuited to\nHigh machine utilisation\nAlmost all medium-size forgings\n\n\nProduction rate\nHigher\nModerate\n\n\n\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nThe slides call press forging the faster process with the higher production rate. The book (p. 17) and S26 slide 39 say it is “much slower” and that press forgings cost more. Both can hold: each stroke is slower, but one stroke may replace many blows.\n\n\nSources: S26 29–30, 39; FN 6; HW 23–24; IMW 19; Book 17.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#designing-the-finisher-die",
+    "href": "notes/merged/02-forging.html#designing-the-finisher-die",
+    "title": "Forging",
+    "section": "5.1 Designing the finisher die",
+    "text": "5.1 Designing the finisher die\nIn closed-die forging the deformation cannot be seen once it has started, so die design is critical.\n\nFrom the shape complexity and the material, the engineer sets the forging sequence (the number of operations) and designs the dies for each, starting with the finisher.\nThe most important information is the geometry and the material of the forging. The geometry comes from the drawing of the machined part, modified to make forging easier.\nThe designer then\n\nselects the die block size and the flash dimensions;\nestimates the forging load and stresses, to make sure the dies are not overloaded.\n\n\nThe finisher die has the geometry of the finished forging plus the flash. The flash dimensions are a compromise:\n\na thinner and wider flash restricts the flow, raises the pressure in the die and helps fill the cavity;\nbut the pressure must not rise so high that the die breaks by mechanical fatigue.\n\n\n\n\nFlash and flash gutter in closed-die forging. Part of Book Fig. 15, p. 15.\n\n\nThe metal leaves through the narrow flash land into the flash gutter. The lecture advice is to put the gutter where the stress is lowest, and to calculate its size.\nThe stresses are analysed by the slab method or by finite-element (FEM) simulation. By changing the flash dimensions, die and material temperatures, press speed and friction factor, the designer can see their effect on stress and load and choose the best conditions. The results also give the local die stresses (by elastic FEM) and the centre of loading. The cavities are placed around that centre to reduce off-centre loading.\nSources: Book 14–15 and ink; S26 31–33.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#flash-design-and-forging-load",
+    "href": "notes/merged/02-forging.html#flash-design-and-forging-load",
+    "title": "Forging",
+    "section": "5.2 Flash design and forging load",
+    "text": "5.2 Flash design and forging load\nThe flash and billet dimensions influence the flash allowance, forging load, forging energy, die life and quality of the part. The forging pressure increases with\n\ndecreasing flash thickness, and\nincreasing flash-land width,\n\nbecause of more restriction, more friction and lower metal temperature at the flash gap.\n\n\n\nForging load against stroke in impression-die forging. Redrawn from Book Fig. 16, p. 16.\n\n\n\nUp to \\(P_1\\): loads are low. At \\(P_1\\) the harder details are partly filled and the metal reaches the flash opening. About 95% of the shape is formed. Two conditions must be met here:\n\nenough metal is trapped in the die to fill the remaining cavities;\nsqueezing metal out through the flash gap is harder than filling the most intricate detail.\n\n\\(P_1\\) to \\(P_2\\): the load rises sharply. At \\(P_2\\) the cavity is completely filled. Ideally the forging should end here.\n\\(P_2\\) to \\(P_3\\): \\(P_3\\) is the final load used in normal practice, to be sure that the cavity is full and the dimensions are right. All the flow is now in or near the flash gap, which becomes more restrictive as the dies close. Too much extra load can damage the die.\n\nThe forging energy is the area under the curve.\nThe detail that is hardest to fill sets the minimum load for a full forging, and the flash dimensions set the final load for closing the dies. The excess metal in the cavity fixes the height of the flash at each instant, and so the die stresses.\nThe same cavity can be filled with a thicker, less restrictive flash at a lower load, provided there is enough excess metal or the work piece is properly preformed. With excess metal, the lower load and die stress are paid for by more scrap.\nSources: Book 16–17 and ink; S26 34–37.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#impact-and-press-forging",
+    "href": "notes/merged/02-forging.html#impact-and-press-forging",
+    "title": "Forging",
+    "section": "6.1 Impact and press forging",
+    "text": "6.1 Impact and press forging\nForgings are almost always made hot, and this controls their structure and properties. The technique still makes a large difference:\n\nS26 slide 39 and Book p. 17.\n\n\n\n\n\n\n\nAspect\nImpact forging\nPress forging\n\n\n\n\nTime under stress\nVery short\nLonger\n\n\nPenetration\nConcentrated in the surface layers\nTotal, into the centre\n\n\nStructure\nCan be inhomogeneous\nMore homogeneous, very high quality\n\n\nSeverity on the metal\nMore\nLess\n\n\nSize and cost\nSmall work pieces, smaller equipment\nLarger equipment, more expensive\n\n\n\nAfter a blow the stress is removed so quickly that the metal relaxes before the effect has reached the centre. A large as-cast piece forged by impact therefore ends up with a hot-worked structure outside and a cast structure in the centre. Raising the impact load to get deeper penetration usually causes internal cracking. This is why impact forging is limited to relatively small work pieces.\n\n\n\nStructure after hammer forging (left) and press forging (right). S26 slide 40; Book Fig. 17, p. 17.\n\n\nSources: Book 17; S26 38–40; FN 7; IMW 19.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#fibre-flow-lines",
+    "href": "notes/merged/02-forging.html#fibre-flow-lines",
+    "title": "Forging",
+    "section": "6.2 Fibre flow lines",
+    "text": "6.2 Fibre flow lines\nGrain flow (fibre flow) is the directional orientation of the metal grains, and of any inclusions, produced by forging. The grains are elongated in the direction of metal flow.\n\nA single-phase metal that has been hot worked has equiaxed grains. Its properties are the same in all directions: it is isotropic.\nIn a duplex metal, some or all of the second phase may elongate along the major strain. The metal is then anisotropic.\nForging stock usually comes from a rolling mill. Hot rolling elongates the grains and strings out small particles of carbide, sulfide and nitride. The bar then has fibres along its length, like wood.\nAs in wood, strength and toughness are greater along the fibres than across them.\n\nAnisotropy is usually seen as harmful, but it can be used. The stress in service is usually triaxial with one component much larger than the others (\\(\\sigma_1 &gt; \\sigma_2 &gt; \\sigma_3\\)). If the fibres follow the largest stress, the metal is used efficiently. In an isotropic part, the strength in the other two directions is wasted.\n\n\n\nLeft: grain flow in cast, machined and forged parts. Centre: strength of cold-forged, hot-forged and machined bolts. Right: an etched forging. S26 slide 41.\n\n\nWhy is a forged bolt stronger than a machined one?\n\nIn a forged or rolled bolt the grain flow follows the contour of the head and thread. In a machined bolt the cut goes across the fibres, so they end at the surface.\nMachining also leaves sharp edges and small sections, where stress concentrates and the bolt breaks.\nIf the risk is shear of the shank, the blank is forged to give a high-strength shank. If tension may shear off the head, the head is upset to make it strong, while the shank stays in its original condition.\n\n\n\n\nMachined and rolled threads, and grain flow in forged and machined parts and a hook. S26 slide 42.\n\n\nCold and hot forging. Cold forging gives a more complex pattern of flow lines and the maximum strength. In hot forging the metal softens during the process (dynamic recovery), so the flow lines are simpler.\nControl of fibre flow is the main advantage of forging over all other working processes. Rolling (apart from some cross rolling), wire drawing and extrusion have only one main axis of deformation.\n\nCrane hooks lift heavy loads and carry a three-dimensional stress. They may have a trapezoidal, circular, rectangular or triangular section. Forged hooks perform excellently because their fibre flow is also three-dimensional.\nDamascus steel swords were hand-forged from about 300 BC to 1700 AD. The billet was drawn out and folded many times (the book says up to 300), giving patterns like flowing water. They were known for being tough and for keeping a sharp edge. The book attributes the strength to pearlite turned into carbon nanofibres; a margin note says nanotubes.\n\n\n\n\nPatterns on Damascus steel blades. S26 slide 43.\n\n\nSources: Book 18–22 and ink; S26 41–43; FN 7–8; HW 24–25; LN 1; IMW 20.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#effects-of-friction",
+    "href": "notes/merged/02-forging.html#effects-of-friction",
+    "title": "Forging",
+    "section": "7.1 Effects of friction",
+    "text": "7.1 Effects of friction\n1. Barrelling and redundant work. Friction holds back the metal at the top and bottom faces, while the middle is free to move. The middle deforms more and the piece becomes barrel shaped. The deformation is inhomogeneous, so it needs a higher load and more energy than homogeneous deformation. This extra energy is the redundant work. An effective lubricant reduces barrelling.\n\n\n\nBarrelling of a cylinder in open-die forging. Redrawn from Book Fig. 23, p. 23.\n\n\n2. A higher deformation load. The tool is loaded below its yield point while the work piece is above its own, so the contact is one of elastic/plastic friction. This has a large effect on the friction stress. If small load cells were placed along the interface, they would show the pressure rising from the edges to the centre.\n\n\n\nLoad cells along the interface during compression. Part of Book Fig. 24, p. 23.\n\n\nThe pressure is symmetrical about the centre line. It rises smoothly from the flow stress at the edges to a maximum at the centre. This distribution is the friction hill, and it is present in all working operations with friction.\nSources: Book 23–24; S26 19, 44; FN 8; HW 16; LN 1; IMW 20.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sliding-or-sticking",
+    "href": "notes/merged/02-forging.html#sliding-or-sticking",
+    "title": "Forging",
+    "section": "7.2 Sliding or sticking?",
+    "text": "7.2 Sliding or sticking?\n\n\n\n\n\n\n\n\n\nSliding (slipping, Coulomb) friction\nSticking friction\n\n\n\n\nCondition\n\\(\\mu &lt; 0.5\\); friction stress below the shear strength \\(k\\)\n\\(\\mu \\ge 0.5\\); friction stress reaches \\(k\\)\n\n\nFriction stress\n\\(\\mu P\\)\n\\(k\\)\n\n\nWhat happens\nThe surface slides over the die\nThe surface sticks to the die, and shearing takes place inside the metal\n\n\nTypical of\nCold working\nHot working\n\n\n\nThe limit of 0.5 comes from the shear strength. The friction stress cannot exceed \\(k = \\sigma_0/2\\), and \\(\\bar P\\) is at least \\(\\sigma_0\\), so \\(\\mu = 0.5\\) is already enough to reach it. In hot working the soft metal bonds to the die and friction is high.\nBecause shearing takes place below the surface, sticking friction can leave subcutaneous shear cracks. They lie at about 45°, where the shear stress is greatest. Capus and Cockcroft studied this in hot rolling.\n\n\n\n\n\n\nShearing crack in rolled sheet. Book Fig. 28, p. 27.\n\n\n\n\n\n\n\nShearing cracks on the surface of a forged product. Book Fig. 29, p. 27.\n\n\n\n\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nIMW 26–27 has these the wrong way round (“hot forged → sliding”, “cold forging → sticking”), and IMW 25 labels the sticking formula “sliding condition”. The book, FN and LN agree on the table above.\n\n\nSources: Book 24, 26–27 and ink; FN 9–12; HW 19; LN 1, 5.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#setting-up-the-friction-hill",
+    "href": "notes/merged/02-forging.html#setting-up-the-friction-hill",
+    "title": "Forging",
+    "section": "7.3 Setting up the friction hill",
+    "text": "7.3 Setting up the friction hill\nA piece of thickness \\(h\\), width \\(2a\\) and length \\(l\\) is compressed between parallel platens in plane strain. Take a vertical element of width \\(dx\\) at a distance \\(x\\) from the centre line.\n\n\\(P\\) is the pressure from the die (major principal stress).\n\\(Q\\) is the horizontal stress from the metal resisting outward flow (minor principal stress). It is \\(Q + dQ\\) on the inner face and \\(Q\\) on the outer face.\n\\(F\\) is the friction force on the top and on the bottom, directed towards the centre.\n\n\n\n\nForces on an element of the work piece. Redrawn from Book Fig. 25, p. 24.\n\n\nThe element is in equilibrium, so\n\\[\n(Q + dQ)hl - Qhl - 2F = 0 \\qquad\\Rightarrow\\qquad h\\,l\\,dQ = 2F \\tag{1}\n\\]\nHere \\(dQ\\) is the increase towards the centre. Measured outwards along \\(+x\\), \\(Q\\) falls, so the gradient is negative:\n\\[\nh\\,l\\,\\frac{dQ}{dx} = -\\frac{2F}{dx} \\tag{2}\n\\]\nYield condition. The element is at the point of yielding. By Tresca’s criterion\n\\[\nP - Q = \\sigma_0 \\qquad\\Rightarrow\\qquad dP - dQ = 0 \\qquad\\Rightarrow\\qquad dP = dQ \\tag{3}\n\\]\nValue of the yield stress.\n\nHomogeneous strain: \\(P - Q = \\sigma_0 = 2k\\).\nPlane strain (von Mises): \\(P - Q = \\dfrac{2}{\\sqrt3}\\sigma_0 = 1.155\\,\\sigma_0 = 2k\\).\n\nThe derivation is the same for both. For plane strain, put \\(1.155\\,\\sigma_0\\) in place of \\(\\sigma_0\\) in the results.\n\n\n\n\n\n\nWarningCorrections\n\n\n\n\nSign. The book, FN, HW and IMW write \\(h\\,dQ = +2\\mu P\\,dx\\) and then repair the sign with \\(\\pm\\), ending with \\((a \\pm x)\\). FD and LN use the minus sign from the start, as here. For the right half (\\(x &gt; 0\\)) the result is \\((a - x)\\); for the left half it is \\((a + x)\\).\nPlane strain factor. FN, HW 17 and IMW 22 and 26 write 1.115. It is \\(2/\\sqrt3 = 1.155\\).\nLN 2 attaches \\(2/\\sqrt3\\) to homogeneous strain. It belongs to plane strain, as LN 3 and 5 have it.\nLN 2 defines \\(\\mu\\) as normal force over friction force. It is friction force over normal force, as its next line \\(F = \\mu P\\) requires.\nLN 2 notes that a slide had \\(dP = -dQ\\). That is wrong: \\(dP = dQ\\).\nIMW 22, IMW 24 and FN write \\(P + Q = 2k\\). With \\(P\\) and \\(Q\\) both compressive it is \\(P - Q = 2k\\). The result is unaffected, since \\(Q = 0\\) at the edge.\n\n\n\nSources: Book 24–25; FN 9–10; FD 1; HW 16–17; LN 1–2; IMW 21–22.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sliding-friction",
+    "href": "notes/merged/02-forging.html#sliding-friction",
+    "title": "Forging",
+    "section": "7.4 Sliding friction",
+    "text": "7.4 Sliding friction\nWith Coulomb friction, the friction stress is \\(\\mu P\\) over the area \\(l\\,dx\\):\n\\[\nF = \\mu P\\,l\\,dx\n\\]\nPut this in (2), and use \\(dQ = dP\\):\n\\[\nh\\,\\frac{dP}{dx} = -2\\mu P\n\\qquad\\Rightarrow\\qquad\n\\int\\frac{dP}{P} = -\\frac{2\\mu}{h}\\int dx\n\\qquad\\Rightarrow\\qquad\n\\ln P = -\\frac{2\\mu x}{h} + C \\tag{4}\n\\]\nBoundary condition. At the edge \\(x = a\\) there is nothing to resist the flow, so \\(Q = 0\\) and \\(P = \\sigma_0\\):\n\\[\nC = \\ln\\sigma_0 + \\frac{2\\mu a}{h}\n\\]\nThen\n\\[\n\\ln\\frac{P}{\\sigma_0} = \\frac{2\\mu}{h}(a - x)\n\\qquad\\Rightarrow\\qquad\n\\boxed{P = \\sigma_0\\exp\\left[\\frac{2\\mu}{h}(a-x)\\right]} \\tag{5}\n\\]\nSimplification. Expand \\(e^y = 1 + y + \\dfrac{y^2}{2!} + \\dfrac{y^3}{3!} + \\dots\\) When \\(\\mu\\) is small, the higher terms can be dropped:\n\\[\n\\boxed{P = \\sigma_0\\left[1 + \\frac{2\\mu}{h}(a - x)\\right]} \\tag{6}\n\\]\n\nMinimum, at the edges \\(x = \\pm a\\): \\(P_\\text{min} = \\sigma_0\\)\nMaximum, at the centre \\(x = 0\\): \\(P_\\text{max} = \\sigma_0\\left(1 + \\dfrac{2\\mu a}{h}\\right)\\), or \\(\\sigma_0\\,e^{2\\mu a/h}\\) without the approximation\nMean, treating the sides of the hill as straight lines:\n\n\\[\n\\boxed{\\bar P = \\frac{P_\\text{min}+P_\\text{max}}{2} = \\sigma_0\\left(1 + \\frac{\\mu a}{h}\\right)} \\tag{7}\n\\]\nThe approximation is good only when \\(2\\mu a/h\\) is small. For wide, thin pieces it gives too low a pressure, as the dashed line in the figure below shows.\nSources: Book 24–26; FN 9–11; FD 1–2; HW 17–18; LN 2–3; IMW 21–23.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sticking-friction",
+    "href": "notes/merged/02-forging.html#sticking-friction",
+    "title": "Forging",
+    "section": "7.5 Sticking friction",
+    "text": "7.5 Sticking friction\nWhen \\(\\mu \\ge 0.5\\) the friction stress equals the critical shear stress of the metal:\n\\[\n\\mu\\bar P = k = \\frac{\\sigma_0}{2}\n\\qquad\\Rightarrow\\qquad F = k\\,l\\,dx\n\\]\nPut this in (2), again with \\(dQ = dP\\):\n\\[\nh\\,\\frac{dP}{dx} = -2k\n\\qquad\\Rightarrow\\qquad\n\\int\\frac{dP}{2k} = -\\int\\frac{dx}{h}\n\\qquad\\Rightarrow\\qquad\n\\frac{P}{2k} = -\\frac{x}{h} + C \\tag{8}\n\\]\nAt the edge \\(x = a\\), \\(Q = 0\\) and \\(P = \\sigma_0 = 2k\\), so \\(C = 1 + \\dfrac{a}{h}\\). Then\n\\[\n\\boxed{\\frac{P}{2k} = 1 + \\frac{a-x}{h}} \\tag{9}\n\\]\n\nMinimum, at the edges: \\(P_\\text{min} = 2k\\)\nMaximum, at the centre: \\(P_\\text{max} = 2k\\left(1 + \\dfrac{a}{h}\\right)\\)\nMean:\n\n\\[\n\\boxed{\\bar P = 2k\\left(1 + \\frac{a}{2h}\\right)} \\tag{10}\n\\]\nThe hill has straight sides, so this mean is exact.\n\n\n\nFriction hills for \\(a/h = 4\\). The lower band is the pressure for homogeneous deformation; the part above it is due to friction. Drawn from equations (5), (6) and (9), after Book Fig. 26 and FD pp. 2–4.\n\n\nFD p. 4 draws both hills together, with sliding near the edges and sticking in the middle. The exponential curve cannot be followed all the way to the centre: once \\(\\mu P\\) reaches \\(k\\), the metal sticks and the pressure rises only linearly.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook p. 27 and FN write \\(F = \\mu\\bar P = k\\). This is the friction stress. The force on the element is \\(F = k\\,l\\,dx\\).\n\n\nSources: Book 27–28; FN 12–13; FD 2–4; HW 19–20; LN 3–4; IMW 24–25.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sec-a-warning",
+    "href": "notes/merged/02-forging.html#sec-a-warning",
+    "title": "Forging",
+    "section": "7.6 Which \\(a\\)?",
+    "text": "7.6 Which \\(a\\)?\nThe sticking formulas look different from source to source only because \\(a\\) means different things:\n\n\n\n\n\n\n\n\n\nThis page, FN, FD, HW, LN: width \\(= 2a\\)\nBook, IMW, formula sheet: width \\(= a\\) (or \\(b\\))\n\n\n\n\nSliding, \\(P_\\text{max}\\)\n\\(2k\\left(1 + \\dfrac{2\\mu a}{h}\\right)\\)\n\\(2k\\left(1 + \\dfrac{\\mu a}{h}\\right)\\)\n\n\nSliding, \\(\\bar P\\)\n\\(2k\\left(1 + \\dfrac{\\mu a}{h}\\right)\\)\n\\(2k\\left(1 + \\dfrac{\\mu a}{2h}\\right)\\)\n\n\nSticking, \\(P_\\text{max}\\)\n\\(2k\\left(1 + \\dfrac{a}{h}\\right)\\)\n\\(2k\\left(1 + \\dfrac{a}{2h}\\right)\\)\n\n\nSticking, \\(\\bar P\\)\n\\(2k\\left(1 + \\dfrac{a}{2h}\\right)\\)\n\\(2k\\left(1 + \\dfrac{a}{4h}\\right)\\)\n\n\n\nThe book and the formula sheet change meaning partway: \\(a\\) is the half width for sliding, and the full width for sticking. Check which one is meant before putting in numbers.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nAfter its sticking result \\(\\bar P = 2k(1 + a/4h)\\), Book p. 28 says “for sticking friction, this compares with \\(\\bar P = 2k[1 + a/2h]\\) (7)”. Equation (7) is the sliding result, and the printed form has lost its \\(\\mu\\): with full width \\(a\\) it should read \\(2k(1 + \\mu a/2h)\\).\n\n\nSources: Book 26–28; HW 20, 52; IMW 24–25; Formulas (PPM), Chapter Three.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#what-the-friction-hill-tells-us",
+    "href": "notes/merged/02-forging.html#what-the-friction-hill-tells-us",
+    "title": "Forging",
+    "section": "7.7 What the friction hill tells us",
+    "text": "7.7 What the friction hill tells us\n\nThe ratio \\(a/h\\) matters most. The wider and thinner the piece, the higher the hill and the larger the load. The mean pressure rises steeply with \\(a/h\\) (Book Fig. 27).\nA rougher interface has a larger \\(\\mu\\), and so a larger \\(\\bar P\\).\nThe area below \\(\\sigma_0\\) represents the work of homogeneous plastic deformation. The area above it is the work done against friction. It depends on \\(\\mu\\), so it can be reduced.\nThe load is the mean pressure times the contact area. Use the sticking formula for hot working and the sliding formula for cold working.\n\nForging compared with rolling. Rolling also has a friction hill, with the arc of contact \\(L_p = \\sqrt{R\\,\\Delta h}\\) in place of the width \\(2a\\), and the mean thickness \\(\\bar h = h_1 - \\Delta h/2\\) in place of \\(h\\).\n\nHW 52.\n\n\n\n\n\n\n\n\nForging (width \\(2a\\))\nRolling (\\(2a = L_p\\))\n\n\n\n\nPosition of the peak\nAt the centre\nAt the neutral point\n\n\nSliding, \\(\\bar P\\)\n\\(2k\\left(1+\\dfrac{\\mu a}{h}\\right)\\)\n\\(2k\\left[1+\\dfrac{\\mu\\sqrt{R\\Delta h}}{2(h_1-\\Delta h/2)}\\right]\\)\n\n\nSliding, \\(P_\\text{max}\\)\n\\(2k\\left(1+\\dfrac{2\\mu a}{h}\\right)\\)\n\\(2k\\left[1+\\dfrac{\\mu\\sqrt{R\\Delta h}}{h_1-\\Delta h/2}\\right]\\)\n\n\nSticking, \\(\\bar P\\)\n\\(2k\\left(1+\\dfrac{a}{2h}\\right)\\)\n\\(2k\\left[1+\\dfrac{\\sqrt{R\\Delta h}}{4(h_1-\\Delta h/2)}\\right]\\)\n\n\nSticking, \\(P_\\text{max}\\)\n\\(2k\\left(1+\\dfrac{a}{h}\\right)\\)\n\\(2k\\left[1+\\dfrac{\\sqrt{R\\Delta h}}{2(h_1-\\Delta h/2)}\\right]\\)\n\n\n\nSources: Book 26, 28; HW 18, 51–52; LN 4.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#upsetting-a-cylinder-the-shape-factor",
+    "href": "notes/merged/02-forging.html#upsetting-a-cylinder-the-shape-factor",
+    "title": "Forging",
+    "section": "7.8 Upsetting a cylinder: the shape factor",
+    "text": "7.8 Upsetting a cylinder: the shape factor\nFor open-die upsetting of a cylinder of diameter \\(D\\) and height \\(h\\), friction and barrelling are allowed for with a shape factor \\(K_f\\):\n\\[\n\\boxed{F = K_f\\,Y_f\\,A}, \\qquad K_f = 1 + \\frac{0.4\\,\\mu D}{h}, \\qquad Y_f = K\\varepsilon^n, \\qquad \\varepsilon = \\ln\\frac{h_0}{h}\n\\]\n\\(A\\) and \\(D\\) are the values at the height \\(h\\), found from constant volume: \\(D_0^2h_0 = D^2h\\). \\(K_f\\) is slightly more than 1. The 0.4 comes from the analysis of barrelling in open dies.\nSources: Book 32–33; HW 20–22; IMW 27–28.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#incomplete-forging-penetration",
+    "href": "notes/merged/02-forging.html#incomplete-forging-penetration",
+    "title": "Forging",
+    "section": "8.1 Incomplete forging penetration",
+    "text": "8.1 Incomplete forging penetration\nThe deformation is limited to the surface layers, so the dendritic ingot structure in the interior is not broken down. The core is inadequately worked, and the part is less uniform and less reliable.\n\nCause: light, rapid hammer blows. The metal relaxes before the effect of the blow reaches the centre.\nDetection: macroetching a cross-section. Examining a deep-etched disk for segregation, dendritic structure and cracks is a standard quality check for large forgings.\nRemedy: forge slowly. If that does not solve it, use a forging press instead of a drop hammer.\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe picture on S22 slide 25 shows incomplete penetration of a weld, which is a different defect. S26 slide 47 replaces it with a macro-etched forging.\n\n\nSources: Book 29 and ink; S26 47–48; S22 25; HW 25.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#surface-cracking-and-hot-shortness",
+    "href": "notes/merged/02-forging.html#surface-cracking-and-hot-shortness",
+    "title": "Forging",
+    "section": "8.2 Surface cracking and hot shortness",
+    "text": "8.2 Surface cracking and hot shortness\n\n\n\nSurface cracks in forged blocks. S26 slide 49.\n\n\nCauses\n\nToo much working of the surface at too low a temperature.\nHot shortness: low-melting constituents or trace elements take away the hot ductility. High sulfur in the furnace atmosphere causes this in steel and nickel. In steel, sulfur forms FeS at the grain boundaries, and it melts early.\nSticking friction, which gives high local shear stress at the interface.\n\nRemedies\n\nRaise the working temperature, and stress relieve.\nIdentify sulfur and other low-melting elements before forging, and use stock with controlled impurities.\nUse cold forging instead, where the material and shape allow it.\n\nSources: Book 29–30; S26 49; S22 26; HW 25.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#cracking-at-the-flash",
+    "href": "notes/merged/02-forging.html#cracking-at-the-flash",
+    "title": "Forging",
+    "section": "8.3 Cracking at the flash",
+    "text": "8.3 Cracking at the flash\n\n\n\nCracks at the flash of a closed-die forging. S26 slide 50; Book Fig. 32.\n\n\nThe crack penetrates into the body of the forging when the flash is trimmed off. It is more common the thinner the flash is compared with the original metal thickness.\n\nRemedy: increase the flash thickness, move the flash to a less critical region, trim hot, and stress relieve.\n\nSources: Book 30; S26 50; S22 27.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#cold-shut-fold",
+    "href": "notes/merged/02-forging.html#cold-shut-fold",
+    "title": "Forging",
+    "section": "8.4 Cold shut (fold)",
+    "text": "8.4 Cold shut (fold)\n\n\n\nCold shuts in forged parts. S26 slide 51; right: Book Fig. 33.\n\n\nTwo surfaces of metal fold against each other without welding completely.\n\nA flash or fin made in one operation is pressed into the surface in a later one.\nThe temperature is too low for the surfaces to weld, or they are oxidised. Scale keeps them apart even under a high force.\nSharp corners (small fillets), excessive chilling and high friction all help it to form.\nRemedy: increase the fillet radius on the die.\n\nSources: Book 30–31 and ink; S26 51; S22 28; IMW 20.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#scale-pockets-and-underfills",
+    "href": "notes/merged/02-forging.html#scale-pockets-and-underfills",
+    "title": "Forging",
+    "section": "8.5 Scale pockets and underfills",
+    "text": "8.5 Scale pockets and underfills\nLoose scale and lubricant residue collect in the deep recesses of the die, so the metal cannot fill them. The cause is incomplete descaling, and the remedy is proper descaling before forging.\nScale pits are related: oxide and scale from badly cleaned stock are embedded in the surface. When the forging is pickled, they show as irregular depressions.\nSources: Book 32; S26 52; S22 28.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#internal-cracks",
+    "href": "notes/merged/02-forging.html#internal-cracks",
+    "title": "Forging",
+    "section": "8.6 Internal cracks",
+    "text": "8.6 Internal cracks\n\n\n\nInternal cracks caused by circumferential tension when a cylinder or a round is upset. S22 slide 28; Book Fig. 35.\n\n\nWhen a cylinder or round is upset, it bulges, and circumferential tensile stresses develop. These secondary tensile stresses can crack the interior.\n\nRemedies: proper die design; less friction at the interface (lubricant, smooth surface), to reduce bulging; and concave dies.\nThey are less common in closed-die forging, because the die wall pushes back and puts the metal in lateral compression.\n\nSources: Book 31–32 and ink; S26 52; S22 29.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#buckling",
+    "href": "notes/merged/02-forging.html#buckling",
+    "title": "Forging",
+    "section": "8.7 Buckling",
+    "text": "8.7 Buckling\n\n\n\nBuckling of a bar in upsetting. Book Fig. 34, p. 31.\n\n\nA long unsupported bar bends instead of upsetting. For a single operation, keep the unsupported length within two to three times the diameter.\nSource: Book 31.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#residual-stresses-flakes-and-die-shift",
+    "href": "notes/merged/02-forging.html#residual-stresses-flakes-and-die-shift",
+    "title": "Forging",
+    "section": "8.8 Residual stresses, flakes and die shift",
+    "text": "8.8 Residual stresses, flakes and die shift\n\nResidual stresses come from inhomogeneous deformation and from improper cooling (quenching). Cool the forging slowly in a furnace, or under a cover of ash, over a period of time.\nFlakes are internal ruptures in large forgings. If the outside cools too quickly, the inside fractures.\nDie shift is misalignment of the two die halves, which gives the wrong shape.\nImproper grain flow comes from a die design that does not make the metal flow in the intended direction.\n\nThe fibre structure itself is not a defect. It is found in all forgings: second phases and inclusions line up with the greatest deformation and show as flow lines at low magnification. To balance longitudinal and transverse ductility, the deformation is often limited to a 50–70% reduction in cross-section.\nSources: Book 31–32; S26 52; S22 29.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#problem-1-drop-height-of-a-board-hammer",
+    "href": "notes/merged/02-forging.html#problem-1-drop-height-of-a-board-hammer",
+    "title": "Forging",
+    "section": "9.1 Problem 1: drop height of a board hammer",
+    "text": "9.1 Problem 1: drop height of a board hammer\nA brass work piece of 3 in diameter and 1 in thickness is to be forged to ½ in in one step at 1100 °F. The die and ram together weigh 5000 lb. The flow stress of the brass is 20 ksi and \\(\\eta\\) = 0.8. Find the drop height.\n\\[\nV = \\frac{\\pi}{4}(3)^2(1) = 7.07\\ \\text{in}^3, \\qquad \\varepsilon = \\ln\\frac{1}{1/2} = 0.69\n\\]\n\\[\nE_\\text{hammer} = \\frac{\\sigma_f\\varepsilon V}{\\eta} = \\frac{20\\,000\\times0.69\\times7.07}{0.8} = 121\\,958\\ \\text{in·lb}\n\\]\n\\[\nwH = E_\\text{hammer} \\;\\Rightarrow\\; H = \\frac{121\\,958}{5000} = \\mathbf{24.4\\ in}\n\\]\nIf the hammer falls from higher, the piece ends up thinner than ½ in. From lower, one blow is not enough.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe book gives the drop height as 13 in, which does not follow from its own energy. IMW 106 has 24.39 in. The book also calls 121,958 in·lb the strain energy. It is the hammer energy, since 25,000 = 20,000/0.8 already includes \\(\\eta\\).\n\n\nSources: Book 9 and ink; IMW 106.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#sec-problem-2",
+    "href": "notes/merged/02-forging.html#sec-problem-2",
+    "title": "Forging",
+    "section": "9.2 Problem 2: hot forging a long billet",
+    "text": "9.2 Problem 2: hot forging a long billet\nA steel billet 20 m long, 0.9 m wide and 0.2 m thick is hot forged. Calculate and compare the loads at the start and at the end of forging. Assume plane strain, so that the width stays constant. The tool bite is 0.3 m. The tensile yield stress is 50 MN/m² at the start and 150 MN/m² at completion.\nThe tool bite is the length of the billet that the tool covers at one time. The tool covers the whole width.\n\nHot forging, so sticking friction.\nPlane strain, so \\(2k = 1.155\\,\\sigma_0\\).\nThe width does not change, so the metal flows along the length. The dimension in the friction hill is therefore the bite: \\(2a = 0.3\\) m, so \\(a = 0.15\\) m.\nThe contact area is \\(0.3\\times0.9\\) m².\n\n\\[\nF = \\bar P A = 1.155\\,\\sigma_0\\left(1 + \\frac{a}{2h}\\right)A\n\\]\nAt the start, \\(h\\) = 0.2 m:\n\\[\nF_1 = 1.155\\times50\\left(1+\\frac{0.15}{2\\times0.2}\\right)(0.3\\times0.9) = \\mathbf{21.44\\ MN}\n\\]\nAt completion. The final thickness is not given. Assuming a 50% reduction, \\(h\\) = 0.1 m:\n\\[\nF_2 = 1.155\\times150\\left(1+\\frac{0.15}{2\\times0.1}\\right)(0.3\\times0.9) = \\mathbf{81.86\\ MN}\n\\]\nThe final load is about 3.8 times the initial one: the yield stress is three times higher, and the friction term grows as the billet gets thinner.\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nMethod. LN 5–6 (October 2026) says the book’s solution is wrong. It takes \\(2a\\) as the billet width, 0.9 m, so \\(a\\) = 0.45 m, and the final height as 0.15 m. This gives\n\\[\nF_1 = \\frac{2}{\\sqrt3}\\times50\\left(1+\\frac{0.45}{2\\times0.2}\\right)(0.27) = 33.1\\ \\text{MN}\n\\]\n\\[\nF_2 = \\frac{2}{\\sqrt3}\\times150\\left(1+\\frac{0.45}{2\\times0.15}\\right)(0.27) = 116.9\\ \\text{MN}\n\\]\n(LN stops before the numbers; they are worked out here.) The method treats the metal as flowing across the width. That does not fit the statement that the width stays constant, so the book’s method is kept above. The lecturer may still expect the newer one, so ask before the exam.\nData. The slides (S22 slide 31) and FN give the starting yield stress as 500 MN/m². The book’s 50 is right for hot steel. They also print “compare the flash: This loads”, which should read “compare the loads”.\n\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe book and IMW 26 print the factor as 1.115, but their answers use 1.155.\n\n\nSources: Book 28–29; S22 31; FN 13; LN 5–6; IMW 26.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#problem-3-maximum-and-mean-pressure-on-a-plate",
+    "href": "notes/merged/02-forging.html#problem-3-maximum-and-mean-pressure-on-a-plate",
+    "title": "Forging",
+    "section": "9.3 Problem 3: maximum and mean pressure on a plate",
+    "text": "9.3 Problem 3: maximum and mean pressure on a plate\n(a) Find the maximum stress for forging a plate of uniform thickness in plane strain with slipping friction. \\(k\\) is the critical shear stress, \\(b\\) the width and \\(h\\) the thickness. (b) How does it change with sticking friction? (c) Find the mean pressure for a steel plate 150 mm thick and 600 mm wide under sticking friction. The plate is long enough for plane strain, and the tensile yield stress is 460 MN/m².\n(a) From equation (6) at \\(x = 0\\), with \\(2a = b\\) and \\(2k\\) for the plane strain yield stress:\n\\[\nP_\\text{max} = 2k\\left(1+\\frac{2\\mu a}{h}\\right) = 2k\\left(1 + \\frac{\\mu b}{h}\\right)\n\\]\n(b) For sticking friction, from (9) and (10):\n\\[\nP_\\text{max} = 2k\\left(1+\\frac{b}{2h}\\right), \\qquad \\bar P = 2k\\left(1+\\frac{b}{4h}\\right)\n\\]\n(c)\n\\[\n\\bar P = 1.155\\times460\\left(1+\\frac{600}{4\\times150}\\right) = 531\\times2 = \\mathbf{1062\\ MN/m^2}\n\\]\nPer metre of length, the load is \\(1062\\times0.6 = 637\\) MN.\n\n\n\n\n\n\nWarningCorrections\n\n\n\n\nThe book asks for a proof that \\(P_\\text{max} = 2k(1 + \\mu b/2h)\\). That is the mean pressure for sliding. The maximum is \\(2k(1+\\mu b/h)\\), as the book’s own derivation gives.\nIn (c) the book puts \\(b = 1\\) (“the bite is one unit length”) while \\(h\\) stays in millimetres, and gets 532 MN/m². The width is 600 mm, so the friction term is 1, not 1/600, and the answer doubles.\nThe book writes “\\(1.115\\,(2k)\\)” and then uses \\(1.115\\times460\\). The factor is 1.155 and is already contained in \\(2k\\).\n\n\n\nSource: Book 29.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#problem-4-upsetting-a-cylinder-with-strain-hardening",
+    "href": "notes/merged/02-forging.html#problem-4-upsetting-a-cylinder-with-strain-hardening",
+    "title": "Forging",
+    "section": "9.4 Problem 4: upsetting a cylinder with strain hardening",
+    "text": "9.4 Problem 4: upsetting a cylinder with strain hardening\nA cylinder of initial diameter 45 mm and height 40 mm is warm upset forged in an open die to a height of 25 mm. \\(\\mu\\) = 0.20, yield strength 285 MPa, \\(K\\) = 600 MPa, \\(n\\) = 0.12. Find the force (a) just as it yields (strain 0.002), (b) at 35 mm, (c) at 30 mm, and (d) at 25 mm.\nThe volume is \\(V = \\dfrac{\\pi}{4}(45)^2(40) = 63\\,617\\) mm³.\nAt yield, \\(0.002 = \\dfrac{40-h}{40}\\), so \\(h\\) = 39.92 mm. For each height use\n\\[\n\\varepsilon = \\ln\\frac{40}{h}, \\quad Y_f = 600\\,\\varepsilon^{0.12}, \\quad A = \\frac{V}{h}, \\quad D = \\sqrt{\\frac{4A}{\\pi}}, \\quad K_f = 1+\\frac{0.4(0.2)D}{h}, \\quad F = K_fY_fA\n\\]\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(h\\) (mm)\n\\(\\varepsilon\\)\n\\(Y_f\\) (MPa)\n\\(A\\) (mm²)\n\\(D\\) (mm)\n\\(K_f\\)\n\\(F\\) (kN)\n\n\n\n\n(a)\n39.92\n0.002\n284.7\n1594\n45.05\n1.090\n495\n\n\n(b)\n35\n0.1335\n471.2\n1818\n48.11\n1.110\n951\n\n\n(c)\n30\n0.2877\n516.7\n2121\n51.96\n1.139\n1247\n\n\n(d)\n25\n0.4700\n548.0\n2545\n56.92\n1.182\n1649\n\n\n\nThe force rises through the stroke, because the flow stress, the area and the shape factor all increase.\n\n\n\n\n\n\nNoteNote\n\n\n\nThe slides (S22 slide 32) and FN leave out \\(\\mu\\) = 0.20, without which \\(K_f\\) cannot be found. The book rounds a little differently in (a) and gets 494,400 N.\n\n\nSources: Book 32; S22 32; FN 13; HW 21–22; IMW 27–30.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#problem-5-hot-upsetting",
+    "href": "notes/merged/02-forging.html#problem-5-hot-upsetting",
+    "title": "Forging",
+    "section": "9.5 Problem 5: hot upsetting",
+    "text": "9.5 Problem 5: hot upsetting\nA part with \\(D_0\\) = 25 mm and \\(h_0\\) = 50 mm is hot upset in an open die to a diameter of 50 mm. The metal yields at 85 MPa (\\(n\\) = 0), and \\(\\mu\\) = 0.40. Find (a) the final height and (b) the maximum force.\n(a)\n\\[\nV = \\frac{\\pi}{4}(25)^2(50) = 24\\,544\\ \\text{mm}^3, \\qquad A_f = \\frac{\\pi}{4}(50)^2 = 1963.5\\ \\text{mm}^2, \\qquad h_f = \\frac{24\\,544}{1963.5} = \\mathbf{12.5\\ mm}\n\\]\n(b) The force is greatest at the end, where the area is largest. With \\(n = 0\\) the flow stress stays at 85 MPa, although \\(\\varepsilon = \\ln(50/12.5) = 1.386\\).\n\\[\nK_f = 1 + \\frac{0.4(0.4)(50)}{12.5} = 1.64, \\qquad F = 1.64\\times85\\times1963.5 = \\mathbf{273\\,700\\ N}\n\\]\nSource: Book 33.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/merged/02-forging.html#problem-6-cold-heading-a-nail",
+    "href": "notes/merged/02-forging.html#problem-6-cold-heading-a-nail",
+    "title": "Forging",
+    "section": "9.6 Problem 6: cold heading a nail",
+    "text": "9.6 Problem 6: cold heading a nail\nThe head of a steel nail is made by cold heading. \\(K\\) = 600 MPa, \\(n\\) = 0.22, \\(\\mu\\) = 0.14. The wire is 5.00 mm in diameter. The head is 9.5 mm in diameter and 1.6 mm thick. The finished nail is 120 mm long. (a) What length of wire must project from the die? (b) What is the maximum force on the punch?\n(a)\n\\[\nV = \\frac{\\pi}{4}(9.5)^2(1.6) = 113.4\\ \\text{mm}^3, \\qquad A_0 = \\frac{\\pi}{4}(5)^2 = 19.6\\ \\text{mm}^2, \\qquad h_0 = \\frac{113.4}{19.6} = \\mathbf{5.78\\ mm}\n\\]\n(b)\n\\[\n\\varepsilon = \\ln\\frac{5.78}{1.6} = 1.284, \\qquad Y_f = 600(1.284)^{0.22} = 634\\ \\text{MPa}\n\\]\n\\[\nA_f = \\frac{\\pi}{4}(9.5)^2 = 70.9\\ \\text{mm}^2, \\qquad K_f = 1 + \\frac{0.4(0.14)(9.5)}{1.6} = 1.33\n\\]\n\\[\nF = 1.33\\times634\\times70.9 \\approx \\mathbf{59\\,900\\ N}\n\\]\nThe projecting length is only \\(1.16d\\), well inside rule 1. The nail length is not needed.\nSource: Book 33.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Notes will be added here by topic.",
+    "crumbs": [
+      "Home",
+      "Notes"
+    ]
+  },
+  {
+    "objectID": "notes/index.html#merged-course-notes",
+    "href": "notes/index.html#merged-course-notes",
+    "title": "Notes",
+    "section": "Merged course notes",
+    "text": "Merged course notes\nEverything from the course slides, book chapters and lecture notes on a topic, merged into one page.\n\nFundamentals of elasticity and plasticity\nForging",
+    "crumbs": [
+      "Home",
+      "Notes"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MSE-4233: Metal Working",
+    "section": "",
+    "text": "Course notes for MSE-4233. Start with the notes."
+  },
+  {
     "objectID": "notes/merged/01-fundamentals.html",
     "href": "notes/merged/01-fundamentals.html",
     "title": "Fundamentals of elasticity and plasticity",
@@ -582,35 +1092,6 @@
       "Notes",
       "Merged",
       "Fundamentals of elasticity and plasticity"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "MSE-4233: Metal Working",
-    "section": "",
-    "text": "Course notes for MSE-4233. Start with the notes."
-  },
-  {
-    "objectID": "notes/index.html",
-    "href": "notes/index.html",
-    "title": "Notes",
-    "section": "",
-    "text": "Notes will be added here by topic.",
-    "crumbs": [
-      "Home",
-      "Notes"
-    ]
-  },
-  {
-    "objectID": "notes/index.html#merged-course-notes",
-    "href": "notes/index.html#merged-course-notes",
-    "title": "Notes",
-    "section": "Merged course notes",
-    "text": "Merged course notes\nEverything from the course slides, book chapters and lecture notes on a topic, merged into one page.\n\nFundamentals of elasticity and plasticity",
-    "crumbs": [
-      "Home",
-      "Notes"
     ]
   }
 ]
