@@ -4,6 +4,12 @@ title: "Notes"
 
 Notes will be added here by topic.
 
+## Study notes
+
+Course notes and textbooks combined, with past questions answered.
+
+1. [Fundamentals of elasticity and plasticity](personal/01-fundamentals.qmd)
+
 ## Merged course notes
 
 Everything from the course slides, book chapters and lecture notes on a topic, merged into one page.

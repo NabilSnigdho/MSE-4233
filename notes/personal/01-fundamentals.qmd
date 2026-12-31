@@ -1,0 +1,920 @@
+---
+title: "Fundamentals of elasticity and plasticity"
+subtitle: "Study notes: course notes, textbooks and past questions combined"
+number-sections: true
+toc-depth: 3
+---
+
+These notes follow the scope and notation of the [merged course notes](../merged/01-fundamentals.qmd) and add explanation, missing steps and examples from the textbooks.
+
+| Short name | Source |
+|---|---|
+| **Merged** | The merged course notes, which list the original slides, book chapter and lecture notes |
+| **Dieter** | Dieter, *Mechanical Metallurgy*, SI Metric ed. |
+| **Kalpakjian** | Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 8th ed. SI |
+| **Bhaduri** | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* |
+| **Meyers** | Meyers & Chawla, *Mechanical Behavior of Materials*, 2nd ed. |
+| **Huda** | Huda, *Metal Forming Processes*, 2024 |
+
+: {tbl-colwidths="[15,85]"}
+
+Page numbers are printed pages. **Q** marks a past question: "Q 19-1b" is the 19 series semester final, question 1(b); "CT" is a class test; "20B" is the 20 series backlog paper.
+
+**Symbols (the teacher's).** $E$ Young's modulus, $\eta$ shear modulus ($G$ in the textbooks), $K$ bulk modulus *or* strength coefficient, $\nu$ Poisson's ratio, $n$ strain hardening exponent, $m$ strain rate sensitivity. $\sigma_n, \varepsilon_n$ are engineering values and $\sigma_t, \varepsilon_t$ true values. $\sigma_y$ is the uniaxial yield stress ($\sigma_0$ in Dieter).
+
+# What gets asked
+
+| Topic | Asked in | Where |
+|---|---|---|
+| True and engineering stress and strain: derive the relations | 16-1a, 16 CT, 18-2c, 19-1a | @sec-true |
+| $n$, $K$, average flow stress: numerical | 16-1c, 16 CT, 17-1c, 18-1c, 19-1c, 20B-1c | @sec-problems |
+| Yield criterion; von Mises; Tresca | 16-1b, 16 CT, 19-1b | @sec-yield |
+| Bauschinger effect: parameters, causes, consequences | 17-1a, 17-1b, 18-1b | @sec-bausch |
+| Strain hardening: definition, mechanism, stages, effects | 17-4b, 18-2a, 19-1b, 20-1b, 20-2a | @sec-hard |
+| Tensile strength from $K$ and $n$ | 16-4b, 19-2d | @sec-neck |
+| Why forming rather than machining | 18-1a, 20-1a | @sec-why |
+| Hot and cold working: pros and cons | 17-4a, 19-2c, 20-1d, 20B-1b | @sec-hotcold |
+| Strain rate, grain orientation, plastic anisotropy | 18-2a, 20-1c, 20-2a | @sec-rate, @sec-aniso |
+| Lüders bands | 16-2b, 20-7c | @sec-luders |
+| Elastic and plastic work | 16 CT, 20-1b | @sec-work |
+| Hardening and softening mechanisms | 16-2a | @sec-soft |
+| Elastic constants, modulus of rigidity, ideal curves | 16 CT, 19-1a | @sec-elastic |
+
+: {tbl-colwidths="[50,32,18]"}
+
+**If time is short:** learn the true stress–strain derivation, the $\sigma = K\varepsilon^n$ problems, the Bauschinger answer and strain hardening, which keep coming back. Then learn the von Mises derivation, which was worth 6 marks in the 16 series paper.
+
+# Elastic behaviour {#sec-elastic}
+
+## Elastic and plastic deformation
+
+- **Elastic:** the shape comes back when the load is removed. Bonds stretch but atoms keep their neighbours.
+- **Plastic:** a permanent set remains. Planes slide over each other by dislocation motion, and bonds re-form with new neighbours.
+
+Almost all the work of elastic deformation is stored and given back on unloading (Dieter 52). In plastic deformation most of it becomes heat, and only about 10% stays in the metal, mainly as dislocations (Dieter 231).
+
+## The four elastic constants
+
+**Q 16 CT: What are the elastic constants? Q 19-1a: Define modulus of rigidity.**
+
+| Constant | Definition | Measures |
+|---|---|---|
+| Young's modulus $E$ | longitudinal stress ÷ longitudinal strain | stiffness in tension |
+| **Modulus of rigidity $\eta$** | tangential (shear) stress ÷ shear strain, within the elastic limit | resistance to change of *shape* |
+| Bulk modulus $K$ | hydrostatic stress ÷ volume strain | resistance to change of *volume* |
+| Poisson's ratio $\nu$ | lateral strain ÷ longitudinal strain (absolute value) | sideways contraction |
+
+For a cube of side $L$ with its base fixed and its top face moved by $l$ under a tangential force $F$ on area $a$:
+
+$$
+\eta = \frac{\tau}{\theta} = \frac{F/a}{l/L} = \frac{FL}{al}
+$$
+
+![Shear of a cube with its base fixed. E&P slide 17 (course slides).](../images/01-fundamentals/rigidity-cube.png){width=40%}
+
+An isotropic solid has only **two** independent constants (Meyers 231). Any two fix the others.
+
+| Material | $E$ (GPa) | $\eta$ (GPa) | $\nu$ |
+|---|---:|---:|---:|
+| Aluminium alloys | 72.4 | 27.5 | 0.31 |
+| Copper | 110 | 41.4 | 0.33 |
+| Plain carbon and low-alloy steel | 200 | 75.8 | 0.33 |
+| 18-8 stainless steel | 193 | 65.6 | 0.28 |
+| Tungsten | 400 | 157 | 0.27 |
+
+: Typical values at room temperature. Dieter Table 2-1, p. 49.
+
+## Relations between the constants
+
+The course notes quote the first two relations without proof. The missing steps are below.
+
+**Step 1: $E = 3K(1-2\nu)$.** Each stress stretches its own direction and contracts the other two, so (Dieter 48)
+
+$$
+\varepsilon_x = \frac1E\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right],\quad\text{and similarly for } \varepsilon_y,\ \varepsilon_z
+$$
+
+Add the three. The sum of the strains is the volume strain $\Delta$, and the sum of the stresses is $3\sigma_m$:
+
+$$
+\Delta = \frac{1-2\nu}{E}\,3\sigma_m \quad\Rightarrow\quad K = \frac{\sigma_m}{\Delta} = \frac{E}{3(1-2\nu)}
+$$
+
+**Step 2: $E = 2\eta(1+\nu)$.** Pure shear $\tau$ is the same as a tension $\sigma_1=\tau$ and a compression $\sigma_2=-\tau$ at 45° (Meyers 95–96). The strain along the 45° diagonal is
+
+$$
+\varepsilon_1 = \frac1E(\sigma_1-\nu\sigma_2) = \frac{\tau(1+\nu)}{E}
+$$
+
+From the geometry of the sheared square, the diagonal strain is half the angle of shear, $\varepsilon_1=\gamma/2=\tau/2\eta$. Equating the two gives $\eta = E/2(1+\nu)$.
+
+**Step 3: eliminate $\nu$.** From step 1, $\nu=\frac12\left(1-\frac{E}{3K}\right)$. From step 2, $\nu=\frac{E}{2\eta}-1$. Equating them:
+
+$$
+\boxed{\frac9E=\frac3\eta+\frac1K}\qquad\text{or}\qquad E=\frac{9K\eta}{3K+\eta}
+$$
+
+**Limits of $\nu$.** $K$ and $\eta$ must be positive, so $1-2\nu>0$ and $1+\nu>0$, giving $-1<\nu<0.5$. Most metals are near 0.33. In plastic flow the volume is constant ($\Delta=0$), so $\nu$ is taken as $\tfrac12$ (Dieter 74; Bhaduri 7).
+
+## Idealised stress–strain curves
+
+**Q 16 CT: Draw rigid, linear elastic and plastic behaviour.**
+
+![Idealised stress–strain behaviours, redrawn from the course book, pp. 7–9.](../images/01-fundamentals/ideal-behaviours.svg)
+
+| Model | Use |
+|---|---|
+| Rigid–perfectly plastic | Severe deformation, where the elastic strain is negligible |
+| Elastic–perfectly plastic | Hot working, where there is no net strain hardening |
+| Rigid–linear hardening | Cold working at large strains, such as wire drawing |
+| Power law, $\sigma=K\varepsilon^n$ | Calculating real cold-working loads |
+
+: The models used in forming theory. Huda 17–18. {tbl-colwidths="[40,60]"}
+
+Dieter (71) adds that a heavily cold-worked ductile metal comes close to rigid–perfectly plastic, because it has little capacity left to harden.
+
+# True and engineering stress and strain {#sec-true}
+
+## Why two definitions
+
+Engineering values divide by the *original* dimensions. In plastic deformation the area and length change a great deal, so the instantaneous dimensions are needed (Dieter 72).
+
+## Derivation
+
+**Q 16-1a, 16 CT, 18-2c, 19-1a: Determine the relations between true and engineering stress and strain (3–4 marks).**
+
+**Definitions.** $F$ is the load, $A_0, l_0$ the original area and length, and $A, l$ the instantaneous ones.
+
+$$
+\sigma_n=\frac{F}{A_0},\qquad \varepsilon_n=\frac{l-l_0}{l_0},\qquad \sigma_t=\frac{F}{A}
+$$
+
+**Strain.** Each small extension $dl$ is divided by the length at that moment:
+
+$$
+\varepsilon_t=\int_{l_0}^{l}\frac{dl}{l}=\ln\frac{l}{l_0}
+$$
+
+From the definition of engineering strain, $\varepsilon_n=\dfrac{l}{l_0}-1$, so $\dfrac{l}{l_0}=1+\varepsilon_n$ and
+
+$$
+\boxed{\varepsilon_t=\ln(1+\varepsilon_n)}
+$$
+
+**Stress.** Volume is constant in plastic deformation, $A_0l_0=Al$, so $\dfrac{A_0}{A}=\dfrac{l}{l_0}=1+\varepsilon_n$. Then
+
+$$
+\sigma_t=\frac FA=\frac{F}{A_0}\cdot\frac{A_0}{A}\qquad\Rightarrow\qquad\boxed{\sigma_t=\sigma_n(1+\varepsilon_n)}
+$$
+
+**State the limit:** both boxed results hold only while the elongation is uniform, that is, **up to necking**. After that use the neck area: $\sigma_t=F/A_\text{neck}$ and $\varepsilon_t=\ln(A_0/A_\text{neck})$.
+
+![Engineering and true curves. $M$ and $M'$ mark maximum load. E&P slide 25 (course slides).](../images/01-fundamentals/true-vs-engineering.png){width=55%}
+
+## Why true strain is better
+
+1. **Tension and compression become symmetrical.** Doubling the length gives $\ln2$, and halving it gives $-\ln2$. The engineering strains are $+1$ and $-0.5$. Squeezing to zero height gives $\varepsilon_t=-\infty$, which makes sense, while engineering strain gives only $-1$ (Kalpakjian 88).
+2. **Strains add up.** Stretch a 50 mm rod by 10% three times, to 66.55 mm. The engineering steps add to 0.30 but the total is 0.331. The true strains add exactly: $3\ln1.1=0.286=\ln(66.55/50)$ (Dieter 73–74).
+3. **Constant volume is simple:** $\varepsilon_1+\varepsilon_2+\varepsilon_3=0$ (Dieter 74).
+
+| True strain | 0.01 | 0.10 | 0.20 | 0.50 | 1.0 | 4.0 |
+|---|---:|---:|---:|---:|---:|---:|
+| Engineering strain | 0.01 | 0.105 | 0.22 | 0.65 | 1.72 | 53.6 |
+
+: Below about 0.1 the two are nearly equal. Dieter 73.
+
+In forming, reduction $r=(A_0-A_1)/A_0$ is often given instead of strain. Then $\varepsilon_t=\ln\dfrac{1}{1-r}$. For compression the usual sign convention is reversed, so that $\varepsilon=\ln(h_0/h_1)$ is positive (Merged, "Compression").
+
+# The tensile curve
+
+## Reading the curve
+
+![Stress–strain curve of a typical metal (a), and of a steel with a yield point (b). E&P slide 12 (course slides).](../images/01-fundamentals/yield-behaviour.png)
+
+1. **Elastic region:** follows Hooke's law up to the proportional limit.
+2. **Yield:** many metals show no sharp yield point, so a line is drawn parallel to the elastic slope from a strain of 0.002. Where it meets the curve is the 0.2% offset yield strength.
+3. **Uniform plastic flow:** the load rises because hardening outweighs the loss of area.
+4. **Maximum load:** the ultimate tensile strength, $F_{max}/A_0$. Necking starts here.
+5. **Necking to fracture:** the engineering stress falls. The *true* stress at the neck keeps rising.
+
+On unloading from the plastic region the metal returns along a line parallel to the elastic slope. The elastic strain is recovered and the plastic strain stays.
+
+::: {.callout-note title="Sources disagree"}
+The course book (p. 9) calls the strength at rupture the ultimate tensile strength. The teacher's slides, Dieter (75) and Kalpakjian (85) all use the *maximum* load. Use the maximum.
+:::
+
+## Necking and tensile strength {#sec-neck}
+
+The course notes state that necking begins at $\varepsilon=n$. The proof (Dieter 289–290):
+
+Two effects compete as the bar stretches. Strain hardening raises the load it can carry, and the shrinking area lowers it. Necking starts when they balance, at maximum load, $dF=0$:
+
+$$
+F=\sigma A \;\Rightarrow\; dF=\sigma\,dA+A\,d\sigma=0 \;\Rightarrow\; \frac{d\sigma}{\sigma}=-\frac{dA}{A}
+$$
+
+Constant volume gives $-dA/A=dl/l=d\varepsilon$, so
+
+$$
+\boxed{\frac{d\sigma}{d\varepsilon}=\sigma}\quad\text{at necking}
+$$
+
+With $\sigma=K\varepsilon^n$: $\;nK\varepsilon^{n-1}=K\varepsilon^n$, therefore
+
+$$
+\boxed{\varepsilon_u=n}
+$$
+
+![Considère's construction. On axes of true stress against engineering strain, the tangent drawn from $e=-1$ touches the curve at maximum load. Dieter Fig. 8-8, p. 290.](../images/01-fundamentals/dieter-8-8-considere.jpg){width=55%}
+
+**Tensile strength from $K$ and $n$.** At necking the true stress is $Kn^n$, and $A/A_0=e^{-\varepsilon_u}=e^{-n}$ (here $e=2.718$). So
+
+$$
+\text{true UTS}=Kn^n,\qquad \text{engineering UTS}=Kn^ne^{-n}=K\left(\frac ne\right)^n
+$$
+
+## Yield point and Lüders bands {#sec-luders}
+
+**Q 16-2b, 20-7c: Short note on Lüders bands.**
+
+![Yield-point behaviour of low-carbon steel, with a Lüders band spreading along the specimen. Dieter Fig. 6-8, p. 198.](../images/01-fundamentals/dieter-6-8-luders.jpg){width=45%}
+
+**What they are.** Lüders bands (also *stretcher strains* or *Hartmann lines*) are visible bands of locally yielded metal, at about 45° to the tensile axis. They form in metals with a sharp yield point, mainly annealed low-carbon steel (Dieter 197–198).
+
+**How they form**
+
+1. Carbon and nitrogen atoms gather at dislocations and pin them (the *Cottrell atmosphere*). As little as 0.001% is enough.
+2. At the **upper yield point** the stress is high enough to free the dislocations or create new ones. A band yields at a stress concentration and the load drops to the **lower yield point**.
+3. Dislocations pile up at grain boundaries at the edge of the band and trigger slip in the next grain, so the band spreads at nearly constant load. This is the **yield-point elongation**.
+4. When the bands cover the whole gauge length, normal strain hardening begins.
+
+**Why they matter.** They leave surface markings on pressed and deep-drawn sheet.
+
+**Prevention** (Dieter 201–202)
+
+- Give the sheet a light **skin-pass (temper) rolling** or roller levelling, to strain it past the yield-point elongation, and form it *before it ages*.
+- Tie up the carbon and nitrogen with Al, V, Ti, Nb or B.
+
+**Strain aging.** If the strained steel is left for days at room temperature, or hours at about 400 K, carbon and nitrogen diffuse back to the dislocations. The yield point returns at a higher stress and ductility falls (Dieter 201). Recovery is the opposite kind of change: it *softens* the metal as dislocations rearrange and annihilate (Q 20B-1a).
+
+![Strain aging of low-carbon steel. A: first loading. B: reloaded at once from $X$, with no yield point. C: reloaded after aging, when the yield point returns. Dieter Fig. 6-9, p. 202.](../images/01-fundamentals/dieter-6-9-strain-aging.jpg){width=55%}
+
+# Strain hardening {#sec-hard}
+
+## Definition and mechanism
+
+**Q 17-4b, 20-1b: Define strain hardening. Describe the mechanism.**
+
+**Strain (work) hardening** is the increase in the stress needed to continue plastic deformation, caused by the previous plastic deformation (Dieter 139). It strengthens metals that do not respond to heat treatment.
+
+**Mechanism.** Plastic flow is dislocation motion, so anything that blocks dislocations hardens the metal.
+
+1. Deformation multiplies dislocations, for example by Frank–Read sources. The density rises from about $10^{3}$–$10^{4}$ mm⁻² in a good annealed crystal to $10^{8}$–$10^{10}$ mm⁻² after cold work (Dieter 139).
+2. The dislocations get in each other's way (Dieter 139–141, 232):
+    - **Pile-ups** at barriers create a *back stress* that opposes further slip.
+    - **Sessile (Lomer–Cottrell) locks** form where dislocations on intersecting planes combine.
+    - **Forest cutting:** a moving dislocation cuts others that thread its plane, which leaves *jogs* that resist motion.
+3. Tangles grow into a **cell structure**: walls dense with dislocations around nearly clear interiors.
+4. In polycrystals, **grain boundaries** also block slip, and grains must deform on several slip systems to stay together, so they harden faster than single crystals (Bhaduri 24).
+
+The flow stress follows the dislocation density $\rho$ (Dieter 232):
+
+$$
+\sigma_0=\sigma_i+\alpha\,\eta\,b\sqrt\rho
+$$
+
+where $\sigma_i$ is the friction stress of the lattice, $b$ the Burgers vector and $\alpha$ a constant.
+
+## Three stages of work hardening
+
+**Q 20-2a: Briefly explain the work hardening stages.**
+
+![Flow curve of an fcc single crystal. Dieter Fig. 4-33, p. 142.](../images/01-fundamentals/dieter-4-33-stages.jpg){width=55%}
+
+| Stage | What happens | Hardening rate |
+|---|---|---|
+| **I: easy glide** | Slip on one system only. Dislocations travel far and many leave at the surface | Very low |
+| **II: linear hardening** | Slip on several systems. Locks, tangles and cells form | High and nearly constant, about 10 times stage I. Nearly independent of temperature |
+| **III: dynamic recovery** | The stress is high enough for screw dislocations to **cross-slip** around obstacles and annihilate | Falls steadily (parabolic) |
+
+: Dieter 142–143; Meyers 381–384. {tbl-colwidths="[22,53,25]"}
+
+- **Polycrystals have no stage I**, because several slip systems act from the start (Meyers 383).
+- **Stacking-fault energy** decides when stage III begins. Aluminium (high) cross-slips easily, so stage II is short. Brass and austenitic stainless steel (low) cross-slip with difficulty, so stage II lasts longer and they harden strongly (Meyers 383–384).
+- Raising the temperature shortens stages I and II (Dieter 144).
+
+## The flow curve
+
+$$
+\sigma=K\varepsilon^n \qquad\Rightarrow\qquad \log\sigma=\log K+n\log\varepsilon
+$$
+
+- $K$ is the true stress at $\varepsilon=1$, and $n$ the slope of the log–log line.
+- $n=0$ is perfectly plastic and $n=1$ perfectly elastic. Most metals lie between 0.1 and 0.5.
+- It holds only from yield to maximum load (Dieter 71).
+
+Typical values (Kalpakjian Table 2.3, p. 90): annealed low-carbon steel 530 MPa and 0.26; annealed copper 315 MPa and 0.54; annealed 70-30 brass 900 MPa and 0.49; annealed 304 stainless 1275 MPa and 0.45; aluminium 6061-T6 410 MPa and 0.05.
+
+**Average flow stress** from 0 to $\varepsilon$ is the area under the curve divided by the strain:
+
+$$
+\bar\sigma_f=\frac1\varepsilon\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\boxed{\frac{K\varepsilon^n}{1+n}}
+$$
+
+## Effects on metal working {#sec-effects}
+
+**Q 19-1b: Effects of strain hardening rate in metal working. Q 18-2a: Effect of cold working.**
+
+The strain hardening rate is $\dfrac{d\sigma}{d\varepsilon}=nK\varepsilon^{n-1}=\dfrac{n\sigma}{\varepsilon}$. A **high rate** ($n$ large):
+
+- **delays necking**, since $\varepsilon_u=n$, so sheet can be stretched further. Where one region thins it hardens, and strain passes to its neighbours;
+- **raises the strength** of the finished part;
+- **raises the load and power** as the reduction increases, and so the tool wear;
+- **limits the reduction per pass**, so intermediate annealing is needed sooner.
+
+A **low rate** ($n$ small) gives lower loads, but strain concentrates early and the metal necks.
+
+**Effects of cold work on the metal**
+
+![Tensile properties against cold work. Dieter Fig. 6-29, p. 232.](../images/01-fundamentals/dieter-6-29-cold-work.jpg){width=48%}
+
+- Strength and hardness rise; elongation and reduction of area fall.
+- Grains are elongated in the working direction, and a texture develops at large reductions.
+- Density and electrical conductivity fall slightly to appreciably. Corrosion resistance falls because of the stored energy (Dieter 232).
+
+The amount is given as $\%CW=\dfrac{A_0-A_d}{A_0}\times100$.
+
+## Hardening and softening {#sec-soft}
+
+**Q 16-2a: Differentiate between hardening and softening mechanisms. Justify the terms (6 marks).**
+
+| | Hardening | Softening |
+|---|---|---|
+| Effect | Flow stress rises, ductility usually falls | Flow stress falls, ductility usually returns |
+| Dislocations | Multiply, or are blocked | Annihilate, rearrange or are released |
+| Internal energy | Stored energy rises when hardening is by cold work | Stored energy is released in recovery and recrystallization |
+| Favoured by | Low temperature, high strain rate | High temperature, long time |
+| Mechanisms | Strain hardening; grain refinement; solid solution; precipitates and dispersed particles; martensite; strain aging | Recovery; recrystallization; grain growth; the Bauschinger effect; heating during fast deformation; grains rotating to easier slip |
+
+: Dieter Chapter 6; Meyers 392–395. {tbl-colwidths="[17,41,42]"}
+
+**Justification.** The strength of a metal is set by how easily dislocations move. *Hardening* covers every process that makes this more difficult, and *softening* every process that makes it easier. The two terms are therefore enough to describe the mechanical behaviour, because the flow stress at any moment is the balance between them:
+
+- **Cold working:** hardening wins, so the flow curve keeps rising.
+- **Hot working:** recovery and recrystallization keep pace with hardening, so the flow stress stays nearly constant (Dieter 524).
+- **Annealing after cold work:** only softening acts.
+
+## Recrystallization temperature of 18-8 steel
+
+**Q 20-2a: Find $T_{rec}$ for 18-8 stainless steel.**
+
+Use the teacher's formula sheet: $T_{rec}=0.4\,T_m$ with $T_m$ in **kelvin**, and
+
+$$
+\begin{aligned}
+T_m=1537-(&88C+8Si+5Mn+5Cu+1.5Cr\\
+&+4Ni+2Mo+2V+30P+25S)\ °\text{C}
+\end{aligned}
+$$
+
+For 18% Cr and 8% Ni, ignoring the other elements:
+
+$$
+T_m=1537-(1.5\times18+4\times8)=1478\,°\text{C}=1751\ \text{K}
+$$
+
+$$
+T_{rec}=0.4\times1751=700\ \text{K}\approx\mathbf{427\,°C}
+$$
+
+This is a rule-of-thumb value. Kalpakjian (Section 1.7) gives a range of 0.3–0.5 $T_m$. Alloying raises the recrystallization temperature and more prior cold work lowers it, so a real 18-8 steel can need a much higher temperature.
+
+# Strain rate, temperature and orientation
+
+## Strain rate {#sec-rate}
+
+**Q 18-2a: Effect of rate of deformation. Q 20-1c: Effect of strain rate.**
+
+**Deformation rate** is the speed $v$ of the tool or crosshead, in m/s. **Strain rate** depends on the size of the piece too, in s⁻¹ (Dieter 296–297, 530):
+
+$$
+\dot\varepsilon=\frac{d\varepsilon}{dt}=\frac vl\ \text{(tension)},\qquad \dot\varepsilon=\frac vh\ \text{(upsetting)}
+$$
+
+At the same speed, a 20 mm piece is strained five times faster than a 100 mm piece (Kalpakjian 92).
+
+$$
+\sigma=C\dot\varepsilon^{\,m},\qquad m=\frac{\log(\sigma_2/\sigma_1)}{\log(\dot\varepsilon_2/\dot\varepsilon_1)}
+$$
+
+| Condition | Typical $m$ |
+|---|---|
+| Cold working | up to 0.05 |
+| Hot working | 0.05–0.4 |
+| Superplastic | 0.3–0.85 |
+
+: Kalpakjian 93.
+
+**Effects of a higher strain rate**
+
+1. **The flow stress rises**, because dislocations must move faster and have less time to pass obstacles with the help of heat.
+2. **The effect is much stronger when hot.** For pure aluminium, raising the rate 100 times multiplies the flow stress by 1.35 at 294 K but by 2.64 at 713 K (Dieter 298).
+3. **The workpiece heats up**, since there is no time for heat to escape. Aluminium at 200 MPa strained to 1.0 warms by about 78 K (Dieter 526). This can soften the metal locally and cause shear bands (Meyers 394–395).
+4. **Lubrication improves**, as long as the film holds (Dieter 530).
+5. In hot working there is **less time for recrystallization**, so a higher working temperature is needed.
+
+A high $m$ delays the growth of a neck. The thin region strains faster, so it becomes stronger and passes the strain on. This is the basis of superplasticity.
+
+**$n$ or $m$?** Strain hardening ($n$) controls the *start* of necking and matters in cold forming. Rate hardening ($m$) controls how fast the neck *grows* and matters in hot and superplastic forming.
+
+## Grain orientation
+
+**Q 20-1c: Effect of grain orientation on deformation.**
+
+Slip starts when the shear stress *resolved* on the slip plane, in the slip direction, reaches a critical value (Schmid's law, Dieter 124–125):
+
+$$
+\tau_R=\sigma\cos\phi\cos\lambda
+$$
+
+$\phi$ is the angle between the load and the slip plane normal, and $\lambda$ the angle between the load and the slip direction. $\cos\phi\cos\lambda$ is the Schmid factor, at most 0.5.
+
+- **Favourable grains** (both angles near 45°) yield first, at a low applied stress.
+- **Unfavourable grains** need a much higher stress. If the slip plane is parallel or perpendicular to the load, $\tau_R=0$ and there is no slip on it.
+- **Random grains** average out, so the metal is nearly isotropic.
+- **Aligned grains (texture)** make it anisotropic.
+
+## Plastic anisotropy {#sec-aniso}
+
+**Q 20-2a: Express the concept of plastic anisotropy.**
+
+**Plastic anisotropy** means that yield stress and plastic flow depend on the direction of loading. It has two sources (Meyers 231; Bhaduri 457–458):
+
+| | Crystallographic texture | Mechanical fibering |
+|---|---|---|
+| Cause | Grains rotate to a preferred orientation in heavy rolling or drawing | Inclusions, cavities and second phases line up along the working direction |
+| Mainly affects | Yield strength | Ductility and fracture |
+| Example | *Ears* on a deep-drawn cup | Sheet cracks more easily when bent along the stringers |
+
+In sheet it is measured by the plastic strain ratio (Bhaduri 704):
+
+$$
+r=\frac{\varepsilon_w}{\varepsilon_t}=\frac{\ln(w_0/w)}{\ln(t_0/t)},\qquad \bar r=\frac{r_0+2r_{45}+r_{90}}{4}
+$$
+
+Here $w$ is the width, $t$ the thickness, and the subscripts are angles to the rolling direction. $r=1$ is isotropic. A high $\bar r$ means the sheet resists *thinning*, which is good for deep drawing. Variation of $r$ within the plane of the sheet causes earing.
+
+# Work of deformation {#sec-work}
+
+**Q 20-1b: Derive the elastic and plastic work done in tensile deformation (3 marks).**
+
+For a small extension $dl$ under force $F$, with $F=\sigma A$ and $dl=l\,d\varepsilon$:
+
+$$
+dW=F\,dl=\sigma A\,l\,d\varepsilon=V\sigma\,d\varepsilon \quad\Rightarrow\quad W=V\int\sigma\,d\varepsilon
+$$
+
+So the work per unit volume is the area under the true stress–strain curve.
+
+**Elastic:** $\sigma=E\varepsilon$
+
+$$
+W_{el}=V\int_0^\varepsilon E\varepsilon\,d\varepsilon=\frac{VE\varepsilon^2}{2}=\frac{V\sigma\varepsilon}{2}=\boxed{\frac{V\sigma^2}{2E}}
+$$
+
+**Plastic:** $\sigma=K\varepsilon^n$
+
+$$
+W_{pl}=V\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\frac{VK\varepsilon^{n+1}}{n+1}=\boxed{\frac{V\sigma\varepsilon}{n+1}}
+$$
+
+In force and extension, the elastic work is $W=\tfrac12Fl$, with $l$ the extension. The elastic part is usually tiny: about 1% of the total in the course book's Problem 3 (Merged, "Book Problem 3").
+
+# The Bauschinger effect {#sec-bausch}
+
+## Definition
+
+If a metal is strained plastically in one direction, unloaded, and then loaded in the **opposite** direction, it yields at a **lower stress** than it would have done without the pre-strain. This is the **Bauschinger effect** (1881). It is reversible: pre-compression lowers the tensile yield stress in the same way (Dieter 236–237).
+
+![Tension followed by compression. The starred point is the lowered yield point. IMW p. 103 (lecture notes).](../images/01-fundamentals/bauschinger-loop-notes.png){width=65%}
+
+The metal is therefore not simply "harder" after cold work. It is harder in the direction it was strained and softer in reverse.
+
+## Parameters
+
+**Q 17-1a: Derive $\beta_{\sigma1},\beta_{\sigma2},\beta_{\sigma3},\beta_\varepsilon,\beta_E$ and discuss the impact on metal working (6 marks).** The paper prints the first three as $\beta_{\alpha1}$ and so on.
+
+![(a) Stress parameters. (b) Strain and energy parameters. The reverse curve is drawn on the same side for comparison. Course book Fig. 4, p. 4.](../images/01-fundamentals/bauschinger-parameters.png)
+
+Each parameter is a loss, or a recovery, divided by the pre-strain value, which makes it dimensionless. Without a Bauschinger effect the reverse curve would yield at the pre-stress $\sigma_p$.
+
+**Stress.** The drop from the expected stress $\sigma_p$ to the actual reverse stress, as a fraction of $\sigma_p$. The three differ only in where the reverse stress is read:
+
+| Parameter | Reverse stress read at | Shows |
+|---|---|---|
+| $\beta_{\sigma1}=\dfrac{\sigma_p-\sigma_r}{\sigma_p}$ | first yield, $\sigma_r$ (about 0.1% strain) | short-range softening |
+| $\beta_{\sigma2}=\dfrac{\sigma_p-\sigma_{r0.2}}{\sigma_p}$ | 0.2% reverse strain | long-range softening |
+| $\beta_{\sigma3}=\dfrac{\sigma_p-\sigma_{r0.5}}{\sigma_p}$ | 0.5% reverse strain | long-range softening |
+
+: {tbl-colwidths="[35,37,28]"}
+
+$\beta_\sigma=0$ means no effect. Since $\sigma_r<\sigma_{r0.2}<\sigma_{r0.5}$, it follows that $\beta_{\sigma1}>\beta_{\sigma2}>\beta_{\sigma3}$: the softening fades as reverse straining goes on.
+
+**Strain.** The reverse strain $\varepsilon_r$ needed to climb back to $\sigma_p$, relative to the pre-strain $\varepsilon_p$:
+
+$$
+\beta_\varepsilon=\frac{\varepsilon_r}{\varepsilon_p}
+$$
+
+**Energy.** Work per unit volume is $\int\sigma\,d\varepsilon$. The shaded area $E_s$, between the level $\sigma_p$ and the reverse curve, is the energy saved. Relative to the pre-strain energy $E_p$:
+
+$$
+\beta_E=\frac{E_s}{E_p}
+$$
+
+::: {.callout-note title="Sources differ"}
+Dieter (237) uses one measure, the *Bauschinger strain* $\beta$: the difference in strain between the tension and compression curves at a given stress. The teacher uses the ratios above. Use the teacher's.
+:::
+
+## Causes
+
+**Q 17-1b (3 marks), 18-1b (5 marks with consequences).**
+
+![A moving dislocation meeting (a) another dislocation and (b) particles. Redrawn from course book Fig. 5, p. 6.](../images/01-fundamentals/back-stress.svg)
+
+1. **Back stress** (the teacher's main explanation). In forward straining, dislocations pile up at grain boundaries, precipitates and other dislocations. The pile-up pushes back on the dislocations behind it. When the load is reversed, this back stress acts *with* the load, so less applied stress is needed.
+2. **Weaker obstacles behind.** On reversal, dislocations move back through the region they have just crossed, where the barriers are weaker and further apart than those ahead (Orowan; Dieter 237).
+3. **Annihilation.** Sources now produce dislocations of opposite sign. These attract and cancel the existing ones, softening the lattice (Dieter 140; Bhaduri 104).
+4. **Residual stresses between grains** (polycrystals only). Grains yield by different amounts in the first loading. After unloading some are left in compression, and these yield early when the metal is compressed (Bhaduri 105).
+
+**What makes it larger:** more dislocations and more (or finer) precipitates give more back stress. Incoherent particles are bypassed by bowing, so their *spacing* matters. Coherent ones are cut, so their *strength* matters (Merged, "Causes: back stress").
+
+## Consequences
+
+- **Work softening** when a cold-worked metal is stressed in reverse. Roller levelling of drawn bar and rolled sheet bends the metal back and forth, which **lowers the yield strength and raises the elongation** (Dieter 237). This is useful when more cold drawing follows.
+- **Lower strength in service** if a part cold formed in tension later carries compression. Meyers (187–188) warns that the drop is significant and grows with pre-strain, so design must allow for it.
+- It matters in **bending of plate** (Dieter 237), where metal is bent and then straightened or loaded in reverse.
+- **Fatigue:** a larger Bauschinger strain goes with a shorter fatigue life (Merged). Repeated reversal traces a hysteresis loop.
+- **Theory:** simple plasticity ignores the effect and takes equal yield stresses in tension and compression (Dieter 71), which introduces error when loading reverses.
+
+# Yield criteria {#sec-yield}
+
+## What a yield criterion is
+
+**Q 16-1b, 16 CT, 19-1b.** A **yield criterion** is a mathematical rule that predicts when plastic deformation begins under *any combination* of stresses. It is needed because a tensile test gives the yield stress for one simple case only, while forming involves stresses in two or three directions.
+
+A valid criterion for ductile metals must (Dieter 76)
+
+- be **independent of hydrostatic stress**, since uniform pressure does not make metals yield;
+- not depend on the choice of axes, for an isotropic metal.
+
+Both point to the **stress deviator**, the part of the stress left after removing the mean stress $\sigma_m=\frac13(\sigma_1+\sigma_2+\sigma_3)$. The mean part changes only the volume. The deviator changes the shape.
+
+## Von Mises criterion
+
+**Q 16-1b: Derive the von Mises criterion and reduce it for principal plane stress (6 marks).**
+
+**Statement.** Yielding begins when the second invariant of the stress deviator, $J_2$, reaches a critical value $k^2$. Equivalently, it begins when the **distortion energy** per unit volume equals that at yield in simple tension.
+
+**Derivation from distortion energy.** The course slides state the result. Dieter (78–79) and the steps here derive it.
+
+*1. Total elastic energy* per unit volume, using Hooke's law in $U=\frac12(\sigma_1\varepsilon_1+\sigma_2\varepsilon_2+\sigma_3\varepsilon_3)$:
+
+$$
+U=\frac{1}{2E}\left[\sigma_1^2+\sigma_2^2+\sigma_3^2-2\nu(\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_3\sigma_1)\right]
+$$
+
+*2. Energy of volume change*, from the mean stress and the volume strain $\Delta=\frac{3(1-2\nu)}{E}\sigma_m$:
+
+$$
+U_v=\tfrac12\sigma_m\Delta=\frac{1-2\nu}{6E}(\sigma_1+\sigma_2+\sigma_3)^2
+$$
+
+*3. Distortion energy* is the difference:
+
+$$
+U_d=U-U_v=\frac{1+\nu}{6E}\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]
+$$
+
+*4. At yield in simple tension*, $\sigma_1=\sigma_y$ and $\sigma_2=\sigma_3=0$:
+
+$$
+U_d=\frac{1+\nu}{6E}\,2\sigma_y^2
+$$
+
+*5. Equate* steps 3 and 4:
+
+$$
+\boxed{(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2=2\sigma_y^2}
+$$
+
+**The same result from $J_2$ (the teacher's form).** With $J_2=\frac16[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]=k^2$:
+
+- simple tension gives $\frac16(2\sigma_y^2)=k^2$, so $\sigma_y=\sqrt3\,k$;
+- pure shear, $\sigma_1=-\sigma_3=\tau$ and $\sigma_2=0$, gives $\frac16(\tau^2+\tau^2+4\tau^2)=k^2$, so $\tau=k$.
+
+So $k$ is the yield stress in **pure shear**, and
+
+$$
+k=\frac{\sigma_y}{\sqrt3}=0.577\,\sigma_y
+$$
+
+**Principal plane stress.** Put $\sigma_3=0$ in the boxed equation:
+
+$$
+(\sigma_1-\sigma_2)^2+\sigma_2^2+\sigma_1^2=2\sigma_y^2
+$$
+
+$$
+\boxed{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_y^2=3k^2}
+$$
+
+This is an **ellipse** in the $\sigma_1$–$\sigma_2$ plane, with semi-axes $\sqrt2\,\sigma_y$ and $\sqrt{2/3}\,\sigma_y$. Points inside are elastic, and points on it yield.
+
+With shear stresses present, the general form is
+
+$$
+\sigma_y=\frac{1}{\sqrt2}\left[(\sigma_x-\sigma_y')^2+(\sigma_y'-\sigma_z)^2+(\sigma_z-\sigma_x)^2+6(\tau_{xy}^2+\tau_{yz}^2+\tau_{zx}^2)\right]^{1/2}
+$$
+
+where $\sigma_y'$ is the normal stress in the $y$ direction, written with a prime only to separate it from the yield stress.
+
+## Tresca criterion
+
+**Q 16 CT: Describe the Tresca criterion for uniaxial tension and pure shear (3 marks).**
+
+**Statement.** Yielding begins when the maximum shear stress reaches the value it has at yield in simple tension.
+
+$$
+\tau_{max}=\frac{\sigma_1-\sigma_3}{2}\qquad(\sigma_1\text{ largest},\ \sigma_3\text{ smallest, with sign})
+$$
+
+- **Uniaxial tension:** $\sigma_1=\sigma_y$, $\sigma_2=\sigma_3=0$, so $\tau_{max}=\sigma_y/2$. The criterion is therefore
+
+$$
+\boxed{\sigma_1-\sigma_3=\sigma_y}
+$$
+
+- **Pure shear:** $\sigma_1=-\sigma_3=k$, $\sigma_2=0$, so $2k=\sigma_y$ and $\boxed{k=\sigma_y/2}$.
+
+## Comparison
+
+![The two criteria in plane stress. The third principal stress is called $\sigma_3$ here, and $\sigma_2=0$. Dieter Fig. 3-5, p. 82.](../images/01-fundamentals/dieter-3-5-yield-locus.jpg){width=50%}
+
+| | Von Mises | Tresca |
+|---|---|---|
+| Based on | Distortion energy | Maximum shear stress |
+| Stresses used | All three | Largest and smallest only |
+| Surface in stress space | Circular cylinder | Hexagonal prism inside it |
+| Yield in pure shear | $0.577\,\sigma_y$ | $0.5\,\sigma_y$ |
+| Accuracy for ductile metals | Better | Conservative (safe) |
+| Need to rank the stresses first? | No | Yes |
+
+They agree in uniaxial and equal biaxial tension. They differ most in **pure shear**, where von Mises gives a yield stress 15.5% higher (Dieter 81).
+
+**Worked example (Dieter 77, 80).** Aluminium alloy, $\sigma_y=500$ MPa, with $\sigma_x=200$, $\sigma_y'=100$, $\sigma_z=-50$ and $\tau_{xy}=30$ MPa. Does it yield?
+
+*Von Mises:*
+
+$$
+\sigma_v=\sqrt{\tfrac12\left[100^2+150^2+250^2+6(30)^2\right]}=\sqrt{\tfrac12(100\,400)}=\mathbf{224\ MPa}
+$$
+
+This is below 500 MPa, so it does not yield. The safety factor is $500/224=2.2$.
+
+*Tresca:* first find the principal stresses. In the $x$–$y$ plane they are $150\pm\sqrt{50^2+30^2}=208.3$ and $91.7$ MPa, and the third is $-50$ MPa. So $\sigma_1-\sigma_3=\mathbf{258\ MPa}$, with a safety factor of 1.9.
+
+::: {.callout-warning title="Correction"}
+Dieter (80) uses $\sigma_x-\sigma_z=250$ MPa for Tresca, leaving out the shear stress, so $\sigma_x$ is not quite a principal stress. The difference is small and the conclusion is the same.
+:::
+
+# Metal forming
+
+## Definition and classes
+
+**Metal forming** gives a metal the required shape and size by **plastic deformation**, with no removal of material. The mass and volume stay constant. (The teacher expects "plastic deformation" in the definition.)
+
+| By | Classes |
+|---|---|
+| Product | Bulk (rolling, forging, extrusion, wire drawing); sheet (bending, deep drawing, blanking); powder forming |
+| Stage | Primary: ingot to sheet, plate, bar. Secondary: to the final shape |
+| Temperature | Cold, warm, hot |
+| Type of force (Dieter 504–505) | Direct compression (forging, rolling); indirect compression (drawing, extrusion, deep drawing); tension (stretch forming); bending; shearing |
+
+: {tbl-colwidths="[28,72]"}
+
+## Why form instead of machine {#sec-why}
+
+**Q 18-1a, 20-1a: Why study metal forming? Why is it more efficient and sustainable than subtractive methods? (3 marks each)**
+
+1. **Less waste.** Metal is moved, not cut away.
+
+| Process | Scrap (%) |
+|---|---:|
+| Machining | 10–80 |
+| Hot forging | 20–25 |
+| Sheet-metal forming | 10–25 |
+| Hot extrusion | 15 |
+| Rolling | < 1 |
+
+: Approximate scrap. Kalpakjian Table 40.4, p. 1265.
+
+2. **Less energy and raw material overall.** Every kilogram of chips has to be mined, melted and rolled, then remelted. Kalpakjian's guidelines for sustainable manufacturing name "forming instead of machining" as a way to cut scrap (42).
+3. **Better properties.** Strain hardening raises strength. Hot working closes pores and refines the coarse cast grains, which improves ductility and toughness (Dieter 503, 527). Machining does none of this.
+4. **Continuous grain flow.** Fibres follow the shape of the part. Machining cuts through them.
+5. **High production rate.** Rolling, extrusion and stamping are continuous, or take one stroke per part.
+6. **Near-net shape,** with less finishing.
+7. **It is the starting point for other processes.** The bar, plate and sheet that are machined or welded were first rolled or extruded.
+
+**Limits to mention:** high forces, costly presses and dies (so it suits large quantities), and less freedom of shape and tolerance than machining. Small batches and very precise features are still machined.
+
+## Hot and cold working {#sec-hotcold}
+
+**Q 17-4a, 19-2c, 20-1d, 20B-1b: Advantages and disadvantages (2–3 marks).**
+
+The dividing line is **recrystallization**, not a fixed temperature. Lead worked at room temperature is hot worked, and tungsten at 1100 °C is cold worked (Dieter 525).
+
+| | Cold working | Hot working |
+|---|---|---|
+| Strain hardening | Stays | Removed as it forms |
+| Flow curve | Rises with strain | Nearly flat |
+| Force and power | High | Low |
+| Possible deformation | Limited, needs intermediate annealing | Very large |
+| Surface | Clean and bright | Oxide scale; steel may decarburize |
+| Tolerance | Close | Wider, because of thermal contraction |
+| Strength of product | High | Lower |
+| Ductility of product | Low | High |
+| Cast defects | Not removed | Pores closed, segregation reduced |
+| Structure | Elongated grains, anisotropic | Equiaxed grains, but finer at the surface than inside |
+| Residual stress | Can be high | Low |
+| Equipment | Powerful presses | Furnace, hot tooling |
+
+: Merged, "Classification by temperature"; Dieter 524–529; Bhaduri 421–422. {tbl-colwidths="[24,38,38]"}
+
+**Pick hot working** to change shape quickly and cheaply. **Pick cold working** for strength, finish and accuracy (Bhaduri 422). **Warm working** is a compromise: lower forces than cold, and better finish and accuracy than hot.
+
+::: {.callout-note title="Sources differ on the limits"}
+| | Teacher's slides | Kalpakjian Table 1.2, p. 76 |
+|---|---|---|
+| Cold | below recrystallization, usually room temperature | < 0.3 $T_m$ |
+| Warm | 0.3 $T_m$ | 0.3–0.5 $T_m$ |
+| Hot | 0.5–0.75 $T_m$ | > 0.6 $T_m$ |
+
+Use the teacher's figures, with $T_m$ in kelvin.
+:::
+
+# Solved past problems {#sec-problems}
+
+## Find $n$ from the average flow stress
+
+**Q 16-1c. Find $n$ if the average flow stress is ¾ of the final flow stress.**
+
+$$
+\frac{K\varepsilon^n}{1+n}=\frac34K\varepsilon^n \;\Rightarrow\; 1+n=\frac43 \;\Rightarrow\; n=\mathbf{0.333}
+$$
+
+## Average flow stress when $\sigma=K$
+
+**Q 17-1c. $K$ = 700 MPa, $n$ = 0.27. Find the average flow stress if the metal is subjected to a stress equal to its strength coefficient.**
+
+$\sigma=K\varepsilon^n=K$ gives $\varepsilon=1$. Then
+
+$$
+\bar\sigma_f=\frac{K(1)^n}{1+n}=\frac{700}{1.27}=\mathbf{551\ MPa}
+$$
+
+## $K$ and $n$ from two points
+
+**Q 19-1c, 20B-1c. $\sigma$ = 217 MPa at $\varepsilon$ = 0.35, and 259 MPa at 0.68.**
+
+Divide the two equations so that $K$ cancels:
+
+$$
+n=\frac{\ln(259/217)}{\ln(0.68/0.35)}=\frac{0.1769}{0.6641}=\mathbf{0.266}
+$$
+
+$$
+K=\frac{217}{(0.35)^{0.2664}}=\mathbf{287\ MPa}
+$$
+
+Check with the second point: $287(0.68)^{0.2664}=259$ MPa.
+
+## Stepped tensile bar
+
+**Q 18-1c. A bar has two regions, initially 2.00 cm and 1.85 cm in diameter. After stretching they measure 1.80 cm and 1.60 cm. Find $n$.**
+
+*Idea:* both regions carry the **same load**.
+
+$$
+\varepsilon_1=2\ln\frac{2.00}{1.80}=0.2107,\qquad \varepsilon_2=2\ln\frac{1.85}{1.60}=0.2904
+$$
+
+$$
+K\varepsilon_1^n\,\frac\pi4(1.80)^2=K\varepsilon_2^n\,\frac\pi4(1.60)^2
+\;\Rightarrow\; \left(\frac{\varepsilon_2}{\varepsilon_1}\right)^n=\left(\frac{1.80}{1.60}\right)^2
+$$
+
+$$
+n=\frac{2\ln(1.80/1.60)}{\ln(0.2904/0.2107)}=\frac{0.2356}{0.3207}=\mathbf{0.73}
+$$
+
+This is high for a real metal (the usual range is 0.1–0.5), but it follows from the data. The course book's version, with 1.9, 1.893 and 1.698 cm, gives 0.304.
+
+## True and engineering tensile strength
+
+**Q 19-2d. $\sigma=100\,000\,\varepsilon^{0.50}$ psi. Find the true and engineering UTS.**
+
+At maximum load $\varepsilon=n=0.5$.
+
+$$
+\text{True UTS}=Kn^n=100\,000(0.5)^{0.5}=\mathbf{70\,700\ psi}
+$$
+
+$$
+\frac{A_0}{A}=e^{0.5} \;\Rightarrow\; \text{Engineering UTS}=\sigma\frac{A}{A_0}=70\,700\,e^{-0.5}=\mathbf{42\,900\ psi}
+$$
+
+Kalpakjian (90–91) solves the same problem with $K$ = 700 MPa, giving 495 and 300 MPa.
+
+## Cold-rolled copper bar
+
+**Q 16-4b. A copper bar is cold rolled to give a tensile strength of at least 360 MPa. The final area is 22.43 mm², $K$ = 450 MPa and $n$ = 0.33. Find (i) the tensile strength of the annealed material and (ii) the initial diameter (6 marks).**
+
+**(i)** The annealed bar necks at $\varepsilon=n$:
+
+$$
+\text{UTS}=K\left(\frac ne\right)^n=450\left(\frac{0.33}{2.718}\right)^{0.33}=\mathbf{224\ MPa}
+$$
+
+(The true stress at that point is $450(0.33)^{0.33}=312$ MPa.)
+
+**(ii)** 360 MPa is well above 224 MPa, so the bar must be rolled beyond $\varepsilon=n$. It then has no uniform elongation left: in a tensile test it necks as soon as it yields. Its tensile strength is therefore its flow stress after rolling:
+
+$$
+360=450\,\varepsilon^{0.33} \;\Rightarrow\; \varepsilon=(0.8)^{1/0.33}=0.509
+$$
+
+This is larger than $n=0.33$, so the assumption holds. Then
+
+$$
+A_0=A\,e^{\varepsilon}=22.43\,e^{0.509}=37.3\ \text{mm}^2,\qquad d_0=\sqrt{\frac{4(37.3)}{\pi}}=\mathbf{6.9\ mm}
+$$
+
+The reduction in area is $1-e^{-0.509}=40\%$. No official solution is available, so state the assumption in (ii) in the exam.
+
+## Bronze bar: extension and work
+
+**Q 16 CT. A bronze bar 1.7 m long and 50 mm in diameter carries 70 MN/m². $E$ = 85 GN/m². Find the extension and the work done.**
+
+$$
+l=\frac{\sigma L}{E}=\frac{70\times10^6\times1.7}{85\times10^9}=\mathbf{1.4\ mm}
+$$
+
+$$
+F=\sigma A=70\times10^6\times\frac{\pi(0.05)^2}{4}=137.4\ \text{kN},\qquad W=\tfrac12Fl=\mathbf{96.2\ J}
+$$
+
+## Brass wire: strength coefficient
+
+**Q 16 CT. $E$ for brass is 8.96 × 10¹¹ Pa. A 120 N weight hangs from an 8 m brass wire of 1.5 mm diameter. $n$ = 0.3. Find $K$.**
+
+As solved in the class test solution:
+
+$$
+\sigma=\frac{120}{\frac\pi4(1.5\times10^{-3})^2}=67.9\ \text{MPa},\qquad \varepsilon=\frac\sigma E=\frac{67.9\times10^6}{8.96\times10^{11}}=7.58\times10^{-5}
+$$
+
+$$
+K=\frac{\sigma}{\varepsilon^n}=\frac{67.9}{(7.58\times10^{-5})^{0.3}}=1170\ \text{MPa}=\mathbf{1.17\ GPa}
+$$
+
+::: {.callout-warning title="Two problems with this question"}
+- $E$ should be 8.96 × 10¹⁰ Pa (89.6 GPa). The printed value, 896 GPa, is more than twice that of tungsten. With the right $E$, $\varepsilon=7.58\times10^{-4}$ and $K=586$ MPa.
+- The method joins Hooke's law to $\sigma=K\varepsilon^n$ at an elastic strain, but the power law describes *plastic* flow. In the exam, follow the solution's method with the value of $E$ given.
+:::
+
+# Formula sheet
+
+| Quantity | Formula |
+|---|---|
+| True values, up to necking | $\sigma_t=\sigma_n(1+\varepsilon_n)$, $\quad\varepsilon_t=\ln(1+\varepsilon_n)=\ln(A_0/A)=2\ln(d_0/d)$ |
+| From reduction | $\varepsilon_t=\ln\frac{1}{1-r}$ |
+| Elastic constants | $E=3K(1-2\nu)=2\eta(1+\nu)$, $\quad\frac9E=\frac3\eta+\frac1K$ |
+| Flow curve, average flow stress | $\sigma=K\varepsilon^n$, $\quad\bar\sigma_f=\dfrac{K\varepsilon^n}{1+n}$ |
+| Necking | $\dfrac{d\sigma}{d\varepsilon}=\sigma$, $\quad\varepsilon_u=n$ |
+| UTS | true $Kn^n$, engineering $K(n/e)^n$ |
+| Work | $W_{el}=\dfrac{V\sigma^2}{2E}$, $\quad W_{pl}=\dfrac{V\sigma\varepsilon}{n+1}$ |
+| Strain rate | $\dot\varepsilon=v/l$, $\quad\sigma=C\dot\varepsilon^{\,m}$ |
+| Dislocation hardening | $\sigma_0=\sigma_i+\alpha\eta b\sqrt\rho$ |
+| Resolved shear stress | $\tau_R=\sigma\cos\phi\cos\lambda$ |
+| Plastic strain ratio | $r=\varepsilon_w/\varepsilon_t$, $\quad\bar r=(r_0+2r_{45}+r_{90})/4$ |
+| Bauschinger | $\beta_\sigma=\dfrac{\sigma_p-\sigma_r}{\sigma_p}$, $\quad\beta_\varepsilon=\dfrac{\varepsilon_r}{\varepsilon_p}$, $\quad\beta_E=\dfrac{E_s}{E_p}$ |
+| Von Mises | $(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2=2\sigma_y^2$, $\quad k=\sigma_y/\sqrt3$ |
+| Von Mises, plane stress | $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_y^2$ |
+| Tresca | $\sigma_1-\sigma_3=\sigma_y$, $\quad k=\sigma_y/2$ |
+| Strength after cold drawing (above about 10%) | $S=kS_a(1+R)$ |
+| Recrystallization | $T_{rec}=0.4\,T_m$ (kelvin) |
+
+: {tbl-colwidths="[34,66]"}
+
+For more of the course book's worked problems, and its corrections, see the [merged notes](../merged/01-fundamentals.qmd#worked-examples).
