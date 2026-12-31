@@ -1,0 +1,5 @@
+---
+title: "MSE-4233: Metal Working"
+---
+
+Course notes for MSE-4233. Start with the [notes](notes/index.qmd).
