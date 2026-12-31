@@ -1,0 +1,522 @@
+---
+title: "Extrusion"
+subtitle: "Merged from the course slides, Unit 6 handout and lecture notes"
+number-sections: true
+toc-depth: 3
+---
+
+This page merges the course material on extrusion.
+Each section ends with its sources, using these short names:
+
+| Short name | Source |
+|---|---|
+| **S** | *Extrusion* slides by Pabitro Prosad Mondal (PPM), also used by AMK and Mazed (slide number) |
+| **U6** | *Unit 6: Extrusion* handout, PPM (page) |
+| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+
+: {tbl-colwidths="[15,85]"}
+
+Boxes marked **Correction** show where a source has an error and what was changed.
+Boxes marked **Sources disagree** show where two sources say different things.
+
+**Symbols.** $A_0$ and $A_f$ are the cross-sectional areas of the billet and the extruded product, and $R = A_0/A_f$ is the extrusion ratio.
+$K$ is the **extrusion constant**. The strength coefficient in $\sigma = K\varepsilon^n$, which the sources also call $K$, is written $K_s$ here.
+
+# What extrusion is
+
+Extrusion is the process by which a block of metal is **reduced in cross section by forcing it to flow through a die orifice under high pressure**.
+
+- **Products:** mostly cylindrical bars and hollow tubes. Irregular cross sections can be made from the more readily extrudable metals, such as aluminium. Extruded pipe is **seamless**, so it needs no welding or joining.
+- **Extrusion and wire drawing** both use a die. In extrusion the metal is *pushed* through it; in wire drawing it is *pulled*.
+- **History:** the principle was first applied to make lead pipe and the lead sheathing of electrical cables.
+
+**Why it suits metals that are hard to form.** The reaction of the billet with the container and die produces **high compressive stresses**. These reduce cracking during the primary breakdown of the ingot. This is an important reason for the growing use of extrusion for stainless steels, nickel-base alloys, molybdenum and other high-temperature metals.
+
+There is a limit. Brittle metals such as tungsten and titanium alloys are difficult to extrude, because tensile stresses make micro-cracks grow rapidly and the metal fractures during the process.
+
+::: {.callout-note title="Sources disagree"}
+IMW p. 91 says that tungsten and titanium *cannot* be extruded. U6 p. 2 says only that they are *difficult* to extrude by the direct process.
+:::
+
+[Sources: S 2–3; U6 1–2; HW 84; IMW 79, 91.]{.small}
+
+## Hot and cold extrusion
+
+| | Hot extrusion | Cold extrusion |
+|---|---|---|
+| Temperature | Above the recrystallization temperature | Below it |
+| Used for | Hard materials: steels, stainless steel, nickel-base alloys | Soft metals: lead, tin, aluminium |
+| Why | Extrusion forces are high, and the deformation resistance is lower at high temperature. **Most extrusion is hot** | Soft metals can be extruded without heating |
+
+: {tbl-colwidths="[16,50,34]"}
+
+The lecture notes add that the process is used to reduce material loss and to increase strength.
+
+[Sources: S 3; U6 1; HW 84; IMW 91, 94.]{.small}
+
+# Types of extrusion
+
+The slides give four types: **direct, indirect, hydrostatic and impact**. U6 counts tube extrusion as a fifth; it is covered [in its own section](#sec-tubes).
+
+| | Direct | Indirect | Hydrostatic | Impact |
+|---|---|---|---|---|
+| Product moves | With the ram | Against the ram | With the ram | Either way |
+| Billet–container friction | High | None (no relative motion) | None (no contact) | – |
+| Pressure during the stroke | Peaks, then falls | Almost constant | Nearly flat | – |
+| Main limit | High force and power | Hollow ram limits load and size | Not for hot working; leaks | Soft metals, short lengths |
+
+: {tbl-colwidths="[22,18,20,20,20]"}
+
+[Compiled from the sections below.]{.small}
+
+## Direct (forward) extrusion
+
+![Direct extrusion. U6 p. 1.](../images/04-extrusion/direct.png){width=65%}
+
+- The billet is placed in a container and driven through the die by the ram. The ram and the product move in the **same direction**.
+- A **dummy block** (pressure plate) sits at the end of the ram, in contact with the billet.
+- The billet slides along the container wall, so **friction is high**. Greater force, work and power are needed.
+- Hollow sections such as tubes can be made with a hollow billet and a mandrel attached to the dummy block.
+
+[Sources: S 4; U6 1–2; HW 84; IMW 91.]{.small}
+
+## Billet-on-billet extrusion
+
+This is a special method for metals and alloys that **weld together easily at the extrusion temperature and pressure**. One billet is followed directly by the next, which gives **continuous lengths** of a given shape, for example very long pipe. It is also a viable way to make coiled semi-finished products for further processing, such as rod and tube drawing.
+
+The billet in the container must weld perfectly to the following billet as the joint passes through the deformation zone. The requirements are:
+
+a) good weldability at the temperature of deformation;
+b) accurate temperature control;
+c) a clean billet surface, since no bond forms if it is dirty;
+d) clean billet ends, free from grease;
+e) bleeding of air from the container at the start of extrusion, using a **taper-heated billet**, to avoid blisters and other defects.
+
+![Taper heating: the billet is hottest at the front (die end), so air is squeezed out at the back. S 6.](../images/04-extrusion/billet-on-billet.png){width=60%}
+
+::: {.callout-warning title="Corrections"}
+- HW p. 85 says the billet is given a taper *shape* and blown to drive out rust and scale. The slide describes taper *heating*, whose purpose is to let **air** out.
+- HW p. 84 gives the welding pressure as "10⁶ GPa", which is impossible. S 15 gives extrusion pressures of 800–1200 MPa, about 1 GPa.
+:::
+
+[Sources: S 5–6; HW 84–85; IMW 91.]{.small}
+
+## Indirect (backward) extrusion
+
+![Indirect extrusion. U6 p. 2.](../images/04-extrusion/indirect.png){width=65%}
+
+- A **hollow ram carries the die**. The other end of the container is closed with a plate.
+- The product comes out through the ram, in the direction **opposite** to the ram's motion.
+- Either the ram moves against a stationary billet or, frequently, the ram and die stay still and the container moves with the billet.
+- There is **no relative motion between the billet and the container wall**, so friction is lower and less power is needed than in direct extrusion.
+- **Limitation:** the hollow ram limits the load that can be applied, so only small sections can be extruded.
+
+::: {.callout-warning title="Correction"}
+S 7 says there is no relative motion between the container wall and the billet "in direct extrusion". It means *indirect* extrusion, as U6 p. 2 and S 12 say.
+:::
+
+[Sources: S 7, 12; U6 2; HW 85; IMW 91.]{.small}
+
+## Hydrostatic extrusion
+
+::: {layout="[60,40]" layout-valign="bottom"}
+![Fluid surrounds the billet and presses on it from all sides. S 8.](../images/04-extrusion/hydrostatic.png)
+
+![The same process with a vertical ram. U6 p. 4.](../images/04-extrusion/hydrostatic-press.png)
+:::
+
+- The space between the ram plate and the billet is filled with a liquid, so the billet is under **uniform hydrostatic pressure**.
+- The billet does not touch the container wall, so there is **no container–billet friction**. The curve of extrusion pressure against ram travel is therefore nearly flat.
+- **Large length-to-diameter ratios** are possible, for example coils of wire. Stainless steel pipe can also be made.
+
+| Advantages | Limitations |
+|---|---|
+| Lubrication is very effective | Hot working is not possible |
+| Good surface finish and dimensional accuracy | Liquid often leaks, because pressures reach 1.7 GPa. A leak stops the system working |
+| Dies with a very low semi-cone angle (about 20°) can be used, because friction is less | The liquid must not solidify at high pressure |
+| The low angle reduces the extrusion pressure and makes deformation more homogeneous | Extrusion ratios are limited to about 20:1 for mild steel and 200:1 for aluminium |
+| Redundant deformation is minimised | Equipment is expensive |
+
+::: {.callout-note title="Sources disagree"}
+S 8 fills the container with **oil**; U6 p. 4 says **water**. The rest of the text is the same.
+:::
+
+[Sources: S 8–9; U6 4; HW 85; IMW 91–92.]{.small}
+
+## Impact extrusion
+
+![Impact extrusion: the punch strikes a slug, and the metal flows up around the punch. U6 p. 3.](../images/04-extrusion/impact.png){width=60%}
+
+- A punch moves into the die and squeezes the metal around the die cavity. The arrangement may be direct or indirect.
+- It is useful for **short lengths of hollow shapes**, such as collapsible toothpaste tubes and thin-walled cans.
+- It is usually a **cold working** process, but the high speed of deformation generates heat.
+- It is limited to **soft metals**: lead, tin, aluminium and copper.
+
+::: {.callout-note title="Gap in the sources"}
+S 11 lists "Impact extrusion vs forging (see from book)", and HW p. 85 notes that this comparison has to be written. None of the files here gives the answer.
+:::
+
+[Sources: S 10–11; U6 3; HW 85; IMW 91.]{.small}
+
+# Tube extrusion {#sec-tubes}
+
+**With a mandrel on the ram.** A mandrel fixed to the end of the ram produces a hollow tube. The clearance between the mandrel and the die wall sets the wall thickness. The starting billet is either hollow, or solid and pierced first.
+
+**By piercing and extruding in one step.** This is better than the method above. The piercing mandrel and the ram are driven by **two separate hydraulic systems**, which needs a **double-action extrusion press**.
+
+![(a) The mandrel pierces the billet. (b) The ram extrudes the billet over the mandrel. U6 pp. 3, 16; S 24.](../images/04-extrusion/tube.png){width=50%}
+
+1. The piercing mandrel is withdrawn, and the ram presses the billet.
+2. The sharp mandrel pierces the billet and ejects a metal plug through the die.
+3. The ram advances and extrudes the billet over the mandrel to form the tube.
+
+[Sources: S 4, 24–25; U6 2–3, 16; IMW 97.]{.small}
+
+# Equipment
+
+## Presses
+
+Extrusion uses hydraulic presses, classed by the direction of ram travel.
+
+| | Vertical press | Horizontal press |
+|---|---|---|
+| Capacity | 3–20 MN | 15–50 MN |
+| Alignment of ram and tools | Easier, so tolerances are closer | Difficult |
+| Billet cooling | Uniform, so deformation is symmetrical | The bottom of the billet touches the container more and cools faster than the top, so deformation is non-uniform. Remedy: heat the container walls internally |
+| Space | Less floor space, but more headroom, and floor pits for long extrusions | Less headroom |
+| Production rate | High | – |
+| Use | Thin-walled tubing that needs uniform wall thickness and concentricity | – |
+
+: {tbl-colwidths="[20,38,42]"}
+
+::: {layout="[35,65]" layout-valign="bottom"}
+![Vertical press, extruding a tube. U6 p. 5.](../images/04-extrusion/vertical-press.png)
+
+![Horizontal press. U6 p. 6.](../images/04-extrusion/horizontal-press.png)
+:::
+
+The horizontal press is drawn with the die on a hollow ram, so that figure also shows *indirect* extrusion. A horizontal press does not have to work this way.
+
+**Ram speed.** High-temperature extrusion needs higher ram speeds, to limit the heat lost to the container walls. Refractory metals are extruded at 0.4–0.6 m/s.
+
+::: {.callout-warning title="Correction"}
+U6 p. 6 prints the lower speed as "0.4n/s". It is 0.4 m/s.
+:::
+
+**Other systems needed:**
+
+a) heating for the extrusion container;
+b) billet heating facilities;
+c) automatic transfer equipment to place the heated billet in the container;
+d) a hot saw to cut off the extrusion;
+e) a run-out table to catch the extrusion;
+f) a straightener to correct minor warpage.
+
+[Source: U6 5–6, 8.]{.small}
+
+## Tooling
+
+Dies and tools must withstand high stress, thermal shock and oxidation. For economy, damaged parts should be easy to replace and reusable after reworking.
+
+![Typical tooling arrangement. U6 p. 7.](../images/04-extrusion/tooling.png){width=60%}
+
+| No. | Part | Function |
+|---:|---|---|
+| 1 | Wedge | Applies pressure and seals the whole assembly |
+| 2 | Die head | Holds parts 5, 6 and 7 |
+| 3 | Container | Holds the liner |
+| 4 | Liner | Shrunk into the container, which puts its inside surface in compressive pre-stress. Replaced periodically |
+| 5 | Die holder | Supports the die |
+| 6 | Die | Shapes the metal |
+| 7 | Bolster | Supports the die together with the holder |
+
+: {tbl-colwidths="[8,22,70]"}
+
+[Source: U6 6–7.]{.small}
+
+## Dies
+
+![Flat-faced die (left) and conical die (right). $\alpha$ is the angle between the die axis and the entrance face. U6 pp. 7–8.](../images/04-extrusion/dies.png){width=65%}
+
+**Flat-faced die**
+
+- Used when the metal entering the die forms a **dead zone** and shears internally to form its own die angle.
+- A parallel **land** on the exit side strengthens the die.
+- The land also lets the flat entrance face be reworked without increasing the exit diameter.
+
+**Conical die**
+
+- The entrance is tapered. Used with **good lubrication**.
+- A smaller die angle makes the deformation more homogeneous and reduces the extrusion pressure.
+- If the angle is too small, friction on the die surface becomes too high. There is therefore an **optimum angle**.
+
+[Source: U6 7–8.]{.small}
+
+# Extrusion variables
+
+Six variables affect the process considerably:
+
+1. type of extrusion;
+2. extrusion ratio;
+3. temperature;
+4. extrusion pressure;
+5. lubrication;
+6. ram speed.
+
+## Type of extrusion
+
+![Pressure against ram travel. Sketch drawn for this page from the description in S 11–12; the sources have no figure for it, and it is not to scale.](../images/04-extrusion/pressure-travel.svg){width=75%}
+
+**Direct.** The metal begins to flow through the die at the maximum pressure, called the **breakthrough pressure**. As the billet is extruded, less of it is left in the container. Friction with the wall falls, and so does the pressure.
+
+**Indirect.** The billet does not move against the wall, so the pressure stays almost constant. It represents the stress required to deform the metal through the die. The hollow ram limits the size and pressure, so **most hot extrusion is direct**.
+
+**Discard.** At the end of the ram stroke the pressure builds up rapidly. A small **discard** is therefore left in the container instead of being extruded.
+
+[Sources: S 11–12; U6 9; HW 86; IMW 93.]{.small}
+
+## Extrusion ratio
+
+$$
+R = \frac{A_0}{A_f}
+$$
+
+- Up to about 40:1 for hot extrusion of steel.
+- Up to about 400:1 for aluminium.
+
+A small change in the fractional reduction $r$ gives a large change in $R$. Since $r = 1 - A_f/A_0$,
+
+$$
+R = \frac{1}{1-r}
+$$
+
+| Reduction $r$ | 0.50 | 0.90 | 0.95 | 0.975 | 0.9975 |
+|---|---:|---:|---:|---:|---:|
+| Ratio $R$ | 2 | 10 | 20 | 40 | 400 |
+
+[The formula and table are added here to illustrate the statement in S 13.]{.small}
+
+**Speed of the product.** The volume flow rate $Q = Av$ (m² × m/s = m³/s) is the same on both sides of the die:
+
+$$
+A_0v_0 = A_fv_f \;\Rightarrow\; v_f = \frac{A_0}{A_f}\,v_0 = R\,v_0
+$$
+
+The product leaves $R$ times faster than the ram moves, so there are **high sliding velocities along the die land**.
+
+[Sources: S 13; U6 9; HW 86; IMW 93.]{.small}
+
+## Temperature
+
+Hot extrusion lowers the flow stress of the metal, but it has costs:
+
+- the billet and the tools oxidise more;
+- the die and tools soften;
+- lubrication is difficult to provide.
+
+So use the **minimum temperature** that gives the metal the plasticity it needs.
+
+The **upper limit** is the temperature at which **hot shortness** occurs. The large plastic deformation also heats the metal internally, so the maximum working temperature must be safely below the melting point.
+
+Typical values: steel billets are heated to **1100–1200 °C**, and the tooling is preheated to **350 °C**.
+
+::: {.callout-warning title="Correction"}
+AMK's copy of the slides has lost the superscript of the degree sign and reads "11000 C to 12000 C".
+:::
+
+[Sources: S 14; U6 10; HW 86; IMW 94.]{.small}
+
+## Extrusion pressure
+
+The usual range is **800–1200 MPa**. The slides give
+
+$$
+P = K A_0 \ln\frac{A_0}{A_f}
+$$
+
+where the extrusion constant $K$ accounts for flow stress, friction and inhomogeneous deformation.
+
+::: {.callout-warning title="Correction"}
+The slides, U6 and IMW all call $P$ the extrusion *pressure*. With $A_0$ in the formula, $P$ is a **force** (stress × area). The pressure on the billet is
+
+$$
+p = \frac{P}{A_0} = K\ln\frac{A_0}{A_f} = K\ln R
+$$
+:::
+
+**From the deformation efficiency.** The total work per unit volume is the sum of the ideal (homogeneous), friction and redundant work:
+
+$$
+w_T = w_i + w_f + w_r, \qquad \eta = \frac{w_i}{w_T}
+$$
+
+The efficiency $\eta$ is always below 1 and is normally about 65%. The extrusion pressure (or drawing stress) equals the total work per unit volume:
+
+$$
+p = \frac{1}{\eta}\int\sigma\,d\varepsilon
+$$
+
+**How the two agree.** With $\sigma = K_s\varepsilon^n$ and $\varepsilon = \ln R$, the integral is $\bar\sigma_f\ln R$, where $\bar\sigma_f = K_s\varepsilon^n/(1+n)$ is the average flow stress. Then
+
+$$
+p = \frac{\bar\sigma_f}{\eta}\ln R
+$$
+
+so $K = \bar\sigma_f/\eta$. This shows why $K$ contains the flow stress, friction and redundant work. [This step is added here; the sources give the two formulas separately.]{.small}
+
+::: {.callout-note title="Gap in the sources"}
+HW p. 89 says to read the calculation of extrusion load from the book ("Kurny"). It is not in any of these files, and neither is a worked numerical problem on extrusion.
+:::
+
+[Sources: S 13, 15; U6 9–10; HW 80; IMW 93–94.]{.small}
+
+## Interaction of temperature, pressure and speed
+
+- For a given working pressure and temperature, there is a **maximum possible deformation**.
+- As the billet preheat temperature rises, the flow stress falls and more deformation is possible.
+- At a given pressure, the extrusion ratio that can be reached increases with temperature.
+- At a given temperature, a higher pressure gives a larger extrusion ratio.
+- As the strain rate rises, more heat stays in the work. The starting temperature must then be lowered so that the final temperature stays below the hot-shortness temperature.
+- The maximum billet temperature is set by the temperature at which melting is about to occur.
+- The temperature rise during extrusion depends on the extrusion speed and the extrusion ratio.
+- Because metal deformation is non-uniform, the response to heat treatment varies widely.
+
+[Sources: S 15, 17; U6 10–11.]{.small}
+
+## Ram speed
+
+| Ram speed too high | Ram speed too low |
+|---|---|
+| Extrusion pressure increases | The billet cools, so its flow stress increases |
+| Greater temperature rise from deformation | The hotter the billet, the greater this cooling effect |
+
+High-strength alloys need high extrusion temperatures, so they also need **high extrusion speeds**. The right speed and temperature are best found by **trial and error** for each alloy and billet size.
+
+::: {.callout-note title="Sources disagree"}
+IMW p. 94 says that ram speed *cannot* be raised for hard materials. S 16, U6 p. 11 and HW p. 86 say the opposite: a higher temperature calls for a higher speed. This page follows the slides. The upper limit on speed comes from the pressure and the temperature rise.
+:::
+
+[Sources: S 16–17; U6 11; HW 86; IMW 94.]{.small}
+
+# Lubrication
+
+The pressure needed depends on how the metal flows in the container and die, and lubrication is the main control on that flow.
+
+A lubricant for hot extrusion must
+
+- have a low shear strength;
+- be stable enough not to break down at the working temperature, and keep working under high pressure;
+- form a film that is **complete and continuous**. Any gap creates shear zones in the metal, which eventually become surface cracks.
+
+Low-strength alloys such as aluminium need no lubricant.
+
+## Ugine–Séjournet process
+
+**Molten glass** is the most widely used lubricant for steels and nickel-base alloys. Ordinary lubricants do not survive these temperatures. Extrusion with molten glass is called the **Ugine–Séjournet process**:
+
+1. The billet is heated in an inert atmosphere.
+2. It is coated with glass powder before it enters the container.
+3. The glass acts as a lubricant and also as a **thermal insulator**, reducing heat loss from the billet to the container wall and tools.
+4. The glass film between the extrusion and the die is about **25 µm** thick.
+
+**Effect of ram speed on the film:**
+
+- **Too low:** the film is thick, because the initial extrusion pressure is low. The glass reservoir is used up quickly and the lubricant costs more.
+- **Too high:** the film becomes too thin and friction increases.
+
+[Sources: S 15; U6 10–11, 13–14; HW 86–87; IMW 94.]{.small}
+
+# Metal flow and deformation
+
+Extrusion defects are related to the way the metal deforms. Friction between the billet and the container wall controls this, and a grid marked on the billet shows it.
+
+![Grid patterns: (a) low friction, direct; (b) more wall friction; (c) very high friction; (d) indirect extrusion. U6 p. 12; S 18.](../images/04-extrusion/grid-patterns.png){width=85%}
+
+## Low friction: homogeneous deformation, (a) and (d)
+
+The deformation stays uniform until close to the die entrance, where the flow is restricted. Conditions that favour it:
+
+- low container friction;
+- a well-lubricated billet;
+- hydrostatic extrusion;
+- indirect extrusion.
+
+## More wall friction, (b)
+
+- The grid is severely distorted at the corners of the die, because of a **dead zone**.
+- The dead zone is **stagnant metal** that does not deform.
+- Grid elements at the **centre** of the billet undergo pure elongation into the extruded rod, since there is no friction there.
+- Grid elements near the **sides** undergo shear.
+- The shear needs extra energy, called **redundant work**. It contributes nothing to changing the billet into the product.
+
+## Very high friction, (c)
+
+- Metal flow is concentrated towards the centre, and an **internal shear plane** develops.
+- The same thing happens when a **cold container chills the billet surface**. The cooler metal at the sides has a higher flow stress than the metal at the centre.
+- Under these sticking conditions the metal separates internally along a **shear zone**.
+- The product is then clean new metal, and the outer skin of the billet stays in the container.
+- The cost is a higher force and more work hardening.
+
+[Sources: S 18–20; U6 11–13; HW 87–88; IMW 95.]{.small}
+
+# Defects
+
+| Defect | What it is | Cause | Remedy |
+|---|---|---|---|
+| **1. Laminations** | Glass or oxide carried into the interior | Improper lubrication | Optimum lubrication on the outside of the billet; optimum ram speed |
+| **2. Extrusion defect** | An **annular ring of oxide**. The last third of the extrusion may hold oxides and other impurities, with poor mechanical properties, and be unfit for use | The middle of the billet moves faster than the periphery, so the first two-thirds is extruded from it. Gets worse as wall friction increases | A **follower block** (see below) |
+| **3. Axial hole (funnel)** | A hole along the axis at the back end of the extrusion | Rapid radial flow while the last quarter of the billet is extruded | Incline the ram face at an angle to the ram axis |
+| **4. Surface cracking** | A rough surface, or **fir-tree cracking** | Longitudinal tensile stresses as the metal passes through the die; ram speed too high for the temperature | Optimum ram speed and billet temperature; heat the container |
+| **5. Centre burst (chevron cracking)** | Cracks along the centreline | Low extrusion ratio **and** low friction in the deformation zone at the die | Increase friction at the tool–billet interface |
+| **6. Variation in structure and properties** | Properties differ from the front to the back end of the product | Non-uniform hot working | – |
+
+: {tbl-colwidths="[17,28,30,25]"}
+
+**The follower block.** The simplest remedy for the extrusion defect is to leave the last third of the billet unextruded, but this is not economical. Instead a **follower block**, slightly smaller in diameter than the container, is widely used. It scalps the billet as it moves and leaves the oxide layer behind in the container.
+
+**Friction works both ways.** More friction makes the extrusion defect worse, but too little friction at the die, with a low extrusion ratio, leads to centre burst.
+
+::: {.callout-warning title="Correction"}
+IMW p. 96 calls the second defect an "angular ring". It is an **annular** (ring-shaped) layer of oxide.
+:::
+
+::: {.callout-note title="Sources disagree"}
+For the axial hole, IMW p. 96 gives the cause as a rapid *ram speed* near the end, and the remedy as an optimum ram speed. The slides, U6 and HW p. 88 give rapid *radial flow* and an inclined ram face.
+:::
+
+[Sources: S 21–23; U6 14–15; HW 87–88; IMW 96–97.]{.small}
+
+# Summary
+
+| Quantity | Formula or value |
+|---|---|
+| Extrusion ratio | $R = A_0/A_f = 1/(1-r)$ |
+| Speed of the product | $v_f = R\,v_0$ |
+| Extrusion force | $P = KA_0\ln(A_0/A_f)$ |
+| Extrusion pressure | $p = K\ln R = \dfrac1\eta\displaystyle\int\sigma\,d\varepsilon$ |
+| Deformation efficiency | $\eta = w_i/(w_i+w_f+w_r)$, about 65% |
+| Largest ratios, hot | 40:1 steel, 400:1 aluminium |
+| Largest ratios, hydrostatic | 20:1 mild steel, 200:1 aluminium |
+| Pressure range | 800–1200 MPa; up to 1.7 GPa in hydrostatic extrusion |
+| Temperatures for steel | Billet 1100–1200 °C, tooling 350 °C |
+| Glass film thickness | About 25 µm |
+| Press capacity | Vertical 3–20 MN, horizontal 15–50 MN |
+| Ram speed, refractory metals | 0.4–0.6 m/s |
+
+: {tbl-colwidths="[38,62]"}
+
+# Sources and coverage
+
+| File | Status |
+|---|---|
+| Extrusion (PPM).pptx | Used, all 26 slides. Slide 26 is blank. The pictures on slides 2, 3, 4 and 7 are not reproduced: they show the same direct and indirect arrangements as the U6 figures |
+| Extrusion (PPM).pdf, Extrusion (PPM 16 series).pdf | Add nothing new: PDF copies of the same slides, with identical text |
+| Extrusion (Mazed).pptx, Extrusion (Mazed).pdf | Add nothing new: the same slides, apart from formatting and typing slips |
+| Extrusion (AMK).pptx | Adds nothing new: the same text and pictures as Mazed's copy |
+| Extrusion unit 6 (PPM).pdf | Used, all 16 pages. Most of the slide text comes from it. Presses, tooling, dies and glass lubrication appear only here |
+| Metal Working handwritten notes (PPM).pdf | Used, pp. 80 and 84–89 |
+| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 79 and 91–97 |
+| Formulas (PPM).md, Formulas (Mazed).pdf | Add nothing: neither has a section on extrusion |
+
+: {tbl-colwidths="[45,55]"}
