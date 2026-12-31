@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Course notes for MSE-4233 (Metal Working): a Quarto website plus eight searchable textbooks. See `README.md` for setup and layout.
+Course notes for MSE-4233 (Metal Working): a Quarto website plus nine searchable textbooks. See `README.md` for setup and layout.
 
 ## Website
 
@@ -20,6 +20,7 @@ Indexed by qmd; search them instead of reading the PDFs:
 - `schuler`: Schuler, *Metal Forming Handbook* (1998, 573 pages). Presses, dies, industrial practice.
 - `altan`: Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* (346 pages).
 - `gupta`: Gupta, *Steel Rolling: Principle, Process & Application* (2021, 527 pages). Roll pass design by product, rolls, mills, defects.
+- `wusatowski`: Wusatowski, *Fundamentals of Rolling* (1969, 700 pages). Spread, forward slip, roll force and torque methods, roll pass design, with worked examples. Old units (kg/mm²).
 
 Leave out `-c` to search all of them.
 
@@ -32,25 +33,29 @@ qmd get "qmd://kalpakjian/<path>.md:<line>:<count>"
 ```
 
 - Read the section before answering; search snippets are only leads.
-- Cite the printed page. Markers look like `<!-- p. 368 (pdf 369) -->`. PDF page = printed + 1 in Kalpakjian and printed + 27 in Gupta; in the others the offset differs or drifts, so use the marker. `huda` is an EPUB: printed pages only.
-- `dieter`, `altan`: equations are LaTeX from OCR (MinerU). Mostly accurate, but check the PDF page before relying on one.
+- Cite the printed page. Markers look like `<!-- p. 368 (pdf 369) -->`. PDF page = printed + 1 in Kalpakjian and printed + 27 in Gupta; in the others the offset differs or drifts, so use the marker. Wusatowski's offset grows from 5 to 21 because of unnumbered plates; their markers read `p. after 454`. `huda` is an EPUB: printed pages only.
+- `dieter`, `altan`, `wusatowski`: equations are LaTeX from OCR (MinerU). Mostly accurate, but check the PDF page before relying on one.
 - `huda`: equations are the publisher's LaTeX, reliable.
 - `bhaduri`, `meyers`, `schuler`: equations are plain text rebuilt from the PDF (`(a)/(b)`, `√(...)`, `_sub`, `^sup`). Exponents or brackets are sometimes misplaced; check the PDF page.
 - `gupta`: same plain-text equations, with a large bracket occasionally missing (e.g. p. 11). Ruled tables are Markdown tables, but merged cells leave blanks. Most figure lettering is part of the image, so it is not in the text.
 - Kalpakjian: equations are flattened to text (`_` subscript, `^` superscript) and some unnumbered ones are garbled.
-- Figures are captions only (plus labels in Kalpakjian). Check the PDF page before using an equation or describing a figure: `pdftoppm -r 100 -f <pdf page> -l <pdf page> -png <book>.pdf <out>` (use `-r 40` for Dieter, whose pages are very large).
+- `dieter`, `altan`, `wusatowski`: figures link to a local image, e.g. `![Fig. 5.15](../../parts/images/<file>.jpg)`, relative to the file in `md/<chapter>/`. Open that image before describing a figure. `(part)` marks one panel of a figure. Tables whose text loses content also link to an image ("Table, as printed").
+- Other books: figures are captions only (plus labels in Kalpakjian).
+- Check the PDF page before using an equation, or a figure without an image: `pdftoppm -r 100 -f <pdf page> -l <pdf page> -png <book>.pdf <out>` (use `-r 40` for Dieter, whose pages are very large).
 - Other editions have different page numbers.
 - Kalpakjian misprints Chapter 35's title as a copy of Chapter 34's. `pdf2md.py` renames it "Engineering Metrology and Instrumentation".
 
 ## Generated files
 
-Never edit `textbooks/*/md/` by hand: `pdf2md.py` (Kalpakjian, about 30 s), `textbooks/mineru2md.py [dieter|altan]` (about 2 s each, reads `parts/*.json`), `epub2md.py` (Huda) and `textbooks/textbook2md.py [bhaduri|meyers|schuler|gupta]` (about 10 s each) delete and rebuild it. Fix the script, rerun it, then run `qmd update && qmd embed`.
+Never edit `textbooks/*/md/` by hand: `pdf2md.py` (Kalpakjian, about 30 s), `textbooks/mineru2md.py [dieter|altan|wusatowski]` (a few seconds each, reads `parts/*.json`), `epub2md.py` (Huda) and `textbooks/textbook2md.py [bhaduri|meyers|schuler|gupta]` (about 10 s each) delete and rebuild it. Fix the script, rerun it, then run `qmd update && qmd embed`.
+
+Never delete or edit `textbooks/*/parts/`: it holds the raw MinerU JSON, and `parts/images/` holds the pictures the Markdown links to. No script regenerates them, and the CDN links in the JSON may expire.
 
 ## Local-only material
 
 `archive/` (lectures, notes and book chapters by topic; the source is in brackets in most filenames) and `questions/` (past papers by series) are source material excluded through `.git/info/exclude`. Do not commit them.
 
-Textbook PDFs and EPUBs, `textbooks/*/parts/`, `textbooks/*/md/` and `.qmd/` are gitignored. The books are copyrighted and the repo is public, so never commit these files. Notes may use textbook passages and figures with a citation (book, printed page), but not whole sections. Teacher material may be reused freely, with credit.
+Textbook PDFs and EPUBs, `textbooks/*/parts/`, `textbooks/*/md/` and `.qmd/` are gitignored. The books are copyrighted and the repo is public, so never commit these files. Notes may use textbook passages and figures with a citation (book, printed page), but not whole sections. To use a textbook figure, copy its image from `parts/images/` into `notes/images/` and cite the book, printed page and figure number. Teacher material may be reused freely, with credit.
 
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->

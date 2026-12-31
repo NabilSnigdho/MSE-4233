@@ -9,9 +9,10 @@ Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, 
 | `index.qmd`, `notes/` | Website pages |
 | `_quarto.yml`, `styles.css` | Website configuration and styling |
 | `textbooks/<book>/pdf2md.py` | Converts the book's `main.pdf` to Markdown |
-| `textbooks/mineru2md.py` | Converts MinerU's JSON for Dieter and Altan to Markdown |
+| `textbooks/mineru2md.py` | Converts MinerU's JSON for Dieter, Altan and Wusatowski to Markdown |
 | `textbooks/metal-forming-processes/epub2md.py` | Converts Huda's `main.epub` to Markdown |
 | `textbooks/textbook2md.py` | Converts Bhaduri, Meyers, Schuler and Gupta (`main.pdf` in each folder) |
+| `textbooks/<book>/parts/` | MinerU's JSON and `images/` for those three books (not in git) |
 | `textbooks/<book>/md/` | Generated Markdown, one file per section (not in git) |
 
 The book's PDF (`main.pdf`), its extracted text (`md/`) and the search index (`.qmd/`) stay out of git: the book is copyrighted and this repo is public.
@@ -59,7 +60,9 @@ qmd collection add textbooks/mechanical-metallurgy/md --name dieter
 qmd embed
 ```
 
-Search it with `-c dieter`. Equations are LaTeX and figures are captions only.
+Search it with `-c dieter`. Equations are LaTeX.
+
+Figures link to image files in `parts/images/`. Save there every image the JSON links to, named by the last part of its `cdn-mineru` URL. No script downloads them and the links may expire, so do not delete the folder. The converter lists any image it cannot find.
 
 ### Other books
 
@@ -71,12 +74,13 @@ Search it with `-c dieter`. Equations are LaTeX and figures are captions only.
 | `altan` | Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* | `sheet-metal-forming-fundamentals` |
 | `huda` | Huda, *Metal Forming Processes* | `metal-forming-processes` |
 | `gupta` | Gupta, *Steel Rolling: Principle, Process & Application* | `steel-rolling` |
+| `wusatowski` | Wusatowski, *Fundamentals of Rolling* | `fundamentals-of-rolling` |
 
 Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converters need PyMuPDF, pikepdf and lxml:
 
 ```bash
 python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler, Gupta; or name one
-python3 textbooks/mineru2md.py altan               # needs MinerU JSON in its parts/, like Dieter
+python3 textbooks/mineru2md.py altan wusatowski      # need MinerU JSON and images in parts/, like Dieter
 python3 textbooks/metal-forming-processes/epub2md.py
 qmd collection add textbooks/<folder>/md --name <collection>
 qmd embed
