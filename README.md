@@ -1,6 +1,6 @@
 # MSE-4233: Metal Working
 
-Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, plus a script that makes the course textbook searchable locally.
+Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, plus scripts that make the course textbooks searchable locally.
 
 ## Layout
 
@@ -9,6 +9,9 @@ Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, 
 | `index.qmd`, `notes/` | Website pages |
 | `_quarto.yml`, `styles.css` | Website configuration and styling |
 | `textbooks/<book>/pdf2md.py` | Converts the book's `main.pdf` to Markdown |
+| `textbooks/mineru2md.py` | Converts MinerU's JSON for Dieter and Altan to Markdown |
+| `textbooks/metal-forming-processes/epub2md.py` | Converts Huda's `main.epub` to Markdown |
+| `textbooks/textbook2md.py` | Converts Bhaduri, Meyers and Schuler (`main.pdf` in each folder) |
 | `textbooks/<book>/md/` | Generated Markdown, one file per section (not in git) |
 
 The book's PDF (`main.pdf`), its extracted text (`md/`) and the search index (`.qmd/`) stay out of git: the book is copyrighted and this repo is public.
@@ -45,6 +48,38 @@ qmd query "what causes earing in deep drawing" -c kalpakjian       # both, reran
 ```
 
 Page markers such as `<!-- p. 368 (pdf 369) -->` give the printed page and the PDF page. Equations are plain text and figures are captions and labels only, so check the PDF before relying on either.
+
+### Second book: Dieter, *Mechanical Metallurgy*
+
+The PDF is a scan, so its text comes from [MinerU](https://github.com/opendatalab/MinerU). Save the PDF as `mechanical-metallurgy.pdf` in `textbooks/mechanical-metallurgy/`, and MinerU's JSON for consecutive page ranges as `parts/MinerU_part-001*.json`, `parts/MinerU_part-002*.json` and so on. Then:
+
+```bash
+python3 textbooks/mineru2md.py dieter
+qmd collection add textbooks/mechanical-metallurgy/md --name dieter
+qmd embed
+```
+
+Search it with `-c dieter`. Equations are LaTeX and figures are captions only.
+
+### Other books
+
+| Collection | Book | Folder under `textbooks/` |
+|---|---|---|
+| `bhaduri` | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* | `mechanical-properties-and-working-of-metals-and-alloys` |
+| `meyers` | Meyers & Chawla, *Mechanical Behavior of Materials*, 2nd ed. | `mechanical-behavior-of-materials` |
+| `schuler` | Schuler, *Metal Forming Handbook* | `metal-forming-handbook` |
+| `altan` | Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* | `sheet-metal-forming-fundamentals` |
+| `huda` | Huda, *Metal Forming Processes* | `metal-forming-processes` |
+
+Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converters need PyMuPDF, pikepdf and lxml:
+
+```bash
+python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler; or name one
+python3 textbooks/mineru2md.py altan               # needs MinerU JSON in its parts/, like Dieter
+python3 textbooks/metal-forming-processes/epub2md.py
+qmd collection add textbooks/<folder>/md --name <collection>
+qmd embed
+```
 
 ### Regenerating the Markdown
 

@@ -3,7 +3,9 @@
 **/*.quarto_ipynb
 
 # Textbook PDFs and their extracted text (copyrighted), local search index, Python cache
-/textbooks/**/main.pdf
+/textbooks/**/*.pdf
+/textbooks/**/*.epub
+/textbooks/*/parts/
 /textbooks/*/md/
 /.qmd/
 __pycache__/
