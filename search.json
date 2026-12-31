@@ -1,5 +1,597 @@
 [
   {
+    "objectID": "notes/merged/01-fundamentals.html",
+    "href": "notes/merged/01-fundamentals.html",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "",
+    "text": "This page merges the course material on elasticity, plasticity and the basics of metal forming. Each section ends with its sources, using these short names:\nBoxes marked Correction show where a source has an error and what was changed. Boxes marked Sources disagree show where two sources say different things.\nSymbols. The slides write Young’s modulus as \\(Y\\), the shear modulus as \\(\\eta\\) and Poisson’s ratio as \\(\\sigma\\). The book writes Young’s modulus as \\(E\\). This page uses \\(E\\) for Young’s modulus, \\(\\eta\\) for the shear modulus, \\(\\nu\\) for Poisson’s ratio (as in the lecture notes) and \\(\\sigma\\) only for stress. \\(K\\) is the bulk modulus in the sections on elasticity and the strength coefficient in \\(\\sigma = K\\varepsilon^n\\).",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#what-a-load-does",
+    "href": "notes/merged/01-fundamentals.html#what-a-load-does",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "1.1 What a load does",
+    "text": "1.1 What a load does\n\nA tensile load produces an elongation and a positive linear strain.\nA compressive load produces a contraction and a negative linear strain.\nA shear force produces shear strain.\nA torque produces torsional deformation, that is, an angle of twist. Example: a shaft that is held still twists when we try to turn it.\n\n\n\n\n(a) Tension, (b) compression, (c) shear, (d) torsion. E&P slide 3.\n\n\nSources: E&P 3; HW 2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#stress",
+    "href": "notes/merged/01-fundamentals.html#stress",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "1.2 Stress",
+    "text": "1.2 Stress\nIf a load \\(F\\) acts on a body of cross-sectional area \\(A_0\\), the stress is\n\\[\n\\sigma = \\frac{F}{A_0}\n\\]\nStress is the internal resisting (restoring) force per unit area. The applied force per unit area is pressure. A restoring force is a force that acts to bring a body back to its equilibrium position.\n\nNormal stress: restoring force per unit area perpendicular to the surface.\n\nTensile stress: set up when the body is subjected to two equal and opposite pulls.\nCompressive stress: set up when the body is subjected to two equal and opposite pushes.\n\nShear (tangential) stress: restoring force per unit area parallel to the surface. Example: the force on a rivet joining two plates.\n\n\n\n\nTensile, compressive and shear stress. The rivet joint is the example of shear. E&P slides 5–6.\n\n\nUnder stress a metal may neck, or a crack may grow from a void and cause fracture. The fracture can be\n\nintergranular, along the grain boundaries, or\ntransgranular, through the grains.\n\nSources: E&P 4–6; HW 2–3; IMW 2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#strain",
+    "href": "notes/merged/01-fundamentals.html#strain",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "1.3 Strain",
+    "text": "1.3 Strain\nWith original length \\(l_0\\) and instantaneous length \\(l_i\\), the deformation is \\(\\Delta l = l_i - l_0\\) and the strain is\n\\[\n\\varepsilon = \\frac{l_i - l_0}{l_0} = \\frac{\\Delta l}{l_0}\n\\]\nStrain is divided into normal strain (longitudinal and lateral), shear strain and volumetric strain.\n\nLongitudinal (linear) strain: increase in length per unit original length, \\(l/L\\).\nVolume strain: change in volume per unit original volume, \\(v/V\\).\nShear strain: when the force acts parallel to the surface, only the shape of the body changes. The corresponding strain is the shear strain.\n\n\n\n\nLongitudinal, volumetric and shear strain. E&P slides 7–8.\n\n\nSources: E&P 4, 7–8.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#definitions",
+    "href": "notes/merged/01-fundamentals.html#definitions",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "2.1 Definitions",
+    "text": "2.1 Definitions\nAll solid materials can be deformed by an external load. Up to a certain limiting load a solid recovers its original dimensions when the load is removed.\n\nElasticity: the ability of a deformed body to return to its original shape and size when the forces causing the deformation are removed.\nElastic limit: the limiting load beyond which the material no longer behaves elastically. Beyond it the body keeps a permanent set after unloading.\nPlasticity: the inability of a deformed body to return to its original shape and size when the forces are removed. A permanently deformed body has undergone plastic deformation.\n\n\n\n\nShape before, during and after loading: full recovery (top), no recovery (middle), partial recovery (bottom). E&P slide 9.\n\n\n\n\n\n\n\n\n\nElasticity\nPlasticity\n\n\n\n\nShape and size do not change permanently\nShape and size change permanently\n\n\nReversible process\nIrreversible process\n\n\nElastic materials are less ductile\nPlastic materials are highly ductile\n\n\nExample: rubber (a rubber band)\nExample: plastic (or a bent paper clip)\n\n\n\nIf a body is perfectly elastic, then\n\nthe strain is always the same for a given stress;\nthe strain vanishes completely when the deforming force is removed;\nthe stress stays constant while the strain is maintained.\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nE&P slide 10 has the two ductility entries in the wrong columns. They are swapped in the table above.\n\n\nSources: Book 1; E&P 9–10; IMW 2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#hookes-law",
+    "href": "notes/merged/01-fundamentals.html#hookes-law",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "2.2 Hooke’s law",
+    "text": "2.2 Hooke’s law\nAs long as the load does not exceed the elastic limit, deformation is proportional to load. This is Hooke’s law, usually stated as stress is proportional to strain. For a spring,\n\\[\nF = -kx\n\\]\nwhere \\(x\\) is the displacement of the spring’s end from equilibrium, \\(F\\) is the restoring force exerted by the spring and \\(k\\) is the spring constant.\n\n\n\nLeft: twice the load gives twice the extension. Right: force against displacement. The red line is Hooke’s law with slope \\(k\\), the dotted line is what an experiment might give, and the springs below match points on the plot (the middle one is relaxed). E&P slide 11.\n\n\nSome limits of the law:\n\nAn elastic material need not be linear. Rubber has a nonlinear stress–strain relationship and is still elastic.\nElastic deformations in metals are very small and need sensitive instruments. The more sensitive the instrument, the lower the measured elastic limit, so for most metals Hooke’s law holds strictly only over a narrow range of loads.\nThis is mainly of academic importance. Hooke’s law remains quite valid for engineering design.\n\nSources: Book 1; E&P 11; IMW 2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#loading-unloading-and-reloading",
+    "href": "notes/merged/01-fundamentals.html#loading-unloading-and-reloading",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "3.1 Loading, unloading and reloading",
+    "text": "3.1 Loading, unloading and reloading\nA small, usually cylindrical, specimen is gripped and stretched at a given rate, and the force needed is recorded.\n\n\n\nForce–displacement behaviour of a typical engineering material. Book Fig. 1, p. 2.\n\n\n\nO to A: the deformation is elastic, and linear for most engineering materials (metals, rocks, plastics, but not soils). A is the yield point.\nBeyond A: the material flows plastically. A further increase in load is usually needed to keep it flowing. This is work hardening or strain hardening. In some cases the curve falls after some initial flow and hardening.\nUnloading from B: the specimen returns along BC, parallel to the original elastic line. This is elastic recovery. The strain left at C is the permanent plastic deformation.\nReloading: the curve retraces CB until the material yields again, then follows BD.\n\nOnce plastic deformation starts, the volume change is negligible: the material is incompressible.\nSources: Book 1–2; IMW 103.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#features-of-the-stressstrain-curve",
+    "href": "notes/merged/01-fundamentals.html#features-of-the-stressstrain-curve",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "3.2 Features of the stress–strain curve",
+    "text": "3.2 Features of the stress–strain curve\n\n\n\n(a) A typical metal: proportional limit \\(P\\) and yield strength \\(\\sigma_y\\) found by the 0.002 strain offset method. (b) Some steels show a yield point phenomenon, with upper and lower yield points. E&P slide 12.\n\n\n\n\n\nStress–strain curve of a wire. E&P slide 14.\n\n\n\nOA is a straight line: stress is directly proportional to strain. A is the elastic limit.\nAB: strain increases faster than stress. The behaviour is partly elastic and partly plastic. OC is the residual strain (permanent set).\nB is the yield point. The wire starts to flow, and from B to D it lengthens without any increase in stress.\nD to E is the plastic region.\nF is the ultimate strength.\nE is the breaking point.\n\n\n\n\nThe same points in the last frame of the slide animation: yield strength \\(\\sigma_{ys}\\), ultimate tensile strength \\(\\sigma_{uts}\\), and permanent plastic deformation beyond yield. E&P slide 13.\n\n\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nThe book (p. 9) calls the strength at rupture the ultimate tensile strength. The slides put the ultimate strength at the maximum of the curve (F), before the breaking point E. The slides’ definition is the one to use: Problem 1 of the book itself lists the maximum load and the breaking load separately.\n\n\nSources: E&P 12–14; Book 9; IMW 2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#idealised-types-of-behaviour",
+    "href": "notes/merged/01-fundamentals.html#idealised-types-of-behaviour",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "3.3 Idealised types of behaviour",
+    "text": "3.3 Idealised types of behaviour\nStress is the ordinate and strain the abscissa. Different materials give different kinds of diagram.\n\n\n\nIdealised stress–strain behaviours. Redrawn from Book Figs. 6–9, pp. 7–9.\n\n\n\nRigid: no strain under any applied stress, so the diagram is a line along the stress axis. Ideal for many applications, particularly in civil engineering, but not normal in crystalline metals. Tungsten carbide comes close.\nLinear elastic: the body deforms under stress and returns to its original shape and dimensions when the stress is removed.\nPlastic: the strain is permanent and stays after the stress is removed.\nFailure: fracture always occurs if the stress is raised far enough. In tension the body ruptures into two parts. Strength is the ability to resist failure under an applied stress.\n\nReal materials combine these: rigid/plastic, rigid/elastic and elastic/plastic. Metals tend to be elastic–plastic, which is why elastic–plastic behaviour matters in metal shaping.\nSources: Book 7–9.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#the-three-moduli",
+    "href": "notes/merged/01-fundamentals.html#the-three-moduli",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "4.1 The three moduli",
+    "text": "4.1 The three moduli\nThere are three types of elasticity, one for each type of strain. Here \\(F\\) is the force, \\(a\\) the area, \\(L\\) and \\(V\\) the original length and volume, and \\(l\\) and \\(v\\) their changes.\nYoung’s modulus (linear elasticity) is the ratio of longitudinal stress to linear strain within the elastic limit:\n\\[\nE = \\frac{F/a}{l/L} = \\frac{FL}{al}\n\\]\nBulk modulus (elasticity of volume, or coefficient of cubical elasticity) is the ratio of normal stress to volume strain:\n\\[\nK = \\frac{F/a}{v/V} = \\frac{FV}{av}\n\\]\nWith pressure \\(P = F/a\\), the volume decreases as the pressure rises, so \\(K = -PV/v\\). If the volume increases with increasing stress, \\(K = PV/v\\). The reciprocal \\(1/K\\) is the compressibility.\nShear modulus (elasticity of shape, or modulus of rigidity) is the ratio of tangential stress to shear strain. The shear strain is the angle of shear \\(\\theta\\). For solids \\(\\theta\\) is very small, so in triangle \\(DAA'\\)\n\\[\n\\theta \\approx \\tan\\theta = \\frac{AA'}{AD} = \\frac{l}{L}\n\\qquad\\Rightarrow\\qquad\n\\eta = \\frac{F/a}{\\theta} = \\frac{FL}{al}\n\\]\nwhere \\(l\\), the distance the upper face moves, is called the lateral displacement.\n\n\n\nShear of a cube with its base fixed. E&P slide 17.\n\n\nSources: E&P 15–17 and ink.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#poissons-ratio",
+    "href": "notes/merged/01-fundamentals.html#poissons-ratio",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "4.2 Poisson’s ratio",
+    "text": "4.2 Poisson’s ratio\nWithin the elastic limit the lateral strain \\(\\beta\\) is proportional to the linear strain \\(\\alpha\\). Their ratio is Poisson’s ratio:\n\\[\n\\nu = \\frac{\\text{lateral strain}}{\\text{linear strain}} = \\frac{\\beta}{\\alpha}\n\\]\nLimiting values. Start from \\(3K(1-2\\nu) = 2\\eta(1+\\nu)\\), where \\(K\\) and \\(\\eta\\) are always positive.\n\nIf \\(\\nu\\) is positive, the right side is positive, so the left side must be too: \\(1 - 2\\nu &gt; 0\\), giving \\(\\nu &lt; 0.5\\).\nIf \\(\\nu\\) is negative, the left side is positive, so the right side must be too: \\(1 + \\nu &gt; 0\\), giving \\(\\nu &gt; -1\\).\n\n\\[\n-1 &lt; \\nu &lt; 0.5\n\\]\nIn practice \\(\\nu\\) lies between 0.2 and 0.4.\n\n\\(\\nu = 0\\): the lateral strain is zero.\n\\(\\nu &lt; 0\\): the sideways deformation is reversed. Where the sides would normally grow, they shrink.\n\nSources: E&P 22; HW 3.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#strain-under-biaxial-and-triaxial-stress",
+    "href": "notes/merged/01-fundamentals.html#strain-under-biaxial-and-triaxial-stress",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "4.3 Strain under biaxial and triaxial stress",
+    "text": "4.3 Strain under biaxial and triaxial stress\nA stress \\(\\sigma_x\\) strains the body in the \\(x\\) direction by \\(\\sigma_x/E\\). Stresses \\(\\sigma_y\\) and \\(\\sigma_z\\) also change the \\(x\\) dimension, by \\(-\\nu\\sigma_y/E\\) and \\(-\\nu\\sigma_z/E\\). Adding them:\n\\[\n\\begin{aligned}\n\\varepsilon_x &= \\frac{1}{E}\\left[\\sigma_x - \\nu(\\sigma_y + \\sigma_z)\\right] \\\\\n\\varepsilon_y &= \\frac{1}{E}\\left[\\sigma_y - \\nu(\\sigma_x + \\sigma_z)\\right] \\\\\n\\varepsilon_z &= \\frac{1}{E}\\left[\\sigma_z - \\nu(\\sigma_x + \\sigma_y)\\right]\n\\end{aligned}\n\\]\nFor biaxial stress, set \\(\\sigma_z = 0\\).\nSource: HW 4.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#relation-between-the-three-constants",
+    "href": "notes/merged/01-fundamentals.html#relation-between-the-three-constants",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "4.4 Relation between the three constants",
+    "text": "4.4 Relation between the three constants\nLet \\(\\alpha\\) be the increase per unit length per unit tension along the force, and \\(\\beta\\) the contraction per unit length per unit tension perpendicular to it. The slides give these results as an assignment:\n\\[\nK = \\frac{1}{3(\\alpha - 2\\beta)}, \\qquad\n\\eta = \\frac{1}{2(\\alpha + \\beta)}, \\qquad\n\\frac{9}{E} = \\frac{3}{\\eta} + \\frac{1}{K}\n\\]\nSince \\(E = 1/\\alpha\\) and \\(\\nu = \\beta/\\alpha\\), the first two are the same as \\(E = 3K(1-2\\nu)\\) and \\(E = 2\\eta(1+\\nu)\\). The lecture notes prove the third from these:\n\\[\nE = 3K(1-2\\nu) \\;\\Rightarrow\\; \\nu = \\frac12\\left(1 - \\frac{E}{3K}\\right) \\tag{i}\n\\]\n\\[\nE = 2\\eta(1+\\nu) \\;\\Rightarrow\\; \\nu = \\frac{E}{2\\eta} - 1 \\tag{ii}\n\\]\nEquating (i) and (ii):\n\\[\n\\begin{aligned}\n\\frac12\\left(1 - \\frac{E}{3K}\\right) &= \\frac{E}{2\\eta} - 1 \\\\\n1 - \\frac{E}{3K} &= \\frac{E}{\\eta} - 2 \\\\\n3 &= E\\left(\\frac{1}{\\eta} + \\frac{1}{3K}\\right) \\\\\n\\frac{9}{E} &= \\frac{3}{\\eta} + \\frac{1}{K}\n\\end{aligned}\n\\]\nSources: E&P 21; IMW 4–5.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#definitions-1",
+    "href": "notes/merged/01-fundamentals.html#definitions-1",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "5.1 Definitions",
+    "text": "5.1 Definitions\nEngineering (nominal) values use the original dimensions, as if the length and diameter of the sample stayed constant through the test:\n\\[\n\\sigma_n = \\frac{F}{A_0}, \\qquad \\varepsilon_n = \\frac{l - l_0}{l_0}\n\\]\nTrue stress is the instantaneous load divided by the instantaneous area:\n\\[\n\\sigma_t = \\frac{F}{A}\n\\]\nTrue (logarithmic) strain takes into account that the “original length” keeps changing. Each small extension \\(dl\\) adds \\(d\\varepsilon = dl/l\\):\n\\[\n\\varepsilon_t = \\int_{l_0}^{l}\\frac{dl}{l} = \\ln\\frac{l}{l_0}\n\\]\nEngineering strain is linear and true strain is logarithmic.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#relations-between-them",
+    "href": "notes/merged/01-fundamentals.html#relations-between-them",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "5.2 Relations between them",
+    "text": "5.2 Relations between them\nFrom the engineering strain, \\(\\dfrac{l}{l_0} = 1 + \\varepsilon_n\\). Therefore\n\\[\n\\boxed{\\varepsilon_t = \\ln(1+\\varepsilon_n)}\n\\]\nMetal working changes the shape but not the volume, so \\(A_0 l_0 = A l\\) and \\(A_0/A = l/l_0\\). Therefore\n\\[\n\\sigma_t = \\frac{F}{A} = \\frac{F}{A_0}\\cdot\\frac{A_0}{A} = \\sigma_n\\frac{l}{l_0}\n\\qquad\\Rightarrow\\qquad\n\\boxed{\\sigma_t = \\sigma_n(1+\\varepsilon_n)}\n\\]\nAt the neck, use the neck area directly:\n\\[\n\\sigma_t = \\frac{F}{A_\\text{neck}}, \\qquad \\varepsilon_t = \\ln\\frac{A_0}{A_\\text{neck}}\n\\]\n\n\n\n\n\n\nWarningCorrections\n\n\n\n\nIMW 11 writes \\(\\sigma_t = \\sigma_e\\,(l_0/l)\\). The ratio is upside down: it should be \\(l/l_0\\).\nHW 5 writes \\(\\varepsilon = (L-L_0)/L\\). The denominator should be \\(L_0\\), as the next line there assumes.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#comparison",
+    "href": "notes/merged/01-fundamentals.html#comparison",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "5.3 Comparison",
+    "text": "5.3 Comparison\n\n\n\nEngineering and true stress–strain curves. \\(M\\) is the maximum of the engineering curve and \\(M'\\) the matching point on the true curve. E&P slide 25.\n\n\n\nIn a tensile test, true stress is larger than engineering stress and true strain is smaller than engineering strain.\nThe differences grow with plastic deformation.\nAt low strains (elastic region) they are negligible, because \\(\\ln(1+\\varepsilon) \\approx \\varepsilon\\) for small \\(\\varepsilon\\) (Taylor expansion).\n\nSources: Book 2–3; E&P 23–25 and ink; HW 4–5; IMW 11–12.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#compression",
+    "href": "notes/merged/01-fundamentals.html#compression",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "5.4 Compression",
+    "text": "5.4 Compression\nIn compression the behaviour is also elastic–plastic, but the cross-section increases as the height falls. With work hardening as well, the load needed rises rapidly and in most tests soon exceeds what even the largest testing machine can give. This is one reason, though not the only one, why compression tests are not widely used. If the results are plotted as true stress against true strain, with side effects eliminated, tension and compression give identical curves.\nBy the usual sign convention tensile strains are positive (since \\(l_1 &gt; l_0\\)) and compressive strains negative (since \\(h_1 &lt; h_0\\)):\n\\[\n\\begin{aligned}\ne_\\text{tension} &= \\frac{l_1 - l_0}{l_0} = \\frac{l_1}{l_0} - 1 &\n\\varepsilon_\\text{tension} &= \\ln\\frac{l_1}{l_0} = \\ln(1+e_\\text{tension}) \\\\\ne_\\text{comp} &= \\frac{h_1 - h_0}{h_0} = \\frac{h_1}{h_0} - 1 &\n\\varepsilon_\\text{comp} &= \\ln\\frac{h_1}{h_0} = \\ln(1+e_\\text{comp})\n\\end{aligned}\n\\]\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook p. 10 prints \\(e_\\text{comp} = (h_0-h_1)/h_0 = 1 - h_1/h_0\\) and calls it negative, but that expression is positive and does not fit \\(\\ln(1+e_\\text{comp})\\). The numerator is reversed above.\n\n\nRolling, forging and extrusion all depend on compression, so for them the convention is normally reversed and compressive strains are taken as positive:\n\\[\ne_c = \\frac{h_0 - h_1}{h_0} = 1 - \\frac{h_1}{h_0}, \\qquad\n\\varepsilon_c = \\int_{h_1}^{h_0}\\frac{dh}{h} = \\ln\\frac{h_0}{h_1} = \\ln\\frac{1}{1-e_c}\n\\]",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#reduction",
+    "href": "notes/merged/01-fundamentals.html#reduction",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "5.5 Reduction",
+    "text": "5.5 Reduction\nIn metal working the deformation is usually given as the fractional or percentage reduction in height, thickness or area:\n\\[\nr = \\frac{A_0 - A_1}{A_0} = 1 - \\frac{A_1}{A_0}, \\qquad R = 100\\,r\n\\]\nSince \\(A_0l_0 = A_1l_1\\), we have \\(l_0/l_1 = 1 - r\\), so\n\\[\n\\varepsilon = \\ln\\frac{l_1}{l_0} = \\ln\\frac{1}{1-r}\n\\]\n\n\n\nDeformation\n\\(e\\)\n\\(\\varepsilon\\)\n\\(r\\)\n\n\n\n\n10% elongation\n+0.1\n+0.095\n+0.091\n\n\n10% compression\n−0.1\n−0.105\n−0.111\n\n\nDoubling the length\n+1.0\n+0.693\n+0.5\n\n\nHalving the length\n−0.5\n−0.693\n−1.0\n\n\nCompression to zero\n−1.0\n\\(-\\infty\\)\n\\(-\\infty\\)\n\n\n\nDoubling and halving the length give true strains of equal size and opposite sign. Engineering strains do not.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nIn the table on Book p. 11 the values sit one row below their labels. They are realigned here. The first \\(r\\) is printed as 0.1 but \\(1 - 1/1.1 = 0.091\\), and the second \\(\\varepsilon\\) is printed as −0.104 but \\(\\ln 0.9 = -0.105\\). The \\(-\\infty\\) entries are blank in the book.\n\n\nSources: Book 10–11.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#general-expression",
+    "href": "notes/merged/01-fundamentals.html#general-expression",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "6.1 General expression",
+    "text": "6.1 General expression\nThe area under the true stress–strain curve is the work done per unit volume. The units show this:\n\\[\n\\frac{\\text{N}}{\\text{mm}^2}\\times\\frac{\\text{mm}}{\\text{mm}} = \\frac{\\text{N mm}}{\\text{mm}^3} = \\frac{\\text{mJ}}{\\text{mm}^3}\n\\]\nFor a small extension, \\(dW = F\\,dl\\). With \\(dl = l\\,d\\varepsilon\\) and \\(F = \\sigma A\\),\n\\[\ndW = \\sigma A l\\,d\\varepsilon = V\\sigma\\,d\\varepsilon\n\\]\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook Eq. (12) reads “total work done = \\(\\sigma\\varepsilon\\)”. That is work per unit volume, and it is only right for constant stress. In general it is the area \\(\\int\\sigma\\,d\\varepsilon\\), as the derivation shows. IMW 12 repeats \\(\\sigma\\varepsilon\\) for the elastic region, where the correct value is \\(\\tfrac12\\sigma\\varepsilon\\).",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#elastic-work",
+    "href": "notes/merged/01-fundamentals.html#elastic-work",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "6.2 Elastic work",
+    "text": "6.2 Elastic work\nPut \\(\\sigma = E\\varepsilon\\):\n\\[\nW_{el} = VE\\int\\varepsilon\\,d\\varepsilon = \\frac{VE\\varepsilon^2}{2} = \\frac{V\\sigma\\varepsilon}{2} = \\boxed{\\frac{V\\sigma^2}{2E}}\n\\]\nThe slides reach the same result from force and extension. From \\(E = FL/al\\), \\(F = Eal/L\\), so\n\\[\nW = \\int_0^l \\frac{Eal}{L}\\,dl = \\frac{Ea}{L}\\cdot\\frac{l^2}{2} = \\frac12\\left(\\frac{Eal}{L}\\right)l = \\frac12 F l\n\\]\nTotal work = ½ × stretching force × change in length. It is stored as potential energy. The volume of the wire is \\(aL\\), so\n\\[\n\\frac{W}{aL} = \\frac12\\cdot\\frac{F}{a}\\cdot\\frac{l}{L} = \\frac12\\times\\text{stress}\\times\\text{strain}\n\\]",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#plastic-work",
+    "href": "notes/merged/01-fundamentals.html#plastic-work",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "6.3 Plastic work",
+    "text": "6.3 Plastic work\nPut \\(\\sigma = K\\varepsilon^n\\) (see the flow curve):\n\\[\nW_{pl} = VK\\int\\varepsilon^n\\,d\\varepsilon = \\frac{VK\\varepsilon^{n+1}}{n+1} = \\boxed{\\frac{V\\sigma\\varepsilon}{n+1}}\n\\]\nSources: Book 9–10; E&P 18 and ink; HW 71; IMW 4, 12–13.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#the-flow-curve",
+    "href": "notes/merged/01-fundamentals.html#the-flow-curve",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "7.1 The flow curve",
+    "text": "7.1 The flow curve\nThe elastic part of the curve follows \\(\\sigma = E\\varepsilon\\). The plastic part follows\n\\[\n\\sigma = K\\varepsilon^n\n\\]\nwhere \\(\\sigma\\) is the true stress, \\(\\varepsilon\\) the true strain, \\(K\\) the strength coefficient and \\(n\\) the strain hardening exponent (or index). On a log–log plot the plastic region is a straight line of slope \\(n\\):\n\\[\n\\log\\sigma = \\log K + n\\log\\varepsilon, \\qquad n = \\frac{d(\\ln\\sigma)}{d(\\ln\\varepsilon)}\n\\]\nThe average flow stress over a strain from 0 to \\(\\varepsilon\\) is the plastic work per unit volume divided by the strain:\n\\[\n\\bar\\sigma_f = \\frac{K\\varepsilon^n}{1+n}\n\\]",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#meaning-of-n",
+    "href": "notes/merged/01-fundamentals.html#meaning-of-n",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "7.2 Meaning of \\(n\\)",
+    "text": "7.2 Meaning of \\(n\\)\n\n\n\nEffect of the strain hardening exponent on the curve. MF slide 17.\n\n\n\nThe true strain at the start of necking is numerically equal to \\(n\\). The higher \\(n\\) is, the more a piece can be strained before it necks.\nA high \\(n\\) therefore allows more deformation and complex forming without premature failure.\nThis matters in sheet metal operations that stretch the work piece. Copper, brass and stainless steel have high \\(n\\) and can be stretched uniformly to a greater extent.\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nHW 10 and IMW 10 say that raising \\(n\\) raises \\(\\sigma\\). That holds for curves starting from the same yield stress, as in the figure. It does not follow from \\(\\sigma = K\\varepsilon^n\\) at a fixed \\(K\\): for \\(\\varepsilon &lt; 1\\), a larger \\(n\\) gives a smaller \\(\\sigma\\). IMW 10 also says the slope anywhere on the curve is \\(n\\). This is true only on the log–log plot.\n\n\n\nTypical values of \\(K\\) and \\(n\\). MF slide 18.\n\n\n\n\n\n\n\nMetal at room temperature\n\\(K\\) (MPa)\n\\(n\\)\n\n\n\n\nAluminium 1100-O\n180\n0.20\n\n\n2024-T4\n690\n0.16\n\n\n6061-O\n205\n0.20\n\n\n6061-T6\n410\n0.05\n\n\n7075-O\n400\n0.17\n\n\nBrass 70-30, annealed\n900\n0.49\n\n\n85-15, cold-rolled\n580\n0.34\n\n\nCobalt-base alloy, heat-treated\n2070\n0.50\n\n\nCopper, annealed\n315\n0.54\n\n\nSteel low-C, annealed\n530\n0.26\n\n\n4135, annealed\n1015\n0.17\n\n\n4135, cold-rolled\n1100\n0.14\n\n\n4340, annealed\n640\n0.15\n\n\n304 stainless, annealed\n1275\n0.45\n\n\n410 stainless, annealed\n960\n0.10\n\n\n\nSources: Book 10, 13–15; MF 16–18; HW 10; IMW 10.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#why-cold-work-strengthens-a-metal",
+    "href": "notes/merged/01-fundamentals.html#why-cold-work-strengthens-a-metal",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "7.3 Why cold work strengthens a metal",
+    "text": "7.3 Why cold work strengthens a metal\nA metal deforms by the movement of dislocations. Anything that restricts dislocation motion makes it stronger.\n\nDuctile metals become stronger when deformed plastically at temperatures well below the melting point.\nPlastic deformation increases the dislocation density. The average distance between dislocations falls, and they pile up and block each other.\nStrain hardening, work hardening and cold working all name this effect.\n\n\n\n\nPure metal lattice, formation of a dislocation, and its movement. MF slide 13.\n\n\nThe degree of plastic deformation is often given as percent cold work, a measure used alongside strain:\n\\[\n\\%CW = \\frac{A_0 - A_d}{A_0}\\times100\n\\]\nwhere \\(A_0\\) is the original area and \\(A_d\\) the area after deformation.\n\n\n\nLeft: after unloading from \\(D\\) and reloading, the new yield strength \\(\\sigma_{yi}\\) is higher than the initial \\(\\sigma_{yo}\\). Right: more cold work gives higher strength and lower ductility. MF slide 15.\n\n\nUnloading from \\(D\\) recovers only the elastic strain. A metal that starts out ductile ends up brittle after enough cold work.\nSources: MF 13–15; HW 3, 10.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#strength-after-cold-drawing",
+    "href": "notes/merged/01-fundamentals.html#strength-after-cold-drawing",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "7.4 Strength after cold drawing",
+    "text": "7.4 Strength after cold drawing\n\n\n\nStrength of steel tubing against reduction of area by cold drawing. MF slide 19.\n\n\n\nDrawing up to about 10% gives a large change in strength and ductility.\nFrom 10% up to at least 50% the further change is smaller, and strength varies linearly with the reduction of area:\n\n\\[\nS = kS_a(1+R)\n\\]\nHere \\(S\\) is the strength, \\(S_a\\) the strength of the normalized tubing free from cold drawing, \\(R\\) the reduction of area as a fraction, and \\(k\\) a constant that depends on the material and the type of test:\n\n\n\nProperty\n\\(k\\)\n\n\n\n\nUltimate tensile strength\n1.27\n\n\nMaximum compressive strength\n1.33\n\n\nTensile yield strength (0.2% offset)\n1.67\n\n\nCompressive yield strength (0.2% offset)\n1.45\n\n\n\nThe formula lists give these values for SAE 1010 steel. The formula is the straight (dashed) line in the figure, so it does not apply below about 10% reduction: at \\(R = 0\\) it gives \\(kS_a\\), not \\(S_a\\).\nSources: MF 19–20; IMW 14; Formulas (PPM), Formulas (Mazed), Chapter Two.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#rate-of-deformation",
+    "href": "notes/merged/01-fundamentals.html#rate-of-deformation",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "7.5 Rate of deformation",
+    "text": "7.5 Rate of deformation\n\nDeformation rate is the speed at which the tension test is carried out, in m/s or ft/min.\nStrain rate is the change in strain with time. It depends on the specimen length.\nA higher strain rate gives a higher strength.\nThe slope of log strength against log strain rate is the strain rate sensitivity exponent, \\(m\\).\n\n\n\n\nTensile strength against strain rate at several temperatures (log scales). MF slide 21.\n\n\n\n\\(m\\) increases with temperature. At room temperature the lines are nearly flat, so \\(m\\) is very low.\nA higher \\(m\\) delays necking, so the material stretches further before it fails. The high ductility given by a high \\(m\\) is used in the superplastic forming of sheet metal.\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nIMW 14 notes “deformation and strain are the same”. The slide keeps deformation rate (a speed) and strain rate (per unit time) apart. For the same speed, a longer specimen has a lower strain rate.\n\n\nSources: MF 21; IMW 2, 14.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#what-it-is",
+    "href": "notes/merged/01-fundamentals.html#what-it-is",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "8.1 What it is",
+    "text": "8.1 What it is\nLoad a virgin sample in tension into the plastic range, unload it, and continue into compression. The yield stress in compression is now significantly lower than the yield stress in tension. This reduction in yield stress after pre-strain in the opposite direction is the Bauschinger effect, reported by the German scientist Bauschinger in 1881 for polycrystalline metals.\n\n\n\nTension followed by compression. The starred point is the lowered yield point; the unloading line is parallel to the original elastic line. IMW p. 103.\n\n\n\n\n\nSchematic cycles showing the Bauschinger effect. Book Fig. 3, p. 4.\n\n\nSources: Book 3–4; Bauschinger photo 1 (AMK); IMW 103.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#measuring-its-size",
+    "href": "notes/merged/01-fundamentals.html#measuring-its-size",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "8.2 Measuring its size",
+    "text": "8.2 Measuring its size\nThree kinds of parameter are used: stress, strain and energy.\n\n\n\n(a) Stress parameters. (b) Strain and energy parameters. The reverse curve is drawn on the same side as the pre-strain curve for comparison. \\(\\Delta\\sigma_s\\) is the permanent work softening. Book Fig. 4, p. 4.\n\n\nStress parameters compare the yield stress in the two directions:\n\\[\n\\beta_{\\sigma1} = \\frac{\\sigma_p - \\sigma_r}{\\sigma_p}, \\qquad\n\\beta_{\\sigma2} = \\frac{\\sigma_p - \\sigma_{r0.2}}{\\sigma_p}, \\qquad\n\\beta_{\\sigma3} = \\frac{\\sigma_p - \\sigma_{r0.5}}{\\sigma_p}\n\\]\n\n\\(\\sigma_p\\) is the maximum pre-stress.\n\\(\\sigma_r\\) is the yield stress in the reverse direction, where the curve leaves the straight line, normally around 0.1% reverse strain.\n\\(\\sigma_{r0.2}\\) and \\(\\sigma_{r0.5}\\) are the stresses at 0.2% and 0.5% reverse strain.\n\n\\(\\beta_{\\sigma1}\\) describes short-range work softening, because yield marks the start of dislocation slip, helped by the back stress from obstacles. The others describe long-range work softening. They show how quickly the properties are restored during reverse straining, and so how permanent the effect is. The work hardening rate behind them depends on chemistry (carbon content and alloying) and microstructure (phases, precipitates, dislocation density).\nStrain parameter: the reverse deformation needed to get back to the pre-stress level.\n\\[\n\\beta_\\varepsilon = \\frac{\\varepsilon_r}{\\varepsilon_p}\n\\]\n\\(\\varepsilon_p\\) is the plastic pre-strain. \\(\\varepsilon_r\\), the “Bauschinger strain”, is the plastic strain in the reverse direction at which the stress equals the pre-stress.\nEnergy parameter: the energy involved in getting back to the pre-stress level.\n\\[\n\\beta_E = \\frac{E_s}{E_p}\n\\]\n\\(E_p\\) is the energy spent during pre-strain. \\(E_s\\) is the energy saved during reverse straining because of the Bauschinger effect (the shaded area).\n\n\n\n\n\n\nNoteGap in the sources\n\n\n\nThe book says there are four stress parameters and mentions \\(\\beta_{\\sigma4}\\), but defines only three. No other source here defines the fourth. In IMW 104, the strains marked 0.2% and 0.5% and their stresses carry the subscript \\(p\\). They should carry \\(r\\), as in the book.\n\n\nSources: Book 4–5; Bauschinger photos 1–2 (AMK); IMW 104–105.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#causes-back-stress",
+    "href": "notes/merged/01-fundamentals.html#causes-back-stress",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "8.3 Causes: back stress",
+    "text": "8.3 Causes: back stress\nThere are several theories. The one described in the course is the back stress theory.\n\n\n\nInteraction of a moving dislocation with (a) another dislocation and (b) particles. Redrawn from Book Fig. 5, p. 6, whose labels are hidden in the scan.\n\n\n\nDuring forward deformation, moving dislocations meet obstacles: other dislocations, grain boundaries and precipitates.\nThis sets up a back stress around the contact point, which resists further dislocations of the same sign.\nWhen the load is reversed, the back stress pushes the dislocations away from the obstacles, in the direction of the reverse strain.\nThe stress field now helps the dislocations move, so the reverse yield stress drops by the level of the back stress.\n\nEffect of dislocation density. More dislocations mean more interaction sites, more back stress and so a larger Bauschinger effect. But a high initial density (or pre-strain) can also reduce the number of mobile dislocations, through pile-ups and the formation of cells whose interiors hold far fewer dislocations than their walls. So the effect might be expected to pass through a maximum as pre-strain rises. The book notes that this maximum has not been observed, because the pre-strains used were below 8%.\nEffect of particles. Precipitates are also interaction sites, so a larger volume fraction and number density raise the back stress. Not all particles contribute equally:\n\n\n\n\n\n\n\n\n\nCoherent particles\nIncoherent particles\n\n\n\n\nHow the dislocation passes\nCuts through the particle\nBows between the particles\n\n\nRetarding force depends on\nParticle chemistry, which sets its strength\nSpacing: closer particles need more curvature energy\n\n\nAverage particle size\nSmaller\nLarger, since growing particles lose coherency\n\n\n\nSo number density alone is not enough to judge the influence of precipitates. Particle chemistry, size and distribution also count.\nSources: Book 6–7; IMW 104.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#consequences",
+    "href": "notes/merged/01-fundamentals.html#consequences",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "8.4 Consequences",
+    "text": "8.4 Consequences\n\nMetal forming often applies stresses of reversed sign, and the Bauschinger effect then causes work softening. Example: in straightening drawn bars or rolled sheets, the rollers apply alternate bending stresses. This lowers the yield strength and allows greater cold drawability.\nAn increase in Bauschinger strain leads to a shorter fatigue life.\n\nSources: Book 7; IMW 105.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#yield-and-fracture",
+    "href": "notes/merged/01-fundamentals.html#yield-and-fracture",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "9.1 Yield and fracture",
+    "text": "9.1 Yield and fracture\nThe yield strength or yield point is the stress at which a material begins to deform plastically. It matters in the design of pressure vessels, rotating discs, crank shafts and other parts that must stay elastic, with no irreversible strain.\nWhen a material is pulled, its atomic bonds first stretch. They act like springs, which is why Hooke’s law applies. How far they can stretch depends on the strength of the bonds, the crystal structure and other factors.\n\n\n\nAtomic bonds stretching under load. E&P slide 30.\n\n\n\n\n\n\n\n\n\nFracture\nYield\n\n\n\n\nDriven by normal stresses, which separate one atomic plane from another\nDriven by shear stresses, which slide one plane along another\n\n\nBroken bonds do not re-form in new positions\nBroken bonds re-form in new positions\n\n\n\nSources: E&P 28–30.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#what-a-yield-criterion-is",
+    "href": "notes/merged/01-fundamentals.html#what-a-yield-criterion-is",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "9.2 What a yield criterion is",
+    "text": "9.2 What a yield criterion is\nWhen a material carries both normal and shear stresses, yielding depends on their combination. A yield criterion is a hypothesis defining the limit of elasticity, and the onset of plastic deformation, under any possible combination of stresses.\nThe normal and shear stresses on an element in 3D form a 3 × 3 matrix, the stress tensor:\n\\[\n\\begin{pmatrix}\n\\sigma_{xx} & \\tau_{xy} & \\tau_{xz}\\\\\n\\tau_{yx} & \\sigma_{yy} & \\tau_{yz}\\\\\n\\tau_{zx} & \\tau_{zy} & \\sigma_{zz}\n\\end{pmatrix}\n\\qquad \\tau_{xy}=\\tau_{yx},\\quad \\tau_{xz}=\\tau_{zx},\\quad \\tau_{yz}=\\tau_{zy}\n\\]\nNormal stresses are on the diagonal and shear stresses are off it.\n\n\n\nStress components on an element. E&P slide 36.\n\n\nSources: E&P 31, 36.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#von-mises-criterion",
+    "href": "notes/merged/01-fundamentals.html#von-mises-criterion",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "9.3 Von Mises criterion",
+    "text": "9.3 Von Mises criterion\nAlso called the maximum distortion criterion. Yielding of a ductile material begins when the second invariant of the deviatoric stress, \\(J_2\\), reaches a critical value:\n\\[\nJ_2 = k^2\n\\]\n\\(k\\) is the yield stress in pure shear. It is \\(\\sqrt3\\) times lower than the tensile yield stress \\(\\sigma_y\\):\n\\[\nk = \\frac{\\sigma_y}{\\sqrt3}\n\\quad\\Rightarrow\\quad\n\\sigma_v = \\sigma_y = \\sqrt{3J_2}\n\\quad\\text{or}\\quad\n\\sigma_v^2 = 3J_2 = 3k^2\n\\]\nwhere \\(\\sigma_v\\) is the von Mises stress. In terms of the stress components,\n\\[\n\\begin{aligned}\n\\sigma_v^2 &= \\tfrac12\\left[(\\sigma_{11}-\\sigma_{22})^2+(\\sigma_{22}-\\sigma_{33})^2+(\\sigma_{33}-\\sigma_{11})^2\\right] + 3\\left(\\sigma_{12}^2+\\sigma_{23}^2+\\sigma_{31}^2\\right) \\\\\n&= \\tfrac32 s_{ij}s_{ij}\n\\end{aligned}\n\\]\nwhere \\(s\\) is the deviatoric stress. In principal stresses,\n\\[\n(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2 = 6k^2 = 2\\sigma_y^2\n\\]\nThe yield surface is a circular cylinder around the hydrostatic axis \\(\\sigma_1=\\sigma_2=\\sigma_3\\). It cuts the deviatoric plane in a circle of radius \\(\\sqrt2\\,k = \\sqrt{2/3}\\,\\sigma_y\\). So yielding is independent of hydrostatic stress.\n\n\n\nVon Mises (cylinder) and Tresca (hexagonal prism) yield surfaces. E&P slide 32.\n\n\n\n9.3.1 Reduced forms\n\n\n\n\n\n\n\n\nState of stress\nConditions\nVon Mises stress\n\n\n\n\nGeneral\nnone\nSquare root of the full expression above\n\n\nPrincipal stresses\nall shear stresses 0\n\\(\\sqrt{\\tfrac12[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2]}\\)\n\n\nGeneral plane stress\n\\(\\sigma_3=0\\); \\(\\sigma_{31}\\), \\(\\sigma_{23}\\) = 0\n\\(\\sqrt{\\sigma_{11}^2-\\sigma_{11}\\sigma_{22}+\\sigma_{22}^2+3\\sigma_{12}^2}\\)\n\n\nPrincipal plane stress\n\\(\\sigma_3=0\\); all shear stresses 0\n\\(\\sqrt{\\sigma_1^2-\\sigma_1\\sigma_2+\\sigma_2^2}\\)\n\n\nPure shear\n\\(\\sigma_1\\), \\(\\sigma_2\\), \\(\\sigma_3\\) = 0; \\(\\sigma_{31}\\), \\(\\sigma_{23}\\) = 0\n\\(\\sqrt3\\,|\\sigma_{12}|\\)\n\n\nUniaxial\n\\(\\sigma_2\\), \\(\\sigma_3\\) = 0; all shear stresses 0\n\\(\\sigma_1\\)\n\n\n\nIn the pure shear row, \\(\\sigma_1,\\sigma_2,\\sigma_3\\) mean the normal components \\(\\sigma_{11},\\sigma_{22},\\sigma_{33}\\), not the principal stresses.\nSetting the von Mises stress equal to \\(\\sigma_y\\) gives \\(\\sigma_1=\\sigma_y\\) in simple tension and \\(\\sigma_{12}=k=\\sigma_y/\\sqrt3\\) in pure shear. In principal plane stress,\n\\[\n\\sigma_1^2-\\sigma_1\\sigma_2+\\sigma_2^2 = 3k^2 = \\sigma_y^2\n\\]\nwhich is an ellipse in the \\(\\sigma_1\\)–\\(\\sigma_2\\) plane. Stress states inside it are safe.\n\n\n\nThe von Mises ellipse in plane stress. “Material failure” here means yielding. E&P slide 39.\n\n\nSources: E&P 32–35, 37, 39 and ink.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#tresca-criterion",
+    "href": "notes/merged/01-fundamentals.html#tresca-criterion",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "9.4 Tresca criterion",
+    "text": "9.4 Tresca criterion\nAlso called the maximum shear stress criterion. Yielding occurs when the maximum shear stress reaches the value \\(\\tau_o\\) it has at yield in a uniaxial tension test:\n\\[\n\\tau_{max} = \\frac{\\sigma_1-\\sigma_3}{2}\n\\]\nwhere \\(\\sigma_1\\) is the algebraically largest and \\(\\sigma_3\\) the algebraically smallest principal stress.\n\nUniaxial tension: \\(\\sigma_1=\\sigma_o\\) (the yield stress) and \\(\\sigma_2=\\sigma_3=0\\), so \\(\\tau_o = \\sigma_o/2\\). The criterion becomes\n\n\\[\n\\boxed{\\sigma_1-\\sigma_3 = \\sigma_o}\n\\]\n\nPure shear: \\(\\sigma_1=-\\sigma_3=k\\) and \\(\\sigma_2=0\\), so \\(\\tau_{max}=\\tau_y=0.5\\,\\sigma_o\\).\n\nSource: E&P 38 and ink.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#comparing-the-two",
+    "href": "notes/merged/01-fundamentals.html#comparing-the-two",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "9.5 Comparing the two",
+    "text": "9.5 Comparing the two\n\n\n\nPlane stress: the Tresca hexagon lies inside the von Mises ellipse. E&P slide 34.\n\n\n\n\n\n\n\n\n\n\n\nVon Mises\nTresca\n\n\n\n\nAccuracy for ductile yielding\nMore accurate\nLess accurate\n\n\nDesign\nMore realistic, less conservative, so the product costs less\nMore conservative\n\n\nStresses used\nAll three: \\(\\sigma_1,\\sigma_2,\\sigma_3\\)\nOnly two: \\(\\sigma_{max},\\sigma_{min}\\)\n\n\nYield stress in pure shear\n\\(\\sigma_y/\\sqrt3 = 0.577\\,\\sigma_y\\)\n\\(0.5\\,\\sigma_y\\)\n\n\n\nSources: E&P 34–35, 38, 40.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#metalworking-and-forming",
+    "href": "notes/merged/01-fundamentals.html#metalworking-and-forming",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "10.1 Metalworking and forming",
+    "text": "10.1 Metalworking and forming\nMetalworking is the process of forming and shaping metals to create useful tools, objects, equipment parts and structures. Its types include casting, cutting, joining and forming.\nForming is a mechanical process in which materials, mostly metals, undergo plastic deformation and acquire the required shape and size under suitable stresses such as compression, shear and tension. No material is removed; it is displaced and deformed into the required shape.\n\n\n\nRolling and forging as examples of forming. MF slide 3.\n\n\nFrom the lectures:\n\nIn the exam, the definition must mention plastic deformation.\nForming keeps the volume the same and changes only the shape, without removing metal. This is how it differs from the other routes.\nPlastic deformation also raises the strength and improves the mechanical properties (work hardening). A part made by hot or cold working is therefore stronger than one that is machined.\nThe die already carries the shape to be made. For example, a threaded part is made with a threaded die.\nSheet is made by rolling.\n\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nThe slides list casting as a type of metalworking. HW 6 contrasts casting with metal working. There “metal working” means forming, that is, shaping by plastic deformation.\n\n\nSources: MF 2–3; HW 6; IMW 2, 6.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#classification-of-forming-processes",
+    "href": "notes/merged/01-fundamentals.html#classification-of-forming-processes",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "10.2 Classification of forming processes",
+    "text": "10.2 Classification of forming processes\n\n\n\nClassification of forming processes. MF slide 5.\n\n\n\nBulk forming: rolling, extrusion, forging, wire drawing, squeezing.\n\nPrimary operations turn cast ingots into shapes such as bars, sheets, plates and tubes.\nSecondary operations are forging, extrusion, drawing, straightening and sizing.\n\nSheet forming: bending, deep drawing, shearing, blanking, punching, piercing, spinning.\nPowder metal forming: powder forging, powder extrusion, powder injection moulding.\n\nSources: MF 4–5; IMW 6.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#classification-by-temperature",
+    "href": "notes/merged/01-fundamentals.html#classification-by-temperature",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "10.3 Classification by temperature",
+    "text": "10.3 Classification by temperature\n\n\n\nHot working (left) and cold working (right). MF slide 6.\n\n\n\n\n\n\n\n\n\n\n\n\nCold working\nWarm working\nHot working\n\n\n\n\nTemperature\nBelow recrystallization, usually room temperature; sometimes 250–300 °C\nAbove room temperature, below recrystallization; taken as 0.3 \\(T_m\\)\nAbove recrystallization, 0.5–0.75 \\(T_m\\)\n\n\n\n\\(T_m\\) is the melting point of the work piece. Cold working at 250–300 °C gives more ductility and lower strength but is still below the recrystallization temperature.\nHot working\n\n\n\n\n\n\n\nAdvantages\nDisadvantages\n\n\n\n\nLower yield strength, so easier to work with less force and energy\nReactions with the atmosphere (scaling, rapid oxidation)\n\n\nHigher ductility\nLess precise tolerances, from thermal contraction and warping in uneven cooling\n\n\nFaster diffusion removes or reduces chemical inhomogeneities\nGrain structure may vary through the metal\n\n\nPores may shrink or close completely\nNeeds a heating unit (gas or diesel furnace, induction heater), which can be very expensive\n\n\n\nCold working\n\n\n\n\n\n\n\nAdvantages\nDisadvantages\n\n\n\n\nNo heating required\nHigher forces required\n\n\nBetter surface finish\nHeavier, more powerful equipment\n\n\nSuperior dimension control\nLess ductility available\n\n\nBetter reproducibility and interchangeability of parts\nSurfaces must be clean and scale-free\n\n\nImproved strength\nStrain hardening occurs, and may require intermediate anneals\n\n\nDirectional properties can be minimized\nDirectional properties may be detrimental\n\n\n\nMay leave undesirable residual stresses\n\n\n\nWarm working stands between the two. Its advantages are better plastic deformation properties, lower forces, intricate shapes and fewer annealing stages.\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nMF slide 10 says cold working can minimize directional properties. MF slide 11 says it imparts directional properties that may be detrimental. Both are kept as given.\n\n\nRecovery, recrystallization and grain growth belong to the later topic on cold and hot working.\nSources: MF 6–12; IMW 6.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#bronze-bar-extension-and-elastic-work",
+    "href": "notes/merged/01-fundamentals.html#bronze-bar-extension-and-elastic-work",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.1 Bronze bar: extension and elastic work",
+    "text": "11.1 Bronze bar: extension and elastic work\nA bronze bar 1.7 m long and 50 mm in diameter is subjected to a tensile stress of 70 MN/m². Calculate the extension and the work done. \\(E\\) = 85 GN/m².\n\\[\n\\varepsilon = \\frac{\\sigma}{E} = \\frac{70\\times10^6}{85\\times10^9} = 8.24\\times10^{-4}\n\\]\n\\[\nl = \\varepsilon L = 8.24\\times10^{-4}\\times1.7 = 1.4\\times10^{-3}\\ \\text{m} = \\mathbf{1.4\\ mm}\n\\]\n\\[\nF = \\sigma A = 70\\times10^6\\times\\frac{\\pi(0.050)^2}{4} = 137.4\\ \\text{kN}\n\\]\n\\[\nW = \\tfrac12Fl = \\tfrac12\\times137.4\\times10^3\\times1.4\\times10^{-3} = \\mathbf{96.2\\ J}\n\\]\nCheck: \\(W = \\dfrac{\\sigma^2}{2E}\\times AL\\) gives the same value.\n\n\n\n\n\n\nWarningCorrections\n\n\n\nThe slide gives 96.23 J, but its own last line, \\(7\\pi\\times35/8\\), is 96.21 J, as in AMK’s handwritten working. IMW 3 first writes \\(W = \\tfrac12\\,FL/Al\\); it should be \\(\\tfrac12Fl\\), with \\(l\\) the extension.\n\n\nSources: E&P 19–20 and ink; IMW 3–4.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#ductility-and-true-stress-at-fracture",
+    "href": "notes/merged/01-fundamentals.html#ductility-and-true-stress-at-fracture",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.2 Ductility and true stress at fracture",
+    "text": "11.2 Ductility and true stress at fracture\nA steel specimen of original diameter 12.8 mm is tested to fracture. Its engineering fracture strength is 460 MPa and its diameter at fracture is 10.7 mm. Find (a) the ductility as percent reduction in area and (b) the true stress at fracture.\na. Reduction in area:\n\\[\n\\%RA = \\frac{A_0-A_f}{A_0}\\times100 = \\frac{128.7-89.9}{128.7}\\times100 = \\mathbf{30\\%}\n\\]\nb. True stress at fracture:\n\\[\nF = \\sigma_fA_0 = 460\\times128.7 = 59\\,200\\ \\text{N}, \\qquad\n\\sigma_t = \\frac{F}{A_f} = \\frac{59\\,200}{89.9} \\approx \\mathbf{660\\ MPa}\n\\]\nWithout rounding the areas first, \\(\\sigma_t = 460\\,(12.8/10.7)^2 = 658\\) MPa.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nIn the handwriting on slide 27 the 30% is crossed out and replaced by what looks like 94.6%. The printed 30% is correct: \\(1-(10.7/12.8)^2 = 0.301\\).\n\n\nSources: E&P 26–27 and ink.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#book-problem-1-tensile-test-on-annealed-steel",
+    "href": "notes/merged/01-fundamentals.html#book-problem-1-tensile-test-on-annealed-steel",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.3 Book Problem 1: tensile test on annealed steel",
+    "text": "11.3 Book Problem 1: tensile test on annealed steel\n\\(E\\) = 200 kN/mm², diameter 13 mm, gauge length 50 mm. Yield load 24.1 kN, maximum load 43.4 kN, breaking load 39.8 kN, final length 69 mm. Find (a) yield stress, (b) ultimate tensile stress, (c) elastic elongation, (d) percentage elongation. (e) Why does fracture occur at a lower load?\n\\(A_0 = \\pi(13)^2/4 = 132.7\\) mm².\n\na. Yield stress = 24 100/132.7 = 181.6 N/mm²\nb. Ultimate tensile stress = 43 400/132.7 = 327 N/mm²\nc. Elastic strain at yield = 181.6/200 000 = 9.08 × 10⁻⁴, so the elastic elongation = 9.08 × 10⁻⁴ × 50 = 0.045 mm\nd. Elongation = (69 − 50)/50 = 38%\ne. After the maximum load the specimen necks. The load is then carried by the smaller neck area, so it falls, although the true stress at the neck does not. (The book gives no answer; this follows from the section on true stress.)\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe book gives only final answers: (a) 181, (b) 299 N/mm², (c) 4.53 × 10⁻³, (d) 35%. Parts (b) to (d) do not follow from the data. 299 N/mm² is close to the breaking load over the area (299.9), and (c) appears to be 4.54 × 10⁻² mm with the wrong power of ten. Handwriting on the scan also corrects (b) to (d).\n\n\nSource: Book 11.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#book-problem-2-true-stressstrain-curve-and-youngs-modulus",
+    "href": "notes/merged/01-fundamentals.html#book-problem-2-true-stressstrain-curve-and-youngs-modulus",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.4 Book Problem 2: true stress–strain curve and Young’s modulus",
+    "text": "11.4 Book Problem 2: true stress–strain curve and Young’s modulus\nAnnealed steel, 13 mm diameter, 50 mm gauge length. Draw the true stress–strain curve and find Young’s modulus.\nNominal stress \\(s = L/A_0\\), true stress \\(= s(1+e)\\), true strain \\(= \\ln(1+e)\\).\n\n\n\n\n\n\n\n\n\n\n\n\nLoad (kN)\nLength (mm)\nNominal stress (N/mm²)\nTrue stress (N/mm²)\n\\(l_1-l_0\\) (mm)\n\\(e\\times10^{3}\\)\n\\(\\varepsilon\\times10^{3}\\)\n\n\n\n\n10\n50.019\n75.2\n75.2\n0.019\n0.373\n0.373\n\n\n20\n50.0381\n150.4\n150.5\n0.038\n0.747\n0.747\n\n\n30\n50.057\n225.6\n225.8\n0.057\n1.112\n1.111\n\n\n40\n50.070\n300.8\n301.2\n0.070\n1.373\n1.372\n\n\n50\n50.236\n376.0\n377.7\n0.235\n4.608\n4.597\n\n\n60\n50.495\n451.1\n455.5\n0.495\n9.706\n9.659\n\n\n65\n50.699\n488.7\n495.4\n0.699\n13.706\n13.613\n\n\n67.5\n50.889\n507.5\n516.4\n0.889\n17.431\n17.281\n\n\n70\n51.270\n526.3\n539.4\n1.270\n24.902\n24.597\n\n\n72.1\n51.515\n542.1\n558.2\n1.515\n29.702\n29.273\n\n\n70.4\n52.030\n529.3\n550.4\n2.030\n39.804\n39.032\n\n\n68\n52.134\n511.3\n532.7\n2.134\n41.843\n40.991\n\n\n62.3\n52.181\n468.4\n488.5\n2.184\n42.824\n41.932\n\n\n61.1\n52.235\n459.4\n479.5\n2.235\n43.824\n42.891\n\n\n\n\n\n\nLeft: the true stress–strain curve. Right: the plastic region on log axes, used in Problem 3. Replotted from the book’s table; the left plot replaces the figure on Book p. 13.\n\n\nOver the elastic part,\n\\[\nE = \\frac{\\sigma}{\\varepsilon} = \\frac{301.2}{1.372\\times10^{-3}} = 219.5\\times10^3\\ \\text{N/mm}^2 = \\mathbf{219.5\\ kN/mm^2}\n\\]\n\n\n\n\n\n\nWarningCorrections and cautions\n\n\n\n\nThe nominal stress at 50 kN is printed as 374.9. The true stress beside it (377.7) needs 376.0, which is used here.\nThe strains in the book match a gauge length of about 51 mm, not the stated 50 mm. With 50 mm, the strain at 40 kN is 1.40 × 10⁻³ and \\(E \\approx\\) 215 kN/mm². The book’s figures are kept because Problem 3 uses them.\nAfter the maximum load (72.1 kN) the specimen necks. The formula \\(s(1+e)\\) assumes uniform elongation, so the last four true stresses are too low. The fall in the “true” curve is not real.\n\n\n\nSource: Book 12–13.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#book-problem-3-share-of-elastic-work",
+    "href": "notes/merged/01-fundamentals.html#book-problem-3-share-of-elastic-work",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.5 Book Problem 3: share of elastic work",
+    "text": "11.5 Book Problem 3: share of elastic work\nTaking the specimen volume in Problem 2 as 13 300 mm³, calculate the percentage of the total work that is due to elastic deformation.\nElastic work, with \\(\\sigma_o\\) = 301.2 N/mm² as the yield stress:\n\\[\nW_{el} = V\\frac{\\sigma_o^2}{2E} = 13\\,300\\times\\frac{(301.2)^2}{2\\times219.5\\times10^3} = 2750\\ \\text{N mm} = \\mathbf{2.75\\ J}\n\\]\nFinding \\(n\\). Plot \\(\\log\\sigma\\) against \\(\\log\\varepsilon\\) for the plastic region:\n\n\n\n\\(\\sigma\\) (N/mm²)\n\\(\\log\\sigma\\)\n\\(\\varepsilon\\)\n\\(\\log\\varepsilon\\)\n\n\n\n\n377.7\n2.577\n4.597 × 10⁻³\n−2.338\n\n\n455.5\n2.658\n9.659 × 10⁻³\n−2.015\n\n\n495.4\n2.695\n13.613 × 10⁻³\n−1.866\n\n\n516.4\n2.713\n17.281 × 10⁻³\n−1.762\n\n\n539.4\n2.732\n24.597 × 10⁻³\n−1.609\n\n\n558.2\n2.747\n29.273 × 10⁻³\n−1.534\n\n\n\nFrom two points on the line:\n\\[\nn = \\frac{\\log\\sigma_1-\\log\\sigma_2}{\\log\\varepsilon_1-\\log\\varepsilon_2} = \\frac{2.70-2.60}{(-1.792)-(-2.263)} = \\frac{0.10}{0.471} = 0.212\n\\]\nPlastic work, with \\(\\sigma\\) = 562 N/mm² and \\(\\varepsilon\\) = 42.9 × 10⁻³:\n\\[\nW_{pl} = \\frac{V\\sigma\\varepsilon}{n+1} = \\frac{13\\,300\\times562\\times42.9\\times10^{-3}}{1.212}\\times10^{-3} = \\mathbf{264.6\\ J}\n\\]\nPercentage elastic work:\n\\[\n\\frac{2.75}{2.75+264.6}\\times100 \\approx \\mathbf{1.0\\%}\n\\]\nAlmost all the work goes into plastic deformation.\n\n\n\n\n\n\nWarningCorrections and cautions\n\n\n\n\nThe book prints the volume as 133,300, adds a stray \\(10^3\\) and gives the elastic work as 2.75 MJ. It is 2.75 J.\nThe last stress in the \\(\\log\\) table is printed as 588.2. Problem 2 and its logarithm both give 558.2.\nThe book stops at the plastic work. The final percentage is added here.\nThe book calls 562 N/mm² and 42.9 × 10⁻³ the values at the ultimate tensile stress, but that strain is the one at fracture. With the values at maximum load (558.2 N/mm² and 29.27 × 10⁻³), the plastic work up to that point is 179 J and the elastic share is 1.5%.\n13 300 mm³ is about twice the volume of the 50 mm gauge length (6640 mm³). The percentage does not depend on the volume.\n\n\n\nSource: Book 13–14.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#flow-stress-and-average-flow-stress",
+    "href": "notes/merged/01-fundamentals.html#flow-stress-and-average-flow-stress",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.6 Flow stress and average flow stress",
+    "text": "11.6 Flow stress and average flow stress\nAll of these use \\(\\sigma_f = K\\varepsilon^n\\) and \\(\\bar\\sigma_f = K\\varepsilon^n/(1+n)\\).\n1. \\(K\\) = 550 MPa, \\(n\\) = 0.22, final true strain 0.85.\n\\[\n\\sigma_f = 550(0.85)^{0.22} = \\mathbf{531\\ MPa}, \\qquad \\bar\\sigma_f = \\frac{531}{1.22} = \\mathbf{435\\ MPa}\n\\]\n2. \\(K\\) = 850 MPa, \\(n\\) = 0.30. A gauge length of 100 mm is stretched to 157 mm.\n\\[\n\\varepsilon = \\ln\\frac{157}{100} = 0.451\n\\]\n\\[\n\\sigma_f = 850(0.451)^{0.30} = \\mathbf{669.4\\ MPa}, \\qquad\n\\bar\\sigma_f = \\frac{669.4}{1.30} = \\mathbf{514.9\\ MPa}\n\\]\n3. \\(K\\) = 35 000 lb/in², \\(n\\) = 0.26. A gauge length of 2.0 in is stretched to 3.3 in.\n\\[\n\\varepsilon = \\ln\\frac{3.3}{2.0} = 0.501\n\\]\n\\[\n\\sigma_f = 35\\,000(0.501)^{0.26} = \\mathbf{29\\,240\\ lb/in^2}, \\qquad\n\\bar\\sigma_f = \\frac{29\\,240}{1.26} = \\mathbf{23\\,206\\ lb/in^2}\n\\]\n4. \\(K\\) = 700 MPa, \\(n\\) = 0.27. Find the average flow stress if the metal is subjected to a stress equal to \\(K\\).\n\\(\\sigma_f = K\\) means \\(\\varepsilon^n = 1\\), so \\(\\varepsilon = 1.0\\) and\n\\[\n\\bar\\sigma_f = \\frac{700}{1.27} = \\mathbf{551.2\\ MPa}\n\\]\n5. Find \\(n\\) if the average flow stress is ¾ of the final flow stress.\n\\[\n\\frac{K\\varepsilon^n}{1+n} = 0.75K\\varepsilon^n \\;\\Rightarrow\\; 1 = 0.75(1+n) \\;\\Rightarrow\\; n = \\frac{0.25}{0.75} = \\mathbf{0.333}\n\\]\n6. Two points after yielding: \\(\\sigma\\) = 217 MPa at \\(\\varepsilon\\) = 0.35, and \\(\\sigma\\) = 259 MPa at \\(\\varepsilon\\) = 0.68. Find \\(K\\) and \\(n\\).\nWriting \\(\\ln K = \\ln\\sigma - n\\ln\\varepsilon\\) for each point:\n\\[\n\\begin{aligned}\n\\ln K &= \\ln217 - n\\ln0.35 = 5.3799 + 1.0498n \\\\\n\\ln K &= \\ln259 - n\\ln0.68 = 5.5568 + 0.3857n \\\\\n0.6641n &= 0.1769 \\;\\Rightarrow\\; n = \\mathbf{0.2664} \\\\\n\\ln K &= 5.3799 + 1.0498(0.2664) = 5.6596 \\;\\Rightarrow\\; K = \\mathbf{287\\ MPa}\n\\end{aligned}\n\\]\nA quicker way is to divide the two equations: \\(\\ln\\dfrac{259}{217} = n\\ln\\dfrac{0.68}{0.35}\\).\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe scan prints several exponents as ordinary numbers, for example “550(0.85)0.22”, and once writes 0.685 for 0.68. The results are correct.\n\n\nSource: Book 14–15.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "notes/merged/01-fundamentals.html#stepped-tensile-bar-finding-n",
+    "href": "notes/merged/01-fundamentals.html#stepped-tensile-bar-finding-n",
+    "title": "Fundamentals of elasticity and plasticity",
+    "section": "11.7 Stepped tensile bar: finding \\(n\\)",
+    "text": "11.7 Stepped tensile bar: finding \\(n\\)\nA tensile bar has two regions of initial diameter 2.0 cm and 1.9 cm. After some stretching the diameters are 1.893 cm and 1.698 cm. Find \\(n\\) in \\(\\sigma = K\\varepsilon^n\\).\nThe strains, using \\(\\varepsilon = \\ln(A_0/A) = \\ln(d_0/d)^2\\):\n\\[\n\\varepsilon_1 = \\ln\\left(\\frac{2.0}{1.893}\\right)^2 = 0.110, \\qquad\n\\varepsilon_2 = \\ln\\left(\\frac{1.9}{1.698}\\right)^2 = 0.225\n\\]\nBoth sections carry the same load, \\(\\sigma_1A_1 = \\sigma_2A_2\\):\n\\[\nK\\varepsilon_1^n\\,\\frac{\\pi}{4}d_1^2 = K\\varepsilon_2^n\\,\\frac{\\pi}{4}d_2^2\n\\;\\Rightarrow\\;\n(0.110)^n(1.893)^2 = (0.225)^n(1.698)^2\n\\]\n\\[\nn = \\frac{2\\ln(1.893/1.698)}{\\ln(0.225/0.110)} = \\mathbf{0.304}\n\\]\nSources: Book 16; IMW 13.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "Merged",
+      "Fundamentals of elasticity and plasticity"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MSE-4233: Metal Working",
+    "section": "",
+    "text": "Course notes for MSE-4233. Start with the notes."
+  },
+  {
     "objectID": "notes/index.html",
     "href": "notes/index.html",
     "title": "Notes",
@@ -11,10 +603,14 @@
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "MSE-4233: Metal Working",
-    "section": "",
-    "text": "Course notes for MSE-4233. Start with the notes."
+    "objectID": "notes/index.html#merged-course-notes",
+    "href": "notes/index.html#merged-course-notes",
+    "title": "Notes",
+    "section": "Merged course notes",
+    "text": "Merged course notes\nEverything from the course slides, book chapters and lecture notes on a topic, merged into one page.\n\nFundamentals of elasticity and plasticity",
+    "crumbs": [
+      "Home",
+      "Notes"
+    ]
   }
 ]
