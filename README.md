@@ -11,7 +11,7 @@ Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, 
 | `textbooks/<book>/pdf2md.py` | Converts the book's `main.pdf` to Markdown |
 | `textbooks/mineru2md.py` | Converts MinerU's JSON for Dieter, Altan and Wusatowski to Markdown |
 | `textbooks/metal-forming-processes/epub2md.py` | Converts Huda's `main.epub` to Markdown |
-| `textbooks/textbook2md.py` | Converts Bhaduri, Meyers, Schuler and Gupta (`main.pdf` in each folder) |
+| `textbooks/textbook2md.py` | Converts Bhaduri, Meyers, Schuler, Gupta and Wright (`main.pdf` in each folder) |
 | `textbooks/<book>/parts/` | MinerU's JSON and `images/` for those three books (not in git) |
 | `textbooks/<book>/md/` | Generated Markdown, one file per section (not in git) |
 
@@ -75,11 +75,12 @@ Figures link to image files in `parts/images/`. Save there every image the JSON 
 | `huda` | Huda, *Metal Forming Processes* | `metal-forming-processes` |
 | `gupta` | Gupta, *Steel Rolling: Principle, Process & Application* | `steel-rolling` |
 | `wusatowski` | Wusatowski, *Fundamentals of Rolling* | `fundamentals-of-rolling` |
+| `wright` | Wright, *Wire Technology: Process Engineering and Metallurgy* | `wire-technology` |
 
 Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converters need PyMuPDF, pikepdf and lxml:
 
 ```bash
-python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler, Gupta; or name one
+python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler, Gupta, Wright; or name one
 python3 textbooks/mineru2md.py altan wusatowski      # need MinerU JSON and images in parts/, like Dieter
 python3 textbooks/metal-forming-processes/epub2md.py
 qmd collection add textbooks/<folder>/md --name <collection>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a textbook PDF that has a text layer into one Markdown file per section.
 
-Usage: python3 textbooks/textbook2md.py [bhaduri|meyers|schuler|gupta ...]   # default: all
+Usage: python3 textbooks/textbook2md.py [bhaduri|meyers|schuler|gupta|wright ...]   # default: all
 Reads <book>/main.pdf, writes <book>/md/. Sections come from the PDF's bookmarks. Maths is
 plain text with _sub/^sup; fractions and roots are rebuilt from the rules drawn on the page.
 """
@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 # top/bottom: running header and footer bands (pt). size: body text. label: fonts of figure lettering.
 # tables: rebuild ruled tables. side: captions may sit beside the text column.
 # over: how far (pt) a numerator may overhang its bar. split: end paragraphs after captions and at "X = meaning" lines. glyphs: characters to replace, by font.
+# bold: extra fonts to treat as bold (numbered subsection headings); cell: gap between table cells set in small type.
 BOOKS = {
     "bhaduri": dict(dir="mechanical-properties-and-working-of-metals-and-alloys", tall=True, cols=2, top=56, bottom=770, size=10,
                     label=r"TimesNewRoman|Arial|Helvetica", depth=3),
@@ -27,6 +28,8 @@ BOOKS = {
     "gupta": dict(dir="steel-rolling", cols=1, top=None, bottom=None, size=11, label=r"$^", depth=3, tables=True, side=False, over=6, split=True,
                   glyphs={"Symbol": dict(zip("abdgmpqD", "αβδγμπθΔ")), "Wingdings": {"q": ""},
                           "": dict(zip("∆µºĸксҚά", "Δμ°kkcKα"))}),
+    "wright": dict(dir="wire-technology", tall=True, cols=1, top=None, bottom=603, size=11, label=r"^Helvetica", depth=3, side=False, split=True, bold=r"OTce3d", cell=8,
+                   glyphs={"AdvSymb": dict(zip("abdefgmprsD", "αβδεφγμπρσΔ")), "AdvPi1": {"+": "±"}, "AdvTpi1": {"0": "″"}, "P4C4E51": {"‘": "ℓ"}}),
 }
 
 # --- Bhaduri: maths fonts carry TeX glyph numbers but wrong Unicode, so write correct ToUnicode maps ---
@@ -38,6 +41,7 @@ CMEX = {0: "(", 1: ")", 2: "[", 3: "]", 8: "{", 9: "}", 16: "(", 17: ")", 18: "(
         "n": "{", "o": "}", "Z": "∫", "R": "∫", "X": "∑", "P": "∑", "p": "√", "q": "√", "r": "√", "s": "√", "ffi": "‾"}
 CMMI = {":": ".", ";": ",", "=": "/", "@": "∂"}
 GREEK = dict(zip("abcdeghjklmnpqrsuvwxD/[\\", "αβγδεηθκλμνξπρστφχψωΔφ><"))
+NUMBERED = {"/C27": "σ", "/C176": "°", "/C210": "®"}     # glyphs known only by number
 SYM = {")": "∴", "*": "∵", "D": "Δ"}
 # Meyers (MathTime) and Schuler (Mathematical Pi)
 NAMED = {"Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
@@ -63,7 +67,12 @@ def fix_fonts(src, dst):
                     m[c] = tab.get(k, "\u200b"); c += 1       # bracket pieces, radical rules -> nothing
             elif "P4C4E74" in name:
                 m = {188: "=", 189: "[", 222: ")", 240: "(", 254: "+", 48: "′"}
-            elif "P4C4E51" in name: m = {ord(a): b for a, b in CMMI.items()}
+            elif "P4C4E51" in name or "AdvSymb" in name:
+                m, c = {ord(a): b for a, b in CMMI.items()} if "P4C4E51" in name else {}, 0
+                for x in enc.get("/Differences", []) if isinstance(enc, pikepdf.Dictionary) else []:
+                    if not isinstance(x, pikepdf.Name): c = int(x); continue
+                    if str(x) in NUMBERED: m[c] = NUMBERED[str(x)]
+                    c += 1
             elif "PSMP" in name: m = {ord(a): b for a, b in GREEK.items()}
             elif "PSSym" in name or "PSMSAM" in name: m = {ord(a): b for a, b in SYM.items()}
             elif "MathematicalPi-One" in name: m = {ord(a): b for a, b in PI1.items()}
@@ -112,6 +121,7 @@ def clean(t):
 def text_of(gs, base, size):
     """One visual line's glyphs -> text with _{sub} and ^{sup}."""
     out, prev, mode = [], None, ""
+    cell = CFG.get("cell", 18) if 8.5 < size < CFG["size"] - .5 and not any("OT46dcae" in g.f for g in gs) else 18   # gap between table cells; not in captions
     for g in sorted(gs, key=lambda g: g.x0):
         m = ""
         if g.s <= size * .82 and not g.h and g.c.strip() and g.c not in "°":
@@ -122,10 +132,10 @@ def text_of(gs, base, size):
             out.append(" "); continue
         if m != mode:
             if mode: out.append("}")
-            if gap > .18 * size: out.append(" | " if gap > 18 else " ")
+            if gap > .18 * size: out.append(" | " if gap > cell else " ")
             if m: out.append(m + "{")
             mode = m
-        elif prev and gap > .18 * size: out.append(" | " if gap > 18 else " ")
+        elif prev and gap > .18 * size: out.append(" | " if gap > cell else " ")
         out.append(g.c); prev = g
     if mode: out.append("}")
     t = clean("".join(out))
@@ -365,7 +375,7 @@ def parse(pno):
             if not t: continue
             xs = [g for g in l[1] if g.c.strip()]
             x0, x1 = min(g.x0 for g in xs), max(g.x1 for g in xs)
-            bold = sum("Bold" in g.f or ".B" in g.f or "OT3b" in g.f for g in xs) > .6 * len(xs)
+            bold = sum("Bold" in g.f or ".B" in g.f or "OT3b" in g.f or bool(CFG.get("bold") and re.search(CFG["bold"], g.f)) for g in xs) > .6 * len(xs)
             big_ = Counter(round(g.s, 1) for g in xs).most_common(1)[0][0]
             it = (t, x0 - L, l[0] - prev if prev is not None else 99, (x1 - x0) / max(R - L, 1), big_, bold, c)
             (side if c == 3 else items).append(it); prev = l[0]
@@ -418,6 +428,7 @@ def convert(key):
     SKIP = r"^(cover|half[- ]title|title( page)?|copyright( page)?|dedication page|acknowledgement|(brief |detailed )?contents|table of contents|e-.*\.pdf|about the author|preface.*|contributors|a note to.*|-+|handbuch.*)$"
     for lv, t, p in doc.get_toc():
         t = clean(t)
+        if key == "wright" and re.match(r"(Wire Technology|Dedication)$", t): continue
         if p < 1 or not re.search(r"[A-Za-z]{3}", t) or re.search(r"[¿ßÆ]", t): continue
         if re.match(r"(index|subject index|e-index.*)$", t, re.I) and lv == 1: stop = min(stop, p); continue
         if re.match(SKIP, t, re.I) or p >= stop: continue
@@ -478,6 +489,9 @@ def convert(key):
             item = re.match(r"^(•|\(?[ivx]+\)|\(?\d{1,2}[.)]\s|[–■●])", t)
             if len(norm(t)) < 2 and not re.search(r"[=\d]", t) and not (sec["title"].startswith("Abb")): continue   # stray figure lettering
             if cap: flush(); para.append(t); last = None; capsz = sz
+            elif cfg.get("bold") and wid < .95 and re.match(r"\d+(\.\d+){2,3}\.? [^a-z]", t) and not re.search(r"[.?]$", t) and " | " not in t:
+                if i + 1 < len(items) and items[i + 1][5] and items[i + 1][4] == sz and not re.match(r"\d", items[i + 1][0]): t += " " + items[i + 1][0]; skip = i + 2
+                flush(); sec["out"].append(f"**{t}**"); last = capsz = None
             elif is_eq(t): flush(); sec["out"].append("> " + t); last = None
             else:
                 moved = first_line or gap == 99 or gap < 0           # top of a page or column
