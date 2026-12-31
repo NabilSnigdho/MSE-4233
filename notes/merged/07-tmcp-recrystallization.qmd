@@ -1,0 +1,1748 @@
+---
+title: "Cold and hot working, recrystallization and TMCP"
+subtitle: "Merged from the course slides, book chapters and lecture notes"
+number-sections: true
+toc-depth: 3
+---
+
+This page merges the course material on cold and hot working, on recovery, recrystallization and grain growth, and on the thermo-mechanical control process (TMCP).
+Each section ends with its sources, using these short names:
+
+| Short name | Source |
+|---|---|
+| **B2** | *Cold and Hot Working of Metals*, Chapter 2 of the course book (printed page) |
+| **B8** | *Thermo Mechanical Control Process*, Chapter 8 of the course book (printed page) |
+| **B2 ink**, **B8 ink** | Handwritten notes in the margins of those scans |
+| **AMK** | *Cold and Hot Working of Metals* slides, Abdullah-Al-Mazed Khan (slide number) |
+| **RR** | *Recovery, recrystallization, grain growth* slides, used by PPM, AMK and Mazed (slide number) |
+| **CW** | *Chapter 2 cold work notes*, Mazed (PDF page) |
+| **TM** | *TMCP* slides, Abdullah-Al-Mazed Khan (slide number) |
+| **TMT** | *Structural phase of steel and TMT* slides, AMK (number printed on the slide, 34–47) |
+| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+
+: {tbl-colwidths="[15,85]"}
+
+Boxes marked **Correction** show where a source has an error and what was changed.
+Boxes marked **Sources disagree** show where two sources say different things.
+
+**Symbols.** $T_m$ is the melting point and $T_{rex}$ the recrystallization temperature. Fractions such as $0.4\,T_m$ are always taken **in kelvin**.
+$D$ is grain size and $d$ is subgrain size. $n$ is the strain hardening exponent unless a section says otherwise.
+
+# What working does to a metal
+
+## Shape, grains and direction
+
+- The **volume stays constant** during mechanical working. In rolling, an increase in length is matched by a decrease in thickness: $A_0L_0 = AL$, or $t_0w_0L_0 = twL$.
+- The grains become **elongated** in the working direction, so the microstructure and the properties become directional (**anisotropic**). The choice of working temperature can change this.
+- At very high deformation the grains are so elongated that they lose their identity, and the structure looks **fibrous**.
+
+![Equiaxed grains before cold rolling and elongated grains after it. AMK slide 3.](../images/07-tmcp-recrystallization/grains-elongate.png){width=80%}
+
+**Single-phase and duplex structures.** A duplex structure behaves in a similar way, but its two phases react differently. For example, $\alpha$ may be soft and ductile while $\beta$ is hard and brittle. The $\beta$ then breaks up into oriented fragments, or **stringers**, along the length. A duplex structure therefore becomes **more anisotropic** than a single-phase one.
+
+**Ductility is used up.** All structural metals have roughly the same ductility measured by elongation:
+
+| State | Elongation at failure |
+|---|---:|
+| Annealed | about 35% |
+| Cold worked 80% | about 2% |
+
+: {tbl-colwidths="[60,40]"}
+
+[Sources: B2 1; AMK 2–5.]{.small}
+
+## Cold, warm and hot working {#sec-temperature}
+
+| | Cold working | Warm working | Hot working |
+|---|---|---|---|
+| Temperature | Below $T_{rex}$, usually room temperature | In between | Above $T_{rex}$ |
+| Forces and equipment | Highest | Medium | Lowest |
+| Strain hardening | Yes; may need annealing | Less | None |
+| Ductility available | Low | Medium | High |
+| Surface finish | Best | Good | Poor (scale) |
+| Dimensional control | Best | Good | Poor |
+| Residual stresses | Possible | Fewer | None |
+
+: AMK slide 65. {tbl-colwidths="[22,28,22,28]"}
+
+![The temperature ranges on a scale of $T_m$. RR slide 10.](../images/07-tmcp-recrystallization/temperature-scale.png){width=70%}
+
+::: {.callout-note title="Sources disagree"}
+The definitions agree, but the numbers do not.
+
+| Source | Recrystallization | Hot working | Cold working |
+|---|---|---|---|
+| RR 8, 10 | $(0.3$–$0.5)\,T_m$, drawn at $0.4\,T_m$ | above $0.6\,T_m$ | below $0.3\,T_m$ |
+| RR 1 (a "working definition", later refined) | – | – | $(0.3$–$0.5)\,T_m$ |
+| B2 26, 33 | $\tfrac13$ to $\tfrac12\,T_m$, up to $0.7\,T_m$ in some alloys; $0.4\,T_m$ for steel | above $T_{rex}$ | below $T_{rex}$ |
+| B2 10 | about $0.5\,T_m$ for pure metals | above that | – |
+| IMW 7, 9 | $0.5$ to $0.75\,T_m$ | just above $T_{rex}$ | below $T_{rex}$; warm working at $0.3\,T_m$ |
+
+: {tbl-colwidths="[24,32,22,22]"}
+
+$T_{rex}$ is not a fixed property of a metal. It moves with purity, cold work and grain size (see [below](#sec-trex)), which explains much of the spread.
+:::
+
+::: {.callout-warning title="Correction"}
+HW p. 7 describes recrystallization as a purification in which the grains dissolve on heating and crystallize again, at a temperature "near the boiling point". That is recrystallization in chemistry. In metals nothing dissolves or melts: new strain-free grains grow **in the solid state**, well below the melting point. The same page then gives the right idea of $T_{rex}$: the minimum temperature at which deformed grains become strain-free.
+:::
+
+[Sources: B2 1, 10, 26, 33–34; AMK 6, 65; RR 1, 8, 10; CW 1, 4; HW 7–9; IMW 7–9.]{.small}
+
+# Cold working
+
+**Definition:** plastic deformation of a metal **below its recrystallization temperature**.
+
+- It is generally done at room temperature. Slightly raised temperatures (IMW gives 250–300 °C) are sometimes used to give more ductility and lower strength.
+- It is usually done on ductile metals and alloys (Al, Cu, Ni). It is a standard way to strengthen soft metals such as aluminium.
+- It is especially useful for metals that cannot be strengthened in other ways, such as precipitation hardening. It can also be added to other strengthening mechanisms. The composition does not change.
+- The strengthening may be a by-product of shaping by rolling, forging, extrusion or wire drawing at low temperature.
+- It is **not** a good way to strengthen parts for high-temperature service, because the effect is lost on heating.
+- Cold forming suits **large-scale production**, because of the cost of equipment, tooling and power. Its use continues to grow.
+
+[Sources: B2 1, 3; AMK 6; RR 1; CW 1; IMW 8.]{.small}
+
+## Advantages and disadvantages {#sec-cold-pros}
+
+| Advantages | Disadvantages |
+|---|---|
+| No heating is required | Higher forces are required |
+| Better surface finish; no scale | Heavier and more powerful equipment |
+| Better dimensional control, so secondary machining is generally not needed | Less ductility is available |
+| Better reproducibility and interchangeability of parts | Surfaces must be clean and scale-free |
+| Better strength, fatigue and wear properties | Strain hardening occurs, and may require intermediate annealing |
+| Directional properties can be imparted | Undesirable residual stresses may be produced |
+| Contamination is almost negligible | Directional properties may be detrimental |
+
+: Compared with hot working. {tbl-colwidths="[50,50]"}
+
+[Sources: B2 3; AMK 10–11; HW 8; IMW 8.]{.small}
+
+## Why cold work strengthens a metal
+
+1. Plastic deformation makes dislocations move and multiply, so the **dislocation density rises**.
+2. The average distance between dislocations falls.
+3. The dislocations block each other's motion and pile up.
+4. A higher stress is needed for further deformation. This is **strain hardening**, also called work hardening.
+
+Cold work also raises the density of **point defects** (vacancies and self-interstitials). Both kinds of defect carry strain energy, so the internal energy of the metal rises. As the slides put it, "the material becomes a battery of energy". The cold-worked state is microstructurally **metastable**.
+
+The stored part is only a small share of the work of deformation; the rest leaves as heat. The amount depends on the material, temperature, strain rate, type of deformation and grain size.
+
+::: {.callout-note title="Sources disagree"}
+**Stored energy:** B2 p. 22 gives 1–10% of the plastic work; RR 2 gives 1–15%.
+
+**Dislocation density:**
+
+| Source | Annealed | Heavily cold worked | Increase |
+|---|---|---|---|
+| AMK 8 | $10^5$–$10^6$ mm⁻² ($10^{11}$–$10^{12}$ m⁻²) | $10^9$–$10^{10}$ mm⁻² ($10^{15}$–$10^{16}$ m⁻²) | about $10^4$ times |
+| RR 2, CW 1 (no unit given) | $10^6$–$10^9$ | $10^{12}$–$10^{14}$ | 4–6 orders of magnitude or more |
+
+: {tbl-colwidths="[24,28,30,18]"}
+:::
+
+[Sources: B2 2, 22; AMK 8, 45; RR 1–2; CW 1, 6; HW 9–10, 89; IMW 9, 98.]{.small}
+
+## Effect on properties {#sec-properties}
+
+| Property | Effect of cold work |
+|---|---|
+| Hardness and strength | Rise to about **2.5–3 times** the annealed value |
+| Ductility | Falls sharply |
+| Toughness (Izod or Charpy) | Rises to a maximum, then gradually falls |
+| Electrical resistance | Rises, mainly because of point defects. Mostly reversed during recovery |
+| X-ray diffraction | Laue patterns of single crystals show **asterism**, from lattice curvature. Debye–Scherrer photographs show **line broadening**, from residual stress and deformation |
+| Direction | Best combination of properties along the working direction; worst in the short-transverse direction |
+
+: {tbl-colwidths="[25,75]"}
+
+The amount of deformation is measured by the **percent cold work**, where $A_0$ is the original area and $A_d$ the area after deformation:
+
+$$
+\%CW = \frac{A_0 - A_d}{A_0}\times100
+$$
+
+![Left: unloading after plastic flow and reloading gives a higher yield strength. Right: more cold work raises the strength and lowers the ductility. The right-hand sketch is B2 Fig. 2, p. 2; CW p. 6 has both.](../images/01-fundamentals/cold-work-curves.png)
+
+[Sources: B2 1–2; AMK 7, 9; RR 3; CW 1, 6; HW 9–10; IMW 9, 98.]{.small}
+
+## Why work hardening matters in practice
+
+- **Tenacity.** It is the main reason metals can carry load in spite of internal flaws or geometrical defects.
+- **Formability.** It sets the maximum uniform plastic deformation in tension.
+- **Energy.** It strongly affects the mechanical energy needed to shape a part, for example by rolling.
+- **Stored energy.** It controls the energy left in the metal, and so its later softening on annealing.
+- **Products.** Many high-volume parts, such as beverage cans, are used directly in the work-hardened state. Their hardening capacity and the stability of that state matter.
+
+Modern theories of work hardening began with Taylor and the idea of crystal dislocations. There is still no universally accepted theory, but there are many models with common features.
+
+[Sources: B2 3–4; AMK 12.]{.small}
+
+## Strength after cold drawing {#sec-cold-drawing}
+
+Tests on cold-drawn SAE 1010 steel tubing show two ranges:
+
+- **Up to about 10%** reduction of area: large changes in strength and ductility.
+- **From 10% to at least 50%:** smaller further changes, with the strength rising almost linearly. Tension and compression behave alike.
+
+$$
+S = kS_a(1+R)
+$$
+
+$S$ is the strength after drawing, $S_a$ the same strength of the normalized tubing free from cold drawing, $R$ the reduction of area as a decimal, and $k$ a constant for the material and type of test:
+
+| Property | $k$ |
+|---|---:|
+| Ultimate tensile strength | 1.27 |
+| Maximum compressive strength | 1.33 |
+| Tensile yield strength (0.2% offset) | 1.67 |
+| Compressive yield strength (0.2% offset) | 1.45 |
+
+: {tbl-colwidths="[65,35]"}
+
+![Strength of cold-drawn SAE 1010 tubing. The equation is the dashed straight line, so it does not hold below about 10%. B2 Fig. 5, p. 7 (image from the *Metal forming* slides).](../images/01-fundamentals/cold-drawing-strength.png){width=60%}
+
+::: {.callout-warning title="Correction"}
+AMK 19 says that a reduction up to 10% gives "large jumps in strength and ductility". The strength jumps **up**, but the ductility **falls**. B2 p. 6 says "large changes".
+:::
+
+[Sources: B2 6–8; AMK 19; CW 7; IMW 14.]{.small}
+
+# Plastic flow of a cold-worked metal
+
+## The strain hardening exponent
+
+In a tensile test a metal first deforms elastically. At the yield stress $\sigma_y$ it begins to deform plastically and keeps a permanent shape change after unloading. For plastic strains above about 10%, use the **true strain**, which is additive over successive steps:
+
+$$
+\varepsilon = \ln\frac{l}{l_0} = \ln\frac{A_0}{A}
+$$
+
+The plastic part of the curve is described by
+
+$$
+\sigma = K\varepsilon^n, \qquad n = \frac{d(\ln\sigma)}{d(\ln\varepsilon)}
+$$
+
+where $K$ is the strength coefficient. A high $n$ gives more uniform deformation, so complex shapes can be formed without premature failure. Annealed copper, brass and stainless steel have high $n$ and stretch uniformly the most. Cold work or precipitation hardening lowers $n$: 4135 steel falls from 0.17 annealed to 0.14 cold-rolled, and 6061 aluminium from 0.20 (O) to 0.05 (T6).
+
+The full table of $K$ and $n$ is in [Fundamentals, Meaning of $n$](01-fundamentals.qmd#meaning-of-n). The same table is in B2 p. 5 and AMK 16.
+
+[Sources: B2 3–5; AMK 13–16; CW 6–7; HW 10; IMW 10.]{.small}
+
+## Onset of necking: the Considère criterion {#sec-considere}
+
+Necking starts at the maximum load, which is the ultimate tensile strength. There $dP = 0$:
+
+$$
+P = \sigma A \;\Rightarrow\; dP = \sigma\,dA + A\,d\sigma = 0
+$$
+
+$$
+\frac{d\sigma}{\sigma} = -\frac{dA}{A} = d\varepsilon \;\Rightarrow\; \frac{d\sigma}{d\varepsilon} = \sigma
+$$
+
+With $\sigma = K\varepsilon^n$ this gives $nK\varepsilon^{n-1} = K\varepsilon^n$, so
+
+$$
+\boxed{\varepsilon_u = n}
+$$
+
+- Before necking $\varepsilon < n$; after it $\varepsilon > n$.
+- Beyond this point the neck area shrinks faster than the metal hardens, so the specimen cannot support the load.
+- This limits the uniform strain available at room temperature. It matters most in sheet metal operations that stretch the work piece.
+
+::: {.callout-warning title="Correction"}
+B2 p. 6 prints this as the "consideration criterion". It is the **Considère** criterion.
+:::
+
+[Sources: B2 4–6; AMK 15.]{.small}
+
+## Strain rate and deformation rate
+
+- **Deformation rate** is the speed of the test or machine, in m/s or ft/min. Hydraulic presses form slowly; mechanical presses form fast.
+- **Strain rate** is $\dot\varepsilon = v/L$, in s⁻¹. It depends on the length of the specimen.
+
+**Example.** Two rubber bands, 20 mm and 100 mm long, are both stretched by 10 mm in 1 s. The strain rates are $10/20 = 0.5$ s⁻¹ and $10/100 = 0.1$ s⁻¹. The deformation rate is the same, but the short band has **five times** the strain rate.
+
+Specimens should be tested at the strain rate of the real process. Strain rates cover a very wide range, so they are quoted in orders of magnitude, such as $10^2$ or $10^4$ s⁻¹.
+
+| Process | True strain | Deformation rate (m/s) |
+|---|---|---|
+| **Cold working:** forging, rolling | 0.1–0.5 | 0.1–100 |
+| Wire and tube drawing | 0.05–0.5 | 0.1–100 |
+| Explosive forming | 0.05–0.2 | 10–100 |
+| **Hot and warm working:** forging, rolling | 0.1–0.5 | 0.1–30 |
+| Extrusion | 2–5 | 0.1–1 |
+| **Machining** | 1–10 | 0.1–100 |
+| **Sheet-metal forming** | 0.1–0.5 | 0.05–2 |
+| **Superplastic forming** | 0.2–3 | $10^{-4}$–$10^{-2}$ |
+
+: Typical strains and rates. B2 p. 9. {tbl-colwidths="[50,22,28]"}
+
+Extrusion and machining involve very large strains. Superplastic forming is extremely slow.
+
+::: {.callout-warning title="Correction"}
+B2 p. 8 prints the example strain rates as "102s⁻¹, 104s⁻¹". The superscripts were lost: they are $10^2$ and $10^4$ s⁻¹.
+:::
+
+[Sources: B2 8–9; AMK 21–22; CW 7; IMW 14.]{.small}
+
+## Strain rate sensitivity {#sec-m}
+
+$$
+\sigma = C\dot\varepsilon^{\,m}, \qquad m = \frac{d\ln\sigma}{d\ln\dot\varepsilon}
+$$
+
+$C$ is a strength coefficient with units of stress; it is not the $K$ of $\sigma = K\varepsilon^n$. On a log–log plot with equal scales, $m$ is the slope, and a 45° line means $m = 1$.
+
+![A higher strain rate gives a higher flow stress in hot deformation. B2 Fig. 4, p. 6.](../images/07-tmcp-recrystallization/strain-rate-curves.png){width=45%}
+
+- Below about $0.4\,T_m$ the strain rate has only a minor effect on the flow stress. At higher temperatures the effect is strong.
+- $m$ **increases with temperature**. At room temperature it is very low. Lead and tin are exceptions, because they recrystallize at room temperature.
+
+| Condition | $m$ |
+|---|---|
+| Cold working | up to 0.05 |
+| Hot working | 0.05–0.4 |
+| Superplastic materials | 0.3–0.85 |
+
+: {tbl-colwidths="[60,40]"}
+
+A higher $m$ **delays necking**, so the material stretches further before it fails. Superplastic forming of sheet metal uses this. The plot of strength against strain rate at several temperatures is in [Fundamentals, Rate of deformation](01-fundamentals.qmd#rate-of-deformation).
+
+[Sources: B2 6, 9–10; AMK 18, 23–24; CW 7; IMW 14.]{.small}
+
+## Necking with strain rate effects {#sec-necking-m}
+
+Take a specimen with a small local reduction in section, $\Delta A$. Will it grow into a neck, or heal?
+
+**1. Same load everywhere.** The load passing through every section is the same:
+
+$$
+P = \sigma A = (\sigma+\Delta\sigma)(A+\Delta A) \;\Rightarrow\; A\,\Delta\sigma + \sigma\,\Delta A + \Delta\sigma\,\Delta A = 0
+$$
+
+Ignoring the second-order term,
+
+$$
+\frac{d\sigma}{\sigma} = -\frac{dA}{A}\;(= d\varepsilon)
+$$
+
+**2. The flow stress changes for two reasons,** strain hardening and strain rate hardening:
+
+$$
+d\sigma = \left(\frac{\partial\sigma}{\partial\varepsilon}\right)_{\dot\varepsilon} d\varepsilon + \left(\frac{\partial\sigma}{\partial\dot\varepsilon}\right)_{\varepsilon} d\dot\varepsilon
+$$
+
+$$
+\text{with}\qquad \dot\varepsilon = -\frac{\dot A}{A}, \qquad d\dot\varepsilon = -\frac{d\dot A}{A} + \frac{\dot A}{A^2}\,dA
+$$
+
+**3. Substitute** and use $\dfrac1\sigma\dfrac{\partial\sigma}{\partial\varepsilon} = \dfrac{\partial\ln\sigma}{\partial\varepsilon}$. The rate of change of section is
+
+$$
+\frac{d\dot A}{dA} = \dot\varepsilon\;\frac{1-(\partial\ln\sigma/\partial\varepsilon)_{\dot\varepsilon}-(\partial\ln\sigma/\partial\dot\varepsilon)_{\varepsilon}\,\dot\varepsilon}{(\partial\ln\sigma/\partial\ln\dot\varepsilon)_{\varepsilon}}
+$$
+
+**4. For constant $n$ and $m$:**
+
+$$
+\frac{d\dot A}{dA} = \dot\varepsilon\;\frac{1-(n/\varepsilon)-m}{m}
+$$
+
+If this is positive, a thinner section shrinks faster and a neck grows. If it is negative, the section is stable. The limit is $d\dot A = 0$:
+
+$$
+\boxed{\varepsilon_u = \frac{n}{1-m}}
+$$
+
+- If $m = 0$, then $\varepsilon_u = n$, the Considère result.
+- **Example:** $n = 0.2$ and $m = 0.5$ give $\varepsilon_u = 0.2/0.5 = 0.4$, twice the value for $m = 0$.
+- Strain hardening **and** strain rate hardening both delay necking.
+
+::: {.callout-warning title="Corrections"}
+- B2 pp. 20–21, AMK 43 and the formula lists leave out the factor $\dot\varepsilon$ in steps 3 and 4. It follows from the substitution, and the units need it: $d\dot A/dA$ is in s⁻¹. The final result does not change.
+- B2 p. 20 misprints the identity in step 3, putting $\sigma$ and the derivative both in the denominator.
+- B2 p. 21 prints the stability limit as "$d\dot\omega = 0$". It is $d\dot A = 0$.
+:::
+
+[Sources: B2 20–21; AMK 43–44; Formulas (PPM), Chapter Two.]{.small}
+
+## Fracture
+
+![Common failure modes. B2 Fig. 14, p. 19.](../images/07-tmcp-recrystallization/failure-modes.png){width=55%}
+
+| Curve | Behaviour |
+|---|---|
+| (a) Brittle | Purely elastic, then sudden fracture. Ceramics, and some brittle alloys at low temperature |
+| (b) Ductile, room temperature | Some plastic strain, then necking and failure |
+| (c) Ductile, high temperature | Larger strains, with a gradual fall in stress after the maximum load as failure develops |
+
+: {tbl-colwidths="[30,70]"}
+
+The ductility before fracture is usually given by the area at failure, $A_f$: ductility $= \ln(A_0/A_f)$. Rupture is a constant threat in shaping and forming.
+
+[Sources: B2 19–20; AMK 42.]{.small}
+
+# The four stages of work hardening
+
+![Schematic flow curve: stage I (easy glide), II (linear), III (parabolic) and IV (large strains). AMK slide 33.](../images/07-tmcp-recrystallization/work-hardening-stages.png){width=55%}
+
+| Stage | Hardening rate | What happens |
+|---|---|---|
+| **I** Easy glide | Very low | Single slip. Dislocations stay on their slip planes and do not interact |
+| **II** Linear | High and constant: $d\tau/d\gamma \approx (30$–$50)\times10^{-4}\,G$ | Slip systems interact and dislocations multiply fast. Lasts to strains of 0.05–0.2 (more at low temperature or low SFE). Roughly independent of temperature |
+| **III** Parabolic | Falls to about a tenth of stage II | **Dynamic recovery** by cross-slip, climb and annihilation balances multiplication. Strongly temperature dependent. Lasts to strains of about 1 |
+| **IV** Large strains | Low but nearly constant | Strains of 1 or more, as in rolling and extrusion. Grains break up into bands |
+
+: SFE is the stacking fault energy, $G$ the shear modulus. {tbl-colwidths="[18,30,52]"}
+
+**Stage I** is best seen in single crystals oriented for single slip. As the crystal deforms it rotates towards double slip, which starts stage II. In polycrystals stage I is negligible, because the first dislocations soon pile up at grain boundaries.
+
+**The Hall–Petch relation.** The resistance of grain boundaries to dislocations gives
+
+$$
+\sigma(D) = \sigma_\infty + k_1D^{-1/2}
+$$
+
+where $\sigma_\infty$ is the flow stress at a very large grain size.
+
+| Material | $k_1$ (MN m$^{-3/2}$) |
+|---|---|
+| Carbon steels | 0.7–1 |
+| HCP metals | 0.2–0.4 |
+| Pure iron | 0.2 |
+| FCC copper and aluminium | 0.07–0.1 |
+
+: {tbl-colwidths="[60,40]"}
+
+This is important when the grain size can be reduced to 20 µm or less. Carbon in solution raises $k_1$ greatly. The high $k_1$ of carbon steels is the basis of fine-grained **HSLA** (high strength low alloy) steels.
+
+**Stage II.** Low-SFE metals form 3D networks of dislocation multipoles. High-SFE metals form tangles, often in a cellular pattern.
+
+**Stage III.** A clear cell structure forms: walls of dislocations around interiors of low density. The walls collapse into thinner, neater boundaries. The cells shrink from a few microns to some tenths of a micron, and the misorientation between them grows from about 1° to 3–4° (more in uneven deformation).
+
+**Stage IV.** Grains split into bands of different orientation, separated by transition zones and boundaries. Microbands form, inclined to the rolling direction; at very high strains they become a lamellar structure parallel to it. The grain boundary area per volume rises. The hardening rate is low but steady, so the total rise in flow stress can be large. B2 Fig. 10 shows cells and microbands in high purity iron cold rolled 80%.
+
+[Sources: B2 13–15; AMK 33–35.]{.small}
+
+# Metallurgical factors in forming
+
+The force needed for forming depends directly on the flow stress, and so on the structure and composition of the alloy.
+
+## Melting point and solid solution
+
+- **Melting point.** Pure metals are in general harder to work the higher their melting point. The minimum recrystallization temperature is roughly proportional to it (about half, in kelvin), so the lower limit for hot working rises too.
+- **Solid solution alloying** raises the flow curve, and forming loads rise in proportion. It often lowers the melting point, so the *upper* hot working temperature must be reduced to avoid **hot shortness**.
+
+[Sources: B2 10; AMK 25.]{.small}
+
+## Second phase particles in forming {#sec-second-phase}
+
+| Second phase | Effect on forming |
+|---|---|
+| Many hard, uniformly dispersed particles (high-temperature alloys) | Flow stress much higher; working is quite difficult |
+| Soft particles | Only a small effect |
+| Lower melting point than the matrix | Hot shortness |
+| Massive and uniformly distributed (pearlite in mild steel) | Raises the flow stress less than very fine particles |
+| Hard phase at the grain boundaries | Serious problems, because fracture runs along the boundaries |
+
+: {tbl-colwidths="[50,50]"}
+
+The **shape** of the particles also matters. Spheroidizing annealed steel turns the cementite plates into spheres and improves formability at room temperature.
+
+**An exception: Muntz metal** ($\alpha+\beta$ brass, 35–45% Zn) has a fairly hard $\beta$ phase in an $\alpha$ matrix. In **hot** working its flow stress is *lower* than that of single-phase $\alpha$ brass. In **cold** working it is appreciably higher, as the general rule predicts.
+
+[Sources: B2 10; AMK 26–27.]{.small}
+
+## Mechanical fibering
+
+![What happens to particles during working. AMK slide 28.](../images/07-tmcp-recrystallization/particles.png){width=80%}
+
+Second phase particles change shape roughly as the whole body does. Particles that are softer than the matrix are drawn into ellipsoids, brittle ones break into aligned fragments, and harder ones stay essentially undeformed.
+
+The aligned particles, with the fragmented grains of cold working, give wrought products their **fibrous structure**. It can be seen after macro-etching, and often under the microscope.
+
+![Fibered and banded structure along the length of a hot rolled mild steel plate. B2 Fig. 7, p. 11.](../images/07-tmcp-recrystallization/banded-structure.jpg){width=45%}
+
+**Consequence:** tensile ductility, fatigue and impact properties are **lower in the transverse direction** than along the fiber. In a forged part such as a crankshaft or gear tooth, the fiber should follow the main stress direction.
+
+[Sources: B2 11; AMK 28–29.]{.small}
+
+## Strain-induced precipitation and transformation
+
+**Precipitation during forming** raises the flow stress and, more importantly, lowers the ductility, which can cause cracking.
+
+- It is most likely when working just below the solvus, or cold working after heating to that range.
+- It is controlled by diffusion, so slow forming at raised temperature makes it worse.
+- Age-hardenable aluminium alloys are often **refrigerated just before forming** to suppress it.
+
+**Phase transformation** occurs in certain austenitic stainless steels whose Cr:Ni ratio makes the austenite unstable. Cold work transforms the austenite to a BCC phase along the slip lines, with an abnormal rise in flow stress. This is used to raise the yield strength by cold rolling. It can also cause cracking if it is extreme in regions of localized strain.
+
+::: {.callout-note title="Sources disagree"}
+B2 p. 12 says the austenite transforms to **ferrite**. AMK 30 says only "a BCC phase". For [TRIP steels](#sec-trip), B8 calls the product of the same kind of strain-induced transformation **martensite**.
+:::
+
+[Sources: B2 11–12; AMK 30.]{.small}
+
+## Plastic anisotropy
+
+Almost all large-strain forming makes the mechanical, physical and sometimes chemical properties vary with direction. The causes are aligned particles and grains and, in particular, preferred grain orientations: **crystallographic textures**. They form during rolling and in later recrystallization.
+
+![Strength of an Al–Li sheet against the angle to the rolling direction (RD). B2 Fig. 8, p. 12.](../images/07-tmcp-recrystallization/anisotropy-al-li.png){width=55%}
+
+**Earing.** When a circular blank from a textured sheet is deep drawn, the cup develops uneven wall heights, or **ears**, at angles set by the texture.
+
+**Measuring it.** Flat samples are cut at an angle $\alpha$ to the rolling direction and pulled. The ratio of the plastic width strain $\varepsilon_w$ to the thickness strain $\varepsilon_t$ is the **Lankford coefficient**, or $R$ value:
+
+$$
+R(\alpha) = \frac{\varepsilon_w}{\varepsilon_t} \qquad\text{or}\qquad r = \frac{\dot\varepsilon_w}{\dot\varepsilon_t}
+$$
+
+| $R$ | Meaning |
+|---|---|
+| 0 | No widening |
+| 1 | Isotropic |
+| $\infty$ | No thinning |
+
+: {tbl-colwidths="[30,70]"}
+
+A high $R$ resists thinning, so the sheet has better deep drawability.
+
+[Sources: B2 12–13; AMK 31–32.]{.small}
+
+## Solute atoms
+
+Alloying elements act differently in solid solution and as second phase particles. In solution, elements such as Mg and Cu in Al, or C in Fe, are attracted to dislocation cores and reduce their mobility, so a higher stress is needed. There are two main interactions:
+
+- **Size effect,** usually the strongest. An edge dislocation is expanded below its extra half plane and compressed above it. It attracts larger atoms below and smaller atoms above. The same reasoning applies to dissociated screw dislocations, which behave like two edge dipoles, but strictly not to undissociated screws.
+- **Modulus effect,** important when solute and solvent atoms are similar in size. The shear modulus varies with solute concentration, and the flow stress depends on the modulus.
+
+| Dislocation | Interaction | Cu–Ag (eV) | Cu–Sb (eV) | Al–Si (eV) |
+|---|---|---:|---:|---:|
+| Edge | Size | 0.37 | 0.85 | 0.09 |
+| | Modulus | 0.04 | 0.06 | 0.14 |
+| Screw | Size | 0.02 | 0.04 | 0.10 |
+| | Modulus | 0.11 | 0.25 | 0.03 |
+
+: Interaction energies. B2 p. 16. {tbl-colwidths="[20,20,20,20,20]"}
+
+In the copper alloys, size dominates for edge dislocations and modulus for screws. Al–Si is the other way round.
+
+**Tetragonal distortion** is a special size effect. Carbon atoms in BCC iron sit in octahedral interstitial sites and push the nearest iron atoms apart more in one direction than in the other two. The interaction energy can be very large.
+
+![Solute hardening in ferritic iron. C and N harden most, then P and Si; Cu and Mn are moderate, Mo small; Cr softens. B2 Fig. 11, p. 16.](../images/07-tmcp-recrystallization/solute-hardening-iron.png){width=60%}
+
+Most models predict that low-temperature ($T < 0.5\,T_m$) solute hardening varies with the square root of concentration. For spherical distortions, **Fleischer** gives
+
+$$
+\Delta\tau_s = \left(\frac{G\,\varepsilon_s^{3/2}}{700}\right)\sqrt{C}
+$$
+
+where $C$ is the atomic fraction of solute, $G$ the shear modulus, and $\varepsilon_s$ (of order one) depends on how the lattice parameter and modulus change with $C$.
+
+**After yielding,** solutes keep dislocations on their slip planes, reduce dynamic recovery by climb and cross-slip, and prevent clean cell structures. The dislocation density is higher for a given strain. Stage II is prolonged and stages III and IV are delayed, so **more alloy means more work hardening**.
+
+![Flow curves of Al–Mg alloys. B2 Fig. 12, p. 17.](../images/07-tmcp-recrystallization/al-mg-curves.png){width=45%}
+
+**Dynamic strain ageing.** At moderate temperatures (about room temperature to 300 °C) solute atoms can diffuse. They "catch up" with slowly moving dislocations and pin them. Deformation becomes uneven, with **Lüders bands** and **Portevin–Le Chatelier (PLC) serrations**. These leave surface marks on formed Al–Mg sheet.
+
+![PLC serrations in an Al–Mg alloy. B2 Fig. 13, p. 18.](../images/07-tmcp-recrystallization/plc-serrations.png){width=60%}
+
+[Sources: B2 15–18; AMK 36–40.]{.small}
+
+## Particles: cutting or looping
+
+Second phase particles nearly always harden a metal, because dislocations must spend extra energy to pass them.
+
+| | Fine particles, radius up to 10 nm | Larger particles, radius 20 nm or more |
+|---|---|---|
+| Dislocations | **Cut** through the particle | **Loop** around it (Orowan looping) |
+| Yield strength | Critical stress rises with particle size | Falls as the spacing grows on overageing |
+| Work hardening rate | Low. Once one particle is cut, whole fields are cut at about the same stress | High for particles of 1 µm or more, where dislocations build up around them |
+| Result | **Shear bands**, for example in some Al–Cu alloys | High local stresses, and a strongly dislocated substructure on the scale of the particle spacing |
+
+: {tbl-colwidths="[20,40,40]"}
+
+Together the two mechanisms give a **peak hardness** at some particle size, or ageing time. The hardening from large particles is strongest when they are not spherical, such as discs (Al–Cu) or fibers (pearlitic steels).
+
+[Sources: B2 18–19; AMK 41.]{.small}
+
+# Softening: the overall picture {#sec-softening}
+
+A cold-worked structure is unstable. Heating it (typically below $0.5\,T_m$) and holding it for long enough is **annealing**. Thermally activated processes then reduce the stored energy, and the metal softens. This is a **microstructural change, not a phase transformation**.
+
+| | Recovery | Recrystallization | Grain growth |
+|---|---|---|---|
+| Driving force | Stored energy of point defects and dislocations | Stored energy of dislocations | Grain boundary (surface) energy |
+| Mechanism | Movement of dislocations, singly or as low-angle boundaries | Movement of high-angle boundaries | Movement of high-angle boundaries |
+| Result | No new grains | New strain-free grains | Grains coarsen |
+
+: {tbl-colwidths="[16,30,28,26]"}
+
+These are *global* (thermodynamic) driving forces. Whether a process really happens also depends on **local** conditions. Both the global and the local criteria must be satisfied.
+
+![Properties through cold work and annealing. Conductivity recovers early; strength falls mainly in recrystallization. RR slide 3, CW p. 2.](../images/07-tmcp-recrystallization/properties-through-annealing.png){width=80%}
+
+![Recovery and recrystallization of a cold-worked metal with rising temperature. B2 Fig. 18, p. 25.](../images/07-tmcp-recrystallization/annealing-properties.png){width=70%}
+
+![Hardness against time at low, medium and high annealing temperature. B2 Fig. 15, p. 21.](../images/07-tmcp-recrystallization/softening-curves.png){width=55%}
+
+| Temperature (commercial alloys) | What dominates |
+|---|---|
+| Low, 0.4–0.5 $T_m$ | Recovery: a slow, logarithmic fall in hardness |
+| Intermediate | Both |
+| High, above 0.7 $T_m$ | Recrystallization: very fast, without much prior recovery |
+
+: {tbl-colwidths="[40,60]"}
+
+B2 p. 22 also charts which mechanism uses which energy, from low to high temperature: point defect diffusion, dislocation climb, and sub-boundary migration and coalescence (all recovery), then grain boundary migration (recrystallization and grain growth).
+
+::: {.callout-warning title="Correction"}
+B2 p. 22 refers to "Fig. 10" for the effect of temperature on softening. It means Fig. 15, the hardness–time curves.
+:::
+
+[Sources: B2 21–22, 25 and ink; AMK 45–46, 51; RR 3–5; CW 1–2; HW 89; IMW 98.]{.small}
+
+# Recovery
+
+Recovery is the reduction of a non-equilibrium concentration of lattice defects at **low annealing temperatures**. Under an optical microscope the structure looks the same before and after.
+
+- **Point defects** anneal out at low temperature, below $0.3\,T_m$. They can usually be ignored, except after very low-temperature deformation.
+- **Dislocations** matter more. Not all defects take part, and the overall fall in dislocation density is small.
+- Recovery changes the hardness, dislocation density, subgrain size and misorientation. It does **not** change the optical microstructure or the crystallographic texture.
+- It can happen straight after deformation, or during it (*dynamic* recovery). It is hard to measure.
+
+[Sources: B2 22–23; AMK 47; RR 6; CW 2–3; IMW 99.]{.small}
+
+## Effect of the metal
+
+| | High SFE | Low SFE, or high solute content |
+|---|---|---|
+| Examples | Al, BCC iron | Austenitic stainless steel, $\alpha$-brass |
+| Cross-slip and annihilation | Easy | Difficult |
+| Recovery before recrystallization | Much | Little |
+
+: {tbl-colwidths="[32,30,38]"}
+
+A classic example is cold-drawn aluminium beverage cans, which recover while their varnish is cured at 150–200 °C.
+
+Even at high temperature there is always some recovery before recrystallization.
+
+[Sources: B2 22–23; AMK 47.]{.small}
+
+## Mechanisms
+
+In order of increasing difficulty:
+
+a) **Point defect annihilation.** Vacancies and interstitials diffuse to sinks: dislocations (causing climb), grain boundaries and surfaces.
+b) **Dislocation annihilation.** Close dislocations of opposite sign (dipoles) cancel after a little climb or cross-slip.
+c) **Polygonization.** The remaining random dislocations arrange themselves into walls, or sub-boundaries.
+d) **Coalescence** of the sub-boundary walls during subgrain growth.
+
+![Annihilation, polygonization and coalescence in a bent crystal. The circled pairs annihilate. B2 Fig. 16, p. 23.](../images/07-tmcp-recrystallization/recovery-mechanisms.png){width=55%}
+
+[Sources: B2 23; AMK 48; RR 6; CW 3; IMW 99.]{.small}
+
+## Polygonization
+
+![Polygonization: an excess of edge dislocations of one sign bends the crystal; they then line up as low-angle tilt boundaries. RR slide 7, CW p. 3.](../images/07-tmcp-recrystallization/polygonization.png){width=70%}
+
+Dislocations of the **same sign** arrange themselves in low energy configurations, forming subgrain (low-angle) boundaries:
+
+- edge dislocations form **tilt** boundaries;
+- screw dislocations form **twist** boundaries.
+
+In this process random, *statistically stored* dislocations become *structural* dislocations.
+
+[Sources: RR 6–7; CW 3; IMW 99–100.]{.small}
+
+## Structural changes
+
+Apart from the early, rapid loss of point defects, the changes are:
+
+a) dislocations rearrange into cells (in high-SFE metals and most hot-deformed metals this happens during deformation);
+b) free dislocations inside the cells are eliminated;
+c) the complicated cell walls collapse into neat, low energy subgrain boundaries;
+d) the subgrains grow.
+
+![From random tangles, through cells, to subgrains. B2 Fig. 19, p. 25.](../images/07-tmcp-recrystallization/recovery-structure.png){width=75%}
+
+**Subgrain growth** lowers the internal energy further. It follows
+
+$$
+d^{\,n} - d_0^{\,n} = k_3t
+$$
+
+where $d_0$ and $d$ are the initial and final subgrain sizes. Here $n$ is a growth exponent between 2 and 7, lower in high purity metals and at high temperature. $k_3$ depends strongly on temperature.
+
+**Strength of the substructure** follows a Hall–Petch type relation:
+
+$$
+\sigma = \sigma_0 + k_5d^{-c}
+$$
+
+with $c = 0.5$ for subgrains that behave like grains, and $c = 1$ for low energy dislocation substructures. $k_5$ is proportional to $\theta^{1/2}$, where $\theta$ is the average misorientation. These values are not very consistent, and subgrain size is hard to measure, so quantitative data are limited.
+
+The dependence of recovery on orientation is the least understood part. Differences in stored energy or substructure are related to the Taylor factor and to "textural softening", but both have more to do with the deformation than with recovery.
+
+[Sources: B2 25–26; AMK 49, 52.]{.small}
+
+## Measuring it: calorimetry
+
+![DSC of ultrahigh purity iron, cold rolled 80%, heated at 20 K/min. Negative heat flow is exothermic. B2 Fig. 17, p. 24.](../images/07-tmcp-recrystallization/dsc-iron.png){width=55%}
+
+| | Recovery | Recrystallization |
+|---|---|---|
+| Temperature | 100–300 °C | 320–450 °C |
+| Heat released | about 4 J/mol | about 15 J/mol |
+| Shape | Broad and diffuse | Sharp peak |
+
+: {tbl-colwidths="[30,35,35]"}
+
+- Recovery mechanisms overlap, with no clear boundary between them. For example, the collapse of cell walls cannot be told apart from subgrain growth.
+- The late stage of recovery, the formation of clear subgrains, is often the first stage of recrystallization. Rapid recrystallization then stops any further recovery.
+- **Purity.** Ultrahigh purity metals recover at about $0.2\,T_m$ and recrystallize at $0.3\,T_m$. Solutes in commercial alloys raise these to about 0.4 and $0.6\,T_m$.
+- Fine second phase particles pin dislocations and slow recovery.
+
+[Sources: B2 24; AMK 50.]{.small}
+
+# Recrystallization
+
+Even after recovery the grains may remain strained. On further heating, **strain-free, equiaxed grains replace the cold-worked grains**.
+
+The driving force is the difference in free energy between the deformed and undeformed material:
+
+$$
+\Delta G = G_\text{deformed} - G_\text{undeformed}
+$$
+
+Two processes produce strain-free grains:
+
+1. "nucleation" and growth of new grains;
+2. migration of existing grain boundaries into regions of high dislocation density. No new grains nucleate; the moving boundary absorbs the excess dislocations.
+
+![A grain boundary moves towards the region of higher dislocation density. RR slide 8, CW p. 4.](../images/07-tmcp-recrystallization/boundary-migration.png){width=60%}
+
+[Sources: B2 26; RR 8–9; CW 3–4; IMW 100.]{.small}
+
+## The recrystallization temperature {#sec-trex}
+
+::: {.callout-note title="Sources disagree"}
+B2 p. 26 and AMK 53 define $T_{rex}$ as the temperature at which recrystallization is **complete** in one hour. RR 8, CW p. 3 and IMW p. 100 define it as the temperature at which **50%** of the material recrystallizes in one hour.
+:::
+
+| Factor | Effect on $T_{rex}$ |
+|---|---|
+| More cold work | **Lower**: more stored energy |
+| Smaller initial grain size | **Lower** |
+| Higher working temperature | **Higher**: less strain energy is stored |
+| Impurities and solutes | **Higher** |
+
+: {tbl-colwidths="[45,55]"}
+
+![Recrystallization temperature against cold work. Below the critical deformation there is no recrystallization. B2 Fig. 20, p. 27.](../images/07-tmcp-recrystallization/recrystallization-temperature.png){width=60%}
+
+- Below a **critical deformation** (about 5% in the figure), recrystallization does not occur.
+- Heavy cold work and a small initial grain size give **finer recrystallized grains**.
+- The rate of recrystallization is an exponential function of temperature. It combines several processes, so its activation energy is not a fundamental constant.
+
+**Purity.** Aluminium shows how strong the effect is:
+
+| Aluminium | $T_{rex}$ | Rule given |
+|---|---|---|
+| 99.999% pure | about 75 °C | very pure: about $0.3\,T_m$ |
+| Commercial purity | about 275 °C | impure: $(0.5$–$0.6)\,T_m$ |
+
+: {tbl-colwidths="[34,26,40]"}
+
+Impurity atoms segregate to grain boundaries and slow them. This is **solute drag**, and it can be used to keep strength at high temperature. Second phase particles can also pin the boundaries.
+
+**A practical warning.** Cold-worked steel used in a building can recrystallize in a fire and lose its strength, leading to catastrophic failure.
+
+[Sources: B2 26–27 and ink; AMK 53; RR 8–9; CW 3–4; IMW 100–101.]{.small}
+
+## Nucleation and growth {#sec-nucleation}
+
+Primary (or *discontinuous*) recrystallization is often described as nucleation and growth, but it is not like solidification or a phase transformation:
+
+- There is **no classical nucleation**, because the driving force is much too small.
+- The "nucleus" is **part of the deformed matrix**: a large subgrain or a well-recovered region.
+- It becomes active only if it can grow, and in particular if it has a mobile boundary.
+
+The velocity of the boundary is
+
+$$
+V = MP, \qquad P = P_{SE}+P_C = \alpha\rho Gb^2 + \frac{2\gamma_b}{r}
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $M$, $P$ | Boundary mobility, and net pressure on the boundary |
+| $P_{SE}$ | Pressure from stored energy; $\alpha \approx 0.5$, $\rho$ dislocation density, $G$ shear modulus, $b$ Burgers vector |
+| $P_C$ | Pressure from boundary curvature (Gibbs–Thomson); $\gamma_b$ boundary energy, $r$ radius of curvature |
+
+: {tbl-colwidths="[18,82]"}
+
+**Why only a few subgrains become grains.** Mobility depends on misorientation. Low-angle boundaries, such as those between subgrains, have very low mobility; boundaries above 10–15° have very high mobility. A nucleus must have, or quickly gain, a local misorientation of more than 15°. A very small minority grows fast while the rest hardly grow, which gives the process its *heterogeneous* character.
+
+- A strain-free region above a certain size, typically about a micron, counts as a recrystallized grain. Nucleation and growth cannot be separated exactly in experiments.
+- The final grain is 10–100 times larger than the original subgrain. The chance of finding the actual nucleus is therefore only $10^{-3}$ to $10^{-6}$. Research concentrates on the *sources* of the grains instead.
+
+[Sources: B2 27–28; AMK 54–55.]{.small}
+
+## Sources of recrystallized grains
+
+- **Deformed grains and bands.** New grains have about the same orientation as the "mother" grain. In low-carbon steel, deformed bands are effective sources because strain is localized inside the grains, giving large variations in stored energy.
+- **Shear bands** cut across several grains. They have high stored energy and large misorientations. They are strong in low-SFE metals and depend on orientation, so they affect the recrystallization texture.
+- **Particle stimulated nucleation (PSN).** Large, non-shearable particles trap dislocations. The dislocation density around a particle is
+
+$$
+\rho = \frac{3F_vs}{rb}
+$$
+
+where $F_v$ and $r$ are the volume fraction and size of the particles, $s$ the shear strain and $b$ the Burgers vector. A **deformation zone** with large misorientations forms around the particle, and recrystallization is favoured there. The new grains have **random orientations**.
+
+In commercial alloys with particles, the annealing temperature strongly affects the texture. Low-temperature annealing often gives more randomization. Two explanations have been proposed: inner and outer deformed zones, of which the inner is more random; or a changing balance between PSN and deformation bands.
+
+[Sources: B2 28–29; AMK 56.]{.small}
+
+## Role of second phase particles
+
+| Particle | Nucleation | Growth |
+|---|---|---|
+| Non-shearable | **Advantage** for large particles (PSN); also nucleation on strain localizations | Pinning (Zener drag): disadvantage |
+| Fractured | Small plate-shaped carbides may fracture and start strain localizations, which may help | Pinning: disadvantage |
+| Coherent | No effect (small particles) | Zener drag and growth inhibition, e.g. Cu–3%Co |
+| Semi-shearable | No effect: a soft phase forms no deformed zones | Zener drag, strongest where the second phase is continuous |
+| Shearable | No effect | Zener drag, e.g. pores and gas bubbles |
+| Precipitating at the same time | Recovery, and so nucleation, can be hindered | Zener drag and growth inhibition |
+
+: The last row depends on annealing conditions and precipitation kinetics. B2 p. 30. {tbl-colwidths="[22,42,36]"}
+
+**Zener pinning.** Particles can be used to control the grain size of an alloy. The limiting grain size is roughly
+
+$$
+D_\text{Zener} = \frac{4r}{3F_v}
+$$
+
+Finer particles and a higher volume fraction give smaller grains.
+
+**Example.** For $r = 0.1$ µm and $F_v = 0.01$: $D = 4(0.1)/(3\times0.01) \approx 13$ µm. Halving $r$ to 0.05 µm gives about 6.7 µm.
+
+[Sources: B2 29–30; AMK 57–58.]{.small}
+
+# Grain growth
+
+After recrystallization, further annealing makes larger grains grow at the expense of smaller ones, so the **average grain size increases**. This is also called **grain coarsening**. (Obviously not all grains can grow.) The similar process for precipitates is **Ostwald ripening**, or precipitate coarsening.
+
+- **Global criterion:** the grain boundary energy per unit volume falls.
+- **Local criterion:** atoms gain bonds by crossing the boundary (*bond maximization*).
+
+![Left: hexagonal grains do not coarsen, because the local criterion is not met. Right: an atom of the small grain G1 has 3 bonds; by jumping to the large grain G2 it gets 4. CW p. 5, RR slides 11–12.](../images/07-tmcp-recrystallization/grain-growth-atoms.png)
+
+A small grain has a more curved boundary, so an atom on its side has fewer neighbours than one on the side of the large grain. The atom lowers its energy by jumping to the large grain. The boundary therefore moves **towards the small grain**, which shrinks.
+
+By the Hall–Petch relation, larger grains mean lower strength. Grain growth therefore lowers the strength further, after the large drop in recrystallization.
+
+[Sources: RR 11–12; CW 5; HW 90; IMW 101–102.]{.small}
+
+# Dynamic recovery and recrystallization {#sec-dynamic}
+
+Recovery and recrystallization may happen **during** deformation, depending on temperature and strain rate. They are then called **dynamic**.
+
+Metal working uses up the residual ductility. It is therefore best to work in the range of temperature and strain rate where dynamic recrystallization occurs, because the metal can then take large strains. **Deformation processing maps** are used to find such ranges.
+
+![Flow curves in cold and hot deformation. AMK slide 59, after B2 Fig. 21, p. 31.](../images/07-tmcp-recrystallization/dynamic-flow-curves.png){width=60%}
+
+| Curve | Reason |
+|---|---|
+| **Cold:** stress keeps rising | The temperature is too low for recovery |
+| **Hot, dynamic recovery:** stress levels off | Dislocations are removed as fast as they form. Typical of **high-SFE** metals (aluminium, low-carbon ferritic steel). The level depends on temperature, strain rate and composition |
+| **Hot, dynamic recrystallization:** a broad peak (or several), then a lower plateau | New soft grains form. Typical of **low-SFE** metals (austenitic stainless steel, copper) |
+
+: {tbl-colwidths="[38,62]"}
+
+![Structure during (a) dynamic recovery and (b) dynamic recrystallization. B2 Fig. 22, p. 32.](../images/07-tmcp-recrystallization/dynamic-softening.png){width=85%}
+
+**Dynamic recovery.** The original grains get longer, but the subgrains inside them stay more or less equiaxed. The substructure keeps re-adapting to the increasing strain.
+
+**Dynamic recrystallization.**
+
+1. Recovery is slow, so stored energy builds up.
+2. At a **critical strain**, new grains appear along the old grain boundaries. This is the **necklace structure**.
+3. More nuclei become active, while the grains that have already recrystallized are deformed again.
+4. Hardening by dislocations and softening by recrystallization reach an equilibrium. The flow stress reaches a plateau, with a mixture of grains of different dislocation densities.
+
+**Types.** The usual form is *discontinuous* dynamic recrystallization. Two others, *geometric* dynamic recrystallization and dynamic recrystallization by *progressive subgrain rotation*, involve little or no movement of high-angle boundaries. Dynamic recrystallization is only exceptionally seen in cold deformation, in very pure metals.
+
+**Metadynamic recrystallization** lies between dynamic and static: the nuclei form during hot deformation, and grow during the static annealing that follows.
+
+**Flow stress.** The subgrain size $d$ and recrystallized grain size $D_{rex}$ both increase with temperature and with decreasing strain rate. Both follow Hall–Petch type relations:
+
+$$
+\sigma = \sigma_1 + k_1\,d^{-n_1} \quad\text{(dynamic recovery)}
+$$
+
+$$
+\sigma = \sigma_2 + k_2\,D_{rex}^{-n_2} \quad\text{(dynamic recrystallization)}
+$$
+
+$\sigma_1$ is low and $n_1 \approx 1$. $k_1$ is higher at higher solute content. $n_2$ is typically 0.5–0.8.
+
+::: {.callout-warning title="Correction"}
+B2 p. 32 and the formula lists print these exponents without the minus sign. The text calls them Hall–Petch type relations, in which finer structure means higher strength, so the exponents must be negative. AMK 60 has them right.
+:::
+
+[Sources: B2 30–33 and ink; AMK 59–60; RR 5; CW 2; HW 89–90; IMW 102.]{.small}
+
+# Hot and warm working
+
+## Hot working
+
+**Definition:** plastic deformation **above the recrystallization temperature**. Under heat and force, new strain-free crystals replace the grains deformed by earlier working. The metal stays soft and ductile because dynamic and static processes cancel the strain hardening.
+
+**The finishing temperature is critical.** Extra heat left in the metal after working promotes grain growth, which gives poor mechanical properties.
+
+| Advantages | Disadvantages |
+|---|---|
+| No strain hardening | Heat energy is needed, which adds cost |
+| Lower forces, because the yield strength falls | Poor surface finish from scaling; removing the scale changes the dimensions |
+| Greater ductility, so more deformation is possible | Poor accuracy and dimensional control, partly from thermal contraction |
+| Favourable grain size, so better mechanical properties | Poor reproducibility and interchangeability |
+| Less powerful equipment | Hot metal is difficult to handle |
+| No residual stresses | Shorter life of tooling and equipment |
+| Diffusion is faster, so the composition becomes more uniform | Undesirable reactions |
+| Pores may shrink or close completely | Grain structure may vary |
+
+: {tbl-colwidths="[50,50]"}
+
+::: {.callout-note title="Sources disagree"}
+B2 p. 33 and AMK 62 list "no residual stresses" as an advantage. IMW p. 7 lists some remaining **thermal stress** as a disadvantage.
+:::
+
+[Sources: B2 33; AMK 61–62; RR 10; HW 7–8; IMW 7.]{.small}
+
+## Estimating the hot working temperature of a steel {#sec-hot-temperature}
+
+First find the melting temperature from the composition in wt%:
+
+$$
+\begin{aligned}
+T_m = 1537 - (&88C+8Si+5Mn+5Cu+1.5Cr\\
+&+4Ni+2Mo+2V+30P+25S)\ \text{°C}
+\end{aligned}
+$$
+
+Then
+
+$$
+T_{rex} \approx 0.4\,T_m \quad (T\text{ in kelvin})
+$$
+
+**Example.** For a steel with 0.40 C, 0.25 Si and 0.80 Mn:
+
+- $T_m = 1537-(88\times0.40+8\times0.25+5\times0.80) = 1537-41.2 = 1495.8$ °C $= 1769$ K
+- $T_{rex} \approx 0.4\times1769 = 708$ K $\approx 435$ °C
+
+Hot working must be done well above this. The starting temperature also depends on the heat lost by radiation and conduction, and on the total forging or rolling time.
+
+::: {.callout-warning title="Watch the units"}
+B2 p. 34 gives $T_m$ in °C and then writes $T_{rex} = 0.4\,T_m$ without comment. Convert to kelvin first. Using °C would give $0.4\times1495.8 \approx 598$ °C, which is wrong by more than 160 °C.
+:::
+
+[Sources: B2 33–34; AMK 61, 63.]{.small}
+
+## Warm working
+
+Warm working is deformation at temperatures **between** those of hot and cold working.
+
+| Advantages over cold forming | Advantages over hot forming |
+|---|---|
+| Lower loads on tooling and equipment | Less heat energy |
+| Greater ductility, so intricate shapes are possible | Better precision and dimensional control |
+| Fewer annealing operations, because there is less strain hardening | Less scaling and decarburization |
+| | Better surface finish |
+| | Less thermal shock on tooling |
+
+: {tbl-colwidths="[50,50]"}
+
+A margin note explains the thermal shock: the rollers are heated by the metal and cooled by water, and the temperature difference shocks them. It is smaller in warm working.
+
+HW p. 9 adds that the strength can be controlled. B2 p. 34 shows a shaft joint made by **warm forging followed by cold sizing**.
+
+[Sources: B2 34 and ink; AMK 64; HW 9; IMW 9.]{.small}
+
+# TMCP: the thermo-mechanical control process {#sec-tmcp}
+
+## What it is
+
+In the past, hot rolling only had to give the required thickness, width and length. If higher quality was needed, an off-line heat treatment such as normalizing, or quenching and tempering, was added. As requirements rose, a new rolling process was developed.
+
+**TMCP** is a microstructural control technique that combines **controlled rolling and controlled cooling**. It requires total control of slab **reheating**, **rolling**, and **cooling** after rolling. It was developed in Japan in the early 1980s and was soon used in most Japanese plate mills and shipyards.
+
+By the exact definition it includes:
+
+- **TMR**, thermo-mechanical rolling (controlled rolling, CR);
+- **AcC**, accelerated cooling.
+
+In everyday use, people often mean AcC when they say TMCP.
+
+![Conventional rolling, TMR, and TMR with accelerated cooling (AC: air cooling). B8 Fig. 1, p. 206.](../images/07-tmcp-recrystallization/tmcp-schedule.png){width=50%}
+
+![Equipment layout. TM slide 5.](../images/07-tmcp-recrystallization/equipment-layout.jpg)
+
+[Sources: B8 206 and ink; TM 2–3, 5–6.]{.small}
+
+## Aim and benefits
+
+The aim is a **fine and uniform acicular ferrite** structure, instead of the banded ferrite and pearlite of conventional hypoeutectoid steel.
+
+::: {layout="[48,52]" layout-valign="bottom"}
+![Conventional rolling (20 µm scale) and TMCP (5 µm scale). TM slide 4.](../images/07-tmcp-recrystallization/conventional-vs-tmcp.jpg)
+
+![Ferrite and pearlite morphologies in hypoeutectoid steel. Top left is acicular ferrite. B8 Fig. 2, p. 207.](../images/07-tmcp-recrystallization/ferrite-pearlite-morphologies.jpg)
+:::
+
+**Acicular ferrite** is a structure of **interwoven ferrite laths or plates**. It was first recognized in the weld metals of HSLA steel. The interlocking structure is tougher than other transformation products, such as conventional bainite.
+
+TMCP steels have:
+
+- higher strength and better toughness;
+- lower hardenability, so less risk of **cold cracking**;
+- suitability for welding with extra high heat input;
+- consistent quality and properties.
+
+**Lower carbon equivalent.** At the same $C_{eq}$, TMCP steel is stronger than conventional steel. The same strength therefore needs a lower $C_{eq}$, which means fewer alloying elements, better toughness and better weldability:
+
+$$
+C_{eq} = \left(C+\frac{Mn}{6}+\frac{Si}{24}\right)\%
+$$
+
+::: {layout="[50,50]" layout-valign="bottom"}
+![Tensile strength against $C_{eq}$. B8 Fig. 3, p. 208.](../images/07-tmcp-recrystallization/strength-ceq.png)
+
+![Finer grains raise the yield strength and lower the transition temperature. TM slide 13.](../images/07-tmcp-recrystallization/toughness-grain-size.jpg)
+:::
+
+The extra strength comes from the finer structure and can be predicted by Petch's law. Grain refinement raises strength **and** toughness together. Steels of the 320, 360, 400 and 500 MPa yield strength classes have been used in ship hulls and offshore structures.
+
+[Sources: B8 206–208 and ink; TM 4, 12–14.]{.small}
+
+## How the microstructure is controlled {#sec-tmcp-metallurgy}
+
+![Thermal cycle and the change in structure. TM slide 11.](../images/07-tmcp-recrystallization/thermal-cycle.jpg){width=65%}
+
+![Microstructural control during TMCP. TM slide 7; also B8 Fig. 4, p. 209.](../images/07-tmcp-recrystallization/microstructure-control.jpg){width=80%}
+
+Toughness comes mainly from refining the ferrite. Strength comes from transformation to ferrite **and bainite**. There are two stages in series.
+
+**1. Controlled rolling**
+
+- **Above about 900 °C** the austenite recrystallizes, and most ledges and deformation bands disappear.
+- **At low rolling temperature (below about 800 °C)** the austenite grains are flattened into **pancakes** and do not recrystallize. Ledges and deformation bands remain until accelerated cooling starts.
+- These are extra nucleation sites for ferrite, so the ferrite is finer.
+- Deformation increases the grain surface area and the length of grain edges per unit volume, but not the number of grain corners.
+
+**2. Accelerated cooling**
+
+- The growth of the transformed products is suppressed, so the many nuclei give fine grains.
+- The lower transformation temperature strongly changes the structure inside the grains.
+- Low-temperature rolling followed by water quenching increases the driving force and refines the grains further.
+- The tensile strength can be set anywhere from 500 to over 800 MPa. Steelmaking and slab reheating must also be carefully controlled.
+
+[Sources: B8 208–209 and ink; TM 7, 11.]{.small}
+
+## Microalloying: the role of niobium {#sec-niobium}
+
+Trace amounts of niobium and titanium, of the order of 0.01 mass%, refine the structure at every stage.
+
+![Niobium precipitates at each stage of TMCP. TM slide 8; also B8 Fig. 5, p. 210.](../images/07-tmcp-recrystallization/niobium.jpg){width=80%}
+
+| Stage | Temperature | Precipitate size | Effect |
+|---|---|---|---|
+| Slab reheating | 1000 °C or more | about 300 nm | **Pin** the austenite boundaries and prevent grain growth |
+| Controlled rolling | about 800 °C | about 50 nm | Strain energy helps fine Nb carbides and nitrides form. They **stop the austenite recrystallizing** |
+| Transformation | about 600 °C | about 1 nm | Precipitate in the ferrite: **precipitation strengthening** |
+
+: {tbl-colwidths="[20,18,18,44]"}
+
+The later the stage, the finer the precipitates. Those formed early are too large to be useful later, so enough niobium must be **kept in solid solution** for the later stages. In-situ neutron diffraction has also shown that niobium and austenite deformation raise the ferrite transformation temperature.
+
+The solubility is given by
+
+$$
+\log_{10}\left([Nb]\left[C+\tfrac{12}{14}N\right]\right) = 2.26 - \frac{6770}{T}
+$$
+
+with concentrations in wt% and $T$ in kelvin.
+
+::: {.callout-warning title="Correction"}
+B8 p. 210 and the formula list print a minus sign before the log: $-\log_{10}[Nb][C+\frac{12}{14}N] = -6770/T + 2.26$. That would make the solubility *fall* with temperature and give a product of about 180 at 1500 K. Without the minus sign the product is about 0.006 at 1500 K, which is reasonable, and it rises with temperature. The equation for AlN on [p. 216](#sec-al-killed) has the same form without the minus sign.
+:::
+
+::: {.callout-note title="Sources disagree"}
+The text of B8 p. 210 gives 1 nm for the precipitates formed at the transformation temperature. The figure (B8 Fig. 5 and TM 8) says 10 nm.
+:::
+
+[Sources: B8 209–211 and ink; TM 8.]{.small}
+
+## Applications of TMCP steels {#sec-tmcp-applications}
+
+![Effects of TMCP, market demands and social contributions. B8 Fig. 6, p. 211.](../images/07-tmcp-recrystallization/market-role.png){width=85%}
+
+TMCP steel was first used in shipbuilding and then in many plate markets. Its success also depends on alloy design, control of impurities and segregation, and hydrogen removal, both upstream and downstream.
+
+**Welding.** After electroslag welding, the structure of TMCP steel is clearly finer than that of conventional steel, and the heat affected zone (HAZ) is very small.
+
+![HAZ of TMCP steel (top) and conventional steel (bottom). TM slide 9; also B8 Fig. 7, p. 212.](../images/07-tmcp-recrystallization/haz.jpg){width=60%}
+
+**Ships: crack-arrest plate.** Plates with a very strong, ultrafine-grained **surface layer** (SUF) stop cracks. They differ from ordinary TMCP plate in that accelerated cooling is applied *during* rolling. In a 25 mm plate the ferrite grains are 1–3 µm in the surface layer and about 10 µm at mid-thickness. The plates keep their crack arrestability at −10 °C, even after 10% plastic strain, which simulates a collision or grounding. They are used in LPG tankers and bulk carriers.
+
+![Crack-arrest plate with an ultrafine-grained surface layer (SUF). TM slide 10; also B8 Fig. 8, p. 212.](../images/07-tmcp-recrystallization/crack-arrest-plate.jpg){width=55%}
+
+For safety in large tankers:
+
+i. brittle crack initiation must be avoided;
+ii. if a brittle crack occurs, it must be arrested in the weldment;
+iii. a crack that passes beyond the weldment must be arrested in the base metal.
+
+::: {.callout-warning title="Correction"}
+B8 p. 212 gives the crack arrestability as "over 6000 MPa m$^{0.5}$". No steel comes near that toughness. The unit is almost certainly N/mm$^{1.5}$: 6000 N/mm$^{1.5}$ is about 190 MPa m$^{0.5}$.
+:::
+
+**Offshore structures.** Oil and gas production has moved to deeper and colder waters (the northern North Sea, the Arctic), so thicker and tougher steels are needed. The usual yield strength has risen from 355 to 500 MPa. Toughness after high heat input welding falls as strength rises, and alloying alone cannot solve this; TMCP can. It also allows lower preheating temperatures.
+
+**Cryogenic tanks** need high crack arrestability in the plate and the welds. LPG tanks at −50 °C used 3.5% Ni steel. TMCP has given cheaper plates with 1.5% Ni, now in commercial use, and even 0.5% Ni.
+
+**Buildings.** Use has grown since the early 1990s, and TMCP plate is now more than 10% of the plate used in building construction. In Japan it is widely used for high-rise and long-span buildings, because it welds efficiently and absorbs **earthquake energy** by plastic deformation.
+
+**Line pipes for sour gas.** Hydrogen induced cracking in acidic environments starts in hardened areas.
+
+- In conventional **air cooling**, carbon diffuses during the $\gamma\to\alpha$ transformation from the normal zones (higher $A_{r3}$) to the central segregation zone (lower $A_{r3}$), which becomes hard.
+- In **accelerated cooling** there is no time for this diffusion, so the hard zone is suppressed.
+
+[Sources: B8 211–214 and ink; TM 9–10, 15.]{.small}
+
+## A non-ferrous example: Zn–22Al–0.15Cu
+
+::: {layout="[52,48]" layout-valign="bottom"}
+![Al–Zn phase diagram. B8 Fig. 9, p. 214.](../images/07-tmcp-recrystallization/al-zn-diagram.png)
+
+![Structure after conventional rolling (left) and TMCP (right); 5 µm scale. B8 Fig. 10, p. 215.](../images/07-tmcp-recrystallization/zn-al-microstructure.jpg)
+:::
+
+Above the eutectoid temperature (275 °C) the alloy is a single solid solution, $\alpha'$. Below it, $\alpha'$ decomposes into $\alpha$ (Al-rich, FCC) and $\beta$ (Zn-rich, HCP).
+
+- **Casting:** pure Al (99.99%), pure Zn (99.99%) and Al–40%Cu alloy were melted in a graphite crucible and cast into ingots of 27 × 32 × 200 mm. Specimens of 20 × 30 × 60 mm were cut from them.
+- **Rolling:** 20 mm to 2 mm, a reduction of 90%, on a conventional mill without a heating device.
+
+| Conventional | TMCP |
+|---|---|
+| Air cooled after homogenization | Hot rolled **immediately** after homogenization |
+| Heated to 250 °C in 30 min | Reheated to 250 °C in 10 min |
+| Hot rolled to thickness | Repeated hot rolling and reheating |
+
+: {tbl-colwidths="[50,50]"}
+
+The TMCP sheet had a finer structure, better tensile strength and about **30% more elongation**.
+
+[Sources: B8 214–215.]{.small}
+
+# Steels for car bodies
+
+Steel is still the main material for car bodies, although aluminium, polymers and composites are taking a growing share. The sheet needs very good formability, sufficient strength, good weldability, corrosion resistance and good surface quality. Only **low carbon steel** meets these needs, because medium and high carbon steels are not ductile enough and are hard to weld.
+
+Formability is not one number. The important quantities are the **deep drawability**, the **planar anisotropy** and the strain hardening exponent $n$ (resistance to strain localization). Deep drawability depends on texture, so this is a case of **texture control** by thermomechanical processing.
+
+![Deep drawability ($\bar R$) against tensile strength for car body steels. B8 Fig. 12, p. 218.](../images/07-tmcp-recrystallization/drawability-uts.png){width=55%}
+
+**Trend to higher strength.** To save fuel and cut emissions, panels are made thinner from stronger steel. But higher strength generally means lower formability, and thin, strong sheet springs back more.
+
+[Sources: B8 215, 217–218.]{.small}
+
+## Batch annealed Al-killed low carbon steel {#sec-al-killed}
+
+**Typical composition:** 0.05% C, 0.3% Mn, 0.05% Al, 0.006% N (wt%).
+
+**Route:** steelmaking → continuous casting → soaking above 1200 °C → hot rolling, finishing near 900 °C → coiling below 600 °C → cold rolling 70–90% → batch annealing at 650–700 °C for several hours, heated at 20–200 °C/h.
+
+**The idea: filter the nuclei with AlN.**
+
+- In cold-deformed low carbon steel, grains with a $\langle111\rangle$ orientation recrystallize most easily, and the new grains keep that orientation. It is favourable for deep drawing.
+- Fine AlN precipitates hinder the $\langle111\rangle$ nuclei a little, but these have a high driving force and still grow. Nuclei of other orientations are seriously hampered.
+- This increases the share of favourable grains.
+- The AlN must be **fine**, so it must form during the slow heating to the annealing temperature, just before recrystallization starts.
+
+**Processing conditions**
+
+1. **Soak hot enough** to dissolve all the Al and N. The minimum solution temperature ($T$ in K) is given by
+
+$$
+\log[\text{wt\%}\,Al\times\text{wt\%}\,N] = -\frac{6770}{T}+1.033
+$$
+
+   Some Al is tied up as Al₂O₃, so the Al in solution is
+
+$$
+\text{wt\%}\,Al = \text{wt\%}\,Al_{total} - 1.125\,\text{wt\%}\,O_{total}
+$$
+
+2. **Do not let AlN form during or after hot rolling,** because it would be too coarse. Cool fast to about 600 °C; the steel can then be coiled, since further slow cooling causes no AlN precipitation.
+
+![Schematic CCT curve for AlN precipitation. The time axis has no unit in the source. B8 Fig. 11, p. 217.](../images/07-tmcp-recrystallization/aln-cct.png){width=50%}
+
+3. **Do not heat too fast in annealing,** or the sheet recrystallizes before the fine AlN has formed. Takahashi and Okamoto give the optimal heating rate as
+
+$$
+\Delta T_{op} = 18.3+2.7\log\frac{[\text{wt\%}\,Al][\text{wt\%}\,Mn][\text{wt\%}\,N]}{\%CR}
+$$
+
+   where $\%CR$ is the cold rolling reduction.
+
+::: {.callout-warning title="Corrections"}
+- B8 p. 217 says "when the material is *cooling* too fast". The sentence is about the *heating* rate.
+- The heating rate formula seems to have lost a logarithm on the left-hand side. For the typical composition and 80% reduction it gives 2.2. Read as °C/h, that is far below the stated 20–200 °C/h. Read as $\log\Delta T_{op}$, it gives about 170 °C/h, which fits.
+:::
+
+[Sources: B8 215–217; Formulas (PPM), Chapter Eight.]{.small}
+
+## Bake hardening (BH) steels {#sec-bake-hardening}
+
+Formability is needed when a panel is pressed, and strength is needed only after assembly. Bake hardening steel uses the fact that the two are **not needed at the same time**.
+
+**How it is made**
+
+steelmaking and casting → reheating (about 1220 °C) → hot rolling (finish above 870 °C) → coiling (above 600 °C) → cold rolling → annealing (700 °C, 12 h) → *press forming → painting and baking*
+
+1. **At the steel producer,** the sheet is cooled quickly after annealing, so that extra carbon (or nitrogen) stays in solid solution. This became practical with continuous annealing; a heavy coil in a batch furnace cannot be cooled quickly.
+2. **Press forming** at the car maker creates many new dislocations and work hardens the sheet.
+3. **Paint baking** at about 170 °C (443 K) for 20–30 min lets the dissolved carbon diffuse to the dislocations. The atoms jump between lattice points $10^3$ to $10^5$ times a second. They **lock** the dislocations, which is **strain ageing**.
+
+::: {layout="[30,70]" layout-valign="bottom"}
+![Solute carbon in the annealed sheet. B8 Fig. 14, p. 219.](../images/07-tmcp-recrystallization/solute-carbon.png)
+
+![Pressing creates dislocations; baking locks them with carbon. B8 Fig. 15, p. 220.](../images/07-tmcp-recrystallization/bake-press.jpg)
+:::
+
+![Tensile behaviour after 2% strain and paint baking. B8 Fig. 16, p. 220; TM slide 16.](../images/07-tmcp-recrystallization/bake-hardening-curve.png){width=65%}
+
+- Baking raises the yield strength by about **50 MPa**, and the panel becomes harder to dent.
+- The **BH2** value measures it: $BH_2 = LYS - PS_{2\%}$. $LYS$ is the lower yield stress after the heat treatment and $PS_{2\%}$ is the stress after 2% plastic pre-strain.
+- Uses: closure panels such as door outers, hoods and deck lids.
+- **IF (interstitial-free) steels show no bake hardening,** because Ti, Nb or Al ties up all the interstitial atoms.
+
+::: {.callout-note title="Sources disagree"}
+B8 p. 218 says BH steel relies on **continuous** annealing with rapid cooling. Its own Fig. 13 on the same page shows annealing at 700 °C for **12 hours**, which is a batch cycle.
+:::
+
+[Sources: B8 218–220; TM 16.]{.small}
+
+## Dual phase (DP) steels {#sec-dp}
+
+DP steels are the first of the *multi-phase* or *transformation strengthened* steels. They have a hard phase, **martensite** (TM also allows bainite), dispersed in soft **ferrite**.
+
+![DP structure: schematic and DP 600 steel. TM slide 17.](../images/07-tmcp-recrystallization/dp-microstructure.jpg){width=35%}
+
+| Example | |
+|---|---|
+| Composition (wt%) | 0.1 C, 0.2 Si, 0.7 Mn, 0.05 P, 0.04 Al, 0.005 N |
+| UTS | 600 MPa |
+| Yield strength | 350 MPa |
+| $\bar R$ | 0.9 |
+| Elongation | 27% |
+
+: B8 p. 221. {tbl-colwidths="[35,65]"}
+
+Si and P strengthen the steel but must be balanced against weldability. Mn, Cr, V and Nb increase the hardenability.
+
+**Processing (cold rolling route)**
+
+![Processing of DP steel. B8 Fig. 17, p. 221.](../images/07-tmcp-recrystallization/dp-processing.png){width=65%}
+
+1. Hot roll and cold roll as usual.
+2. Soak in the **intercritical** ($\alpha+\gamma$) region, at about 800 °C. The structure is ferrite with 10–20% austenite.
+3. Cool fast, usually on a continuous annealing line (CAL). The austenite becomes **martensite**. Some grades keep a little austenite.
+
+To avoid pearlite and bainite, the cooling rate must satisfy
+
+$$
+\log(\Delta T/s) \ge 5.36-2.36\,Mn-1.06\,Si-2.71\,Cr-4.72\,P
+$$
+
+For the example composition this gives $\log(\Delta T/s) \ge 3.26$, or about 1800 °C/s. That is extremely fast, which shows why more Mn, Si or Cr is used.
+
+**Hot rolled DP steel** can also be made, by cooling directly after hot rolling. The problem is coiling. It must be done above $M_s$ but at a low temperature (about 250 °C), or bainite forms during slow cooling in the coil. Most lines cannot do this, because the steel is then too strong to coil. More Mn and Si, and some Mo, delay pearlite and bainite, but high Si gives a poor surface. In practice most DP steel is cold rolled and annealed.
+
+**Properties**
+
+- UTS of 500–1000 MPa, roughly proportional to the amount of martensite.
+- Excellent work hardening (high UTS/YS ratio), so strain is spread well.
+- Most grades also bake harden.
+- **No yield point elongation** (Lüders lines). Stresses around the martensite create dislocations in the ferrite that are not locked by interstitials.
+- Uses: beams, cross members, crash energy absorption in the crumple zone, tailored blanks and hydroformed tubes.
+
+::: {.callout-note title="Sources disagree"}
+B8 p. 222 says DP steel has **low formability**, and its Fig. 12 gives a low $\bar R$ of about 0.9. TM 17 praises an "outstanding combination of strength and **drawability**". Both agree on the strong work hardening, which helps stretching; $\bar R$ measures deep drawing.
+:::
+
+[Sources: B8 221–222; TM 17–19.]{.small}
+
+## TRIP steels {#sec-trip}
+
+TRIP (transformation induced plasticity) steels are a further development of DP steels. They contain **ferrite, bainite and retained austenite**, and in some grades martensite.
+
+**The TRIP effect.** During later cold forming, the retained austenite gradually transforms into **martensite**, and this transformation assists the deformation.
+
+::: {layout="[42,58]" layout-valign="bottom"}
+![TRIP structure: schematic and cold rolled TRIP 780. TM slide 20.](../images/07-tmcp-recrystallization/trip-microstructure.jpg)
+
+![Austenite turns to martensite where the strain is highest. TM slide 21.](../images/07-tmcp-recrystallization/trip-specimen.jpg)
+:::
+
+### Alloying
+
+| Element | Role |
+|---|---|
+| **C**, 0.1–0.2% (up to 0.4% studied) | Stabilizes the austenite. Too much harms weldability |
+| **Si**, 0.7–1.5% | Delays carbide formation, so the rejected carbon stays in the austenite; also gives solid solution hardening. Too much causes hot shortness and oxide scale |
+| **Mn** | Stabilizes the austenite against martensite, and moves the pearlite nose to longer times |
+| **Al** | Proposed as a substitute for Si |
+
+: {tbl-colwidths="[30,70]"}
+
+| Steel | C | Si | Al | Mn | P | S | N |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.5 Si | 0.11 | 1.50 | 0.04 | 1.53 | 0.008 | 0.006 | 0.0035 |
+| 0.8 Si | 0.12 | 0.78 | 0.04 | 1.51 | 0.010 | 0.006 | 0.0035 |
+| Si–Al | 0.115 | 0.49 | 0.38 | 1.51 | 0.003 | 0.009 | 0.030 |
+| 1.5 Al | 0.110 | 0.06 | 1.50 | 1.55 | 0.012 | 0.007 | 0.017 |
+
+: Experimental TRIP grades (wt%). B8 p. 223. {tbl-colwidths="[16,12,12,12,12,12,12,12]"}
+
+### Cold rolling route
+
+![Two-step heat treatment of TRIP steel. B8 Fig. 18, p. 224.](../images/07-tmcp-recrystallization/trip-processing.png){width=75%}
+
+1. **Heating:** the ferrite of the cold-rolled sheet recrystallizes.
+2. **Intercritical soak, just above $A_{c1}$:** pearlite becomes austenite. The low temperature gives the highest carbon content in the austenite and limits its grain growth. A typical soak for a low carbon, high Si steel is **750 °C for 4 min**: long enough to dissolve all carbides, but too short for grain growth.
+3. **Fast cooling,** to avoid new ferrite and pearlite.
+4. **Isothermal hold at 350–400 °C** (upper bainite range). Part of the austenite becomes bainite. Bainite dissolves very little carbon, so carbon is rejected into the remaining austenite. This austenite becomes more stable, and its $M_s$ falls. In the end it is so rich in carbon that the bainite reaction stops.
+5. **Rapid cooling** to room temperature.
+
+If the hold is too long, the metastable austenite decomposes into carbides and "secondary" ferrite. Silicon delays this.
+
+![Structure during the 350–400 °C hold (top) and after rapid cooling (bottom). B8 Fig. 19, p. 225.](../images/07-tmcp-recrystallization/trip-evolution.png){width=75%}
+
+| Hold time | After cooling to room temperature |
+|---|---|
+| None ($t_0 = 0$) | Austenite becomes martensite; a little is retained, because $M_f$ is below room temperature |
+| Short ($t_1$) | Bainite, some martensite, and more retained austenite |
+| Long enough ($t_2$) | Bainite, and **all** the remaining austenite is retained |
+
+: {tbl-colwidths="[25,75]"}
+
+![Retained austenite is used up during a tensile test. B8 Fig. 20, p. 226.](../images/07-tmcp-recrystallization/retained-austenite.png){width=55%}
+
+::: {.callout-note title="Sources disagree"}
+| | B8 pp. 222–224 | TM 20–21 |
+|---|---|---|
+| Intercritical soak | Just above $A_{c1}$, typically 750 °C | 780–880 °C |
+| Second step | 350–400 °C | 350–450 °C |
+| Retained austenite | About 10% | 5–15% (at least 5%) |
+
+: {tbl-colwidths="[28,38,34]"}
+
+TM 21 also gives 50–60% ferrite and 25–40% bainite.
+:::
+
+::: {.callout-warning title="Correction"}
+B8 p. 224 cites Fig. 19 for the cooling after the first soak. The cooling curve is in Fig. 18.
+:::
+
+### Hot rolling route
+
+The steel is hot rolled in the austenite or intercritical region and cooled to a "quench finish" temperature of about 400 °C. Ferrite may form, but pearlite must be suppressed. The bainite hold then stabilizes the remaining austenite as before.
+
+- **Advantage:** the austenite can be deformed **below its recrystallization temperature**. The elongated grains and shear bands give more nucleation sites, so ferrite is finer and bainite plates smaller. The retained austenite is more stable and transforms more gradually. Strength, work hardening and fracture strain are all better.
+- **Disadvantage:** the process is hard to control, and the low coiling temperature is often a problem.
+
+### Properties and uses
+
+- The strain at which the transformation starts is set by the stability of the austenite: its carbon content, size, shape and alloy content. Less stable austenite transforms almost at once. More stable austenite waits for higher strain, beyond forming, usually in a **crash**.
+- High work hardening gives excellent formability, stretch and bendability, and resists necking.
+- Uses: cross members, longitudinal beams, sills and bumper reinforcements.
+
+[Sources: B8 222–226; TM 20–23.]{.small}
+
+# Pipeline steels and controlled rolling
+
+## Development
+
+- **Water pipes.** Early aqueducts used clay, wood or lead. Cast iron pipes were an improvement in the 16th and 17th centuries. One of the first full-scale systems (1664) carried water about 25 km from Marly-on-Seine to Versailles.
+- **Oil and gas.** Commercial oil wells in the mid-19th century created new demands. The American Petroleum Institute issued its first pipeline specification in 1948: grade **X42**, a weldable low carbon, high manganese steel with a yield strength of 42 ksi (290 MPa).
+
+| Steel | Yield strength |
+|---|---|
+| Hot rolled C–Mn, as rolled or normalized (until 1950) | up to 360 MPa |
+| Less carbon, with Nb and/or V: grain refining and precipitation hardening | 420 MPa |
+| Controlled rolling and adjusted microalloying: grade X80 | 552 MPa (80 ksi) |
+| X100, under development when the chapter was written | about 700 MPa |
+
+: {tbl-colwidths="[68,32]"}
+
+**Fine grains in structural steel.** Before World War II they were obtained by normalizing Al-killed steel. The break-up of welded **Liberty ships**, and the work of Hall and Petch in the 1950s, led to new routes. *Controlled rolling* was established in Sweden, Holland and Belgium. In the 1970s stronger HSLA grades followed, with small additions of Nb, Al, Ti and V. Finally, Japan introduced accelerated cooling.
+
+**Weldability** is judged by the carbon equivalent. The lower it is, the better the weldability:
+
+$$
+CE\,(\text{wt\%}) = C+\frac{Mn}{6}+\frac{Cr+Mo+V}{5}+\frac{Ni+Cu}{15}
+$$
+
+Structural steels also need high toughness, meaning a low ductile-to-brittle transition temperature.
+
+[Sources: B8 227–228.]{.small}
+
+## Conventional and controlled rolling compared
+
+$T_{NR}$ is the **temperature of no recrystallization**. Above it, austenite recrystallizes in repeated waves and stays more or less equiaxed. Ferrite nucleates mainly on the old austenite boundaries, so finer austenite gives finer ferrite.
+
+| | Conventional rolling | Controlled rolling |
+|---|---|---|
+| Reheating | 1200–1250 °C; austenite growth is hard to prevent | Limited, e.g. 1100 °C, to avoid grain growth |
+| Reduction in roughing | Smaller | **Larger** |
+| Wait before finishing | Short | Long, so that the thick plate cools. This lowers productivity |
+| Finishing passes | Above $T_{NR}$, to keep the forces low | **Below $T_{NR}$**: strain hardening builds up and the forces are high |
+| Reduction per finishing pass | Larger, so fewer passes | Limited by the high forces, so more passes |
+| Austenite before transformation | Equiaxed | **Pancaked**, with more boundary area per volume |
+| Ferrite | Coarser | More nuclei, finer grains |
+
+: {tbl-colwidths="[24,36,40]"}
+
+**Accelerated cooling** starts above $A_3$ and continues to about 500 °C. It activates extra ferrite nuclei *inside* the austenite grains. Cooling too fast forms some bainite, which adds strength but harms toughness. The rate should be limited to **10–15 °C/s**; 8 °C/s is applied after controlled rolling.
+
+Together, controlled rolling and accelerated cooling raise the yield strength by **50 MPa** and lower the fracture appearance transition temperature by **70 °C**.
+
+[Sources: B8 227–228.]{.small}
+
+## Composition and microalloying
+
+Carbon is kept low, usually below 0.1%. Only Mn is added in larger amounts, usually 1.4–1.9%, because it improves notch toughness. Nb, V, Ti and Al form carbides, nitrides and carbonitrides, with three roles:
+
+1. **Prevent austenite grain growth** in reheating. TiN is especially good: it is stable above 1200 °C.
+2. **Retard recrystallization.** Nb in solid solution raises $T_{NR}$. In conventional controlled rolling this allows the last passes at a higher temperature, and so with less force. In *recrystallization* controlled rolling Nb is avoided or restricted. V has only a weak effect.
+3. **Strengthen the ferrite** by fine precipitates formed in the last passes and on cooling. V is especially effective: it is fully dissolved above 1000 °C and precipitates again on cooling.
+
+[Sources: B8 228–229.]{.small}
+
+# High strength wire: patenting
+
+Steel wire is used for bridge cables, cable and ski lifts, haulage and ship moorings, and piano and violin strings. On a large scale it reinforces **radial tyres**. Where corrosion resistance matters, special stainless wires are used; otherwise **patented** wire is essential. Its work-hardened pearlite is probably the strongest material known that still has some ductility and toughness.
+
+[Sources: B8 229.]{.small}
+
+## The process
+
+**Patenting** means heating carbon steel rod into the austenite region and cooling it to fine pearlite, before drawing it into thin wire.
+
+1. **Start** with coiled rod about 5 mm in diameter. The steel is eutectoid, about 0.8% C (0.7–0.9%) with some Mn and Si, to give the maximum amount of pearlite. Its strength is 1100–1200 MPa, and the aim is about three times that.
+2. **Preliminary drawing** to 1–2 mm, without lubrication.
+3. **Austenitize** at 950–1000 °C, so that all the carbon dissolves.
+4. **Cool carefully** to transform at 500–600 °C: isothermally in liquid lead or a fluidized bed, or by controlled air cooling. The result is almost 100% very fine pearlite, with a spacing of about 0.25 µm.
+5. **Coat with brass,** which acts as the lubricant.
+6. **Draw** at 15–25% reduction per pass, to about 0.3 mm or less for tyres. In each pass the wire must harden enough to make up for its smaller section, or it breaks as it is pulled.
+7. **Twist** the wires into strands.
+
+![Continuous cooling diagram for eutectoid wire steel. The cooling rate decides between pearlite, bainite and some ferrite. The transformation gives off heat, so the wire warms up during it. B8 Fig. 22, p. 230.](../images/07-tmcp-recrystallization/patenting-cct.png){width=60%}
+
+[Sources: B8 229–231.]{.small}
+
+## Structure and strength
+
+::: {layout="[55,45]" layout-valign="bottom"}
+![Fine pearlite (0.7% C) before drawing, and after a strain of 2.9. B8 Fig. 23, p. 231.](../images/07-tmcp-recrystallization/pearlite-tem.jpg)
+
+![Longitudinal sections after strains of 0 (a), 1 (b), 2 (c) and 3.5 (d). B8 Fig. 24, p. 232.](../images/07-tmcp-recrystallization/pearlite-sem.jpg)
+:::
+
+- Drawing **aligns the lamellae** and reduces their spacing to 20–50 nm. This is much smaller than a normal dislocation cell and gives unusual hardening at high strain. In effect it is a cheap nanocomposite.
+- The strength rises from about 1200 to 4000 MPa. It is inversely proportional to the **square root of the lamellar spacing**, a Hall–Petch type law.
+- Unlike most carbides, the **cementite deforms plastically** by slip, under the high hydrostatic pressure of drawing.
+- Tyre wire is usually drawn to about 3000 MPa. Higher drawing strain, and sometimes more carbon, aims at 4000 MPa for a new generation of tyres. At such strains the cementite breaks up and begins to dissolve, putting extra carbon into the ferrite. This is still being researched.
+
+![Strength against drawing strain. The two 0.8% C curves have different initial lamellar spacings; 0.9% C is stronger. B8 Fig. 26, p. 233.](../images/07-tmcp-recrystallization/drawn-wire-uts.png){width=60%}
+
+**What can go wrong**
+
+- *During drawing:* inclusions cause breaks, so the cast steel must be very clean.
+- *During twisting:* if the ductility is too low, the wire fails by localized shear, often starting at surface defects.
+
+![Twisting wires into strands. The stray caption across the drawing is in the original. B8 Fig. 25, p. 232.](../images/07-tmcp-recrystallization/strand.png){width=35%}
+
+[Sources: B8 231–233.]{.small}
+
+# TMT bars {#sec-tmt}
+
+**TMT** (thermo-mechanically treated) steel is named after a process that combines work hardening and heat treatment in one operation. It is used for concrete reinforcement in bridges, flyovers, dams, high-rise buildings, industrial structures and concrete roads.
+
+**Purposes**
+
+1. Higher yield strength
+2. Improved toughness
+3. Improved weldability
+4. Higher resistance to brittle cleavage
+5. Higher resistance to low-energy ductile fracture
+6. Good cold forming, particularly bending
+7. Lower cost, by using hot-rolled instead of heat-treated sections
+8. Desired properties with fewer alloying elements
+
+[Sources: TMT 34–36.]{.small}
+
+## The process
+
+TMT is a **surface quenching** process that uses the heat of rolling.
+
+![Production line: final rolling, water cooling, shearing, and the cooling plate. TMT slide 38.](../images/07-tmcp-recrystallization/tmt-line.jpg){width=65%}
+
+| Stage | What happens |
+|---|---|
+| 1. **Surface quenching** | On leaving the last rolling stand, the bar passes through a computer-controlled water cooling chamber. The surface becomes **martensite**; the core stays austenitic |
+| 2. **Self-tempering** | In air, heat flows from the core to the surface and **tempers the martensite** |
+| 3. **Final cooling** | On the cooling plate, the core transforms to ferrite and pearlite, and/or bainite |
+
+: {tbl-colwidths="[24,76]"}
+
+![Temperatures of the surface, mid-radius and core through the three stages, with the CCT diagram. TMT slide 40.](../images/07-tmcp-recrystallization/tmt-stages.png){width=70%}
+
+The process is controlled by the **finishing rolling temperature**, the **quenching time** and the **water flow rate**.
+
+![Cross section: tempered martensite outside, an annular zone of mixed bainite, and a ferrite–pearlite core. TMT slide 41.](../images/07-tmcp-recrystallization/tmt-microstructure.jpg){width=60%}
+
+::: {.callout-warning title="Correction"}
+TMT 37 says that further tempering "helps them to attain a higher tensile strength". Tempering *lowers* the strength of martensite and raises its ductility. TMT 43 agrees: a **lower** tempering temperature gives a higher yield strength and lower ductility. The high strength comes from the quench.
+:::
+
+[Sources: TMT 37–41.]{.small}
+
+## Controlling the properties
+
+The properties depend on three things.
+
+**1. The volume fraction of martensite.** This depends on the martensite start temperature $M_s$, and on the temperature field across the bar as it leaves the water box:
+
+$$
+\begin{aligned}
+M_s\,(\text{°C}) = {}&512-456C-16.9Ni+15Cr-9.5Mo\\
+&+217C^2-71.5(C\cdot Mn)-67.6(C\cdot Cr)
+\end{aligned}
+$$
+
+**2. The tensile properties of the martensite.** These depend on the composition and the **tempering temperature**, which is the highest surface temperature reached at the end of the second stage. It is set directly by the water quench in the first stage.
+
+**3. The tensile properties of the core.** These depend on the composition (through its TTT diagram) and on the process conditions in all three stages.
+
+[Sources: TMT 42–43.]{.small}
+
+## Heat removal in the water box
+
+Heat removal from the bar surface is described by the **heat exchange factor**, one of the most important quantities in the process.
+
+| Parameter | Effect |
+|---|---|
+| **Pressure** | The most important. Lower pressure means less cooling. A certain range is needed for given properties |
+| **Flow rate** | Depends on the pressure and the gap between the nozzles. The relative velocity of water and bar matters a great deal |
+| **Filling factor** | (bar diameter ÷ pipe diameter)². It describes the relative water flow over the bar surface |
+| Water temperature | No significant effect, but the water should leave below 60 °C |
+| Water impurities | No influence on the formation of martensite |
+
+: {tbl-colwidths="[25,75]"}
+
+- A **low filling factor** (pipe much larger than the bar) leaves a thick steam jacket around the bar, which limits the heat exchange.
+- A **very thin water film** boils. The bar then vibrates and may be mis-rolled.
+
+::: {.callout-warning title="Correction"}
+TMT 46 says the thin film comes from a *lower* ratio of bar to pipe diameter. That contradicts its previous line: a lower ratio leaves more room for water, not less. The film is thin when the bar nearly fills the pipe, so the ratio must be **high** (or the slide means pipe diameter over bar diameter). The filling factor should be neither too low nor too high.
+:::
+
+[Sources: TMT 44–47.]{.small}
+
+# Worked examples
+
+## True and engineering UTS
+
+**Problem.** A material has the true stress–strain curve $\sigma = 100\,000\,\varepsilon^{0.5}$ psi. Find its true ultimate tensile strength and its engineering UTS.
+
+**Solution.** Necking starts at the maximum load, where $\varepsilon = n = 0.5$. The true UTS is
+
+$$
+\sigma = 100\,000\,(0.5)^{0.5} = 70\,711\ \text{psi}
+$$
+
+The area at that moment:
+
+$$
+\ln\frac{A_0}{A_{neck}} = 0.5 \;\Rightarrow\; A_{neck} = A_0e^{-0.5} = 0.6065A_0
+$$
+
+The maximum load is $P = \sigma A_{neck} = 70\,711\times0.6065A_0 = 42\,890A_0$ lb, so
+
+$$
+UTS = \frac{P}{A_0} \approx \mathbf{42\,900\ psi}
+$$
+
+B2 gets 42,850 psi because it rounds $e^{-0.5}$ to 0.606.
+
+[Sources: B2 5; AMK 17.]{.small}
+
+## Cold working schedule for AISI 1030 steel {#sec-1030}
+
+**Problem.** Design a cold working schedule for AISI 1030 steel to raise its UTS to 130 ksi.
+
+**Method**
+
+1. Find the % pearlite and % ferrite by the lever rule for 0.30% C.
+2. Estimate the UTS of the annealed steel from these fractions.
+3. Convert it to the UTS of the normalized steel, $S_a$.
+4. Solve $S = kS_a(1+R)$ for $R$, with $k = 1.27$ for UTS.
+
+**Illustration,** *assuming* $S_a \approx 76$ ksi:
+
+$$
+R = \frac{S}{kS_a}-1 = \frac{130}{1.27\times76}-1 \approx 0.35
+$$
+
+A reduction of area of about **35%** is needed. Plan the passes so that the ductility is not used up, and anneal in between if necessary.
+
+::: {.callout-note}
+B2 p. 8 gives only the method. The 76 ksi is an assumption made in AMK 20, not a calculated value, and $k = 1.27$ was measured on SAE 1010 tubing.
+An anneal between passes also removes the strengthening gained so far, so the final passes after it must supply the full 35%.
+:::
+
+[Sources: B2 8; AMK 20.]{.small}
+
+## Cold rolling a copper bar {#sec-copper}
+
+**Problem.** An annealed copper bar is cold rolled to a section with a minimum tensile strength of 390 MPa. The final area is 20.13 mm², $K = 450$ MPa and $n = 0.33$. Find (a) the tensile strength of the annealed material and (b) the initial diameter of the bar.
+
+**(a)** At the UTS, $\varepsilon = n = 0.33$:
+
+$$
+\sigma_u = 450\,(0.33)^{0.33} = 312.1\ \text{MPa}
+$$
+
+$$
+\ln\frac{A_0}{A_u} = 0.33 \;\Rightarrow\; \frac{A_0}{A_u} = e^{0.33} = 1.391
+$$
+
+The load is the same, $\sigma_uA_u = UTS_{ann}A_0$, so
+
+$$
+UTS_{ann} = \frac{312.1}{1.391} \approx \mathbf{224.4\ MPa}
+$$
+
+**(b)** First check whether the rolling strain is below or above $n$.
+
+- **If $\varepsilon < n$,** the rolled bar can still harden and carries the same maximum load as the annealed bar, so $UTS_{cw} = UTS_{ann}\,A_0/A_{cw}$.
+- **If $\varepsilon > n$,** the rolled bar necks as soon as it yields, so its UTS equals its flow stress, $K\varepsilon^n$.
+
+Try the first case:
+
+$$
+\varepsilon = \ln\frac{A_0}{A_{cw}} = \ln\frac{UTS_{cw}}{UTS_{ann}} = \ln\frac{390}{224.4} = 0.55 > n
+$$
+
+This contradicts $\varepsilon < n$, so the second case applies:
+
+$$
+450\,\varepsilon^{0.33} = 390 \;\Rightarrow\; \varepsilon = \left(\frac{390}{450}\right)^{1/0.33} = 0.648
+$$
+
+$$
+A_0 = A_fe^{\varepsilon} = 20.13\,e^{0.648} = 38.49\ \text{mm}^2 \;\Rightarrow\; d_0 = \sqrt{\frac{4A_0}{\pi}} \approx \mathbf{7\ mm}
+$$
+
+::: {.callout-note}
+B2 p. 36 says that $\varepsilon > n$ "means that necking started". The bar does not neck during rolling, which is a compressive process. It would neck at once in a later *tensile test*.
+:::
+
+[Sources: B2 35–36; AMK 66–67.]{.small}
+
+## Nitrogen content of Al-killed steel {#sec-aln-problem}
+
+**Problem.** Calculate the wt% N that will ensure full utilization of Al at a solution temperature of 1200 °C, if the total Al and O contents are 0.05 and 0.005 wt%.
+
+The book gives no solution. This one was worked out for this page, taking "full utilization" to mean that all the available Al and N are in solution at 1200 °C, as [condition 1](#sec-al-killed) requires.
+
+**Al available:**
+
+$$
+\text{wt\%}\,Al = 0.05-1.125\times0.005 = 0.0444
+$$
+
+**Solubility at $T = 1473$ K:**
+
+$$
+\log[Al\times N] = -\frac{6770}{1473}+1.033 = -3.563 \;\Rightarrow\; [Al][N] = 2.73\times10^{-4}
+$$
+
+**Nitrogen:**
+
+$$
+\text{wt\%}\,N = \frac{2.73\times10^{-4}}{0.0444} \approx \mathbf{0.0062\ wt\%}
+$$
+
+This agrees well with the typical composition of 0.006% N. More nitrogen would leave some AlN undissolved.
+
+[Source: B8 216 (problem only).]{.small}
+
+# Summary
+
+| Quantity | Formula or value |
+|---|---|
+| Percent cold work | $\%CW = 100(A_0-A_d)/A_0$ |
+| Strength after cold drawing | $S = kS_a(1+R)$, $k = 1.27$ for UTS |
+| Uniform strain | $\varepsilon_u = n$; with rate effects, $\varepsilon_u = n/(1-m)$ |
+| Strain rate hardening | $\sigma = C\dot\varepsilon^{\,m}$ |
+| Hall–Petch | $\sigma = \sigma_\infty+k_1D^{-1/2}$ |
+| Lankford coefficient | $R = \varepsilon_w/\varepsilon_t$ |
+| Fleischer solute hardening | $\Delta\tau_s = (G\varepsilon_s^{3/2}/700)\sqrt C$ |
+| Subgrain growth | $d^{\,n}-d_0^{\,n} = k_3t$ |
+| Boundary velocity | $V = M(\alpha\rho Gb^2+2\gamma_b/r)$ |
+| Dislocations around particles (PSN) | $\rho = 3F_vs/(rb)$ |
+| Zener grain size | $D = 4r/(3F_v)$ |
+| Melting point of steel | $1537-(88C+8Si+5Mn+\dots)$ °C |
+| Recrystallization of steel | $T_{rex} \approx 0.4\,T_m$, in kelvin |
+| Stored energy of cold work | 1–10% (or 1–15%) of the plastic work |
+| Carbon equivalent (weldability) | $C+\frac{Mn}{6}+\frac{Cr+Mo+V}{5}+\frac{Ni+Cu}{15}$ |
+| Controlled rolling | Finish **below** $T_{NR}$ |
+| Accelerated cooling | From above $A_3$ to about 500 °C, at most 10–15 °C/s |
+| Bake hardening | 170 °C, 20–30 min: about +50 MPa |
+| DP steel | Soak near 800 °C, cool fast: ferrite and martensite |
+| TRIP steel | Soak just above $A_{c1}$, hold at 350–400 °C: ferrite, bainite, about 10% austenite |
+
+: {tbl-colwidths="[38,62]"}
+
+# Sources and coverage
+
+| File | Status |
+|---|---|
+| Ch 2 Cold and Hot Working of Metals (book).pdf | Used, all 36 pages. In the scan, printed pp. 29–30 come before pp. 27–28. Not reproduced because the photocopies are too dark: Fig. 1 (cold-worked structure), Fig. 9 (earing), Fig. 10 (TEM of cold-rolled iron) and the shaft joint on p. 34 |
+| Ch 8 Thermo Mechanical Control Process (book).pdf | Used, all 28 pages (206–233). Fig. 13 is given as text. Fig. 21 (photos of a bridge and a tyre) is not reproduced |
+| Cold Working and Hot Working of Metals (AMK).pptx | Used, all 67 slides. It follows Chapter 2 and adds the hot working temperature, Zener and necking examples and the comparison table |
+| Recovery, recrystallization, grain growth (PPM).pdf | Used, all 12 slides |
+| Recovery, recrystallization, grain growth (Mazed).pdf | Adds nothing new: the same 12 slides |
+| Recovery, recrystallization, grain growth (AMK).ppt, (Mazed).ppt, (Mazed, other copy).ppt, (PPM 16 series).ppt | Add nothing new: the text of all four matches the PDFs, apart from formatting |
+| Chapter 2 cold work notes (Mazed).pdf | Used, all 8 pages. Pages 1–5 repeat the RR slides and pp. 6–7 the *Metal forming* slides; p. 8 is blank |
+| Structural phase of steel and TMT (AMK).pdf | Used, all 14 slides. They are numbered 34–47, so the first 33 slides, probably on the structural phases of steel, are missing from the archive |
+| TMCP (Mazed).pdf | Used, all 23 slides. Slide 12 repeats B8 Fig. 3 in other units; slides 6, 18, 19, 22 and 23 repeat other figures; slide 15 is photos |
+| Metal Working handwritten notes (PPM).pdf | Used, pp. 7–10 and 89–90 |
+| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 7–10, 14 and 98–102 |
+| Formulas (PPM).md | Used to check the formulas of Chapters Two and Eight; adds nothing new |
+| Formulas (Mazed).pdf | Adds nothing new: the same formula list |
+
+: {tbl-colwidths="[45,55]"}
+
+TM credits worldautosteel.org, ispatguru.com and *Physical Metallurgy* by Vijendra Singh for its slides on DP and TRIP steels.

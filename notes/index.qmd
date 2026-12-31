@@ -14,3 +14,4 @@ Everything from the course slides, book chapters and lecture notes on a topic, m
 4. [Extrusion](merged/04-extrusion.qmd)
 5. [Wire drawing](merged/05-wire-drawing.qmd)
 6. [Sheet metal and superplastic forming](merged/06-sheet-metal.qmd)
+7. [Cold and hot working, recrystallization and TMCP](merged/07-tmcp-recrystallization.qmd)
