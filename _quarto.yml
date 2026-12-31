@@ -24,6 +24,11 @@ format:
       dark: darkly
     css: styles.css
     toc: true
+    # Keeps the site out of search engines. A robots.txt here would be ignored:
+    # crawlers only read it at the domain root.
+    include-in-header:
+      - text: |
+          <meta name="robots" content="noindex">
 
 execute:
   freeze: auto
