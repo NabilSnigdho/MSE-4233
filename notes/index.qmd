@@ -9,3 +9,4 @@ Notes will be added here by topic.
 Everything from the course slides, book chapters and lecture notes on a topic, merged into one page.
 
 1. [Fundamentals of elasticity and plasticity](merged/01-fundamentals.qmd)
+2. [Forging](merged/02-forging.qmd)
