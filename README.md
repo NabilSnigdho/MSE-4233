@@ -11,7 +11,7 @@ Course notes for MSE-4233, published as a [Quarto](https://quarto.org) website, 
 | `textbooks/<book>/pdf2md.py` | Converts the book's `main.pdf` to Markdown |
 | `textbooks/mineru2md.py` | Converts MinerU's JSON for Dieter and Altan to Markdown |
 | `textbooks/metal-forming-processes/epub2md.py` | Converts Huda's `main.epub` to Markdown |
-| `textbooks/textbook2md.py` | Converts Bhaduri, Meyers and Schuler (`main.pdf` in each folder) |
+| `textbooks/textbook2md.py` | Converts Bhaduri, Meyers, Schuler and Gupta (`main.pdf` in each folder) |
 | `textbooks/<book>/md/` | Generated Markdown, one file per section (not in git) |
 
 The book's PDF (`main.pdf`), its extracted text (`md/`) and the search index (`.qmd/`) stay out of git: the book is copyrighted and this repo is public.
@@ -70,11 +70,12 @@ Search it with `-c dieter`. Equations are LaTeX and figures are captions only.
 | `schuler` | Schuler, *Metal Forming Handbook* | `metal-forming-handbook` |
 | `altan` | Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* | `sheet-metal-forming-fundamentals` |
 | `huda` | Huda, *Metal Forming Processes* | `metal-forming-processes` |
+| `gupta` | Gupta, *Steel Rolling: Principle, Process & Application* | `steel-rolling` |
 
 Save each book as `main.pdf` (`main.epub` for Huda) in its folder. The converters need PyMuPDF, pikepdf and lxml:
 
 ```bash
-python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler; or name one
+python3 textbooks/textbook2md.py                     # Bhaduri, Meyers, Schuler, Gupta; or name one
 python3 textbooks/mineru2md.py altan               # needs MinerU JSON in its parts/, like Dieter
 python3 textbooks/metal-forming-processes/epub2md.py
 qmd collection add textbooks/<folder>/md --name <collection>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a textbook PDF that has a text layer into one Markdown file per section.
 
-Usage: python3 textbooks/textbook2md.py [bhaduri|meyers|schuler ...]   # default: all
+Usage: python3 textbooks/textbook2md.py [bhaduri|meyers|schuler|gupta ...]   # default: all
 Reads <book>/main.pdf, writes <book>/md/. Sections come from the PDF's bookmarks. Maths is
 plain text with _sub/^sup; fractions and roots are rebuilt from the rules drawn on the page.
 """
@@ -14,7 +14,8 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parent
 # top/bottom: running header and footer bands (pt). size: body text. label: fonts of figure lettering.
-# margin: x-range of the text column, where captions sit beside it.
+# tables: rebuild ruled tables. side: captions may sit beside the text column.
+# over: how far (pt) a numerator may overhang its bar. split: end paragraphs after captions and at "X = meaning" lines. glyphs: characters to replace, by font.
 BOOKS = {
     "bhaduri": dict(dir="mechanical-properties-and-working-of-metals-and-alloys", tall=True, cols=2, top=56, bottom=770, size=10,
                     label=r"TimesNewRoman|Arial|Helvetica", depth=3),
@@ -22,6 +23,10 @@ BOOKS = {
                    label=r"^Univers", depth=3),
     "schuler": dict(dir="metal-forming-handbook", cols=1, top=None, bottom=None, size=10,
                     label=r"^Helvetica|^Arial|^Univers$", depth=3),
+    # figures are images, so Arial is captions and tables here, never lettering
+    "gupta": dict(dir="steel-rolling", cols=1, top=None, bottom=None, size=11, label=r"$^", depth=3, tables=True, side=False, over=6, split=True,
+                  glyphs={"Symbol": dict(zip("abdgmpqD", "αβδγμπθΔ")), "Wingdings": {"q": ""},
+                          "": dict(zip("∆µºĸксҚά", "Δμ°kkcKα"))}),
 }
 
 # --- Bhaduri: maths fonts carry TeX glyph numbers but wrong Unicode, so write correct ToUnicode maps ---
@@ -145,7 +150,8 @@ def rebuild(gs, rules, size):
         above = [g for g in inx if y - lim <= g.y + g.h * .4 <= y + 1 and g is not root]
         if not above or not below: continue
         # a real fraction is centred on its bar and nothing sticks out either side
-        wide = lambda q: min(g.x0 for g in q) < x0 - 3 or max(g.x1 for g in q) > x1 + 3
+        over = CFG.get("over", 3)
+        wide = lambda q: min(g.x0 for g in q) < x0 - over or max(g.x1 for g in q) > x1 + over
         if wide(above) or wide(below): continue
         part = []
         for q in (above, below):
@@ -167,27 +173,89 @@ def snap(tall, gs, size):
 
 
 CAP = re.compile(r"^\W*(Fig(?:ure|\.)|Table)\s*[A-Z]?\d+(\s?\.\s?\d+)*")
+TABLE = 9                                              # item kind of a finished Markdown table
 CFG = DOC = None
 def init(key, path):
     global CFG, DOC
     CFG, DOC = BOOKS[key], pymupdf.open(path)
 
 
+def glyph(ch, font):
+    for f, m in CFG.get("glyphs", {}).items():
+        if f in font: ch = m.get(ch, ch)
+    return ch
+
+
+def read_tables(p, blocks, sideways, size):
+    """Ruled tables -> [(y, Rect, Markdown)]; their glyphs are taken out of blocks.
+    sideways: glyphs of text that reads up the page, in the coordinates of the page turned upright."""
+    out = []
+    for t in sorted(p.find_tables().tables, key=lambda t: t.bbox[1]):
+        box = pymupdf.Rect(t.bbox); inside = []
+        if t.row_count < 2 and t.col_count < 3: continue
+        grid, H = [row.cells for row in t.rows], p.rect.height
+        turn = lambda c: c and (H - c[3], c[0], H - c[1], c[2])
+        area, src = tuple(box), blocks
+        if sideways and sum(box.contains(pymupdf.Point(g.y, H - g.x0)) for g in sideways) > 60:
+            grid = [[turn(row[k]) for row in reversed(grid)] for k in range(len(grid[0]))]
+            area, src = turn(area), [(None, sideways)]
+        for _, gs in src:
+            q = [g for g in gs if area[0] - 1 <= (g.x0 + g.x1) / 2 <= area[2] + 1 and area[1] <= g.y - g.s * .3 <= area[3]]
+            ids = set(map(id, q)); gs[:] = [g for g in gs if id(g) not in ids]; inside += q
+        words = []                                     # a word goes whole into the smallest cell around its centre
+        for g in inside:
+            if words and g.c.strip() and words[-1][-1].c.strip() and abs(g.x0 - words[-1][-1].x1) < 2: words[-1].append(g)
+            else: words.append([g])
+        cells, held = [c for row in grid for c in row if c], {}
+        for w in words:
+            x, y = (w[0].x0 + w[-1].x1) / 2, w[0].y - w[0].s * .3
+            home = [c for c in cells if c[0] - 1 <= x <= c[2] + 1 and c[1] <= y <= c[3]]
+            if home: held.setdefault(min(home, key=lambda c: (c[2] - c[0]) * (c[3] - c[1])), []).extend(w)
+        rows = []
+        for row in grid:
+            cells = []
+            for c in row:
+                gs = held.get(c, [])
+                ink = [g for g in gs if g.c.strip()]
+                if not ink: cells.append(""); continue
+                s = Counter(round(g.s, 1) for g in ink).most_common(1)[0][0]; lines = []
+                for g in sorted((g for g in ink if g.s > s * .82), key=lambda g: g.y):
+                    if lines and g.y - lines[-1] < 2.6: continue
+                    lines.append(g.y)
+                part = [[] for _ in lines]
+                for g in gs: part[min(range(len(lines)), key=lambda i: abs(lines[i] - g.y))].append(g)
+                cells.append(" ".join(filter(None, (text_of(q, y, s).replace(" | ", " ") for q, y in zip(part, lines)))).replace("|", "/"))
+            rows.append(cells)
+        rows = [r for r in rows if any(r)]
+        if not rows: continue
+        md = ["| " + " | ".join(r) + " |" for r in rows]
+        out.append((box.y0, box, "\n".join([md[0], "|" + "---|" * len(rows[0])] + md[1:])))
+    return out
+
+
 def parse(pno):
     """-> (page number votes, [(kind, text, x0, indent, gap, width_ratio)])"""
     p, size = DOC[pno], CFG["size"]
     H, W = p.rect.height, p.rect.width
-    blocks, votes, labels = [], [], []
+    blocks, votes, labels, sideways, turned = [], [], [], [], []
     for b in p.get_text("rawdict", flags=pymupdf.TEXTFLAGS_RAWDICT & ~pymupdf.TEXT_PRESERVE_IMAGES)["blocks"]:
         gs, lab = [], 0
         for l in b.get("lines", []):
             if abs(l["dir"][1]) > .1:
                 t = clean("".join(c["c"] for s in l["spans"] for c in s["chars"]))
+                if CFG.get("tables") and l["dir"][1] < -.9:
+                    q = [G(H - c["bbox"][3], H - c["bbox"][1], c["origin"][0], s["size"], s["font"], glyph(c["c"], s["font"])) for s in l["spans"] for c in s["chars"]]
+                    sideways += q; turned.append((q, t)); continue
                 if 40 < l["bbox"][1] and len(t) > 2: labels.append(t)
                 continue
             for s in l["spans"]:
                 for c in s["chars"]:
-                    gs.append(G(c["bbox"][0], c["bbox"][2], c["origin"][1], s["size"], s["font"], c["c"]))
+                    ch = glyph(c["c"], s["font"])
+                    if CFG.get("split") and c["bbox"][2] - c["bbox"][0] < .01 and gs and ch.isalpha():
+                        gs[-1].c += ch; continue       # rest of a ligature: no width of its own, so it would sort wrongly
+                    y, z = c["origin"][1], s["size"]
+                    if CFG.get("split") and z > 1.3 * size and ch in "()[]{}": y, z = y - (z - size) / 2, size   # tall bracket, hung low
+                    gs.append(G(c["bbox"][0], c["bbox"][2], y, z, s["font"], ch))
         if any(g.c.strip() for g in gs): blocks.append((pymupdf.Rect(b["bbox"]), gs))
     # running header / footer
     top, bot = CFG["top"] or H * .09, CFG["bottom"] or H * .955
@@ -201,6 +269,12 @@ def parse(pno):
                 if m.isdigit(): votes.append(pno + 1 - int(m))
             continue
         keep.append((r, gs))
+    tables = read_tables(p, keep, sideways, size) if CFG.get("tables") else []
+    left = set(map(id, sideways))
+    labels += [t for q, t in turned if len(t) > 2 and any(id(g) in left for g in q)]
+    if tables:                                         # shrink each block to the glyphs left outside the tables
+        keep = [(pymupdf.Rect(min(g.x0 for g in q), min(g.y - g.s for g in q), max(g.x1 for g in q), max(g.y for g in q) + 2), gs)
+                for _, gs in keep if (q := [g for g in gs if g.c.strip()])]
     rules = []
     for d in p.get_drawings():
         for it in d["items"]:
@@ -210,6 +284,7 @@ def parse(pno):
             a, b = min(a, b), max(a, b)
             if 3 < b - a < 260: rules.append((a, b, y))
     rules = list(dict.fromkeys((round(a, 1), round(b, 1), round(y, 1)) for a, b, y in rules))
+    rules = [u for u in rules if not any(b.y0 - 2 < u[2] < b.y1 + 2 for _, b, _ in tables)]
     if len(rules) > 60: rules = []                     # hatching, not maths
     for i, (r, gs) in enumerate(keep):                 # Bhaduri: root bars are runs of a dash glyph
         run = []
@@ -244,7 +319,7 @@ def parse(pno):
             else: band.append(x)
         flush()
     items, side = [], []
-    if CFG["cols"] == 1 and body:                       # captions set beside the text column
+    if CFG["cols"] == 1 and body and CFG.get("side", True):                       # captions set beside the text column
         q = [r for r, gs in body if r.width > W * .45]
         if q:
             L, R = min(r.x0 for r in q), max(r.x1 for r in q)
@@ -284,6 +359,7 @@ def parse(pno):
             else: lines.append([g.y, [g], "small"])
         lines.sort(key=lambda l: l[0]); prev = None
         for l in lines:
+            while tables and tables[0][0] < l[0]: items.append((tables.pop(0)[2], 0, 99, 1, size, False, TABLE)); prev = None
             s = max(g.s for g in l[1]) if len(l) == 3 else size
             t = text_of(l[1], l[0], min(s, max(g.s for g in l[1] if g.c.strip())))
             if not t: continue
@@ -293,6 +369,7 @@ def parse(pno):
             big_ = Counter(round(g.s, 1) for g in xs).most_common(1)[0][0]
             it = (t, x0 - L, l[0] - prev if prev is not None else 99, (x1 - x0) / max(R - L, 1), big_, bold, c)
             (side if c == 3 else items).append(it); prev = l[0]
+    items += [(t[2], 0, 99, 1, size, False, TABLE) for t in tables]
     return votes, items, side, labels
 
 
@@ -327,7 +404,9 @@ def convert(key):
     os.unlink(tmp)
     vocab = Counter()
     for _, items, _, _ in pages:
-        for it in items: vocab.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*(?![\w-]*-$)", it[0]))
+        for it in items:
+            if it[6] == TABLE: continue
+            vocab.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*(?![\w-]*-$)", it[0]))
     prn = []
     for i in range(n):
         near = Counter(v for q in pages[max(0, i - 6):i + 7] for v in set(q[0]) if -5 < v < 40)
@@ -336,7 +415,7 @@ def convert(key):
 
     # bookmarks -> chapters and headings
     heads, chap, stop, part = {}, None, n + 1, ""
-    SKIP = r"^(cover|half-title|title|copyright|contents|table of contents|e-.*\.pdf|about the author|preface.*|contributors|a note to.*|-+|handbuch.*)$"
+    SKIP = r"^(cover|half[- ]title|title( page)?|copyright( page)?|dedication page|acknowledgement|(brief |detailed )?contents|table of contents|e-.*\.pdf|about the author|preface.*|contributors|a note to.*|-+|handbuch.*)$"
     for lv, t, p in doc.get_toc():
         t = clean(t)
         if p < 1 or not re.search(r"[A-Za-z]{3}", t) or re.search(r"[¿ßÆ]", t): continue
@@ -355,7 +434,7 @@ def convert(key):
         nonlocal sec
         if sec: flush()
         sec = dict(chap=chapno, title=title, part=part_, p0=pg, p1=pg, out=[]); secs.append(sec)
-    part_ = ""
+    part_, capsz = "", None                           # capsz: type size of the caption just read
     for pg in range(first, stop):
         _, items, side, labels = pages[pg - 1]
         todo, fresh = list(heads.get(pg, [])), True
@@ -394,14 +473,18 @@ def convert(key):
                 else: sec["out"].append(mark)
                 fresh = False
             sec["p1"] = pg
+            if c == TABLE: flush(); sec["out"].append(t); last = None; first_line = False; continue
             cap = CAP.match(t) and (sz < cfg["size"] - .4 or bold)
             item = re.match(r"^(•|\(?[ivx]+\)|\(?\d{1,2}[.)]\s|[–■●])", t)
             if len(norm(t)) < 2 and not re.search(r"[=\d]", t) and not (sec["title"].startswith("Abb")): continue   # stray figure lettering
-            if cap: flush(); para.append(t); last = None
+            if cap: flush(); para.append(t); last = None; capsz = sz
             elif is_eq(t): flush(); sec["out"].append("> " + t); last = None
             else:
                 moved = first_line or gap == 99 or gap < 0           # top of a page or column
                 cont = moved and para and not re.search(r"[.:?!]\W*$", re.sub(r" ?<!--.*?-->", "", para[-1]) or "x") and not item
+                if cfg.get("split"):
+                    if capsz and para and abs(sz - capsz) > .8 or re.match(r"[^\s=]{1,9}( °C)? ?= ", t): flush(); cont = False
+                    capsz = None
                 hang = last and (last[1] or abs(ind - last[0]) < 4)  # inside a list item, or same indent as before
                 dent = 4 < ind < 25 and wid > .5 and not hang
                 back = last and last[1] and ind < last[0] - 1        # text returns to the margin after a list item
