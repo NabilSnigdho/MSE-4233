@@ -13,13 +13,13 @@ Each section ends with its sources, using these short names:
 | **B2** | *Cold and Hot Working of Metals*, Chapter 2 of the course book (printed page) |
 | **B8** | *Thermo Mechanical Control Process*, Chapter 8 of the course book (printed page) |
 | **B2 ink**, **B8 ink** | Handwritten notes in the margins of those scans |
-| **AMK** | *Cold and Hot Working of Metals* slides, Abdullah-Al-Mazed Khan (slide number) |
-| **RR** | *Recovery, recrystallization, grain growth* slides, used by PPM, AMK and Mazed (slide number) |
-| **CW** | *Chapter 2 cold work notes*, Mazed (PDF page) |
-| **TM** | *TMCP* slides, Abdullah-Al-Mazed Khan (slide number) |
-| **TMT** | *Structural phase of steel and TMT* slides, AMK (number printed on the slide, 34–47) |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **CH** | *Cold and Hot Working of Metals* slides, Mazed sir (slide number) |
+| **RR** | *Recovery, recrystallization, grain growth* slides, used by Pabitro sir and Mazed sir (slide number) |
+| **CW** | *Chapter 2 cold work notes*, Mazed sir (PDF page) |
+| **TM** | *TMCP* slides, Mazed sir (slide number) |
+| **TMT** | *Structural phase of steel and TMT* slides, Mazed sir (number printed on the slide, 34–47) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -37,7 +37,7 @@ $D$ is grain size and $d$ is subgrain size. $n$ is the strain hardening exponent
 - The grains become **elongated** in the working direction, so the microstructure and the properties become directional (**anisotropic**). The choice of working temperature can change this.
 - At very high deformation the grains are so elongated that they lose their identity, and the structure looks **fibrous**.
 
-![Equiaxed grains before cold rolling and elongated grains after it. AMK slide 3.](../images/07-tmcp-recrystallization/grains-elongate.png){width=80%}
+![Equiaxed grains before cold rolling and elongated grains after it. CH slide 3.](../images/07-tmcp-recrystallization/grains-elongate.png){width=80%}
 
 **Single-phase and duplex structures.** A duplex structure behaves in a similar way, but its two phases react differently. For example, $\alpha$ may be soft and ductile while $\beta$ is hard and brittle. The $\beta$ then breaks up into oriented fragments, or **stringers**, along the length. A duplex structure therefore becomes **more anisotropic** than a single-phase one.
 
@@ -50,7 +50,7 @@ $D$ is grain size and $d$ is subgrain size. $n$ is the strain hardening exponent
 
 : {tbl-colwidths="[60,40]"}
 
-[Sources: B2 1; AMK 2–5.]{.small}
+[Sources: B2 1; CH 2–5.]{.small}
 
 ## Cold, warm and hot working {#sec-temperature}
 
@@ -64,7 +64,7 @@ $D$ is grain size and $d$ is subgrain size. $n$ is the strain hardening exponent
 | Dimensional control | Best | Good | Poor |
 | Residual stresses | Possible | Fewer | None |
 
-: AMK slide 65. {tbl-colwidths="[22,28,22,28]"}
+: CH slide 65. {tbl-colwidths="[22,28,22,28]"}
 
 ![The temperature ranges on a scale of $T_m$. RR slide 10.](../images/07-tmcp-recrystallization/temperature-scale.png){width=70%}
 
@@ -88,7 +88,7 @@ $T_{rex}$ is not a fixed property of a metal. It moves with purity, cold work an
 HW p. 7 describes recrystallization as a purification in which the grains dissolve on heating and crystallize again, at a temperature "near the boiling point". That is recrystallization in chemistry. In metals nothing dissolves or melts: new strain-free grains grow **in the solid state**, well below the melting point. The same page then gives the right idea of $T_{rex}$: the minimum temperature at which deformed grains become strain-free.
 :::
 
-[Sources: B2 1, 10, 26, 33–34; AMK 6, 65; RR 1, 8, 10; CW 1, 4; HW 7–9; IMW 7–9.]{.small}
+[Sources: B2 1, 10, 26, 33–34; CH 6, 65; RR 1, 8, 10; CW 1, 4; HW 7–9; IMW 7–9.]{.small}
 
 # Cold working
 
@@ -101,7 +101,7 @@ HW p. 7 describes recrystallization as a purification in which the grains dissol
 - It is **not** a good way to strengthen parts for high-temperature service, because the effect is lost on heating.
 - Cold forming suits **large-scale production**, because of the cost of equipment, tooling and power. Its use continues to grow.
 
-[Sources: B2 1, 3; AMK 6; RR 1; CW 1; IMW 8.]{.small}
+[Sources: B2 1, 3; CH 6; RR 1; CW 1; IMW 8.]{.small}
 
 ## Advantages and disadvantages {#sec-cold-pros}
 
@@ -117,7 +117,7 @@ HW p. 7 describes recrystallization as a purification in which the grains dissol
 
 : Compared with hot working. {tbl-colwidths="[50,50]"}
 
-[Sources: B2 3; AMK 10–11; HW 8; IMW 8.]{.small}
+[Sources: B2 3; CH 10–11; HW 8; IMW 8.]{.small}
 
 ## Why cold work strengthens a metal
 
@@ -137,13 +137,13 @@ The stored part is only a small share of the work of deformation; the rest leave
 
 | Source | Annealed | Heavily cold worked | Increase |
 |---|---|---|---|
-| AMK 8 | $10^5$–$10^6$ mm⁻² ($10^{11}$–$10^{12}$ m⁻²) | $10^9$–$10^{10}$ mm⁻² ($10^{15}$–$10^{16}$ m⁻²) | about $10^4$ times |
+| CH 8 | $10^5$–$10^6$ mm⁻² ($10^{11}$–$10^{12}$ m⁻²) | $10^9$–$10^{10}$ mm⁻² ($10^{15}$–$10^{16}$ m⁻²) | about $10^4$ times |
 | RR 2, CW 1 (no unit given) | $10^6$–$10^9$ | $10^{12}$–$10^{14}$ | 4–6 orders of magnitude or more |
 
 : {tbl-colwidths="[24,28,30,18]"}
 :::
 
-[Sources: B2 2, 22; AMK 8, 45; RR 1–2; CW 1, 6; HW 9–10, 89; IMW 9, 98.]{.small}
+[Sources: B2 2, 22; CH 8, 45; RR 1–2; CW 1, 6; HW 9–10, 89; IMW 9, 98.]{.small}
 
 ## Effect on properties {#sec-properties}
 
@@ -166,7 +166,7 @@ $$
 
 ![Left: unloading after plastic flow and reloading gives a higher yield strength. Right: more cold work raises the strength and lowers the ductility. The right-hand sketch is B2 Fig. 2, p. 2; CW p. 6 has both.](../images/01-fundamentals/cold-work-curves.png)
 
-[Sources: B2 1–2; AMK 7, 9; RR 3; CW 1, 6; HW 9–10; IMW 9, 98.]{.small}
+[Sources: B2 1–2; CH 7, 9; RR 3; CW 1, 6; HW 9–10; IMW 9, 98.]{.small}
 
 ## Why work hardening matters in practice
 
@@ -178,7 +178,7 @@ $$
 
 Modern theories of work hardening began with Taylor and the idea of crystal dislocations. There is still no universally accepted theory, but there are many models with common features.
 
-[Sources: B2 3–4; AMK 12.]{.small}
+[Sources: B2 3–4; CH 12.]{.small}
 
 ## Strength after cold drawing {#sec-cold-drawing}
 
@@ -205,10 +205,10 @@ $S$ is the strength after drawing, $S_a$ the same strength of the normalized tub
 ![Strength of cold-drawn SAE 1010 tubing. The equation is the dashed straight line, so it does not hold below about 10%. B2 Fig. 5, p. 7 (image from the *Metal forming* slides).](../images/01-fundamentals/cold-drawing-strength.png){width=60%}
 
 ::: {.callout-warning title="Correction"}
-AMK 19 says that a reduction up to 10% gives "large jumps in strength and ductility". The strength jumps **up**, but the ductility **falls**. B2 p. 6 says "large changes".
+CH 19 says that a reduction up to 10% gives "large jumps in strength and ductility". The strength jumps **up**, but the ductility **falls**. B2 p. 6 says "large changes".
 :::
 
-[Sources: B2 6–8; AMK 19; CW 7; IMW 14.]{.small}
+[Sources: B2 6–8; CH 19; CW 7; IMW 14.]{.small}
 
 # Plastic flow of a cold-worked metal
 
@@ -228,9 +228,9 @@ $$
 
 where $K$ is the strength coefficient. A high $n$ gives more uniform deformation, so complex shapes can be formed without premature failure. Annealed copper, brass and stainless steel have high $n$ and stretch uniformly the most. Cold work or precipitation hardening lowers $n$: 4135 steel falls from 0.17 annealed to 0.14 cold-rolled, and 6061 aluminium from 0.20 (O) to 0.05 (T6).
 
-The full table of $K$ and $n$ is in [Fundamentals, Meaning of $n$](01-fundamentals.qmd#meaning-of-n). The same table is in B2 p. 5 and AMK 16.
+The full table of $K$ and $n$ is in [Fundamentals, Meaning of $n$](01-fundamentals.qmd#meaning-of-n). The same table is in B2 p. 5 and CH 16.
 
-[Sources: B2 3–5; AMK 13–16; CW 6–7; HW 10; IMW 10.]{.small}
+[Sources: B2 3–5; CH 13–16; CW 6–7; HW 10; IMW 10.]{.small}
 
 ## Onset of necking: the Considère criterion {#sec-considere}
 
@@ -258,7 +258,7 @@ $$
 B2 p. 6 prints this as the "consideration criterion". It is the **Considère** criterion.
 :::
 
-[Sources: B2 4–6; AMK 15.]{.small}
+[Sources: B2 4–6; CH 15.]{.small}
 
 ## Strain rate and deformation rate
 
@@ -288,7 +288,7 @@ Extrusion and machining involve very large strains. Superplastic forming is extr
 B2 p. 8 prints the example strain rates as "102s⁻¹, 104s⁻¹". The superscripts were lost: they are $10^2$ and $10^4$ s⁻¹.
 :::
 
-[Sources: B2 8–9; AMK 21–22; CW 7; IMW 14.]{.small}
+[Sources: B2 8–9; CH 21–22; CW 7; IMW 14.]{.small}
 
 ## Strain rate sensitivity {#sec-m}
 
@@ -313,7 +313,7 @@ $C$ is a strength coefficient with units of stress; it is not the $K$ of $\sigma
 
 A higher $m$ **delays necking**, so the material stretches further before it fails. Superplastic forming of sheet metal uses this. The plot of strength against strain rate at several temperatures is in [Fundamentals, Rate of deformation](01-fundamentals.qmd#rate-of-deformation).
 
-[Sources: B2 6, 9–10; AMK 18, 23–24; CW 7; IMW 14.]{.small}
+[Sources: B2 6, 9–10; CH 18, 23–24; CW 7; IMW 14.]{.small}
 
 ## Necking with strain rate effects {#sec-necking-m}
 
@@ -364,12 +364,12 @@ $$
 - Strain hardening **and** strain rate hardening both delay necking.
 
 ::: {.callout-warning title="Corrections"}
-- B2 pp. 20–21, AMK 43 and the formula lists leave out the factor $\dot\varepsilon$ in steps 3 and 4. It follows from the substitution, and the units need it: $d\dot A/dA$ is in s⁻¹. The final result does not change.
+- B2 pp. 20–21, CH 43 and the formula lists leave out the factor $\dot\varepsilon$ in steps 3 and 4. It follows from the substitution, and the units need it: $d\dot A/dA$ is in s⁻¹. The final result does not change.
 - B2 p. 20 misprints the identity in step 3, putting $\sigma$ and the derivative both in the denominator.
 - B2 p. 21 prints the stability limit as "$d\dot\omega = 0$". It is $d\dot A = 0$.
 :::
 
-[Sources: B2 20–21; AMK 43–44; Formulas (PPM), Chapter Two.]{.small}
+[Sources: B2 20–21; CH 43–44; Formulas (Pabitro sir), Chapter Two.]{.small}
 
 ## Fracture
 
@@ -385,11 +385,11 @@ $$
 
 The ductility before fracture is usually given by the area at failure, $A_f$: ductility $= \ln(A_0/A_f)$. Rupture is a constant threat in shaping and forming.
 
-[Sources: B2 19–20; AMK 42.]{.small}
+[Sources: B2 19–20; CH 42.]{.small}
 
 # The four stages of work hardening
 
-![Schematic flow curve: stage I (easy glide), II (linear), III (parabolic) and IV (large strains). AMK slide 33.](../images/07-tmcp-recrystallization/work-hardening-stages.png){width=55%}
+![Schematic flow curve: stage I (easy glide), II (linear), III (parabolic) and IV (large strains). CH slide 33.](../images/07-tmcp-recrystallization/work-hardening-stages.png){width=55%}
 
 | Stage | Hardening rate | What happens |
 |---|---|---|
@@ -427,7 +427,7 @@ This is important when the grain size can be reduced to 20 µm or less. Carbon i
 
 **Stage IV.** Grains split into bands of different orientation, separated by transition zones and boundaries. Microbands form, inclined to the rolling direction; at very high strains they become a lamellar structure parallel to it. The grain boundary area per volume rises. The hardening rate is low but steady, so the total rise in flow stress can be large. B2 Fig. 10 shows cells and microbands in high purity iron cold rolled 80%.
 
-[Sources: B2 13–15; AMK 33–35.]{.small}
+[Sources: B2 13–15; CH 33–35.]{.small}
 
 # Metallurgical factors in forming
 
@@ -438,7 +438,7 @@ The force needed for forming depends directly on the flow stress, and so on the 
 - **Melting point.** Pure metals are in general harder to work the higher their melting point. The minimum recrystallization temperature is roughly proportional to it (about half, in kelvin), so the lower limit for hot working rises too.
 - **Solid solution alloying** raises the flow curve, and forming loads rise in proportion. It often lowers the melting point, so the *upper* hot working temperature must be reduced to avoid **hot shortness**.
 
-[Sources: B2 10; AMK 25.]{.small}
+[Sources: B2 10; CH 25.]{.small}
 
 ## Second phase particles in forming {#sec-second-phase}
 
@@ -456,11 +456,11 @@ The **shape** of the particles also matters. Spheroidizing annealed steel turns 
 
 **An exception: Muntz metal** ($\alpha+\beta$ brass, 35–45% Zn) has a fairly hard $\beta$ phase in an $\alpha$ matrix. In **hot** working its flow stress is *lower* than that of single-phase $\alpha$ brass. In **cold** working it is appreciably higher, as the general rule predicts.
 
-[Sources: B2 10; AMK 26–27.]{.small}
+[Sources: B2 10; CH 26–27.]{.small}
 
 ## Mechanical fibering
 
-![What happens to particles during working. AMK slide 28.](../images/07-tmcp-recrystallization/particles.png){width=80%}
+![What happens to particles during working. CH slide 28.](../images/07-tmcp-recrystallization/particles.png){width=80%}
 
 Second phase particles change shape roughly as the whole body does. Particles that are softer than the matrix are drawn into ellipsoids, brittle ones break into aligned fragments, and harder ones stay essentially undeformed.
 
@@ -470,7 +470,7 @@ The aligned particles, with the fragmented grains of cold working, give wrought 
 
 **Consequence:** tensile ductility, fatigue and impact properties are **lower in the transverse direction** than along the fiber. In a forged part such as a crankshaft or gear tooth, the fiber should follow the main stress direction.
 
-[Sources: B2 11; AMK 28–29.]{.small}
+[Sources: B2 11; CH 28–29.]{.small}
 
 ## Strain-induced precipitation and transformation
 
@@ -483,10 +483,10 @@ The aligned particles, with the fragmented grains of cold working, give wrought 
 **Phase transformation** occurs in certain austenitic stainless steels whose Cr:Ni ratio makes the austenite unstable. Cold work transforms the austenite to a BCC phase along the slip lines, with an abnormal rise in flow stress. This is used to raise the yield strength by cold rolling. It can also cause cracking if it is extreme in regions of localized strain.
 
 ::: {.callout-note title="Sources disagree"}
-B2 p. 12 says the austenite transforms to **ferrite**. AMK 30 says only "a BCC phase". For [TRIP steels](#sec-trip), B8 calls the product of the same kind of strain-induced transformation **martensite**.
+B2 p. 12 says the austenite transforms to **ferrite**. CH 30 says only "a BCC phase". For [TRIP steels](#sec-trip), B8 calls the product of the same kind of strain-induced transformation **martensite**.
 :::
 
-[Sources: B2 11–12; AMK 30.]{.small}
+[Sources: B2 11–12; CH 30.]{.small}
 
 ## Plastic anisotropy
 
@@ -512,7 +512,7 @@ $$
 
 A high $R$ resists thinning, so the sheet has better deep drawability.
 
-[Sources: B2 12–13; AMK 31–32.]{.small}
+[Sources: B2 12–13; CH 31–32.]{.small}
 
 ## Solute atoms
 
@@ -552,7 +552,7 @@ where $C$ is the atomic fraction of solute, $G$ the shear modulus, and $\varepsi
 
 ![PLC serrations in an Al–Mg alloy. B2 Fig. 13, p. 18.](../images/07-tmcp-recrystallization/plc-serrations.png){width=60%}
 
-[Sources: B2 15–18; AMK 36–40.]{.small}
+[Sources: B2 15–18; CH 36–40.]{.small}
 
 ## Particles: cutting or looping
 
@@ -569,7 +569,7 @@ Second phase particles nearly always harden a metal, because dislocations must s
 
 Together the two mechanisms give a **peak hardness** at some particle size, or ageing time. The hardening from large particles is strongest when they are not spherical, such as discs (Al–Cu) or fibers (pearlitic steels).
 
-[Sources: B2 18–19; AMK 41.]{.small}
+[Sources: B2 18–19; CH 41.]{.small}
 
 # Softening: the overall picture {#sec-softening}
 
@@ -605,7 +605,7 @@ B2 p. 22 also charts which mechanism uses which energy, from low to high tempera
 B2 p. 22 refers to "Fig. 10" for the effect of temperature on softening. It means Fig. 15, the hardness–time curves.
 :::
 
-[Sources: B2 21–22, 25 and ink; AMK 45–46, 51; RR 3–5; CW 1–2; HW 89; IMW 98.]{.small}
+[Sources: B2 21–22, 25 and ink; CH 45–46, 51; RR 3–5; CW 1–2; HW 89; IMW 98.]{.small}
 
 # Recovery
 
@@ -616,7 +616,7 @@ Recovery is the reduction of a non-equilibrium concentration of lattice defects 
 - Recovery changes the hardness, dislocation density, subgrain size and misorientation. It does **not** change the optical microstructure or the crystallographic texture.
 - It can happen straight after deformation, or during it (*dynamic* recovery). It is hard to measure.
 
-[Sources: B2 22–23; AMK 47; RR 6; CW 2–3; IMW 99.]{.small}
+[Sources: B2 22–23; CH 47; RR 6; CW 2–3; IMW 99.]{.small}
 
 ## Effect of the metal
 
@@ -632,7 +632,7 @@ A classic example is cold-drawn aluminium beverage cans, which recover while the
 
 Even at high temperature there is always some recovery before recrystallization.
 
-[Sources: B2 22–23; AMK 47.]{.small}
+[Sources: B2 22–23; CH 47.]{.small}
 
 ## Mechanisms
 
@@ -645,7 +645,7 @@ d) **Coalescence** of the sub-boundary walls during subgrain growth.
 
 ![Annihilation, polygonization and coalescence in a bent crystal. The circled pairs annihilate. B2 Fig. 16, p. 23.](../images/07-tmcp-recrystallization/recovery-mechanisms.png){width=55%}
 
-[Sources: B2 23; AMK 48; RR 6; CW 3; IMW 99.]{.small}
+[Sources: B2 23; CH 48; RR 6; CW 3; IMW 99.]{.small}
 
 ## Polygonization
 
@@ -689,7 +689,7 @@ with $c = 0.5$ for subgrains that behave like grains, and $c = 1$ for low energy
 
 The dependence of recovery on orientation is the least understood part. Differences in stored energy or substructure are related to the Taylor factor and to "textural softening", but both have more to do with the deformation than with recovery.
 
-[Sources: B2 25–26; AMK 49, 52.]{.small}
+[Sources: B2 25–26; CH 49, 52.]{.small}
 
 ## Measuring it: calorimetry
 
@@ -708,7 +708,7 @@ The dependence of recovery on orientation is the least understood part. Differen
 - **Purity.** Ultrahigh purity metals recover at about $0.2\,T_m$ and recrystallize at $0.3\,T_m$. Solutes in commercial alloys raise these to about 0.4 and $0.6\,T_m$.
 - Fine second phase particles pin dislocations and slow recovery.
 
-[Sources: B2 24; AMK 50.]{.small}
+[Sources: B2 24; CH 50.]{.small}
 
 # Recrystallization
 
@@ -732,7 +732,7 @@ Two processes produce strain-free grains:
 ## The recrystallization temperature {#sec-trex}
 
 ::: {.callout-note title="Sources disagree"}
-B2 p. 26 and AMK 53 define $T_{rex}$ as the temperature at which recrystallization is **complete** in one hour. RR 8, CW p. 3 and IMW p. 100 define it as the temperature at which **50%** of the material recrystallizes in one hour.
+B2 p. 26 and CH 53 define $T_{rex}$ as the temperature at which recrystallization is **complete** in one hour. RR 8, CW p. 3 and IMW p. 100 define it as the temperature at which **50%** of the material recrystallizes in one hour.
 :::
 
 | Factor | Effect on $T_{rex}$ |
@@ -763,7 +763,7 @@ Impurity atoms segregate to grain boundaries and slow them. This is **solute dra
 
 **A practical warning.** Cold-worked steel used in a building can recrystallize in a fire and lose its strength, leading to catastrophic failure.
 
-[Sources: B2 26–27 and ink; AMK 53; RR 8–9; CW 3–4; IMW 100–101.]{.small}
+[Sources: B2 26–27 and ink; CH 53; RR 8–9; CW 3–4; IMW 100–101.]{.small}
 
 ## Nucleation and growth {#sec-nucleation}
 
@@ -792,7 +792,7 @@ $$
 - A strain-free region above a certain size, typically about a micron, counts as a recrystallized grain. Nucleation and growth cannot be separated exactly in experiments.
 - The final grain is 10–100 times larger than the original subgrain. The chance of finding the actual nucleus is therefore only $10^{-3}$ to $10^{-6}$. Research concentrates on the *sources* of the grains instead.
 
-[Sources: B2 27–28; AMK 54–55.]{.small}
+[Sources: B2 27–28; CH 54–55.]{.small}
 
 ## Sources of recrystallized grains
 
@@ -808,7 +808,7 @@ where $F_v$ and $r$ are the volume fraction and size of the particles, $s$ the s
 
 In commercial alloys with particles, the annealing temperature strongly affects the texture. Low-temperature annealing often gives more randomization. Two explanations have been proposed: inner and outer deformed zones, of which the inner is more random; or a changing balance between PSN and deformation bands.
 
-[Sources: B2 28–29; AMK 56.]{.small}
+[Sources: B2 28–29; CH 56.]{.small}
 
 ## Role of second phase particles
 
@@ -833,7 +833,7 @@ Finer particles and a higher volume fraction give smaller grains.
 
 **Example.** For $r = 0.1$ µm and $F_v = 0.01$: $D = 4(0.1)/(3\times0.01) \approx 13$ µm. Halving $r$ to 0.05 µm gives about 6.7 µm.
 
-[Sources: B2 29–30; AMK 57–58.]{.small}
+[Sources: B2 29–30; CH 57–58.]{.small}
 
 # Grain growth
 
@@ -856,7 +856,7 @@ Recovery and recrystallization may happen **during** deformation, depending on t
 
 Metal working uses up the residual ductility. It is therefore best to work in the range of temperature and strain rate where dynamic recrystallization occurs, because the metal can then take large strains. **Deformation processing maps** are used to find such ranges.
 
-![Flow curves in cold and hot deformation. AMK slide 59, after B2 Fig. 21, p. 31.](../images/07-tmcp-recrystallization/dynamic-flow-curves.png){width=60%}
+![Flow curves in cold and hot deformation. CH slide 59, after B2 Fig. 21, p. 31.](../images/07-tmcp-recrystallization/dynamic-flow-curves.png){width=60%}
 
 | Curve | Reason |
 |---|---|
@@ -894,10 +894,10 @@ $$
 $\sigma_1$ is low and $n_1 \approx 1$. $k_1$ is higher at higher solute content. $n_2$ is typically 0.5–0.8.
 
 ::: {.callout-warning title="Correction"}
-B2 p. 32 and the formula lists print these exponents without the minus sign. The text calls them Hall–Petch type relations, in which finer structure means higher strength, so the exponents must be negative. AMK 60 has them right.
+B2 p. 32 and the formula lists print these exponents without the minus sign. The text calls them Hall–Petch type relations, in which finer structure means higher strength, so the exponents must be negative. CH 60 has them right.
 :::
 
-[Sources: B2 30–33 and ink; AMK 59–60; RR 5; CW 2; HW 89–90; IMW 102.]{.small}
+[Sources: B2 30–33 and ink; CH 59–60; RR 5; CW 2; HW 89–90; IMW 102.]{.small}
 
 # Hot and warm working
 
@@ -921,10 +921,10 @@ B2 p. 32 and the formula lists print these exponents without the minus sign. The
 : {tbl-colwidths="[50,50]"}
 
 ::: {.callout-note title="Sources disagree"}
-B2 p. 33 and AMK 62 list "no residual stresses" as an advantage. IMW p. 7 lists some remaining **thermal stress** as a disadvantage.
+B2 p. 33 and CH 62 list "no residual stresses" as an advantage. IMW p. 7 lists some remaining **thermal stress** as a disadvantage.
 :::
 
-[Sources: B2 33; AMK 61–62; RR 10; HW 7–8; IMW 7.]{.small}
+[Sources: B2 33; CH 61–62; RR 10; HW 7–8; IMW 7.]{.small}
 
 ## Estimating the hot working temperature of a steel {#sec-hot-temperature}
 
@@ -954,7 +954,7 @@ Hot working must be done well above this. The starting temperature also depends 
 B2 p. 34 gives $T_m$ in °C and then writes $T_{rex} = 0.4\,T_m$ without comment. Convert to kelvin first. Using °C would give $0.4\times1495.8 \approx 598$ °C, which is wrong by more than 160 °C.
 :::
 
-[Sources: B2 33–34; AMK 61, 63.]{.small}
+[Sources: B2 33–34; CH 61, 63.]{.small}
 
 ## Warm working
 
@@ -974,7 +974,7 @@ A margin note explains the thermal shock: the rollers are heated by the metal an
 
 HW p. 9 adds that the strength can be controlled. B2 p. 34 shows a shaft joint made by **warm forging followed by cold sizing**.
 
-[Sources: B2 34 and ink; AMK 64; HW 9; IMW 9.]{.small}
+[Sources: B2 34 and ink; CH 64; HW 9; IMW 9.]{.small}
 
 # TMCP: the thermo-mechanical control process {#sec-tmcp}
 
@@ -1208,7 +1208,7 @@ $$
 - The heating rate formula seems to have lost a logarithm on the left-hand side. For the typical composition and 80% reduction it gives 2.2. Read as °C/h, that is far below the stated 20–200 °C/h. Read as $\log\Delta T_{op}$, it gives about 170 °C/h, which fits.
 :::
 
-[Sources: B8 215–217; Formulas (PPM), Chapter Eight.]{.small}
+[Sources: B8 215–217; Formulas (Pabitro sir), Chapter Eight.]{.small}
 
 ## Bake hardening (BH) steels {#sec-bake-hardening}
 
@@ -1595,7 +1595,7 @@ $$
 
 B2 gets 42,850 psi because it rounds $e^{-0.5}$ to 0.606.
 
-[Sources: B2 5; AMK 17.]{.small}
+[Sources: B2 5; CH 17.]{.small}
 
 ## Cold working schedule for AISI 1030 steel {#sec-1030}
 
@@ -1617,11 +1617,11 @@ $$
 A reduction of area of about **35%** is needed. Plan the passes so that the ductility is not used up, and anneal in between if necessary.
 
 ::: {.callout-note}
-B2 p. 8 gives only the method. The 76 ksi is an assumption made in AMK 20, not a calculated value, and $k = 1.27$ was measured on SAE 1010 tubing.
+B2 p. 8 gives only the method. The 76 ksi is an assumption made in CH 20, not a calculated value, and $k = 1.27$ was measured on SAE 1010 tubing.
 An anneal between passes also removes the strengthening gained so far, so the final passes after it must supply the full 35%.
 :::
 
-[Sources: B2 8; AMK 20.]{.small}
+[Sources: B2 8; CH 20.]{.small}
 
 ## Cold rolling a copper bar {#sec-copper}
 
@@ -1668,7 +1668,7 @@ $$
 B2 p. 36 says that $\varepsilon > n$ "means that necking started". The bar does not neck during rolling, which is a compressive process. It would neck at once in a later *tensile test*.
 :::
 
-[Sources: B2 35–36; AMK 66–67.]{.small}
+[Sources: B2 35–36; CH 66–67.]{.small}
 
 ## Nitrogen content of Al-killed steel {#sec-aln-problem}
 
@@ -1731,17 +1731,17 @@ This agrees well with the typical composition of 0.006% N. More nitrogen would l
 |---|---|
 | Ch 2 Cold and Hot Working of Metals (book).pdf | Used, all 36 pages. In the scan, printed pp. 29–30 come before pp. 27–28. Not reproduced because the photocopies are too dark: Fig. 1 (cold-worked structure), Fig. 9 (earing), Fig. 10 (TEM of cold-rolled iron) and the shaft joint on p. 34 |
 | Ch 8 Thermo Mechanical Control Process (book).pdf | Used, all 28 pages (206–233). Fig. 13 is given as text. Fig. 21 (photos of a bridge and a tyre) is not reproduced |
-| Cold Working and Hot Working of Metals (AMK).pptx | Used, all 67 slides. It follows Chapter 2 and adds the hot working temperature, Zener and necking examples and the comparison table |
-| Recovery, recrystallization, grain growth (PPM).pdf | Used, all 12 slides |
-| Recovery, recrystallization, grain growth (Mazed).pdf | Adds nothing new: the same 12 slides |
-| Recovery, recrystallization, grain growth (AMK).ppt, (Mazed).ppt, (Mazed, other copy).ppt, (PPM 16 series).ppt | Add nothing new: the text of all four matches the PDFs, apart from formatting |
-| Chapter 2 cold work notes (Mazed).pdf | Used, all 8 pages. Pages 1–5 repeat the RR slides and pp. 6–7 the *Metal forming* slides; p. 8 is blank |
-| Structural phase of steel and TMT (AMK).pdf | Used, all 14 slides. They are numbered 34–47, so the first 33 slides, probably on the structural phases of steel, are missing from the archive |
-| TMCP (Mazed).pdf | Used, all 23 slides. Slide 12 repeats B8 Fig. 3 in other units; slides 6, 18, 19, 22 and 23 repeat other figures; slide 15 is photos |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 7–10 and 89–90 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 7–10, 14 and 98–102 |
-| Formulas (PPM).md | Used to check the formulas of Chapters Two and Eight; adds nothing new |
-| Formulas (Mazed).pdf | Adds nothing new: the same formula list |
+| Cold Working and Hot Working of Metals (Mazed sir).pptx | Used, all 67 slides. It follows Chapter 2 and adds the hot working temperature, Zener and necking examples and the comparison table |
+| Recovery, recrystallization, grain growth (Pabitro sir).pdf | Used, all 12 slides |
+| Recovery, recrystallization, grain growth (Mazed sir).pdf | Adds nothing new: the same 12 slides |
+| Recovery, recrystallization, grain growth (Mazed sir).ppt, (Mazed sir, second copy).ppt, (Mazed sir, third copy).ppt, (Pabitro sir, 16 series).ppt | Add nothing new: the text of all four matches the PDFs, apart from formatting |
+| Chapter 2 cold work notes (Mazed sir).pdf | Used, all 8 pages. Pages 1–5 repeat the RR slides and pp. 6–7 the *Metal forming* slides; p. 8 is blank |
+| Structural phase of steel and TMT (Mazed sir).pdf | Used, all 14 slides. They are numbered 34–47, so the first 33 slides, probably on the structural phases of steel, are missing from the archive |
+| TMCP (Mazed sir).pdf | Used, all 23 slides. Slide 12 repeats B8 Fig. 3 in other units; slides 6, 18, 19, 22 and 23 repeat other figures; slide 15 is photos |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 7–10 and 89–90 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 7–10, 14 and 98–102 |
+| Formulas (Pabitro sir).md | Used to check the formulas of Chapters Two and Eight; adds nothing new |
+| Formulas (Mazed sir).pdf | Adds nothing new: the same formula list |
 
 : {tbl-colwidths="[45,55]"}
 

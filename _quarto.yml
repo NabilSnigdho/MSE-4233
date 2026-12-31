@@ -6,7 +6,7 @@ project:
     - "notes/**/*.qmd"
 
 website:
-  title: "MSE-4233 Notes"
+  title: "MSE 4233 Notes"
   search: true
   navbar:
     left:

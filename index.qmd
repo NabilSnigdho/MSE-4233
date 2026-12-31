@@ -1,5 +1,17 @@
 ---
-title: "MSE-4233: Metal Working"
+title: "MSE 4233: Industrial Metal Working Processes"
 ---
 
-Course notes for MSE-4233. Start with the [notes](notes/index.qmd).
+Course notes for MSE 4233. Start with the [notes](notes/index.qmd).
+
+## Course teachers
+
+**Pabitro Prosad Mondal**\
+Assistant Professor\
+Department of Materials Science & Engineering\
+Rajshahi University of Engineering & Technology
+
+**Abdullah-Al-Mazed Khan**\
+Assistant Professor\
+Department of Materials Science & Engineering\
+Rajshahi University of Engineering & Technology

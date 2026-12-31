@@ -12,13 +12,13 @@ Each section ends with its sources, using these short names:
 |---|---|
 | **Book** | *Forging*, Chapter 3 of the course book (printed page). Our scan stops at p. 33 |
 | **Book ink** | Handwritten notes in the margins of that scan |
-| **S26** | *Forging* slides by Pabitro Prosad Mondal (PPM), 52-slide version of November 2026 (slide number) |
+| **S26** | *Forging* slides by Pabitro sir, 52-slide version of November 2026 (slide number) |
 | **S22** | The older 32-slide version of the same deck (slide number) |
-| **FN** | *Forging notes*, 20 series, PPM (PDF page) |
-| **FD** | *Friction Derivation*, PPM, September 2026 (PDF page) |
-| **LN** | Handwritten notes of PPM's lectures, October 2026 (photo number) |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **FN** | *Forging notes*, 20 series, Pabitro sir (PDF page) |
+| **FD** | *Friction Derivation*, Pabitro sir, September 2026 (PDF page) |
+| **LN** | Handwritten notes of Pabitro sir's lectures, October 2026 (photo number) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -317,7 +317,7 @@ The two add up to 1 because the volume is constant: $\ln(w_1/w_0) + \ln(l_1/l_0)
 Book p. 10 prints $S = \ln(w_1/w_0)$ only. The denominator $\ln(h_0/h_1)$ is missing; S26 slide 18 and the formula sheet have it.
 :::
 
-[Sources: Book 9–10; S26 12, 17–19; Formulas (PPM), Chapter Three.]{.small}
+[Sources: Book 9–10; S26 12, 17–19; Formulas (Pabitro sir), Chapter Three.]{.small}
 
 ## Die drop forging
 
@@ -736,7 +736,7 @@ The book and the formula sheet change meaning partway: $a$ is the *half* width f
 After its sticking result $\bar P = 2k(1 + a/4h)$, Book p. 28 says "for sticking friction, this compares with $\bar P = 2k[1 + a/2h]$ (7)". Equation (7) is the *sliding* result, and the printed form has lost its $\mu$: with full width $a$ it should read $2k(1 + \mu a/2h)$.
 :::
 
-[Sources: Book 26–28; HW 20, 52; IMW 24–25; Formulas (PPM), Chapter Three.]{.small}
+[Sources: Book 26–28; HW 20, 52; IMW 24–25; Formulas (Pabitro sir), Chapter Three.]{.small}
 
 ## What the friction hill tells us
 
@@ -1123,18 +1123,18 @@ Half width $a$ (width $2a$). For plane strain $2k = 1.155\,\sigma_0$, otherwise 
 | File | Status |
 |---|---|
 | Ch 3 Forging (book).pdf | Used, all 33 pages. The chapter continues past the end of the scan. Fig. 3 (market shares) is too dark to read: only "system suppliers 36%" is clear |
-| Forging (PPM, modified 2026-11).pptx | Used, all 52 slides. Slide 45 only lists reference books |
-| Forging (PPM).pptx | Used, all 32 slides: products (30), problems (31–32), internal cracks figure (28) |
-| Forging (PPM 20 series).pptx | Adds nothing new beyond the wording of rule 3; the rest is in the 2026-11 version |
-| Forging (PPM 16 series).pptx, Forging (PPM 16 series).pdf | Add nothing new: same slides as Forging (PPM).pptx, with small spelling differences |
-| Forging (PPM).pdf, Forging slides (PPM).pdf | Add nothing new: PDF copies of the same 32 slides |
-| Forging notes (PPM 20 series).pdf | Used, all 13 pages. The first part repeats the slides; the friction derivations are its own |
-| Friction Derivation (PPM).pdf | Used, all 4 pages |
-| Friction Derivation (PPM).one | Adds nothing new, as far as could be checked: the OneNote original of the PDF. Only its text could be read, not the ink |
-| Handwritten derivation photos (PPM), 1–6 | Used, all 6 |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 11–25 and 51–52 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 1, 15–30 and 106 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Chapter Three used to check the formulas; adds nothing new |
+| Forging (Pabitro sir, modified 2026-11).pptx | Used, all 52 slides. Slide 45 only lists reference books |
+| Forging (Pabitro sir).pptx | Used, all 32 slides: products (30), problems (31–32), internal cracks figure (28) |
+| Forging (Pabitro sir, 20 series).pptx | Adds nothing new beyond the wording of rule 3; the rest is in the 2026-11 version |
+| Forging (Pabitro sir, 16 series).pptx, Forging (Pabitro sir, 16 series).pdf | Add nothing new: same slides as Forging (Pabitro sir).pptx, with small spelling differences |
+| Forging (Pabitro sir).pdf, Forging slides (Pabitro sir).pdf | Add nothing new: PDF copies of the same 32 slides |
+| Forging notes (Pabitro sir, 20 series).pdf | Used, all 13 pages. The first part repeats the slides; the friction derivations are its own |
+| Friction Derivation (Pabitro sir).pdf | Used, all 4 pages |
+| Friction Derivation (Pabitro sir).one | Adds nothing new, as far as could be checked: the OneNote original of the PDF. Only its text could be read, not the ink |
+| Handwritten derivation photos (Pabitro sir), 1–6 | Used, all 6 |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 11–25 and 51–52 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 1, 15–30 and 106 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Chapter Three used to check the formulas; adds nothing new |
 
 : {tbl-colwidths="[45,55]"}
 

@@ -10,10 +10,10 @@ Each section ends with its sources, using these short names:
 
 | Short name | Source |
 |---|---|
-| **S** | *Extrusion* slides by Pabitro Prosad Mondal (PPM), also used by AMK and Mazed (slide number) |
-| **U6** | *Unit 6: Extrusion* handout, PPM (page) |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **S** | *Extrusion* slides by Pabitro sir, also used by Mazed sir (slide number) |
+| **U6** | *Unit 6: Extrusion* handout, Pabitro sir (page) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -322,7 +322,7 @@ The **upper limit** is the temperature at which **hot shortness** occurs. The la
 Typical values: steel billets are heated to **1100–1200 °C**, and the tooling is preheated to **350 °C**.
 
 ::: {.callout-warning title="Correction"}
-AMK's copy of the slides has lost the superscript of the degree sign and reads "11000 C to 12000 C".
+One of Mazed sir's copies of the slides has lost the superscript of the degree sign and reads "11000 C to 12000 C".
 :::
 
 [Sources: S 14; U6 10; HW 86; IMW 94.]{.small}
@@ -510,13 +510,13 @@ For the axial hole, IMW p. 96 gives the cause as a rapid *ram speed* near the en
 
 | File | Status |
 |---|---|
-| Extrusion (PPM).pptx | Used, all 26 slides. Slide 26 is blank. The pictures on slides 2, 3, 4 and 7 are not reproduced: they show the same direct and indirect arrangements as the U6 figures |
-| Extrusion (PPM).pdf, Extrusion (PPM 16 series).pdf | Add nothing new: PDF copies of the same slides, with identical text |
-| Extrusion (Mazed).pptx, Extrusion (Mazed).pdf | Add nothing new: the same slides, apart from formatting and typing slips |
-| Extrusion (AMK).pptx | Adds nothing new: the same text and pictures as Mazed's copy |
-| Extrusion unit 6 (PPM).pdf | Used, all 16 pages. Most of the slide text comes from it. Presses, tooling, dies and glass lubrication appear only here |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 80 and 84–89 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 79 and 91–97 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Add nothing: neither has a section on extrusion |
+| Extrusion (Pabitro sir).pptx | Used, all 26 slides. Slide 26 is blank. The pictures on slides 2, 3, 4 and 7 are not reproduced: they show the same direct and indirect arrangements as the U6 figures |
+| Extrusion (Pabitro sir).pdf, Extrusion (Pabitro sir, 16 series).pdf | Add nothing new: PDF copies of the same slides, with identical text |
+| Extrusion (Mazed sir).pptx, Extrusion (Mazed sir).pdf | Add nothing new: the same slides, apart from formatting and typing slips |
+| Extrusion (Mazed sir, second copy).pptx | Adds nothing new: the same text and pictures as the first copy |
+| Extrusion unit 6 (Pabitro sir).pdf | Used, all 16 pages. Most of the slide text comes from it. Presses, tooling, dies and glass lubrication appear only here |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 80 and 84–89 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 79 and 91–97 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Add nothing: neither has a section on extrusion |
 
 : {tbl-colwidths="[45,55]"}

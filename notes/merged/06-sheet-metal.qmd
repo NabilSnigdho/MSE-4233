@@ -10,14 +10,14 @@ Each section ends with its sources, using these short names:
 
 | Short name | Source |
 |---|---|
-| **S** | *Sheet Metal Forming* slides by Pabitro Prosad Mondal (PPM) (slide number) |
-| **Ch4** | *Chapter Four: Sheet Metal and Superplastic Forming*, scanned course book chapter, in "Sheet metal operations (PPM 20 series)" (PDF page) |
+| **S** | *Sheet Metal Forming* slides by Pabitro sir (slide number) |
+| **Ch4** | *Chapter Four: Sheet Metal and Superplastic Forming*, scanned course book chapter, in "Sheet metal operations (Pabitro sir, 20 series)" (PDF page) |
 | **BUET** | *Lecture 14: Sheet Metal Forming Processes*, Nikhil R. Dhar, BUET (slide) |
 | **EMU** | *Sheet Metal Forming, Lecture 6*, EMU, from fdocuments (slide) |
 | **K16** | Figure slides for Chapter 16 of Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 6th ed. (slide) |
 | **SP** | *Superplasticity and Superplastic Forming*, Hamed Mirzadeh, University of Tehran (slide) |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -1064,7 +1064,7 @@ $$\frac{\Delta\sigma}{\sigma} \simeq m\ln\frac{\dot\varepsilon_2}{\dot\varepsilo
 HW p. 39 labels $m$ as "strain hardening sensitivity" and, like IMW p. 42, writes $\sigma = C\varepsilon^m$. $m$ is the strain **rate** sensitivity, and the equation uses the strain rate $\dot\varepsilon$.
 :::
 
-[Sources: Ch4 19; SP 5, 7; HW 39; IMW 14, 42; Formulas (PPM), Chapter Four.]{.small}
+[Sources: Ch4 19; SP 5, 7; HW 39; IMW 14, 42; Formulas (Pabitro sir), Chapter Four.]{.small}
 
 ## Why a high $m$ gives large elongation
 
@@ -1563,18 +1563,18 @@ From IMW p. 1, with the sections that answer them:
 
 | File | Status |
 |---|---|
-| Sheet metal forming (PPM).pdf | Used, all 17 slides |
-| Sheet metal forming (PPM).pptx, Sheet metal forming (PPM 20 series).pptx and .pdf, Sheet metal forming (PPM 16 series).pdf | Add nothing new: the same slides, apart from punctuation and footer text |
-| Sheet metal operations (PPM 20 series).pdf | Used, all 25 pages. This is the scanned Chapter Four, with handwritten notes. Pages 3, 10 and 12 repeat pages 2, 8 and 9; page 11 is an accidental photo |
-| Sheet metal forming processes (PPM 16 series).pdf | Used, all 34 slides (BUET) |
-| Sheet metal forming, fdocuments (PPM 16 series).ppt | Used, all 53 slides (EMU) |
-| Sheet metal forming ch 16 (PPM 16 series).pdf | Used, all 67 slides (K16). These are textbook figures with captions; the product photographs are described or left out |
-| Superplasticity and superplastic forming (PPM).pdf | Used, all 48 slides (SP). Slide 48 is a reference list |
-| Superplasticity and superplastic forming (PPM 20 series).pdf | Adds nothing new: the text is identical |
-| Deep drawing blank size, video screenshot (PPM 16 series).jpg | Used, in [Blank size](#sec-blank-size) |
+| Sheet metal forming (Pabitro sir).pdf | Used, all 17 slides |
+| Sheet metal forming (Pabitro sir).pptx, Sheet metal forming (Pabitro sir, 20 series).pptx and .pdf, Sheet metal forming (Pabitro sir, 16 series).pdf | Add nothing new: the same slides, apart from punctuation and footer text |
+| Sheet metal operations (Pabitro sir, 20 series).pdf | Used, all 25 pages. This is the scanned Chapter Four, with handwritten notes. Pages 3, 10 and 12 repeat pages 2, 8 and 9; page 11 is an accidental photo |
+| Sheet metal forming processes (Pabitro sir, 16 series).pdf | Used, all 34 slides (BUET) |
+| Sheet metal forming, fdocuments (Pabitro sir, 16 series).ppt | Used, all 53 slides (EMU) |
+| Sheet metal forming ch 16 (Pabitro sir, 16 series).pdf | Used, all 67 slides (K16). These are textbook figures with captions; the product photographs are described or left out |
+| Superplasticity and superplastic forming (Pabitro sir).pdf | Used, all 48 slides (SP). Slide 48 is a reference list |
+| Superplasticity and superplastic forming (Pabitro sir, 20 series).pdf | Adds nothing new: the text is identical |
+| Deep drawing blank size, video screenshot (Pabitro sir, 16 series).jpg | Used, in [Blank size](#sec-blank-size) |
 | videos/ (3 files) | Used, from sampled frames; any narration was not transcribed |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 26–42 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 1, 14 and 31–45 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Checked, Chapter Four. Every formula appears above, with the punch force bracket corrected |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 26–42 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 1, 14 and 31–45 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Checked, Chapter Four. Every formula appears above, with the punch force bracket corrected |
 
 : {tbl-colwidths="[45,55]"}

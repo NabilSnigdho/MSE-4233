@@ -10,13 +10,13 @@ Each section ends with its sources, using these short names:
 
 | Short name | Source |
 |---|---|
-| **DN** | *Drawing* notes by Pabitro Prosad Mondal and Abdullah-Al-Mazed Khan (Word file, cited by heading; the PPM, AMK and Mazed copies have the same text) |
-| **WD** | *Wire Drawing* slides, AMK (slide number) |
-| **L8** | *Lecture No. 8, Drawing* by Ali H. Almaily (slide number in the AMK copy; the Mazed copy is one lower) |
+| **DN** | *Drawing* notes by Pabitro sir and Mazed sir (Word file, cited by heading; all three copies have the same text) |
+| **WD** | *Wire Drawing* slides, Mazed sir (slide number) |
+| **L8** | *Lecture No. 8, Drawing* by Ali H. Almaily (slide number in Mazed sir's copy with the title slide; the copy without it is one lower) |
 | **Ch7** | *Wire Drawing*, Chapter 7 handout (page) |
-| **TW** | "Theory of Wiredrawing", in R. M. Shemenski (ed.), *Ferrous Wire Handbook*, Ch. 12, Wire Association International, 2008 (page printed in the file). Shared by PPM. The file does not name its book; it was identified from the publisher's chapter list. Where the chapter credits a figure to earlier work, the caption here does too |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **TW** | "Theory of Wiredrawing", in R. M. Shemenski (ed.), *Ferrous Wire Handbook*, Ch. 12, Wire Association International, 2008 (page printed in the file). Shared by Pabitro sir. The file does not name its book; it was identified from the publisher's chapter list. Where the chapter credits a figure to earlier work, the caption here does too |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 | **Photos** | Photos and screenshots in the `images` folder (number, in filename order; see [Sources](#sec-sources)) |
 | **Video** | Recorded lecture *Metal Working Processes – Wire Drawing* (minute:second) |
 
@@ -825,7 +825,7 @@ Deformation is not uniform, so cold-drawn products contain residual stress.
 [Sources: Ch7 6; Video 18:30–19:40 (whiteboard).]{.small}
 
 ::: {.callout-note title="A slide about a different process"}
-The image *Defects in drawing (PPM 16 series)* is about **deep drawing** of sheet, not wire: wrinkling in the flange and wall, tearing, earring and surface scratches. It belongs to sheet metal forming.
+The image *Defects in drawing (Pabitro sir, 16 series)* is about **deep drawing** of sheet, not wire: wrinkling in the flange and wall, tearing, earring and surface scratches. It belongs to sheet metal forming.
 :::
 
 # Curling effect
@@ -971,15 +971,15 @@ The simulated drawing force rises as the wire enters the die, then stays steady 
 
 | File | Status |
 |---|---|
-| Drawing (PPM).docx | Used, all of it |
-| Drawing (AMK).docx, Drawing (Mazed).docx | Add nothing new: same text, with small layout differences |
-| Drawing (AMK).pdf | Used, all 21 slides. Most of the text is also in the Word file |
-| Wire drawing Lecture 1 (AMK).pdf | Used, all 14 slides |
-| Wire Drawing 2 (Mazed).pdf | Adds nothing new: the same slides without the title slide |
-| Wire Drawing (PPM).pdf | Used, all 6 pages |
-| Wire Drawing ch 7 (AMK).pdf, Wire Drawing ch 7 (PPM).pdf | Add nothing new: same text as Wire Drawing (PPM).pdf |
-| Theory of wiredrawing (PPM).pdf | Used, all 27 pages, in our own words. Pages 25–27 are its reference list |
-| Defects in drawing (PPM 16 series).jpg | Not wire drawing: it lists deep drawing defects |
+| Drawing (Pabitro sir).docx | Used, all of it |
+| Drawing (Mazed sir).docx, Drawing (Mazed sir, second copy).docx | Add nothing new: same text, with small layout differences |
+| Drawing (Mazed sir).pdf | Used, all 21 slides. Most of the text is also in the Word file |
+| Wire drawing Lecture 1 (Mazed sir).pdf | Used, all 14 slides |
+| Wire Drawing 2 (Mazed sir).pdf | Adds nothing new: the same slides without the title slide |
+| Wire Drawing (Pabitro sir).pdf | Used, all 6 pages |
+| Wire Drawing ch 7 (Mazed sir).pdf, Wire Drawing ch 7 (Pabitro sir).pdf | Add nothing new: same text as Wire Drawing (Pabitro sir).pdf |
+| Theory of wiredrawing (Pabitro sir).pdf | Used, all 27 pages, in our own words. Pages 25–27 are its reference list |
+| Defects in drawing (Pabitro sir, 16 series).jpg | Not wire drawing: it lists deep drawing defects |
 | images (37).jpeg (Photo 1) | Used: formula list and Example 8.1 |
 | IMG_20220726_234839.jpg, IMG_20220726_234843.jpg (Photos 2–3) | Used: $\Delta$ derivation and part of a book page. That page also shows a "Problem 2" that is cut off and cannot be solved |
 | IMG_20220727_131446.jpg, IMG_20220727_131505.jpg (Photos 4–5) | Used: force with friction |
@@ -987,8 +987,8 @@ The simulated drawing force rises as the wire enters the die, then stays steady 
 | Metal Working Processes - Wire Drawing.mp4 | Whiteboard read from sample frames; the speech was not transcribed. Adds the heat treatment cycle, die angles and residual stress ranges |
 | Wire drawing machine live.mp4 | Sample frames viewed: a continuous machine with capstans, running at 15 m/s. No new theory |
 | Wire Drawing Process, Parts and Working.mp4 | Sample frames viewed: an animation of three dies, a puller and a coiling roller. No new theory |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 73–83 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 1 and 79–90 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Have no wire drawing section |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 73–83 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 1 and 79–90 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Have no wire drawing section |
 
 : {tbl-colwidths="[45,55]"}

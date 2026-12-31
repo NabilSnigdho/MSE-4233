@@ -11,11 +11,11 @@ Each section ends with its sources, using these short names:
 | Short name | Source |
 |---|---|
 | **Book** | *Theory of Elasticity and Plasticity*, Chapter 1 of the course book (printed page) |
-| **E&P** | *Elasticity and Plasticity* slides by Pabitro Prosad Mondal, used by both PPM and AMK (slide number) |
-| **E&P ink** | AMK's handwritten working on the same slides |
-| **MF** | *Metal Forming* slides, PPM (slide number) |
-| **HW** | Handwritten notes of PPM's lectures, Sep–Dec 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, Mar–Aug 2023 (PDF page) |
+| **E&P** | *Elasticity and Plasticity* slides by Pabitro sir, also used by Mazed sir (slide number) |
+| **E&P ink** | Mazed sir's handwritten working on the same slides |
+| **MF** | *Metal Forming* slides, Pabitro sir (slide number) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Sep–Dec 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, Mar–Aug 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -565,7 +565,7 @@ Here $S$ is the strength, $S_a$ the strength of the normalized tubing free from 
 
 The formula lists give these values for SAE 1010 steel. The formula is the straight (dashed) line in the figure, so it does not apply below about 10% reduction: at $R = 0$ it gives $kS_a$, not $S_a$.
 
-[Sources: MF 19–20; IMW 14; Formulas (PPM), Formulas (Mazed), Chapter Two.]{.small}
+[Sources: MF 19–20; IMW 14; Formulas (Pabitro sir), Formulas (Mazed sir), Chapter Two.]{.small}
 
 ## Rate of deformation
 
@@ -595,7 +595,7 @@ Load a virgin sample in tension into the plastic range, unload it, and continue 
 
 ![Schematic cycles showing the Bauschinger effect. Book Fig. 3, p. 4.](../images/01-fundamentals/bauschinger-cycles.png){width=65%}
 
-[Sources: Book 3–4; Bauschinger photo 1 (AMK); IMW 103.]{.small}
+[Sources: Book 3–4; Bauschinger photo 1 (Mazed sir); IMW 103.]{.small}
 
 ## Measuring its size
 
@@ -639,7 +639,7 @@ The book says there are four stress parameters and mentions $\beta_{\sigma4}$, b
 In IMW 104, the strains marked 0.2% and 0.5% and their stresses carry the subscript $p$. They should carry $r$, as in the book.
 :::
 
-[Sources: Book 4–5; Bauschinger photos 1–2 (AMK); IMW 104–105.]{.small}
+[Sources: Book 4–5; Bauschinger photos 1–2 (Mazed sir); IMW 104–105.]{.small}
 
 ## Causes: back stress
 
@@ -910,7 +910,7 @@ $$
 Check: $W = \dfrac{\sigma^2}{2E}\times AL$ gives the same value.
 
 ::: {.callout-warning title="Corrections"}
-The slide gives 96.23 J, but its own last line, $7\pi\times35/8$, is 96.21 J, as in AMK's handwritten working. IMW 3 first writes $W = \tfrac12\,FL/Al$; it should be $\tfrac12Fl$, with $l$ the extension.
+The slide gives 96.23 J, but its own last line, $7\pi\times35/8$, is 96.21 J, as in Mazed sir's handwritten working. IMW 3 first writes $W = \tfrac12\,FL/Al$; it should be $\tfrac12Fl$, with $l$ the extension.
 :::
 
 [Sources: E&P 19–20 and ink; IMW 3–4.]{.small}
@@ -1166,15 +1166,15 @@ $$
 | File | Status |
 |---|---|
 | Ch 1 Theory of Elasticity and Plasticity (book).pdf | Used, all 16 pages |
-| Elasticity and Plasticity (PPM).pdf | Used, all 40 slides |
-| Elasticity and Plasticity (AMK).pptx | Used. Same slides, plus handwritten working that does not appear in either PDF, and the animation on slide 13 |
-| Elasticity and Plasticity (AMK).pdf | Adds nothing new: the same slides without 20, 27 and 36 |
-| Metal Forming (PPM 16 series).pdf | Used, all 21 slides |
-| Metal Forming (PPM 16 series).pptx | Adds nothing new: same slides as the PDF |
-| Metal Forming (PPM).pptx | Adds nothing new: differs only in the spelling of the footer and of "moulding" |
-| Bauschinger effect 1 (AMK).jpeg, Bauschinger effect 2 (AMK).jpeg | Add nothing new: another printing of Book pp. 4–5, used to check that text |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 2–6, 10 and 71 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 2–6, 10–14 and 103–105 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Chapter One adds nothing new; the steel grade for the cold drawing constants comes from Chapter Two |
+| Elasticity and Plasticity (Pabitro sir).pdf | Used, all 40 slides |
+| Elasticity and Plasticity (Mazed sir).pptx | Used. Same slides, plus handwritten working that does not appear in either PDF, and the animation on slide 13 |
+| Elasticity and Plasticity (Mazed sir).pdf | Adds nothing new: the same slides without 20, 27 and 36 |
+| Metal Forming (Pabitro sir, 16 series).pdf | Used, all 21 slides |
+| Metal Forming (Pabitro sir, 16 series).pptx | Adds nothing new: same slides as the PDF |
+| Metal Forming (Pabitro sir).pptx | Adds nothing new: differs only in the spelling of the footer and of "moulding" |
+| Bauschinger effect 1 (Mazed sir).jpeg, Bauschinger effect 2 (Mazed sir).jpeg | Add nothing new: another printing of Book pp. 4–5, used to check that text |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 2–6, 10 and 71 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 2–6, 10–14 and 103–105 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Chapter One adds nothing new; the steel grade for the cold drawing constants comes from Chapter Two |
 
 : {tbl-colwidths="[45,55]"}

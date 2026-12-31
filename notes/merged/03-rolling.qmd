@@ -12,13 +12,13 @@ Each section ends with its sources, using these short names:
 |---|---|
 | **Book** | *Rolling and Roll Pass Design*, Chapter 5 of the course book (printed page). Pages 36–40 are missing from our scan |
 | **Book ink** | Handwritten notes in the margins of that scan |
-| **S** | *Rolling* slides by Pabitro Prosad Mondal (PPM), 20 series version (slide number) |
-| **RN** | *Rolling notes*, PPM, 20 series (PDF page) |
-| **ME** | *Rolling notes, mechanical engineering*, getmyuni.com, given by PPM (PDF page) |
+| **S** | *Rolling* slides by Pabitro sir, 20 series version (slide number) |
+| **RN** | *Rolling notes*, Pabitro sir, 20 series (PDF page) |
+| **ME** | *Rolling notes, mechanical engineering*, getmyuni.com, given by Pabitro sir (PDF page) |
 | **BM** | *Roll pass design in continuous bar mills*, slides by Rahul Kishore, African Foundries Ltd (slide number) |
 | **Gupta** | Handout of three pages from Gupta, *Steel Rolling* (printed page) |
-| **HW** | Handwritten notes of PPM's lectures, Oct–Nov 2023 (PDF page) |
-| **IMW** | Handwritten notes of PPM's lectures, May–Jun 2023 (PDF page) |
+| **HW** | Handwritten notes of Pabitro sir's lectures, Oct–Nov 2023 (PDF page) |
+| **IMW** | Handwritten notes of Pabitro sir's lectures, May–Jun 2023 (PDF page) |
 
 : {tbl-colwidths="[15,85]"}
 
@@ -467,7 +467,7 @@ $$
 
 The book prints 4.43 MN for sliding. Without any friction the load is 4.41 MN. The handwritten correction and HW 53 give 5.0 MN.
 
-[Sources: Book 15–18 and ink; RN 6–7; ME 18, 21; HW 51–53; IMW 50–53; Formulas (PPM), (Mazed).]{.small}
+[Sources: Book 15–18 and ink; RN 6–7; ME 18, 21; HW 51–53; IMW 50–53; Formulas (Pabitro sir), (Mazed sir).]{.small}
 
 ## Factors affecting the rolling load {#sec-factors}
 
@@ -1401,7 +1401,7 @@ The book finds $v_1 = v_r\sin\alpha = 3.11\times0.8 = 2.5$ m/s, which has no bas
 The data also contradict each other. With $\delta = 20°$, Fink's formula gives $v_2/v_r = 1.20$, a slip of 20% and not 10%. The angle of contact is only 21.8°, so a neutral point at 20° would be almost at the entry. The question also gives the expansion of the steel roll, 0.000016 per °C, which is not used.
 :::
 
-[Sources: Book 55–57 and ink; ME 9; Formulas (PPM).]{.small}
+[Sources: Book 55–57 and ink; ME 9; Formulas (Pabitro sir).]{.small}
 
 # Slit rolling
 
@@ -1542,18 +1542,18 @@ Book 61 prints the billet as "120 × 10 mm" (its area is given as 14,400 mm²), 
 | File | Status |
 |---|---|
 | Ch 5 Rolling and Roll Pass Design (book).pdf | Used, all 58 pages. Printed pages 36–40 are missing from the scan: the solution of Problem 8, Problems 9–11 and Fig. 36 |
-| Rolling (PPM 20 series).pptx | Used, all 36 slides |
-| Rolling (PPM 16 series).pptx, Rolling (PPM).pptx | Add nothing new: slides 1–26 of the 20 series deck, with small wording differences |
-| Rolling (PPM).pdf, Rolling slides (PPM).pdf | Add nothing new: PDF copies of the same slides |
-| Rolling notes (PPM 20 series).pdf | Used, all 17 pages |
-| Rolling notes (PPM).docx | Same content as the PDF above. Used for its clean figures and equations |
-| Rolling notes, mechanical engineering (PPM).pdf | Used, all 35 pages |
-| Rolling notes, mechanical engineering (PPM 20 series).pdf | Adds nothing new: identical text |
-| Factors affecting rolling load (PPM 20 series).pdf | Used, all 3 pages. They are pp. 56–58 of Gupta, *Steel Rolling* |
-| Roll pass design in continuous bar mills (PPM).pdf | Used, all 29 slides |
-| Maximum draft derivation photos (PPM), 16 and 20 series | Used. Both are the same photo |
-| Metal Working handwritten notes (PPM).pdf | Used, pp. 42–73 |
-| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 1 and 46–78 |
-| Formulas (PPM).md, Formulas (Mazed).pdf | Rolling section used to check the formulas. Adds nothing new |
+| Rolling (Pabitro sir, 20 series).pptx | Used, all 36 slides |
+| Rolling (Pabitro sir, 16 series).pptx, Rolling (Pabitro sir).pptx | Add nothing new: slides 1–26 of the 20 series deck, with small wording differences |
+| Rolling (Pabitro sir).pdf, Rolling slides (Pabitro sir).pdf | Add nothing new: PDF copies of the same slides |
+| Rolling notes (Pabitro sir, 20 series).pdf | Used, all 17 pages |
+| Rolling notes (Pabitro sir).docx | Same content as the PDF above. Used for its clean figures and equations |
+| Rolling notes, mechanical engineering (Pabitro sir).pdf | Used, all 35 pages |
+| Rolling notes, mechanical engineering (Pabitro sir, 20 series).pdf | Adds nothing new: identical text |
+| Factors affecting rolling load (Pabitro sir, 20 series).pdf | Used, all 3 pages. They are pp. 56–58 of Gupta, *Steel Rolling* |
+| Roll pass design in continuous bar mills (Pabitro sir).pdf | Used, all 29 slides |
+| Maximum draft derivation photos (Pabitro sir), 16 and 20 series | Used. Both are the same photo |
+| Metal Working handwritten notes (Pabitro sir).pdf | Used, pp. 42–73 |
+| MSE 4233 Industrial Metal Working (Pabitro sir).pdf | Used, pp. 1 and 46–78 |
+| Formulas (Pabitro sir).md, Formulas (Mazed sir).pdf | Rolling section used to check the formulas. Adds nothing new |
 
 : {tbl-colwidths="[45,55]"}
