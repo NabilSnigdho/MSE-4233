@@ -11,3 +11,4 @@ Everything from the course slides, book chapters and lecture notes on a topic, m
 1. [Fundamentals of elasticity and plasticity](merged/01-fundamentals.qmd)
 2. [Forging](merged/02-forging.qmd)
 4. [Extrusion](merged/04-extrusion.qmd)
+5. [Wire drawing](merged/05-wire-drawing.qmd)
