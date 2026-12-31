@@ -1,0 +1,1559 @@
+---
+title: "Rolling and roll pass design"
+subtitle: "Merged from the course slides, book chapter and lecture notes"
+number-sections: true
+toc-depth: 3
+---
+
+This page merges the course material on rolling and roll pass design.
+Each section ends with its sources, using these short names:
+
+| Short name | Source |
+|---|---|
+| **Book** | *Rolling and Roll Pass Design*, Chapter 5 of the course book (printed page). Pages 36–40 are missing from our scan |
+| **Book ink** | Handwritten notes in the margins of that scan |
+| **S** | *Rolling* slides by Pabitro Prosad Mondal (PPM), 20 series version (slide number) |
+| **RN** | *Rolling notes*, PPM, 20 series (PDF page) |
+| **ME** | *Rolling notes, mechanical engineering*, getmyuni.com, given by PPM (PDF page) |
+| **BM** | *Roll pass design in continuous bar mills*, slides by Rahul Kishore, African Foundries Ltd (slide number) |
+| **Gupta** | Handout of three pages from Gupta, *Steel Rolling* (printed page) |
+| **HW** | Handwritten notes of PPM's lectures, Oct–Nov 2023 (PDF page) |
+| **IMW** | Handwritten notes of PPM's lectures, May–Jun 2023 (PDF page) |
+
+: {tbl-colwidths="[15,85]"}
+
+Boxes marked **Correction** show where a source has an error and what was changed.
+Boxes marked **Sources disagree** show where two sources say different things.
+
+**Symbols.** The metal enters with thickness $h_1$ and speed $v_1$, and leaves with $h_2$ and $v_2$. The draft (draught) is $\Delta h = h_1 - h_2$.
+$W$ is the width, $R$ and $D$ the roll radius and diameter, $L_p$ the projected length of contact, $\mu$ the coefficient of friction.
+$\sigma_0$ is the yield stress in simple compression, and $2k$ is the yield stress in plane strain, so $2k = \tfrac{2}{\sqrt3}\sigma_0 = 1.155\,\sigma_0$.
+Some sources write $t_0, t_1$ (or $t_f$) for thickness and $b$ for width.
+
+# What rolling is
+
+**Rolling** reduces the cross-section of a metal piece, or shapes it, by passing it between a pair of rolls turning in opposite directions. The machine is a **rolling mill**.
+
+![Rolling. S 2.](../images/03-rolling/rolling.jpg){width=55%}
+
+- The gap between the rolls is smaller than the thickness of the entering bar, so **friction** is needed to bite the bar and pull it through.
+- The metal is squeezed and elongates while its cross-section decreases. The volume stays constant.
+- Rolling is an **indirect compression** process: the stress comes from the radial pressure of the rolls. In forging the compression is direct.
+- Only a small volume deforms at any moment, so the load is moderate even for a large piece.
+
+![Direct compression in forging and radial pressure in rolling. S 3.](../images/03-rolling/forging-vs-rolling.png){width=50%}
+
+## History and importance
+
+- Rolling is about 500 years old. In the mid-16th century gold and silver strip was rolled for coins.
+- Mills were driven first by water, then by steam, and now by electric motors.
+- It is economically the most important metal working process. One mill can produce over 1 million tonnes a year.
+- Ingots of up to 30 t and about 0.5 m thick can be rolled down to aluminium foil a few µm thick, with lengths up to 100 km.
+- Strain per pass ranges from a few percent to about 50%.
+- The first mills were reversing: the metal passed back and forth. Later came one-way mills with many stands in a row. Foil is still rolled on reversing mills with a coiler on each side.
+
+[Sources: Book 1–3; S 2–3; RN 1; ME 1; HW 42–43; IMW 46.]{.small}
+
+## Why rolling improves the metal
+
+**As-cast ingots** usually have large grains, much porosity and coarse second-phase particles. Rolling:
+
+1. closes the porosity,
+2. reduces the grain size by recrystallization,
+3. breaks up the coarse particles.
+
+The result is a stronger and tougher alloy.
+
+::: {layout-ncol=2}
+![Structure of an as-cast ingot. S 4.](../images/03-rolling/as-cast.png){width=45%}
+
+![Grains recrystallize during hot rolling. S 4.](../images/03-rolling/recrystallization.jpg)
+:::
+
+In thermomechanical processing the variables are temperature, strain and strain rate in each pass, and the time between passes.
+
+::: {.callout-warning title="Correction"}
+Slide 4 and RN 1 say "as cast iron are often characterized by large grain size". The book (p. 2) shows that **as-cast ingots** are meant, not cast iron.
+:::
+
+[Sources: Book 2–3; S 4; RN 1; HW 43.]{.small}
+
+## Types of rolling
+
+**By shape of the work**
+
+- **Flat rolling** reduces the thickness of a rectangular section.
+- **Shape rolling** forms a square section into a shape such as an I-beam or a rail.
+
+**By temperature**
+
+| | Hot rolling | Cold rolling |
+|---|---|---|
+| Temperature | Above the recrystallization temperature | Below it, often at room temperature |
+| Grains afterwards | Uniform and fine | Elongated |
+| Surface finish and tolerance | Poor | Good |
+| Products | Semi-finished: blooms, billets, structural shapes | Finished: plates, flats, sheets, foils |
+| Load | Less | More |
+| Use | Most common, because it allows large deformation | Done after hot rolling, for finish, tolerance and strength |
+
+: {tbl-colwidths="[24,38,38]"}
+
+![Grains in hot and cold rolling. ME 9.](../images/03-rolling/hot-cold-grains.png){width=65%}
+
+- Hot-rolled surfaces are poor because scale comes off, and accuracy is poor because the metal shrinks as it cools.
+- Cold rolling work hardens the metal, so it may need **process annealing** between passes.
+
+::: {.callout-note title="Sources disagree"}
+The slides (S 6) and RN say hot rolling is done "just below the melting point" and cold rolling "at room temperature". The ME notes use the recrystallization temperature as the boundary, which is the usual definition.
+:::
+
+## From ingot to product
+
+![Flow chart of the rolling process, with a typical ingot. ME 2.](../images/03-rolling/process-route.png){width=70%}
+
+The ingot is cast in a metal mould, typically 1 m long with a 100 × 100 or 250 × 250 mm section. There are three routes:
+
+1. ingot → bloom → billet → rod or bar → wire
+2. ingot → bloom → slab → plate → sheet → foil
+3. ingot → bloom → structural shapes (I, U, L, V)
+
+![Steel products made in a rolling mill. S 8.](../images/03-rolling/products.jpg){width=60%}
+
+| Mill | Makes | Typical size |
+|---|---|---|
+| Blooming | Blooms from ingots | About 150 × 150 mm |
+| Billet | Billets from blooms | About 100 × 100 mm |
+| Rod or bar | Rods, bars from billets | 40 × 40 mm |
+| Slab | Slabs from blooms | Width 100 mm or more |
+| Plate | Plate from slabs | Thicker than 4 mm |
+| Sheet | Sheet from plate | Thinner than 4 mm |
+| Structural | I, U, L, channel sections | |
+
+::: {.callout-warning title="Correction"}
+ME 7 describes a slab as "$t > b$ and $b = 100$ mm". A slab is wider than it is thick, so this should be $b > t$. The flow chart also draws the slab route from the billet, while the text on ME 3 takes it from the bloom.
+:::
+
+## How the metal flows
+
+![Grid lines show the metal flow. ME 8.](../images/03-rolling/metal-flow.png){width=60%}
+
+If a grid is marked on the side of the work before rolling:
+
+- The outer layers deform more, because roll friction drags them forward.
+- Horizontal lines come closer together. Vertical lines move further apart and bend in the rolling direction.
+- The metal leaves faster than the roll surface.
+
+ME 7 says the centre is "not at all deformed". It does deform, only less than the surface: the figure shows its grid lines closer together after rolling.
+
+[Sources: S 5–8; RN 1–2; ME 1–3, 7–9; HW 43–44; IMW 46.]{.small}
+
+# Rolling mills
+
+![(a) Two-high, (b) three-high, (c) four-high and (d) cluster mills. S 11.](../images/03-rolling/mills.png){width=100%}
+
+| Mill | How it works | Points to remember |
+|---|---|---|
+| **Two-high** | Two opposed rolls | Simplest. Low output if the metal must be carried back for the next pass |
+| **Two-high reversing** | The rolls reverse after each pass | Work length is limited. Example: 500 mm to 30 mm (true strain 2.8) in 10–20 passes |
+| **Three-high** | Outer rolls turn one way and the middle roll the other, so metal is rolled in both directions | Needs elevating tables. The ME version loops the metal back ("looping mill"), with the first gap larger than the second |
+| **Four-high** | Two small work rolls held by two large backup rolls | Small rolls lower the load and power, but bend easily. The backups stop this |
+| **Cluster** | Each work roll has two or more backup rolls | Very rigid, for higher reductions |
+| **Sendzimir** | A cluster mill with many backup rolls | Thin sheet and foil of strong metals such as stainless steel |
+| **Planetary** | Many small rolls travel around a large backup roll | Up to 25:1 in one pass, slab to strip. Needs feed rolls before it and planishing rolls after it |
+| **Tandem** | Several stands in a row | Continuous. For example 30 mm to a few mm in 3–5 stands |
+
+: {tbl-colwidths="[18,40,42]"}
+
+![Cluster and planetary mills. ME 5.](../images/03-rolling/cluster-planetary.png){width=75%}
+
+![Tandem and Sendzimir mills. ME 6.](../images/03-rolling/tandem-sendzimir.png){width=75%}
+
+**Three-high mills** have several drawbacks. The gap cannot be changed between passes, so grooves are cut in the rolls to give successive reductions. The same roll surface is used again and again, so the surface quality is low and the rolls must be changed often. Power use is high. They are used for primary rolling.
+
+**Tandem mills** need careful speed control: the exit speed of one stand is the entry speed of the next. An uncoiler and a coiler keep the strip in tension. The capital cost is high, and a single reversing four-high mill is more flexible.
+
+**Rolls.** Cast iron rolls give a poor finish and tungsten carbide rolls a good one.
+
+::: {.callout-note title="Sources disagree"}
+S 10 and RN 2 call the tandem mill a sequence of **two-high** mills. The book and ME 5 use **four-high** stands, and the ME figure shows four-high.
+:::
+
+::: {.callout-warning title="Correction"}
+ME 3 says "high" means the rolls are placed above ground level. It refers to the number of rolls stacked one above another.
+:::
+
+[Sources: Book 3–6; S 10–12; RN 2; ME 3–6; HW 44; IMW 47.]{.small}
+
+## Shape and ring rolling
+
+- In sheet rolling the section is reduced in one direction only. In shape rolling it is reduced in two, so the bar is **turned 90° between passes**. This also controls the lateral spread, which is hard to predict.
+- A common sequence is oval–square.
+- The rolls carry grooves. Each roll has half of the shape, and the two together form the full section.
+- Grooves also raise the friction, so large reductions are possible.
+- Two-high or three-high stands are used, usually several in tandem.
+- Designing the passes is complex and needs much experience. See [Roll pass design](#sec-rpd).
+
+In **ring rolling** a thick ring is squeezed between two rolls, so its wall becomes thinner and its diameter grows.
+
+[Sources: Book 6–7; ME 27; HW 44.]{.small}
+
+## Thread rolling
+
+**Thread rolling** forms a thread by pressing a blank between hardened steel dies that carry the mirror image of the thread. No metal is removed. It uses two flat dies (one moving, one fixed), or two or three cylindrical dies.
+
+::: {layout-ncol=2}
+![Flat and cylindrical dies. S 13.](../images/03-rolling/thread-dies.png)
+
+![Grain flow in a cut and a rolled thread. S 14.](../images/03-rolling/cut-vs-rolled-thread.jpg)
+:::
+
+| Advantages | Disadvantages |
+|---|---|
+| Much faster than cutting | High cost of rollers and tooling |
+| No chips, so it saves some material | One die set for each thread type |
+| Fibres are not cut, so the thread is stronger | Not suitable for low-ductility metals, which crumble |
+| Smooth and precise | Limited thread sizes |
+| Better fatigue resistance | Misaligned dies give a wrong thread |
+
+::: {.callout-note title="Sources disagree"}
+**Strength:** the book gives about 10% higher tensile strength and up to 75% higher resistance to stress. The picture on S 14 claims "30% stronger".
+
+**Speed:** the book gives "up to 8 pieces per second", which is 480 per minute, and also "more than 1000 per minute".
+:::
+
+[Sources: Book 8–9; S 13–14; RN 2; HW 45.]{.small}
+
+# The roll gap
+
+## Speeds and the neutral point
+
+![The roll gap: A entry, C neutral point, B exit. RN 3.](../images/03-rolling/roll-gap.png){width=45%}
+
+If the width stays constant, the volume flow gives
+
+$$
+v_1h_1W = v_2h_2W \quad\Rightarrow\quad v_2 = v_1\frac{h_1}{h_2} > v_1
+$$
+
+The roll surface speed $v_r$ is constant and lies between $v_1$ and $v_2$.
+
+![Speed of the metal through the gap. RN 3.](../images/03-rolling/velocity.png){width=45%}
+
+- **A to C:** the rolls move faster than the metal. Friction pulls the metal **into** the gap.
+- **At C:** both move at the same speed. This is the **neutral point** or **point of no slip**.
+- **C to B:** the metal moves faster. Friction **holds it back**.
+
+So on both sides the friction on the metal acts **towards the neutral point**.
+
+**Evidence.** Capus and Cockcroft argued that metal which slips first one way and then the other should be scratched. If it also spreads, the scratches should lie at an angle to the rolling direction. Their experiment showed this.
+
+![Scratches on the rolled surface. S 15.](../images/03-rolling/scratches.png){width=45%}
+
+::: {.callout-warning title="Correction"}
+- Book 10 and RN 3 say "it is better to set the neutral point closer to the neutral point". This is garbled. It probably means closer to the **exit**, since [back tension](#sec-tension) that moves it there also lowers the load.
+- ME 16 writes $V_0 > V$ between entry and neutral point, although its own text says the metal is slower there. It should be $V_0 < V$.
+:::
+
+## Slip {#sec-slip}
+
+**Slip** is the relative motion between roll and work.
+
+$$
+\boxed{\text{Forward slip } S_f = \frac{v_2 - v_r}{v_r}} \qquad
+\boxed{\text{Backward slip } S_b = \frac{v_r\cos\alpha - v_1}{v_r\cos\alpha}}
+$$
+
+Here $\alpha$ is the angle of contact, so $v_r\cos\alpha$ is the horizontal roll speed at entry.
+
+::: {.callout-note title="Sources disagree"}
+ME 10 divides forward slip by the exit speed, $(V_1-V_n)/V_1$, and writes backward slip as $(V_n-V_0)/V_n$. Its own summary (p. 35) divides backward slip by $V_0$, and p. 22 uses $(V_1 - V)/V$ for forward slip. The definitions above are the book's (pp. 55–56).
+:::
+
+[Sources: Book 9–10, 55–56; S 15; RN 3; ME 9–10, 16, 22, 35; HW 46–47; IMW 47–48.]{.small}
+
+## Condition for the rolls to bite
+
+Take an element at angle $\theta$ from the line joining the roll centres. The rolls press on it with a radial pressure $P$. Two horizontal forces act on it:
+
+- the **rejecting force** $P\sin\theta$ pushes the metal out,
+- the **pulling force** $\mu P\cos\theta$ from friction drags it in.
+
+![Pulling and rejecting forces against angle. They are equal at the angle of bite. RN 4.](../images/03-rolling/forces-vs-angle.png){width=40%}
+
+At the largest possible angle they are equal:
+
+$$
+\mu P\cos\theta_\text{max} = P\sin\theta_\text{max} \quad\Rightarrow\quad \boxed{\mu = \tan\theta_\text{max}}
+$$
+
+$\theta_\text{max}$ is the **maximum angle of bite**, equal to the friction angle $\phi$. The rolls take the metal in only if $\phi > \alpha$. If $\mu = 0$, no rolling is possible.
+
+| Work | Largest angle of bite |
+|---|---|
+| Blooms and billets | 24–30° |
+| Hot sheet and strip | 15–20° |
+| Cold sheet and foil | 2–10° |
+
+HW 48 labels $\theta_\text{max}$ as the neutral point. It is the entry point.
+
+## Geometry and maximum draft
+
+![Geometry of flat rolling. RN 4.](../images/03-rolling/bite-geometry.png){width=60%}
+
+**Length of contact.** By Pythagoras,
+
+$$
+R^2 = L_p^2 + \left(R-\frac{\Delta h}{2}\right)^2 \;\Rightarrow\; L_p^2 = R\Delta h - \frac{\Delta h^2}{4}
+$$
+
+Since $R \gg \Delta h$, the last term is dropped:
+
+$$
+\boxed{L_p = \sqrt{R\,\Delta h}}
+$$
+
+**Angle of contact.** From the same triangle,
+
+$$
+\cos\alpha = \frac{R-\Delta h/2}{R} = 1 - \frac{\Delta h}{2R}, \qquad \sin\frac{\alpha}{2} = \sqrt{\frac{\Delta h}{4R}}
+$$
+
+**Maximum draft.** Put the bite condition into the triangle and drop $\Delta h/2$ beside $R$:
+
+$$
+\mu = \tan\theta_\text{max} = \frac{L_p}{R-\Delta h/2} \approx \frac{\sqrt{R\Delta h}}{R} = \sqrt{\frac{\Delta h}{R}}
+\quad\Rightarrow\quad \boxed{\Delta h_\text{max} = \mu^2R}
+$$
+
+So a larger draft needs **rougher** or **larger** rolls. In practice:
+
+- Primary mills use large rolls with grooves cut in them (ragging) to raise the friction.
+- The work can be pushed into the rolls, or speeded up before the bite to use its inertia.
+- Too much friction makes the load excessive.
+
+::: {.callout-warning title="Correction"}
+ME 11 says $R$ must be small to increase the arc of contact. A smaller roll gives a larger **angle**, but a **shorter** arc, since $L_p = \sqrt{R\Delta h}$.
+:::
+
+[Sources: Book 10–13; S 16–17; RN 3–5; ME 10–15; HW 47–50; IMW 48; maximum draft derivation photo.]{.small}
+
+## Solved problems
+
+**1. A piece of steel is 250 mm thick. Find the maximum reduction for cold rolling ($\mu = 0.1$) and hot rolling ($\mu = 0.6$) with 500 mm rolls. What if the diameter is changed to 1500 mm?** (Book Problem 1)
+
+With $\Delta h_\text{max} = \mu^2R$:
+
+| | $D$ = 500 mm | $D$ = 1500 mm |
+|---|---|---|
+| Cold, $\mu = 0.1$ | 2.5 mm (1%) | 7.5 mm (3%) |
+| Hot, $\mu = 0.6$ | 90 mm (36%) | 270 mm (108%) |
+
+More than 100% is impossible. It only means that bite is no longer the limit, and that the approximation fails at such a large angle.
+The exact relation, $\Delta h = D(1-\cos\theta_\text{max})$, gives 71 mm (28.5%) and 214 mm (86%) for hot rolling.
+
+::: {.callout-note title="Sources disagree"}
+The table follows IMW 49. The book uses 500 and 1500 as the **radius**, with $\Delta h = R\sin^2\theta_\text{max}$. It gets 5.0 and 14.9 mm cold (printed as 5.46 and 16.4), and 132 mm (52.9%, printed as 53.9%) and 397 mm hot. HW 50 also says to read them as radii. The question says diameter.
+:::
+
+**2. Find the maximum reduction of a 300 mm slab with 600 mm rolls, cold ($\mu = 0.08$) and hot ($\mu = 0.5$).** (ME 30–31)
+
+Cold: $0.08^2\times300 =$ **1.92 mm (0.64%)**. Hot: $0.5^2\times300 =$ **75 mm (25%)**.
+
+**3. The maximum reduction of a slab is from 25 to 20 mm with 500 mm rolls. Find $\mu$ and the length of contact.** (ME 31–32)
+
+$\cos\alpha = 1 - 5/500 = 0.99$, so $\alpha = 8.11°$ and $\mu = \tan\alpha =$ **0.1425**. $L_p = \sqrt{250\times5} =$ **35.35 mm**.
+
+**4. A slab 400 mm thick is cold rolled with $\mu = 0.08$ and a roll radius of 800 mm. The entry speed is 200 mm/s, the load 14 MN and the width 80 mm. Find the length of contact, the exit speed and the specific roll pressure.** (ME 32)
+
+- $\Delta h_\text{max} = 0.08^2\times800 = 5.12$ mm, so $L_p = \sqrt{800\times5.12} =$ **64 mm**
+- $h_2 = 394.88$ mm, so $v_2 = 200\times400/394.88 =$ **202.6 mm/s**
+- $p = P/(WL_p) = 14\times10^6/(80\times64) =$ **2734 MPa**
+
+::: {.callout-warning title="Correction"}
+ME 32 gets 273.44 MPa by using 800 mm for the width (the roll radius) in place of 80 mm. A pressure of 2734 MPa is not realistic, so the width was probably meant to be 800 mm. Then 273.44 MPa is right.
+:::
+
+# Rolling load
+
+The **roll separating force** is the sum of the vertical components, $\sum(N\cos\alpha + \mu N\sin\alpha)$. It pushes the rolls apart and bends them. The rolling load is equal and opposite to it.
+
+The **specific roll pressure** is the load divided by the projected contact area:
+
+$$
+p = \frac{P}{W L_p} = \frac{P}{W\sqrt{R\Delta h}}
+$$
+
+**Without friction**, the pressure is just the yield stress:
+
+$$
+\boxed{P = \sigma_0W\sqrt{R\,\Delta h}}
+$$
+
+## The friction hill
+
+![Roll pressure along the arc of contact. RN 5.](../images/03-rolling/friction-hill.png){width=45%}
+
+The pressure rises from the entry to a peak near the neutral point, then falls towards the exit. This curve is the **friction hill**.
+
+- The total area under the curve is proportional to the rolling load.
+- The area **below the dotted line** is the force needed to deform the metal in plane strain compression.
+- The area **above it** is the force needed to overcome friction.
+- Higher $\mu$ gives a higher peak. Front or back tension changes both its height and its position.
+- Real curves have no sharp peak, which suggests a neutral **zone** rather than a point.
+
+Siebel measured the hill with pins in the roll surface that pressed on piezoelectric quartz.
+
+**Two differences from the friction hill in [forging](02-forging.qmd):**
+
+1. In forging the peak is always at the centre of the platen. In rolling it is at the neutral point, which can be anywhere in the arc, depending on the stresses.
+2. In forging the pressure at both edges is the same, $\sigma_0$. In rolling the metal work hardens on its way through, so the pressure is higher at the exit than at the entry.
+
+[Sources: Book 13–15; RN 5–6; ME 17–19; HW 50–51; IMW 50.]{.small}
+
+## Load with friction {#sec-load}
+
+The forging equations are used as an approximation. The contact length takes the place of the platen width, $2a = L_p = \sqrt{R\Delta h}$, and the height is the mean height in the gap, $\bar h = h_1 - \Delta h/2$.
+
+| | Forging | Rolling |
+|---|---|---|
+| Sliding, peak | $\sigma_0\left(1+\dfrac{2\mu a}{h}\right)$ | $\sigma_0\left[1+\dfrac{\mu\sqrt{R\Delta h}}{\bar h}\right]$ |
+| Sliding, mean | $\sigma_0\left(1+\dfrac{\mu a}{h}\right)$ | $\sigma_0\left[1+\dfrac{\mu\sqrt{R\Delta h}}{2\bar h}\right]$ |
+| Sticking, peak | $\sigma_0\left(1+\dfrac{a}{h}\right)$ | $\sigma_0\left[1+\dfrac{\sqrt{R\Delta h}}{2\bar h}\right]$ |
+| Sticking, mean | $\sigma_0\left(1+\dfrac{a}{2h}\right)$ | $\sigma_0\left[1+\dfrac{\sqrt{R\Delta h}}{4\bar h}\right]$ |
+
+: {tbl-colwidths="[22,34,44]"}
+
+The load is the mean pressure times the area:
+
+$$
+\boxed{P_\text{sliding} = \sigma_0W\sqrt{R\Delta h}\left[1+\frac{\mu\sqrt{R\Delta h}}{2(h_1-\Delta h/2)}\right]}
+$$
+
+$$
+\boxed{P_\text{sticking} = \sigma_0W\sqrt{R\Delta h}\left[1+\frac{\sqrt{R\Delta h}}{4(h_1-\Delta h/2)}\right]}
+$$
+
+**Which one?** Use sliding (slipping) for $\mu < 0.5$ and sticking for $\mu > 0.5$. Cold rolling is usually sliding and hot rolling sticking.
+
+**Homogeneous or plane strain?** If $L_p/h$ is **low** (up to about 10), deformation is nearly homogeneous and the equations are used as they are. If it is **high**, the metal is in plane strain. Then replace $\sigma_0$ by $2k = \tfrac{2}{\sqrt3}\sigma_0$, that is, multiply the load by **1.155**.
+
+::: {.callout-warning title="Correction"}
+- **Plane strain factor.** Book 16 prints 1.55, and a handwritten correction and IMW give 1.115. $2/\sqrt3 = 1.155$, as in HW 52.
+- **$2k$ counted twice.** RN 6 writes sticking friction as $2K[\ldots]$ for homogeneous deformation and $\tfrac{2}{\sqrt3}2K[\ldots]$ for plane strain. $2k$ is already the plane strain yield stress, so the factor must not be added again.
+- **Mean height.** Book Eqs. 9–10 print $h/2$ where $\Delta h/2$ is meant.
+- **Factor 4.** The plane strain sticking formula on HW 52 leaves out the 4 in the denominator.
+- **Peak pressure.** Book Eq. 3 prints $1+a/2h$ for the peak. That is the mean for sticking friction.
+- **Missing length.** The course formula lists print the sliding load as $W\sigma_0[\ldots]$, without $\sqrt{R\Delta h}$.
+- IMW 51 says "plane stress" where plane strain is meant.
+:::
+
+**Empirical formula** (ME 21), with $\sigma_s$ the flow stress in shear, $L$ the distance between entry and exit planes and $t_2$ the exit thickness:
+
+$$
+P = 2\sigma_sLW\left[0.8+\frac{L}{4t_2}\right]
+$$
+
+**Solved problem. A strip 600 mm wide and 30 mm thick is reduced by 20% with 800 mm rolls. The yield stress is 150 MPa. Find the load for $\mu = 0.15$ and for sticking friction.** (Book Problem 2)
+
+$\Delta h = 6$ mm, $\bar h = 27$ mm, $L_p = \sqrt{400\times6} = 48.99$ mm. $L_p/\bar h = 1.8$ is low, so deformation is homogeneous.
+
+$$
+P_\text{sliding} = 150\times600\times48.99\left[1+\frac{0.15\times48.99}{2\times27}\right] = \mathbf{5.01\ MN}
+$$
+
+$$
+P_\text{sticking} = 150\times600\times48.99\left[1+\frac{48.99}{4\times27}\right] = \mathbf{6.41\ MN}
+$$
+
+The book prints 4.43 MN for sliding. Without any friction the load is 4.41 MN. The handwritten correction and HW 53 give 5.0 MN.
+
+[Sources: Book 15–18 and ink; RN 6–7; ME 18, 21; HW 51–53; IMW 50–53; Formulas (PPM), (Mazed).]{.small}
+
+## Factors affecting the rolling load {#sec-factors}
+
+From the load equation, $P \propto \sigma_0,\ W,\ \Delta h^{1/2},\ R^{1/2}$. It also rises with $\mu$, and is higher for thin stock.
+
+| Factor | Effect on the load |
+|---|---|
+| **Width** | Proportional to the width, except for narrow strips. Flat products need much more load than long products, so motor power decides how wide they can be |
+| **Roll size** | Larger rolls give a longer arc and more friction work. At 50% reduction the largest roll needs 1.5 times the load of the small one |
+| **Work hardening** | Raises the yield stress as the metal passes through |
+| **Composition** | Rises with tensile strength, so with carbon and alloying elements |
+| **Temperature** | A lower temperature raises the yield stress and the load |
+| **Roll speed** | Very little effect. At higher speed slightly **less** power per tonne is needed |
+| **Friction** | Higher $\mu$ grips better but raises the load considerably. Lubrication lowers load and wear |
+| **Reduction** | A larger reduction gives a longer arc, like a larger roll |
+| **Thickness** | Thin stock has a much higher horizontal stress, so a higher load for the same draft |
+| **Tension** | Front and back tension both lower it |
+| **Roll material and surface** | Hard rolls keep their shape, and smooth rolls lower friction |
+
+: {tbl-colwidths="[24,76]"}
+
+::: {layout-ncol=2}
+![Roll size. Gupta 56.](../images/03-rolling/effect-roll-size.png)
+
+![Work hardening. Gupta 57.](../images/03-rolling/effect-work-hardening.png)
+
+![Friction. Gupta 57.](../images/03-rolling/effect-friction.png)
+
+![Reduction. Gupta 58.](../images/03-rolling/effect-reduction.png)
+:::
+
+**To keep the load low**, use small, smooth rolls, good lubrication, small drafts and strip tension.
+
+**Deformation resistance** falls with temperature and rises with strain rate and dislocation density. Coarse grains resist deformation less than fine grains.
+
+**Friction values.** $\mu$ is taken as constant along the arc: 0.05–0.1 for cold rolling, 0.2 or more for hot rolling. It falls as the rolling speed rises. Thin gauges are made by cold rolling because $\mu$ is smaller there.
+
+::: {.callout-warning title="Correction"}
+ME 19 says the separating force increases **linearly** with roll radius. ME 21 and the load equation give $P \propto \sqrt{D}$. With friction the rise is somewhat steeper than $\sqrt D$, but not linear.
+:::
+
+[Sources: Book 18–19; Gupta 56–58; RN 7–8; ME 19–22; HW 54; IMW 54, 62.]{.small}
+
+## Front and back tension {#sec-tension}
+
+![Strip under front and back tension. ME 23.](../images/03-rolling/strip-tension.png){width=65%}
+
+- **Back tension** is a pull on the entry side. The uncoiler is braked, so it turns more slowly than the rolls.
+- **Front tension** is a pull on the exit side. The coiler turns faster than the rolls.
+
+**Why tension lowers the load.** By the Tresca criterion, yielding needs $\sigma_1-\sigma_3 = \sigma_0$. Take compression as positive. A horizontal tension $\sigma_t$ makes $\sigma_3 = -\sigma_t$, so the roll pressure only needs to be
+
+$$
+p = \sigma_0 - \sigma_t
+$$
+
+| Tension | Load | Neutral point moves |
+|---|---|---|
+| Back only | Lower; about **twice as effective** as front tension | Towards the **exit** |
+| Front only | Lower | Towards the **entry** |
+| Both | Lowest | Depends on which has more effect |
+
+![Roll pressure with and without strip tension. ME 23.](../images/03-rolling/pressure-tension.png){width=60%}
+
+![Friction hill lowered by front tension (left) and back tension (right). Gupta 58.](../images/03-rolling/effect-tension.png){width=75%}
+
+- If the back tension is high enough, the neutral point reaches the exit. The rolls then move faster than the metal along the whole arc, and any more tension makes them skid.
+- The proper back tension is reached when the exit speed equals the roll speed, so the forward slip is zero.
+- Tension also reduces roll wear and improves flatness and uniform thickness.
+
+![Equal front and back tension: (1) none, (2) and (3) increasing. RN 5.](../images/03-rolling/equal-tension.png){width=55%}
+
+The course notes describe these curves as follows:
+
+- **Curve 1:** no tension. Highest pressure, neutral point at $\theta_1$.
+- **Curve 2:** tension $\sigma'$ at both ends. Pressure falls everywhere and the peak comes earlier.
+- **Curve 3:** larger tension $\sigma''$ at both ends. Pressure falls further and the peak moves further towards the entry.
+
+The figure prints $\sigma'' < \sigma'$. The text says $\sigma'' > \sigma'$, which fits the lower curve.
+
+::: {.callout-note title="Sources disagree"}
+With **both** tensions, ME 22 and the first figure show a slight shift of the neutral point towards the **exit**. The three curves (ME 24, RN 5) show a shift towards the **entry**. The first fits better with back tension being the more effective of the two.
+
+IMW 63 calls the pull at the entry "front tension". The other sources use front for the **exit** side.
+:::
+
+[Sources: Book 14, 19; Gupta 58; RN 5; ME 22–24; HW 54; IMW 54, 63.]{.small}
+
+# Elastic effects in the mill
+
+## Roll flattening {#sec-flattening}
+
+The rolls press on the metal, and the metal presses back. If thin, hard metal is rolled, the rolls deform elastically and the radius of the arc of contact grows from $R$ to $R'$.
+
+![Flattening increases the radius from R to R′. Book 20.](../images/03-rolling/roll-flattening.png){width=35%}
+
+$$
+\boxed{\frac{R'}{R} = 1+\frac{CP'}{W\Delta h}}, \qquad \boxed{C = \frac{16(1-\nu^2)}{\pi E}}
+$$
+
+$P'$ is the load calculated with $R'$. Since each depends on the other, $R'$ is found by **successive approximation**: find $P$ from $R$, then $R'$, then $P$ again, until the values settle.
+
+| Roll material | $E$ in the course (MN/mm²) | $C$ in the course (mm²/MN) | Real $E$ (GPa) | $C$ with real $E$ (mm²/MN) |
+|---|---:|---:|---:|---:|
+| Steel | 2.01 | 2.2234 | 201 | 22.234 |
+| Chilled iron | 1.74 | 2.568 | 174 | 25.68 |
+| Cast iron | 1.005 | 4.4468 | 100.5 | 44.468 |
+
+: {tbl-colwidths="[18,20,21,18,23]"}
+
+$\nu = 0.35$ is used for all three.
+
+::: {.callout-warning title="Correction: the course moduli are ten times too large"}
+Steel has $E \approx 201$ GPa $= 0.201$ MN/mm², not 2.01 MN/mm². So every $C$ in the course is ten times too small.
+
+The problems below use the course values, so that they match the book and class solutions. The realistic result is given after each one. **If an exam question gives $E$, use that value and check the units.**
+
+Also: the text gives $\nu = 0.35$ but Book Fig. 21 says 0.33, IMW 55 writes 3.5, and HW 55 leaves out the "1 +".
+:::
+
+Stationary rolls that are left under load also get flat spots.
+
+**Solved problem 1. Steel rolls of 500 mm diameter roll copper strip 800 mm wide and 75 mm thick with 20% reduction. The yield stress is 675 MPa. Find the deformed radius.** (Book Problem 3)
+
+- $\Delta h = 15$ mm, $P = 675\times800\sqrt{250\times15} = 33.07$ MN
+- $R' = 250\left(1+\dfrac{2.2234\times33.07}{800\times15}\right) = 251.53$ mm
+- $P' = 675\times800\sqrt{251.53\times15} = 33.17$ MN, which gives $R' =$ **251.54 mm**. The value has settled.
+
+With the real modulus, $R' \approx 265.8$ mm and $P' \approx 34.1$ MN.
+
+::: {.callout-warning title="Correction"}
+The book gets 253.1 mm in the second step because it multiplies the new factor by $R'$. The factor always multiplies the **original** radius $R$.
+:::
+
+**Solved problem 2. Cast iron rolls of 340 mm diameter reduce strip 50 mm wide from 5 to 3.5 mm. The yield stress is 1.05 kN/mm². Find the load, allowing for flattening.** (Book Problem 4)
+
+- $\Delta h = 1.5$ mm, $P = 1.05\times50\sqrt{170\times1.5} = 838.4$ kN
+- $R' = 170\left(1+\dfrac{4.4468\times0.8384}{50\times1.5}\right) = 178.45$ mm
+- $P' = 1.05\times50\sqrt{178.45\times1.5} =$ **859 kN**
+
+The book prints $R' = 170.84$ mm and 840.4 kN because of a decimal slip. With the real modulus, the values settle at $R' \approx 278$ mm and $P' \approx 1072$ kN, so flattening matters a lot here.
+
+[Sources: Book 19–22; RN 6–7; HW 54–57; IMW 54–56.]{.small}
+
+## Limiting thickness
+
+As the metal gets thinner, the load rises and the rolls flatten more. At some thickness the rolls only deform elastically and the metal cannot be reduced any further:
+
+$$
+\boxed{h_\text{lim} = C\mu R\sigma_0}
+$$
+
+So, for a thinner product: use **small** rolls with a **high** modulus, **low** friction, and anneal the metal so that $\sigma_0$ is low. Strip tension also helps.
+
+**Solved problem. Find the limiting thickness for steel rolls with $R = 280$ mm, $\mu = 0.135$ and $\sigma_0 = 530$ MPa.** (Book Problem 5)
+
+$h_\text{lim} = 2.2234\times0.135\times280\times530\times10^{-6} =$ **0.0445 mm**. With the real modulus it is 0.445 mm.
+
+[Sources: Book 22–23; ME 13; HW 57–58; IMW 56.]{.small}
+
+## Roll bending and camber {#sec-camber}
+
+The rolls are held at their ends and loaded in the middle, so they bend like beams. The strip comes out **thicker at the centre** than at the edges (a **crown**).
+
+![Roll bending without camber (top) and with camber (bottom). S 28.](../images/03-rolling/roll-bending.png){width=45%}
+
+The thin edges elongate more than the centre. The strip is one continuous body, so the edges pucker or wrinkle. Strip that has lost its shape this way cannot be recovered and must be scrapped.
+
+**Deflection**, treating the roll as a short, thick, simply supported beam:
+
+$$
+\delta = K_1\frac{FL^3}{EI} + K_2\frac{FL}{GA}
+$$
+
+$F$ is the separating force, $L$ the roll length, $I$ and $A$ the second moment of area and the area of the roll section, and $E$, $G$ the elastic moduli. $K_1$ and $K_2$ depend on how the load is distributed. The first term is bending and the second is shear.
+
+**Remedies**
+
+1. **Lower the load:** small work rolls, lubrication, tension.
+2. **Support the work rolls** with large backup rolls (four-high or cluster mills).
+3. **Use a stiffer roll material.** A higher $E$ gives less deflection.
+4. **Camber the rolls:** make them slightly thicker at the centre (barrel-shaped). Under load the working face becomes straight. A given camber is right for **only one value of the load**. It depends on the strip width, flow stress and reduction.
+5. **Hydraulic jacks** on the roll necks bend the rolls and so adjust the camber during rolling.
+6. **Adjust the tension** between stands to keep the load constant.
+7. **Equal-load schedules.** For single sheets no tension can be used. Cook and Parker worked out pass sequences with the same load in every pass. They are used for copper alloy sheet and plate.
+
+![Cambered rolls under load: right amount (left) and too little (right). Book 24.](../images/03-rolling/camber.png){width=60%}
+
+![Defects from too little camber (top) and too much camber (bottom). S 29.](../images/03-rolling/camber-defects.png){width=55%}
+
+| | Too little camber | Too much camber |
+|---|---|---|
+| Elongates more | Edges | Centre |
+| Residual stress at the centre | Tension | Compression |
+| Residual stress at the edges | Compression | Tension |
+| Defects | Wavy edges, warping, centre cracking | Wavy centre, edge cracking, splitting along the centre |
+
+: {tbl-colwidths="[30,33,37]"}
+
+[Sources: Book 23–24, 31–32; S 28–29; RN 14–16; ME 19–21; HW 58; IMW 60–61.]{.small}
+
+## Mill spring and gauge control {#sec-spring}
+
+The separating force also stretches the mill housing elastically. The product is then **thicker than the gap that was set**. This is **mill spring**.
+
+- **Passive roll gap** $G_p$: the gap set before the metal enters, for example 3.00 mm.
+- **Active roll gap** $G_a$: the gap while rolling, for example 3.05 mm. This is the thickness of the product.
+
+The stretch depends on the load, the cross-section of the housing and its height. A mill that stretches little is **hard** (rigid), and one that stretches a lot is **soft** (springy). If the housing is very rigid, all the elastic deformation goes into the rolls.
+
+$$
+\boxed{G_a = G_p + \frac{1}{m}L}
+$$
+
+$L$ is the rolling load and $1/m$ is the **mill modulus** in mm/kN. To measure it, keep the gap constant, roll different pieces, and plot load against product thickness. The slope of the line is $m$, and it meets zero load at $G_p$.
+
+**Finding the setting.** A second curve is needed for the metal, its **plastic curve**. It shows how the load rises as the metal is rolled from $G_0$ to thinner gauges. The mill works where the two curves cross.
+
+![Mill line and plastic curve, drawn with the data of the problem below. The course draws the same diagram without numbers (Book Figs. 24–26, S 34–35).](../images/03-rolling/gauge-control.svg){width=70%}
+
+**Solved problem. Strip 4.0 mm thick is cold rolled in one pass with the results below. (i) Find the mill modulus and the setting for 3.25 mm strip. (ii) Discuss the sources of error.** (Book Problem 6)
+
+| Load (kN) | Gap set $G_p$ (mm) | Rolled gauge $G_a$ (mm) | $1/m = (G_a-G_p)/L$ (µm/kN) |
+|---:|---:|---:|---:|
+| 225 | 3.63 | 3.83 | 0.889 |
+| 360 | 3.36 | 3.68 | 0.889 |
+| 450 | 3.10 | 3.50 | 0.889 |
+| 600 | 2.48 | 3.02 | 0.900 |
+| 700 | 1.78 | 2.40 | 0.886 |
+
+(i) The mill modulus is **0.889 µm/kN**. The book stops here. Interpolating between 450 and 600 kN, a gauge of 3.25 mm needs about 528 kN, so
+
+$$
+G_p = 3.25 - 0.000889\times528 = \mathbf{2.78\ mm}
+$$
+
+(ii) The book says the modulus drifts at high loads, probably because of roll flattening. If the load rises far enough, no more reduction is possible and the modulus becomes infinite. Other errors come from changes in the yield stress, incoming gauge, width and surface of the strip.
+
+::: {.callout-warning title="Correction"}
+The book prints 0.971 for 700 kN, but its own data give $(2.40-1.78)/700 = 0.886$. So these data do not really show the drift that the book describes, although the explanation is sound.
+
+The book and slides title this topic "Mill spring or **plastic** distortion". The housing deforms **elastically**; its stress stays below the yield stress.
+:::
+
+**Automatic gauge control (AGC)**
+
+- Variation **across the width** is a matter of **shape control**. Variation **along the length** is a matter of **gauge control**.
+- Sensors measure the outgoing gauge and the mill corrects the gap. The correction comes only after some off-gauge metal has passed, so a little is always produced. AGC is **corrective**, not anticipatory.
+- Predicting the gauge would be better, but yield stress, incoming gauge, width and surface would all have to be measured at strip speeds up to 50 m/s. A corrective system needs to monitor only one thing, the outgoing gauge.
+- The ideal is a mill with zero spring. Modern hydraulic mills come close.
+
+[Sources: Book 24–27 and ink; S 34–35; HW 59; IMW 61.]{.small}
+
+# Torque and power
+
+![The load acts at a distance a from the line of centres. RN 8.](../images/03-rolling/roll-torque.png){width=45%}
+
+The resultant load does not act on the line joining the roll centres. It acts a distance $a$ before it, called the **lever arm**, and opposes the rotation. The lever arm is a fraction $\lambda$ of the contact length:
+
+$$
+\boxed{a = \lambda\sqrt{R'\Delta h}} \qquad \lambda = 0.5 \text{ (hot)}, \quad 0.45 \text{ (cold)}
+$$
+
+Each roll needs a torque $Pa$, and there are two rolls:
+
+$$
+\boxed{M_t = 2Pa}
+$$
+
+In one revolution the load on one roll does work $2\pi aP$. For two rolls this is $4\pi aP$. At $n$ rev/s or $N$ rpm:
+
+$$
+\boxed{\text{Power} = 4\pi aPn = \frac{4\pi aPN}{60}\ \text{watts}} \qquad (P \text{ in N},\ a \text{ in m})
+$$
+
+::: {.callout-warning title="Correction"}
+Book 28, RN 9 and the course formula lists give the work per roll as $\pi aP$ and the power as $2\pi aPn$. This is **half** the right value. The ink corrections in the book, ME 25 and the class notes all use $4\pi aPn$. The book also prints the mill torque as $Pa$, which is the torque on one roll.
+:::
+
+This is the power for deformation only. The mill also needs power for:
+
+- friction in the bearings,
+- losses in the transmission,
+- electrical losses in the motor,
+- running the mill empty (idle power).
+
+**Bearing loss**, for each bearing:
+
+$$
+P_\text{bearing} = \tfrac12\mu F_bd\omega
+$$
+
+$\mu$ is 0.002–0.01, $F_b$ the load on one bearing (half the separating force, with two bearings per roll), $d$ the bearing diameter and $\omega$ the angular speed.
+
+**Where the motor power goes** (Gupta 56, Table 1.5):
+
+| Used for | % | Used for | % |
+|---|---:|---|---:|
+| Rolling | 59.00 | Induction motor | 6.40 |
+| Generators | 11.44 | Slip regulators | 2.69 |
+| Reversing motor | 10.84 | Exciters, blowers | 1.66 |
+| Pinion and mill friction | 5.90 | Flywheel | 1.32 |
+| | | Electrical connections | 0.75 |
+
+[Sources: Book 27–28 and ink; Gupta 56; RN 8–9; ME 25–26; HW 60–61; IMW 57.]{.small}
+
+## Solved problems
+
+**1. Strip 185 mm wide and 2.5 mm thick is cold rolled by 30% with 650 mm rolls at 100 rpm. $\mu = 0.15$ and the mean yield stress is 675 MPa. Find the theoretical power.** (Book Problem 7)
+
+$\Delta h = 0.75$ mm, $\bar h = 2.125$ mm. For the undeformed radius, $L_p = \sqrt{325\times0.75} = 15.61$ mm and
+
+$$
+P = 675\times185\times15.61\left[1+\frac{0.15\times15.61}{2\times2.125}\right] = 3.02\ \text{MN}
+$$
+
+| | $R$ or $R'$ (mm) | $P$ (MN) | $a$ (mm) | Power (kW) |
+|---|---:|---:|---:|---:|
+| No flattening (IMW 58) | 325 | 3.024 | 7.03 | **445** |
+| $R'$ for the lever arm only (HW 61) | 340.7 | 3.024 | 7.19 | **456** |
+| $R'$ for both, settled | 341.3 | 3.126 | 7.20 | **471** |
+
+: {tbl-colwidths="[40,17,14,13,16]"}
+
+The last row is the most consistent. With the real modulus of steel, flattening is much stronger: $R' \approx 552$ mm, $P \approx 4.37$ MN and about 840 kW.
+
+::: {.callout-warning title="Correction"}
+The book gets 388 kW. It uses $\Delta h = 0.51$ mm, $P = 6.22$ MN and $2\pi$ in place of $4\pi$. None of these fits the question.
+:::
+
+**2. Aluminium strip 400 mm wide is rolled from 25 to 20 mm with 1800 mm rolls at 250 rpm. The specific roll pressure is 250 MPa hot and 300 MPa cold. Find the torque and power.** (ME 33–34; CT-03)
+
+$L_p = \sqrt{900\times5} = 67.08$ mm, and $P = pWL_p$.
+
+| | $a = \lambda L_p$ | $P$ | $M_t = 2Pa$ | Power $= 4\pi aPN/60$ |
+|---|---:|---:|---:|---:|
+| Hot ($\lambda = 0.5$) | 33.54 mm | 6.71 MN | **0.450 MN·m** | **11.8 MW** |
+| Cold ($\lambda = 0.45$) | 30.19 mm | 8.05 MN | **0.486 MN·m** | **12.7 MW** |
+
+ME 33 writes the hot load as $400\times33.54$, using $a$ instead of $L_p$. Its result, 6.708 MN, is the right one for $L_p$.
+
+# Rate of deformation
+
+$f$ is the surface speed of the rolls, $h_a$ the exit thickness, $h_b$ the entry thickness and $D$ the roll diameter. The rate of deformation is the speed at which a vertical element $AB$ shortens, divided by its height.
+
+**Height of the element at angle $\theta$.** From the geometry, $\cos\theta = \dfrac{R-(h-h_a)/2}{R}$, so
+
+$$
+h = h_a + D(1-\cos\theta)
+$$
+
+## Sticking friction
+
+![Element AB with sticking friction. RN 11.](../images/03-rolling/rate-sticking.png){width=45%}
+
+The metal moves with the roll surface. The vertical part of the roll speed is $v = f\sin\theta$. $A$ and $B$ approach each other, each with this speed:
+
+$$
+\boxed{\dot\varepsilon_k = \frac{2f\sin\theta}{h} = \frac{2f\sin\theta}{h_a+D(1-\cos\theta)}}
+$$
+
+## Slipping friction
+
+![Element AB and neutral point C with slipping friction. RN 12.](../images/03-rolling/rate-slipping.png){width=45%}
+
+The metal moves with the rolls only at the neutral point $C$, at angle $\alpha$ and height $h_c$. There $v_c = f\cos\alpha$. Constant flow gives the horizontal speed at the element:
+
+$$
+vh = v_ch_c \quad\Rightarrow\quad v = \frac{h_c}{h}f\cos\alpha
+$$
+
+$A$ and $B$ follow the roll surface, so each moves vertically at $v\tan\theta$:
+
+$$
+\boxed{\dot\varepsilon_p = \frac{2v\tan\theta}{h} = \frac{2fh_c\cos\alpha\tan\theta}{\left[h_a+D(1-\cos\theta)\right]^2}}
+$$
+
+::: {.callout-warning title="Correction"}
+RN 11 writes $\sin\theta = 2v/f$ "as two rolls are acting" and $\cos\theta = v/f$. The first should stay $\sin\theta = v/f$: the 2 enters only when both approach speeds are added. The second is not used; $\cos\theta$ comes from the geometry.
+:::
+
+A high rate leaves no time for heat to escape, so the process is nearly adiabatic. A bar at 1200 °C may heat up to 1250–1300 °C (Book ink, p. 29).
+
+**Problem. How does the rate of deformation change when a slab is reduced from 100 to 75 mm in one pass with 600 mm rolls at 3 m/s? Compare it with strip reduced from 100 to 7.5 mm. Consider sticking and slipping friction, with the neutral point at 10° for the slab and 3° for the strip.** (Book Problem 8)
+
+The book's solution is on the missing pages, so the numbers here were **calculated for this page** from the two formulas. "100 mm strip" is taken as a misprint for **10 mm**, because 100 → 7.5 mm in one pass is not realistic.
+
+The angle of contact is $\cos\theta_m = 1-\dfrac{h_b-h_a}{D}$: 16.6° for the slab and 5.2° for the strip.
+
+| Slab, $\theta$ | $h$ (mm) | Sticking (s⁻¹) | Slipping (s⁻¹) | | Strip, $\theta$ | $h$ (mm) | Sticking (s⁻¹) | Slipping (s⁻¹) |
+|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| 16.6° (entry) | 100.0 | 17.1 | 14.8 | | 5.23° (entry) | 10.0 | 54.7 | 45.7 |
+| 12° | 88.1 | 14.2 | 13.6 | | 4° | 9.0 | 46.7 | 43.4 |
+| 10° (neutral) | 84.1 | 12.4 | 12.4 | | 3° (neutral) | 8.3 | 37.7 | 37.7 |
+| 4° | 76.5 | 5.5 | 5.9 | | 1° | 7.6 | 13.8 | 15.1 |
+| 0° (exit) | 75.0 | 0 | 0 | | 0° (exit) | 7.5 | 0 | 0 |
+
+- The rate is highest at the entry and falls to **zero** at the exit.
+- It is about three times higher for the thin strip.
+- Both formulas agree at the neutral point. Slipping gives less before it and slightly more after it.
+
+[Sources: Book 29–31, 35; RN 11–13; HW 65–67; IMW 59–60.]{.small}
+
+# Defects in rolled products
+
+Defects come from the **ingot** (pores, inclusions, pipe, surface scale) or from the **operation** (roll bending, wrong draft, misalignment). They are **surface** or **internal** defects.
+
+| Defect | Cause | Prevention |
+|---|---|---|
+| **Scale, rust, scratches, cracks, pits** | Impurities and inclusions in the cast metal; trapped scale | Grind the surface. Deep defects mean rejection |
+| **Wavy edges, centre cracks** | Too little [camber](#sec-camber) | Right camber, lower load |
+| **Wavy centre, edge cracks, splitting** | Too much camber | Right camber |
+| **Edge cracking** | Edges in tension: overhang, barrelling or over-camber | See below |
+| **Fins and laps** | Too much metal pushed into the groove | Smaller reductions, turn the bar 90° |
+| **Curved strip or one wavy edge** | Rolls not parallel | Adjust the roll screws |
+| **Alligatoring** | Weak centre line, often from pipe | Cut off the pipe before rolling |
+| **Blistering** | Trapped gas | Control casting and annealing |
+| **Inclusions, stringers** | Dirty melt | Clean practice |
+| **Laminations** | Pipe and blowholes that did not weld; elongated inclusions | Sound ingots |
+| **Hydrogen cracks** | Hydrogen dissolved in the melt, mostly in alloy steels | Control the melt |
+| **Mill spring** | Housing stretches | [Gauge control](#sec-spring) |
+
+: {tbl-colwidths="[27,41,32]"}
+
+Pores and blowholes in the ingot are normally **closed up** by rolling. If there is too much gas, the pores elongate instead and weaken the product.
+
+## Waviness and edge cracking
+
+![Left: wavy edges, when the edges elongate more. Right: edge cracking and splitting, when the centre elongates more. ME 30.](../images/03-rolling/wavy-edge-cracking.png){width=80%}
+
+- **Waviness.** Bent rolls make the edges thinner, so they want to be longer. The centre holds them back. The centre is in tension and the edges in compression, which gives a wavy edge.
+- **Edge cracking.** The centre elongates more, while friction restrains the edges. The ends become rounded and the edges are in tension, so they crack. In a severe case the slab **splits at the centre**.
+
+## Overhang, barrelling and alligatoring
+
+![Barrelling, overhanging edges and alligatoring. S 31.](../images/03-rolling/barrel-alligator.png){width=75%}
+
+- **Overhanging edges:** a **light** reduction on a thick slab deforms only the surface, so the edges become concave. The overhang is not compressed in the next pass. It is pulled in tension and cracks.
+- **Barrelled edges:** with a **heavy** reduction the centre spreads more than the surface, which is held by friction. This causes secondary tensile stresses at the edge, and edge cracks.
+- **Alligatoring** (crocodile cracks): the slab splits along its centre and opens like an alligator's mouth. It happens when the centre spreads more than the surface **and** there is a weakness along the centre line. That weakness is usually **pipe**, the funnel at the top of the ingot from shrinkage, especially if its surface is oxidized. Cut off the part with the pipe and recycle it as scrap of known quality.
+
+ME 29 says non-uniform deformation may also occur when the surface is hotter than the inside.
+
+## Fins, laps and misalignment
+
+::: {layout-ncol=2}
+![Fins and laps. RN 16.](../images/03-rolling/fins-laps.png)
+
+![Defects from misaligned rolls. RN 16.](../images/03-rolling/misalignment.png)
+:::
+
+- **Fins** form when too much metal is pushed into the groove. The rolls are forced apart and the metal squeezes out sideways.
+- If the fins are rolled back into the bar, they become **laps**. These are planes of weakness and can open later, especially under twisting.
+- **Misaligned rolls** make thick strip **curve** to one side and thin strip **wavy along one edge**.
+
+## Blisters, inclusions and laminations
+
+![Blisters in rolled strip. RN 17.](../images/03-rolling/blistering.png){width=55%}
+
+- **Blisters** come from gas trapped in the cast metal, or from reactions with the furnace atmosphere during annealing. Deoxidize the melt well, control the annealing temperature and avoid hydrogen-rich atmospheres.
+- **Inclusions** are insoluble particles such as oxides and silicides. They are pieces of crucible or furnace lining, or form by reaction between absorbed gas and an alloying element. They cause cracks during working, or hard spots that spoil a polished surface (the **comet tail** effect). Inspect the linings regularly and keep the surroundings clean.
+- Oxide and silicate inclusions are brittle, while MnS is ductile and elongates (lecture notes).
+- In rolled sheet, inclusions show up as fish eyes, dimples, voids, scratches, creases, light areas, coating skips, orange peel, bumps, contamination and laminations (Book Fig. 35).
+- **Stringers** of inclusions, or pearlite banding, come from melting and solidification. They can cause **laminations**, which greatly lower the strength in the thickness direction.
+
+[Sources: Book 31–35; S 27–33; RN 14–17; ME 28–30; HW 62–63; IMW 64.]{.small}
+
+# Roll pass design {#sec-rpd}
+
+## Purpose and data needed
+
+**Roll pass design** finds the dimensions, shapes, number and arrangement of the passes that turn a billet into a given section. It includes the design of the roll grooves, the roll forces and their distribution among the passes.
+
+- Plates, sheets and flats are rolled between **plain** rolls (in fact slightly convex or concave). The spread is free, and the edges are in tension and may crack.
+- Sections are rolled between **grooved** rolls. The grooves limit the spread, improve the plasticity of the metal and allow larger drafts, but the deformation is not uniform.
+
+**Objectives**
+
+- the correct profile, within tolerance
+- no defects, and a good surface
+- the required mechanical properties
+- low cost: high output, low energy use and roll wear, easy working conditions, and as much automation as possible
+
+**What must be known**
+
+| Finished product | Starting material | Mill |
+|---|---|---|
+| Dimensions | Dimensions and weight of the ingot or billet | Number of stands |
+| Tolerances | Grade of steel | Roll diameter and strength |
+| Mechanical properties | Temperature before and during rolling | Rolling speed |
+| Surface finish | | Motor power, other equipment |
+
+The slides print "grade of sheets". The book has "grade of steel".
+
+[Sources: Book 41–42; S 18–20; RN 9; HW 67; IMW 65.]{.small}
+
+## Types of pass
+
+**By purpose, in order of use**
+
+1. **Breakdown passes** only reduce the section. Box, square, diamond and oval passes are used.
+2. **Roughing passes** also bring the shape closer to the final profile.
+3. The **leader** (leading or intermediate) pass is the last but one.
+4. The **finishing pass** gives the final size and shape. Its groove allows for thermal expansion and for the tolerances.
+
+Lecture notes add the **skin pass**, a very light final pass (IMW).
+
+![Common sequences of breakdown passes. S 21.](../images/03-rolling/pass-sequences.png){width=75%}
+
+**By shape**
+
+- **Definite passes** have two equal axes: squares and rounds.
+- **Intermediate passes** have one longer axis: boxes, diamonds and ovals.
+
+![Square, round and oval passes. BM 3–4.](../images/03-rolling/definite-intermediate.png){width=80%}
+
+**By the joint between the rolls**
+
+- **Open pass:** the joint lies at the centre of the pass.
+- **Closed pass:** a projection on one roll fits into a groove in the other.
+
+![Open and closed passes. BM 5–6.](../images/03-rolling/open-closed.png){width=75%}
+
+The **size of a mill** is the distance between the roll centres: a 12 inch mill has centres 12 inches apart.
+
+[Sources: Book 42–43; S 21; BM 2–6; HW 67; IMW 66.]{.small}
+
+## Draught and number of passes
+
+The first step is a **pass schedule**: the shapes, the number of passes, the draught in each, the turns, and which stand does which pass.
+
+![Rolling an A × B ingot to an a × a billet. S 22, Book Fig. 39.](../images/03-rolling/breakdown-passes.png){width=35%}
+
+**Total and mean draught.** For an ingot $A\times B$ rolled to a square billet of side $a$, turned between passes:
+
+$$
+\Delta h_\text{total} = \left[(A-a)+(B-a)\right]K, \qquad \Delta h_m = \frac{\sum\Delta h}{n}
+$$
+
+$K$ is a coefficient that allows for spread and $n$ is the number of passes.
+
+**Total elongation**, with $F_0$ the area of the billet and $F_n$ the finished area:
+
+$$
+\eta_\Sigma = \frac{F_0}{F_n}
+$$
+
+**Number of passes**, with $\eta_m$ the mean elongation per pass:
+
+$$
+\boxed{n = \frac{\log\eta_\Sigma}{\log\eta_m} = \frac{\log F_0-\log F_n}{\log\eta_m}}
+$$
+
+RN 10 writes $F_m$ for $F_n$ here.
+
+**In bar mills** $\eta_m = 1.29$ is used, a reduction of about 22.5% per pass. For a 150 mm square billet (22,500 mm²):
+
+| Bar (mm) | 12 | 16 | 20 | 22 | 25 | 28 | 32 | 36 | 40 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Passes | 20.78 | 18.53 | 16.77 | 16.02 | 15.02 | 14.13 | 13.08 | 12.16 | 11.33 |
+
+**What limits the draught in a pass**
+
+- plasticity of the metal
+- angle of bite, and strength of the rolls
+- motor power
+- roll wear, and spread
+
+Higher draughts mean fewer passes and more output. The **angle of bite** is the main limit for blooms, slabs, billets and the first plate passes. In **leading and finishing** passes it is **roll wear**. Complex shapes such as rails get light finishing passes for accuracy and finish. The final structure, properties and temperature must also be considered.
+
+[Sources: Book 43–44; S 22; RN 10; BM 7–8; HW 67–68; IMW 66–67.]{.small}
+
+## Coefficients of deformation
+
+$h$ is the height (at right angles to the roll axis), $b$ the breadth (along it), $l$ the length and $F$ the area.
+
+![Change of dimensions in rolling. S 23, Book Fig. 40.](../images/03-rolling/dimension-change.png){width=55%}
+
+**Mean height.** A bar that is not rectangular is replaced by a rectangle with the same area and the same greatest breadth:
+
+$$
+\boxed{h_m = \frac{F}{b}}
+$$
+
+![Mean height for (a) regular passes and (b) a section. S 24, Book Fig. 41.](../images/03-rolling/mean-height.png){width=65%}
+
+**Constant volume.** $h_{1m}b_1l_1 = h_{2m}b_2l_2$, so
+
+$$
+\boxed{\frac{h_{2m}}{h_{1m}}\cdot\frac{b_2}{b_1}\cdot\frac{l_2}{l_1} = \gamma\beta\alpha = 1}
+$$
+
+| Coefficient | Formula |
+|---|---|
+| Draught | $\gamma = \dfrac{h_{2m}}{h_{1m}} = \dfrac{F_2b_1}{b_2F_1}$ |
+| Spread | $\beta = \dfrac{b_2}{b_1}$ |
+| Elongation ($\alpha$, also written $\eta$) | $\alpha = \dfrac{l_2}{l_1} = \dfrac{F_1}{F_2} = \dfrac{v_2}{v_1}$ |
+
+**Mean draught**
+
+- absolute: $\Delta h_m = h_{1m}-h_{2m} = \dfrac{F_1}{b_1}-\dfrac{F_2}{b_2}$
+- relative: $\varepsilon_m = \Delta h_m/h_{1m}$, and $\times100\%$ as a percentage
+
+**Maximum draught**, sometimes used for sections that are not rectangular
+
+- absolute: $\Delta h_\text{max} = h_{1\text{max}}-h_{2\text{min}}$
+- relative: $\varepsilon_\text{max} = \Delta h_\text{max}/h_{1\text{max}}$
+- coefficient: $\gamma_\text{max} = h_{2\text{min}}/h_{1\text{max}}$
+
+**Reduction and elongation**
+
+$$
+\boxed{\alpha = \eta = \frac{1}{1-U}}, \qquad U = \frac{F_1-F_2}{F_1} = 1-\frac1\eta
+$$
+
+::: {.callout-warning title="Correction"}
+- Book 47 and RN 10 define $\gamma_\text{max} = h_{2\text{max}}/h_{1\text{min}}$. The book's own Problem 13 uses $h_{2\text{min}}/h_{1\text{max}}$, which also fits $\gamma_\text{max} = 1-\varepsilon_\text{max}$.
+- Some copies print $\gamma_m$ as $h_{2m}b_2/h_{1m}b_1$. The breadths do not belong there.
+:::
+
+[Sources: Book 44–48; S 23–26; RN 10–11; HW 68; IMW 67.]{.small}
+
+## Solved problems
+
+**1. A bloom 200 × 250 × 2000 mm ($h\times b\times l$) is rolled in one pass to 150 × 262 × 2545 mm. Find the rolling parameters and check that the volume is constant.** (Book Problem 12)
+
+- $F_1 = 50{,}000$ mm², $F_2 = 150\times262 = 39{,}300$ mm²
+- $\gamma = 150/200 =$ **0.750**, $\beta = 262/250 =$ **1.048**, $\alpha = 2545/2000 =$ **1.2725**
+- $\gamma\beta\alpha = 1.0002 \approx 1$, so the volume is constant
+- Draught: 50 mm, 25%. Spread: 12 mm. Elongation: 545 mm
+- Reduction of area: 10,700 mm², $U =$ **0.214** (21.4%)
+- Check: $U = 1-1/1.2725 = 0.214$
+
+The book prints 0.216 in the last step, a rounding slip. IMW 68 uses $b_2 = 265$ mm, which should be 262.
+
+**2. Square–oval–square sequence. A square of side 17.7 mm ($F_1 = 314$ mm²) enters flat into an oval pass and leaves 10 mm high and 30 mm wide ($F_2 = 200$ mm²). The oval is turned through 90° and enters a diagonal square pass, leaving as a square of side 12 mm. Find the draughts.** (Book Problem 13)
+
+The final square stands on its corner: $h_3 = b_3 = 12\sqrt2 = 17.0$ mm, $F_3 = 144$ mm².
+
+| | Pass I: square to oval | Pass II: oval to square |
+|---|---|---|
+| Maximum draught | $17.7-10 =$ **7.7 mm** | $30-17 =$ **13.0 mm** |
+| Maximum % | **43.5%** | **43.3%** |
+| $\gamma_\text{max}$ | $10/17.7 =$ **0.565** | $17/30 =$ **0.566** |
+| Mean heights | $314/17.7 = 17.7$, $\;200/30 = 6.7$ | $200/10 = 20$, $\;144/17 = 8.5$ |
+| Mean draught | **11.0 mm** | **11.5 mm** |
+| Mean % | **62.1%** | **57.5%** |
+| $\gamma_m$ | **0.379** | **0.425** |
+
+: {tbl-colwidths="[24,38,38]"}
+
+The book concludes that mean draughts are greater than those from the maximum dimensions. This holds for the percentages in both passes. For the draught in mm it holds only in pass I.
+
+[Sources: Book 48–50; IMW 68–69.]{.small}
+
+## Rules for bar mills
+
+**Groove proportions** (rules of thumb, BM 9):
+
+| Pass | Groove angle | Bottom angle | Relief radius | Bottom radius |
+|---|---|---|---|---|
+| Box | 8–10° | | 10 | |
+| Diamond | More than 90° | | 18 | |
+| Square | 45° | About 90° | 5 | |
+| Oval | 60° | 30° | 5 | |
+| Round | 60° | 60° | 0.2 × bottom radius | 0.5 × diameter |
+
+The radii have no units in the source; they are probably mm. The design of each pass gives the groove dimensions, roll gap, filled width and area, area reduction and bite angle.
+
+- The fitting from oval to round must be 0.3–0.7.
+- The width/height ratio of an oval must be less than 3.
+- **Shrinkage factor of steel:** 1.012–1.015. The hot bar must be larger than the cold size by this factor.
+- **Speeds.** The volume flow is the same at every stand: $A_1V_1 = A_2V_2 = A_3V_3 = \ldots$ The slide adds "= 1", but it is a constant, not 1.
+
+**Weight of a bar** of diameter $d$ in mm:
+
+$$
+w = \frac{d^2}{162.163}\ \text{kg/m}
+$$
+
+For 16 mm: $256/162.163 = 1.578$ kg/m. For 25 mm: $625/162.163 = 3.854$ kg/m. The slide writes $16\times16 = 264$, but its answer is right.
+
+**Effective area** of a bar of weight $W$ (kg) and length $L$ (m):
+
+$$
+A_e = \frac{W}{0.00785\,L}\ \text{mm}^2
+$$
+
+**Arc and segment of a groove.** For a chord of width $W$ and height $H$, and a central angle $C$ in degrees:
+
+$$
+R = \frac H2+\frac{W^2}{8H}, \qquad A = \frac{R^2}{2}\left(\frac{\pi C}{180}-\sin C\right)
+$$
+
+For $R = 3.5$ and $C = 77°$, $A \approx 2.3$.
+
+**Twister guides.** An oval must be turned through 90° before a round pass, and a diamond or square through 45°. The guide turns the bar by only part of this, and the bar keeps twisting on its way to the next stand:
+
+$$
+\beta = \frac XY\times90° \text{ (oval to round)}, \qquad \beta = \frac XY\times45° \text{ (diamond to square)}
+$$
+
+![Setting of a twister guide. X is the distance to the guide and Y the distance to the entry of the next stand. BM 28.](../images/03-rolling/twister-guide.png){width=60%}
+
+[Sources: BM 7–12, 21–28.]{.small}
+
+## Spread
+
+Metal under the rolls moves in the direction of least resistance, so some flows sideways. This is **spread**. It is negligible when width/height is more than 5.
+
+The **Shinokura–Takai** method replaces the real sections by rectangles with the same area over the contact width $B_c$:
+
+![Equivalent rectangles for a round bar entering an oval pass. BM 14.](../images/03-rolling/spread-equivalent.png){width=50%}
+
+$$
+\bar H_i = \frac{A_o-A_s}{B_c}, \qquad \bar H_o = \frac{A_o-A_s-A_h}{B_c}
+$$
+
+$$
+W_\text{max} = W_i\left[1+\gamma\,\frac{\sqrt{R_\text{eff}(\bar H_i-\bar H_o)}}{W_i+0.5H_i}\cdot\frac{A_h}{A_o}\right]
+$$
+
+$A_o$ is the area of the incoming bar, $A_h$ the area removed by the draught, $A_s$ the area outside the contact width, $W_i$ and $H_i$ the incoming width and height, and $R_\text{eff}$ the effective roll radius. The coefficient $\gamma$ depends on the pass:
+
+| Pass | $\gamma$ | Pass | $\gamma$ |
+|---|---:|---|---:|
+| Square–oval | 0.92 | Oval–round | 0.83 |
+| Round–oval | 0.97 | Diamond–square | 0.83 |
+| Square–diamond | 0.83 | Diamond–diamond | 0.95 |
+| Oval–square | 1.06 | Oval–oval | 0.95 |
+
+BM 16 calls $R_\text{eff}$ the effective radius "of the incoming work piece". The figure shows that it belongs to the roll.
+
+**Choosing the groove width for maximum elongation.** Assume a groove width, calculate the width of the outgoing bar, and compare. If the groove is underfilled, make it narrower. If it overflows, make it wider. Repeat until the two agree, then calculate the elongation.
+
+![Flow chart for the groove width. BM 24.](../images/03-rolling/groove-flowchart.png){width=50%}
+
+[Sources: BM 13–24.]{.small}
+
+# Rolling temperature
+
+The furnace temperature is known, and the temperature at the first pass can be measured. Later passes are hard to measure because of the short time and the roll guides, so they are calculated or taken from experience.
+
+The metal **loses** heat by radiation, convection, conduction, and scale formation and descaling. It **gains** heat from the work of deformation.
+
+## Heat lost by radiation
+
+Taking only radiation into account, Stefan–Boltzmann's law gives
+
+$$
+Q_s = \varepsilon C_s\left[\left(\frac{T_1}{100}\right)^4-\left(\frac{T_\text{am}}{100}\right)^4\right]zF
+$$
+
+| Symbol | Meaning | Value |
+|---|---|---|
+| $Q_s$ | Heat lost | kcal |
+| $\varepsilon$ | Emissivity | About 0.8 |
+| $C_s$ | Radiation constant of a black body | 4.96 kcal/(m² h K⁴) |
+| $z$ | Time | **hours** |
+| $F$ | Radiating surface | m² |
+| $T_1$, $T_\text{am}$ | Metal and ambient temperature | **K** |
+
+For an ambient temperature of 20 °C, $(293/100)^4 \approx 74$. The heat lost is also $Q_s = Ms\,\Delta t$, with $M$ the weight in kg. With $\varepsilon C_s \approx 4$ and $s = 0.166$ kcal/(kg °C) for steel above 800 °C:
+
+$$
+\boxed{\Delta t = \frac{4zF}{0.166M}\left[\left(\frac{T_1}{100}\right)^4-74\right]}
+$$
+
+Apply it pass by pass. The final temperature of one pass is the starting temperature of the next.
+
+| Metal | Density (kg/m³) | Metal | Density (kg/m³) |
+|---|---:|---|---:|
+| Aluminium | 2600 | **Steel** | **7850** |
+| Brass | 8580 | Titanium | 4500 |
+| Phosphor bronze | 8850 | Tungsten | 19600 |
+| **Cast iron** | **7300** | Zinc | 7135 |
+| Copper | 8930 | | |
+
+The margin notes say to memorize the values for cast iron and steel.
+
+[Sources: Book 50–53; RN 13–14; HW 68–70; IMW 70–71.]{.small}
+
+## Heat gained from deformation
+
+The work done on a volume $V$ is
+
+- elastic: $W_\text{el} = V\sigma^2/2E$, usually negligible
+- plastic, with $\sigma = K\varepsilon^n$: $\;W_\text{pl} = \dfrac{VK\varepsilon^{n+1}}{n+1} = \dfrac{V\sigma\varepsilon}{n+1}$
+
+About **95%** of the work becomes heat. The rest stays in the metal as residual stress. In fast rolling the process is nearly adiabatic, so all the heat stays in the metal, $W_\text{pl} = V\rho C_p\Delta T$ and
+
+$$
+\boxed{\Delta T = \frac{\sigma\varepsilon}{(n+1)\rho C_p}}
+$$
+
+For a round bar, $\varepsilon = \ln\dfrac{A_1}{A_2} = 2\ln\dfrac{d_1}{d_2}$.
+
+| Temperature (K) | 300 | 600 | 1200 |
+|---|---:|---:|---:|
+| $n$ | 0.22 | 0.32 | 0.25 |
+
+For steel at 800–1200 °C, $C_p \approx 0.62$ kJ/(kg K).
+
+**Overall change = rise − fall.** Work it out pass by pass. The radiation loss depends on the temperature at the start of each pass, so do not add up all the drops first and then all the rises (HW 72).
+
+::: {.callout-tip collapse="true" title="Specific heats of metals (Book 54)"}
+The scan is poor. Values in kJ/(kg K), checked against the kcal/(kg °C) column.
+
+| Metal | $C_p$ | Metal | $C_p$ | Metal | $C_p$ |
+|---|---:|---|---:|---|---:|
+| Aluminium | 0.91 | Cobalt | 0.42 | Mercury | 0.14 |
+| Antimony | 0.21 | Copper | 0.39 | Molybdenum | 0.25 |
+| Beryllium | 1.83 | Gold | 0.13 | Nickel | 0.54 |
+| Bismuth | 0.13 | Iridium | 0.13 | Niobium | 0.27 |
+| Cadmium | 0.23 | Iron | 0.45 | Osmium | 0.13 |
+| Carbon steel | 0.49 | Lead | 0.13 | Platinum | 0.13 |
+| Cast iron | 0.46 | Magnesium | 1.05 | Plutonium | 0.13 |
+| Chromium | 0.46 | Manganese | 0.48 | Potassium | 0.75 |
+
+For nickel the other column gives 0.106 kcal/(kg °C), which is 0.44 kJ/(kg K). The table breaks off at potassium.
+:::
+
+[Sources: Book 53–54; HW 71–72; IMW 74–75.]{.small}
+
+## Solved problems
+
+**1. A bar 11 m long with a perimeter of 18 cm and a weight of 300 kg is rolled for 10 s from 1000 °C. Find the final temperature.** (Book Problem 14)
+
+$F = 11\times0.18 = 1.98$ m², $z = 10/3600$ h, $T_1 = 1273$ K:
+
+$$
+\Delta t = \frac{4\times(10/3600)\times1.98}{0.166\times300}\left[12.73^4-74\right] = 11.6\ °\text{C}
+$$
+
+The final temperature is **988.4 °C**. The book gives 12.5 °C and 987.5 °C without showing the working.
+
+**2. A steel billet of 100 mm diameter and 6 m length is rolled to 20 mm in 6 passes: 100, 80, 60, 50, 40, 30, 20 mm. It starts at 1000 °C and the first pass takes 5 s. After that the time is proportional to the length of the product. Find the final temperature.** (Book Problem 15)
+
+Volume $= \frac\pi4(0.1)^2\times6 = 0.0471$ m³, so $M = 370$ kg.
+
+For each pass, find the length from constant volume, the time from the length of the product, and the area of the incoming bar $F = \pi dl+2\cdot\frac\pi4d^2$. With $\varepsilon C_s = 0.8\times4.96$, for the **first pass**:
+
+$$
+F = 1.90\ \text{m}^2, \quad \Delta t = \frac{3.968\times(5/3600)\times1.90}{0.166\times370}\left[12.73^4-74\right] = 4.47\ °\text{C}
+$$
+
+| Pass | Diameter (mm) | Product length (m) | Time (s) | $F$ (m²) | Drop (°C) | Temperature after (°C) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | 100 → 80 | 9.38 | 5.00 | 1.90 | 4.5 | 995.5 |
+| 2 | 80 → 60 | 16.67 | 8.89 | 2.37 | 9.8 | 985.8 |
+| 3 | 60 → 50 | 24.0 | 12.8 | 3.15 | 18.1 | 967.7 |
+| 4 | 50 → 40 | 37.5 | 20.0 | 3.77 | 32.0 | 935.7 |
+| 5 | 40 → 30 | 66.7 | 35.6 | 4.71 | 64.0 | 871.7 |
+| 6 | 30 → 20 | 150 | 80.0 | 6.28 | 154 | **717** |
+
+The table was completed for this page; the sources stop after the first few passes. Heat from deformation is ignored, so the real bar would be hotter.
+
+::: {.callout-note title="Sources disagree"}
+**Time of the second pass.** HW 71 takes 8.89 s, from the product lengths 9.38 and 16.67 m. IMW 74 takes 7.81 s, from the ratio of the incoming lengths 6 and 9.37 m, and gets 986.98 °C after pass 2. The question says "length of the product", so the table follows HW. With IMW's times the final temperature would be about 769 °C.
+
+The book lists drops of 3, 5, ?, ?, about 60 °C, corrected by hand to 4.44, 6.87, 9.91 and 16.59 °C. These are lower than the formula gives. IMW 72 adds the drop to the temperature in one place; it must be subtracted.
+:::
+
+**3. A cast iron billet of 120 mm diameter and 6.5 m length is rolled to 30 mm in 6 passes: 120, 100, 80, 60, 50, 40, 30 mm. It starts at 1050 °C and the first pass takes 6 s. The time is proportional to the length of the product. The specific heat is 0.160 kcal/(kg °C) and the density 7300 kg/m³. Find the temperature after 3 passes.** (RN 14, unsolved there; **solved for this page**)
+
+$M = \frac\pi4(0.12)^2\times6.5\times7300 = 537$ kg. Use 0.160 in place of 0.166 in the formula.
+
+| Pass | Product length (m) | Time (s) | $F$ (m²) | Drop (°C) | Temperature after (°C) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 9.36 | 6.00 | 2.47 | 5.8 | 1044.2 |
+| 2 | 14.63 | 9.38 | 2.96 | 10.7 | 1033.5 |
+| 3 | 26.0 | 16.67 | 3.69 | 22.9 | **1010.6** |
+
+**4. A mild steel billet (0.3% C) of 60 mm diameter and 40 m length is rolled to 32 mm. The starting temperature is 900 °C. Find the temperature rise due to deformation.** (Book Problem 16)
+
+$\varepsilon = 2\ln(60/32) = 1.257$. With $\sigma = 450$ MPa, $n = 0.25$, $\rho = 7850$ kg/m³ and $C_p = 620$ J/(kg K):
+
+$$
+\Delta T = \frac{450\times10^6\times1.257}{1.25\times7850\times620} = \mathbf{93\ °C}
+$$
+
+The length is not needed.
+
+::: {.callout-warning title="Correction"}
+The book gets 10 °C by using a strain of $0.15\times0.72$, which does not fit a reduction from 60 to 32 mm. The margin of the scan also questions it. IMW 76 gets 92.98 °C with the right strain.
+:::
+
+**5. A bar at 1000 °C is rolled from 100 to 80 mm diameter with $\sigma = 400$ MPa. Find the temperature rise.** (IMW 76)
+
+$\varepsilon = 2\ln(100/80) = 0.446$, so $\Delta T =$ **29.3 °C** and the final temperature is **1029.3 °C**. (The density is written there as 78500; it should be 7850.)
+
+**6. A mild steel billet (0.3% C) of 75 mm diameter is rolled to 45 mm from 900 °C in 10 s. Its length is 35 m. Take $\sigma = 450$ MPa, $n = 0.25$ and $s = 0.166$ kcal/(kg °C). Find the final temperature.** (HW 72–73, unfinished there; **finished for this page**)
+
+- Rise: $\varepsilon = 2\ln(75/45) = 1.02$, and $\Delta T = \dfrac{450\times10^6\times1.02}{1.25\times7850\times0.166\times4187} = 67.4$ °C
+- Fall: $M = 1214$ kg, $F = 8.26$ m², $\Delta t = 8.5$ °C
+- Final temperature: $900+67.4-8.5 \approx$ **959 °C**
+
+HW writes the length as 35 mm, which is too short for a billet of this diameter.
+
+# Rolling speed
+
+The metal enters slower than the rolls and leaves faster. At the neutral plane, at angle $\delta$, its speed equals the horizontal part of the roll speed:
+
+$$
+v_N = v_r\cos\delta, \qquad \boxed{v_r = \frac{\pi D_wn}{60}}
+$$
+
+$D_w$ is the working roll diameter (the mean working diameter for grooved rolls) and $n$ the speed in rpm. The friction changes direction at the neutral plane.
+
+[Forward and backward slip](#sec-slip) are defined above. The **coefficient of forward slip** is $s = v_2/v_r = 1+S_f$.
+
+**Fink's formula** gives it from the neutral angle when spread is neglected:
+
+$$
+\boxed{\frac{v_2}{v_r} = \frac{D(1-\cos\delta)+h_2}{h_2}\cos\delta}
+$$
+
+It follows from constant flow between the neutral plane, where the height is $h_2+D(1-\cos\delta)$, and the exit.
+
+**Constant volume per second:** $F_1v_1 = F_2v_2 = \ldots = F_nv_n$.
+
+**Solved problem. A bloom 250 × 200 mm ($b\times h$) is rolled to 262 × 150 mm with smooth 700 mm rolls at 85 rpm. The forward slip is 10% and the angle at the neutral point is 20°. Find the rolling speeds.** (Book Problem 17)
+
+- $v_r = \pi\times0.7\times85/60 =$ **3.11 m/s**
+- $v_2 = 1.1\,v_r =$ **3.43 m/s**
+- $v_1 = v_2\dfrac{F_2}{F_1} = 3.43\times\dfrac{262\times150}{250\times200} =$ **2.69 m/s**
+
+::: {.callout-warning title="Correction"}
+The book finds $v_1 = v_r\sin\alpha = 3.11\times0.8 = 2.5$ m/s, which has no basis. A margin note uses the areas, as here, and gets 2.62 m/s.
+
+The data also contradict each other. With $\delta = 20°$, Fink's formula gives $v_2/v_r = 1.20$, a slip of 20% and not 10%. The angle of contact is only 21.8°, so a neutral point at 20° would be almost at the entry. The question also gives the expansion of the steel roll, 0.000016 per °C, which is not used.
+:::
+
+[Sources: Book 55–57 and ink; ME 9; Formulas (PPM).]{.small}
+
+# Slit rolling
+
+**Slit rolling** rolls the billet to a flat section and divides it lengthwise into 2–5 bars, which are then finished side by side. It can be added to an existing bar mill with a few changes.
+
+It was first used in the early 20th century to divide rails into head, web and flange. In the 1960s Swedish engineers adopted it for simple sections.
+
+**Benefits**
+
+1. **Higher output of small sizes.** At the same speed, two strands nearly double the output.
+2. **Lower mill speed.** High speed causes more wear, vibration, breakdowns and maintenance, and makes quality hard to hold, especially the ribs of deformed bars.
+3. **Better use of the reheating furnace.** The furnace is sized for large bars, which roll at a higher rate. With slitting, small bars reach a similar rate, so less fuel is wasted.
+4. **Low investment.** Very high-speed mills are expensive and usually not needed.
+
+## Stages
+
+![Stages of 2-, 3-, 4- and 5-strand slitting. Book 58, Fig. 42.](../images/03-rolling/slitting-stages.png){width=85%}
+
+1. **Breakdown and roughing** are the same as in ordinary rolling. The billet may be round or square.
+2. **Flat pass:** a rectangle slightly thicker than the final bar, and slightly wider than the bar diameter times the number of strands.
+3. **Forming pass:** the bars are preformed but still joined by thin strips of metal.
+4. **Separating (slitting) pass:** the thin strips are divided. Each bar is now a **false round**, because it is not the final shape.
+5. **Oval pass**, entered through static guides.
+6. **Finishing pass:** the oval is turned through 90° and enters through roller guides.
+
+**Separating.** The separating wheels press diagonally on the joined section, and the sideways forces split the thin strips.
+
+- **2 and 3 strands** need one set of wheels.
+- **4 strands** need two sets in one guide: first the outer bars 1 and 4 are separated, then 2 and 3.
+- **5 strands:** first bars 1 and 5, then 2, 3 and 4.
+
+![Slitting wheels: the diagonal force, and guides for two and three strands. Book 59, Figs. 43–45.](../images/03-rolling/slitters-2-3.png){width=75%}
+
+![Guides for four and five strands. Book 59, Figs. 46–47.](../images/03-rolling/slitters-4-5.png){width=65%}
+
+The guides are mounted in **cassettes**, so they can be preset and changed quickly without moving the pass line.
+
+[Sources: Book 57–61.]{.small}
+
+## Designing a schedule
+
+**A 0.2% C steel billet 120 × 120 mm and 12 m long is rolled from 1140 °C to 12 mm deformed bars, using 4 roughing passes, intermediate passes and 4-strand slitting. No pass may reduce the area by more than 30%. Design the schedule.** (Book Problem 18)
+
+The section before slitting is about $60\times15 = 900$ mm², or 225 mm² per strand. The final bar is $\frac\pi4(12)^2 = 113.1$ mm².
+
+| Pass | Reduction | Area (mm²) |
+|---|---:|---:|
+| Billet | | 14,400 |
+| RP-1 | 30% | 10,080 |
+| RP-2 | 30% | 7,056 |
+| RP-3 | 30% | 4,939 |
+| RP-4 | 30% | 3,457 |
+| IP-1 | 30% | 2,420 |
+| IP-2 | 30% | 1,694 |
+| IP-3 | 30% | 1,186 |
+| IP-4, then slitting | 24% | 901, that is 4 × 225 |
+| FP-1 | 20% | 180 |
+| FP-2 | 20% | 144 |
+| FP-3 | 20% | 115 |
+
+**4 roughing + 4 intermediate + 3 finishing = 11 passes.** The last area is slightly above 113.1 mm²; a reduction of 20.5% in each finishing pass gives it exactly.
+
+::: {.callout-warning title="Correction"}
+Book 61 prints the billet as "120 × 10 mm" (its area is given as 14,400 mm²), the third area as 5,040 mm² (30% gives 4,939), and the last intermediate pass as "IP-24".
+:::
+
+**Two further problems follow in the book without solutions** (p. 62). They refer to "Problem 7", which is this one.
+
+- If the billet is 0.2% C steel and the same schedule is used, what will be the final rolling temperature, the microstructure and the properties of the bars? Ignore the effect of grain size.
+- How much does slitting increase the productivity over ordinary rolling? Each pass before slitting takes 10 s, and after it the time is proportional to the length.
+
+[Sources: Book 61–62.]{.small}
+
+# Forging and rolling compared
+
+| | Forging | Rolling |
+|---|---|---|
+| Process | Shaping by hammers or presses | Reducing the section between rolls |
+| Force | Impact or gradual compression | Continuous compression by turning rolls |
+| Starting material | Ingots or billets | Slabs, blooms or billets |
+| Direction of deformation | Can be several directions | Mostly along the rolling direction |
+| Grains | Finer and more uniform | Elongated in the rolling direction |
+| Properties | High toughness, strength and fatigue resistance | Good strength, but may be anisotropic |
+| Temperature | Hot or cold | Hot or cold |
+| Surface | Rougher | Smoother |
+| Precision | Lower, often needs machining | Higher |
+| Friction hill | Peak at the centre, equal edges | Peak at the neutral point, exit higher than entry |
+| Uses | Crankshafts, gears, connecting rods | Sheets, plates, beams, sections |
+
+: {tbl-colwidths="[22,39,39]"}
+
+[Sources: RN 6, 8.]{.small}
+
+# Formula summary
+
+| Quantity | Formula |
+|---|---|
+| Draft and reduction | $\Delta h = h_1-h_2$, $\quad r = \Delta h/h_1$ |
+| Bite condition | $\mu = \tan\theta_\text{max}$ |
+| Angle of contact | $\cos\alpha = 1-\Delta h/2R$ |
+| Maximum draft | $\Delta h_\text{max} = \mu^2R$ |
+| Length of contact | $L_p = \sqrt{R\Delta h}$ |
+| Load, no friction | $P = \sigma_0W\sqrt{R\Delta h}$ |
+| Load, sliding | $P = \sigma_0W\sqrt{R\Delta h}\left[1+\frac{\mu\sqrt{R\Delta h}}{2(h_1-\Delta h/2)}\right]$ |
+| Load, sticking | $P = \sigma_0W\sqrt{R\Delta h}\left[1+\frac{\sqrt{R\Delta h}}{4(h_1-\Delta h/2)}\right]$ |
+| Plane strain (high $L_p/h$) | multiply by $2/\sqrt3 = 1.155$ |
+| Roll flattening | $R' = R\left(1+\frac{CP'}{W\Delta h}\right)$, $\quad C = \frac{16(1-\nu^2)}{\pi E}$ |
+| Limiting thickness | $h_\text{lim} = C\mu R\sigma_0$ |
+| Mill spring | $G_a = G_p+L/m$ |
+| Lever arm | $a = \lambda\sqrt{R'\Delta h}$, $\quad\lambda = 0.5$ hot, 0.45 cold |
+| Torque | $M_t = 2Pa$ |
+| Power | $4\pi aPN/60$ |
+| Deformation rate, sticking | $\dot\varepsilon = \frac{2f\sin\theta}{h_a+D(1-\cos\theta)}$ |
+| Deformation rate, slipping | $\dot\varepsilon = \frac{2fh_c\cos\alpha\tan\theta}{[h_a+D(1-\cos\theta)]^2}$ |
+| Constant volume | $\gamma\beta\alpha = 1$ |
+| Mean height | $h_m = F/b$ |
+| Elongation and reduction | $\eta = 1/(1-U)$ |
+| Number of passes | $n = \log(F_0/F_n)/\log\eta_m$ |
+| Radiation loss, steel | $\Delta t = \frac{4zF}{0.166M}\left[(T_1/100)^4-74\right]$ |
+| Heat of deformation | $\Delta T = \frac{\sigma\varepsilon}{(n+1)\rho C_p}$ |
+| Roll speed | $v_r = \pi D_wn/60$ |
+| Slip | $S_f = \frac{v_2-v_r}{v_r}$, $\quad S_b = \frac{v_r\cos\alpha-v_1}{v_r\cos\alpha}$ |
+| Fink's formula | $\frac{v_2}{v_r} = \frac{D(1-\cos\delta)+h_2}{h_2}\cos\delta$ |
+
+: {tbl-colwidths="[32,68]"}
+
+# Questions asked in class {.unnumbered}
+
+**CT-03, 2023** (IMW 1)
+
+1. Which roll tension is preferred, and why? Explain with schematic diagrams. See [Front and back tension](#sec-tension).
+2. Derive the rate of deformation for sticking friction.
+3. The aluminium strip problem: see problem 2 in [Torque and power](#torque-and-power).
+4. How are threaded shafts produced? See [Thread rolling](#thread-rolling).
+
+# Sources and coverage
+
+| File | Status |
+|---|---|
+| Ch 5 Rolling and Roll Pass Design (book).pdf | Used, all 58 pages. Printed pages 36–40 are missing from the scan: the solution of Problem 8, Problems 9–11 and Fig. 36 |
+| Rolling (PPM 20 series).pptx | Used, all 36 slides |
+| Rolling (PPM 16 series).pptx, Rolling (PPM).pptx | Add nothing new: slides 1–26 of the 20 series deck, with small wording differences |
+| Rolling (PPM).pdf, Rolling slides (PPM).pdf | Add nothing new: PDF copies of the same slides |
+| Rolling notes (PPM 20 series).pdf | Used, all 17 pages |
+| Rolling notes (PPM).docx | Same content as the PDF above. Used for its clean figures and equations |
+| Rolling notes, mechanical engineering (PPM).pdf | Used, all 35 pages |
+| Rolling notes, mechanical engineering (PPM 20 series).pdf | Adds nothing new: identical text |
+| Factors affecting rolling load (PPM 20 series).pdf | Used, all 3 pages. They are pp. 56–58 of Gupta, *Steel Rolling* |
+| Roll pass design in continuous bar mills (PPM).pdf | Used, all 29 slides |
+| Maximum draft derivation photos (PPM), 16 and 20 series | Used. Both are the same photo |
+| Metal Working handwritten notes (PPM).pdf | Used, pp. 42–73 |
+| MSE 4233 Industrial Metal Working (PPM).pdf | Used, pp. 1 and 46–78 |
+| Formulas (PPM).md, Formulas (Mazed).pdf | Rolling section used to check the formulas. Adds nothing new |
+
+: {tbl-colwidths="[45,55]"}
