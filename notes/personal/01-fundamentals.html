@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Fundamentals of elasticity and plasticity – MSE-4233 Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">MSE-4233 Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../notes/index.html" aria-current="page"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/personal/01-fundamentals.html">Personal</a></li><li class="breadcrumb-item"><a href="../../notes/personal/01-fundamentals.html">Fundamentals of elasticity and plasticity</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Notes">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Merged</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/02-forging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forging</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/03-rolling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rolling and roll pass design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/04-extrusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extrusion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/05-wire-drawing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wire drawing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/06-sheet-metal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sheet metal and superplastic forming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/07-tmcp-recrystallization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cold and hot working, recrystallization and TMCP</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Personal</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/01-fundamentals.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-gets-asked" id="toc-what-gets-asked" class="nav-link active" data-scroll-target="#what-gets-asked"><span class="header-section-number">1</span> What gets asked</a></li>
+  <li><a href="#sec-elastic" id="toc-sec-elastic" class="nav-link" data-scroll-target="#sec-elastic"><span class="header-section-number">2</span> Elastic behaviour</a>
+  <ul class="collapse">
+  <li><a href="#elastic-and-plastic-deformation" id="toc-elastic-and-plastic-deformation" class="nav-link" data-scroll-target="#elastic-and-plastic-deformation"><span class="header-section-number">2.1</span> Elastic and plastic deformation</a></li>
+  <li><a href="#the-four-elastic-constants" id="toc-the-four-elastic-constants" class="nav-link" data-scroll-target="#the-four-elastic-constants"><span class="header-section-number">2.2</span> The four elastic constants</a></li>
+  <li><a href="#relations-between-the-constants" id="toc-relations-between-the-constants" class="nav-link" data-scroll-target="#relations-between-the-constants"><span class="header-section-number">2.3</span> Relations between the constants</a></li>
+  <li><a href="#idealised-stressstrain-curves" id="toc-idealised-stressstrain-curves" class="nav-link" data-scroll-target="#idealised-stressstrain-curves"><span class="header-section-number">2.4</span> Idealised stress–strain curves</a></li>
+  </ul></li>
+  <li><a href="#sec-true" id="toc-sec-true" class="nav-link" data-scroll-target="#sec-true"><span class="header-section-number">3</span> True and engineering stress and strain</a>
+  <ul class="collapse">
+  <li><a href="#why-two-definitions" id="toc-why-two-definitions" class="nav-link" data-scroll-target="#why-two-definitions"><span class="header-section-number">3.1</span> Why two definitions</a></li>
+  <li><a href="#derivation" id="toc-derivation" class="nav-link" data-scroll-target="#derivation"><span class="header-section-number">3.2</span> Derivation</a></li>
+  <li><a href="#why-true-strain-is-better" id="toc-why-true-strain-is-better" class="nav-link" data-scroll-target="#why-true-strain-is-better"><span class="header-section-number">3.3</span> Why true strain is better</a></li>
+  </ul></li>
+  <li><a href="#the-tensile-curve" id="toc-the-tensile-curve" class="nav-link" data-scroll-target="#the-tensile-curve"><span class="header-section-number">4</span> The tensile curve</a>
+  <ul class="collapse">
+  <li><a href="#reading-the-curve" id="toc-reading-the-curve" class="nav-link" data-scroll-target="#reading-the-curve"><span class="header-section-number">4.1</span> Reading the curve</a></li>
+  <li><a href="#sec-neck" id="toc-sec-neck" class="nav-link" data-scroll-target="#sec-neck"><span class="header-section-number">4.2</span> Necking and tensile strength</a></li>
+  <li><a href="#sec-luders" id="toc-sec-luders" class="nav-link" data-scroll-target="#sec-luders"><span class="header-section-number">4.3</span> Yield point and Lüders bands</a></li>
+  </ul></li>
+  <li><a href="#sec-hard" id="toc-sec-hard" class="nav-link" data-scroll-target="#sec-hard"><span class="header-section-number">5</span> Strain hardening</a>
+  <ul class="collapse">
+  <li><a href="#definition-and-mechanism" id="toc-definition-and-mechanism" class="nav-link" data-scroll-target="#definition-and-mechanism"><span class="header-section-number">5.1</span> Definition and mechanism</a></li>
+  <li><a href="#three-stages-of-work-hardening" id="toc-three-stages-of-work-hardening" class="nav-link" data-scroll-target="#three-stages-of-work-hardening"><span class="header-section-number">5.2</span> Three stages of work hardening</a></li>
+  <li><a href="#the-flow-curve" id="toc-the-flow-curve" class="nav-link" data-scroll-target="#the-flow-curve"><span class="header-section-number">5.3</span> The flow curve</a></li>
+  <li><a href="#sec-effects" id="toc-sec-effects" class="nav-link" data-scroll-target="#sec-effects"><span class="header-section-number">5.4</span> Effects on metal working</a></li>
+  <li><a href="#sec-soft" id="toc-sec-soft" class="nav-link" data-scroll-target="#sec-soft"><span class="header-section-number">5.5</span> Hardening and softening</a></li>
+  <li><a href="#recrystallization-temperature-of-18-8-steel" id="toc-recrystallization-temperature-of-18-8-steel" class="nav-link" data-scroll-target="#recrystallization-temperature-of-18-8-steel"><span class="header-section-number">5.6</span> Recrystallization temperature of 18-8 steel</a></li>
+  </ul></li>
+  <li><a href="#strain-rate-temperature-and-orientation" id="toc-strain-rate-temperature-and-orientation" class="nav-link" data-scroll-target="#strain-rate-temperature-and-orientation"><span class="header-section-number">6</span> Strain rate, temperature and orientation</a>
+  <ul class="collapse">
+  <li><a href="#sec-rate" id="toc-sec-rate" class="nav-link" data-scroll-target="#sec-rate"><span class="header-section-number">6.1</span> Strain rate</a></li>
+  <li><a href="#grain-orientation" id="toc-grain-orientation" class="nav-link" data-scroll-target="#grain-orientation"><span class="header-section-number">6.2</span> Grain orientation</a></li>
+  <li><a href="#sec-aniso" id="toc-sec-aniso" class="nav-link" data-scroll-target="#sec-aniso"><span class="header-section-number">6.3</span> Plastic anisotropy</a></li>
+  </ul></li>
+  <li><a href="#sec-work" id="toc-sec-work" class="nav-link" data-scroll-target="#sec-work"><span class="header-section-number">7</span> Work of deformation</a></li>
+  <li><a href="#sec-bausch" id="toc-sec-bausch" class="nav-link" data-scroll-target="#sec-bausch"><span class="header-section-number">8</span> The Bauschinger effect</a>
+  <ul class="collapse">
+  <li><a href="#definition" id="toc-definition" class="nav-link" data-scroll-target="#definition"><span class="header-section-number">8.1</span> Definition</a></li>
+  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters"><span class="header-section-number">8.2</span> Parameters</a></li>
+  <li><a href="#causes" id="toc-causes" class="nav-link" data-scroll-target="#causes"><span class="header-section-number">8.3</span> Causes</a></li>
+  <li><a href="#consequences" id="toc-consequences" class="nav-link" data-scroll-target="#consequences"><span class="header-section-number">8.4</span> Consequences</a></li>
+  </ul></li>
+  <li><a href="#sec-yield" id="toc-sec-yield" class="nav-link" data-scroll-target="#sec-yield"><span class="header-section-number">9</span> Yield criteria</a>
+  <ul class="collapse">
+  <li><a href="#what-a-yield-criterion-is" id="toc-what-a-yield-criterion-is" class="nav-link" data-scroll-target="#what-a-yield-criterion-is"><span class="header-section-number">9.1</span> What a yield criterion is</a></li>
+  <li><a href="#von-mises-criterion" id="toc-von-mises-criterion" class="nav-link" data-scroll-target="#von-mises-criterion"><span class="header-section-number">9.2</span> Von Mises criterion</a></li>
+  <li><a href="#tresca-criterion" id="toc-tresca-criterion" class="nav-link" data-scroll-target="#tresca-criterion"><span class="header-section-number">9.3</span> Tresca criterion</a></li>
+  <li><a href="#comparison" id="toc-comparison" class="nav-link" data-scroll-target="#comparison"><span class="header-section-number">9.4</span> Comparison</a></li>
+  </ul></li>
+  <li><a href="#metal-forming" id="toc-metal-forming" class="nav-link" data-scroll-target="#metal-forming"><span class="header-section-number">10</span> Metal forming</a>
+  <ul class="collapse">
+  <li><a href="#definition-and-classes" id="toc-definition-and-classes" class="nav-link" data-scroll-target="#definition-and-classes"><span class="header-section-number">10.1</span> Definition and classes</a></li>
+  <li><a href="#sec-why" id="toc-sec-why" class="nav-link" data-scroll-target="#sec-why"><span class="header-section-number">10.2</span> Why form instead of machine</a></li>
+  <li><a href="#sec-hotcold" id="toc-sec-hotcold" class="nav-link" data-scroll-target="#sec-hotcold"><span class="header-section-number">10.3</span> Hot and cold working</a></li>
+  </ul></li>
+  <li><a href="#sec-problems" id="toc-sec-problems" class="nav-link" data-scroll-target="#sec-problems"><span class="header-section-number">11</span> Solved past problems</a>
+  <ul class="collapse">
+  <li><a href="#find-n-from-the-average-flow-stress" id="toc-find-n-from-the-average-flow-stress" class="nav-link" data-scroll-target="#find-n-from-the-average-flow-stress"><span class="header-section-number">11.1</span> Find <span class="math inline">\(n\)</span> from the average flow stress</a></li>
+  <li><a href="#average-flow-stress-when-sigmak" id="toc-average-flow-stress-when-sigmak" class="nav-link" data-scroll-target="#average-flow-stress-when-sigmak"><span class="header-section-number">11.2</span> Average flow stress when <span class="math inline">\(\sigma=K\)</span></a></li>
+  <li><a href="#k-and-n-from-two-points" id="toc-k-and-n-from-two-points" class="nav-link" data-scroll-target="#k-and-n-from-two-points"><span class="header-section-number">11.3</span> <span class="math inline">\(K\)</span> and <span class="math inline">\(n\)</span> from two points</a></li>
+  <li><a href="#stepped-tensile-bar" id="toc-stepped-tensile-bar" class="nav-link" data-scroll-target="#stepped-tensile-bar"><span class="header-section-number">11.4</span> Stepped tensile bar</a></li>
+  <li><a href="#true-and-engineering-tensile-strength" id="toc-true-and-engineering-tensile-strength" class="nav-link" data-scroll-target="#true-and-engineering-tensile-strength"><span class="header-section-number">11.5</span> True and engineering tensile strength</a></li>
+  <li><a href="#cold-rolled-copper-bar" id="toc-cold-rolled-copper-bar" class="nav-link" data-scroll-target="#cold-rolled-copper-bar"><span class="header-section-number">11.6</span> Cold-rolled copper bar</a></li>
+  <li><a href="#bronze-bar-extension-and-work" id="toc-bronze-bar-extension-and-work" class="nav-link" data-scroll-target="#bronze-bar-extension-and-work"><span class="header-section-number">11.7</span> Bronze bar: extension and work</a></li>
+  <li><a href="#brass-wire-strength-coefficient" id="toc-brass-wire-strength-coefficient" class="nav-link" data-scroll-target="#brass-wire-strength-coefficient"><span class="header-section-number">11.8</span> Brass wire: strength coefficient</a></li>
+  </ul></li>
+  <li><a href="#formula-sheet" id="toc-formula-sheet" class="nav-link" data-scroll-target="#formula-sheet"><span class="header-section-number">12</span> Formula sheet</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/personal/01-fundamentals.html">Personal</a></li><li class="breadcrumb-item"><a href="../../notes/personal/01-fundamentals.html">Fundamentals of elasticity and plasticity</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Fundamentals of elasticity and plasticity</h1>
+<p class="subtitle lead">Study notes: course notes, textbooks and past questions combined</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>These notes follow the scope and notation of the <a href="../../notes/merged/01-fundamentals.html">merged course notes</a> and add explanation, missing steps and examples from the textbooks.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Short name</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Merged</strong></td>
+<td>The merged course notes, which list the original slides, book chapter and lecture notes</td>
+</tr>
+<tr class="even">
+<td><strong>Dieter</strong></td>
+<td>Dieter, <em>Mechanical Metallurgy</em>, SI Metric ed.</td>
+</tr>
+<tr class="odd">
+<td><strong>Kalpakjian</strong></td>
+<td>Kalpakjian &amp; Schmid, <em>Manufacturing Engineering and Technology</em>, 8th ed.&nbsp;SI</td>
+</tr>
+<tr class="even">
+<td><strong>Bhaduri</strong></td>
+<td>Bhaduri, <em>Mechanical Properties and Working of Metals and Alloys</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Meyers</strong></td>
+<td>Meyers &amp; Chawla, <em>Mechanical Behavior of Materials</em>, 2nd ed.</td>
+</tr>
+<tr class="even">
+<td><strong>Huda</strong></td>
+<td>Huda, <em>Metal Forming Processes</em>, 2024</td>
+</tr>
+</tbody>
+</table>
+<p>Page numbers are printed pages. <strong>Q</strong> marks a past question: “Q 19-1b” is the 19 series semester final, question 1(b); “CT” is a class test; “20B” is the 20 series backlog paper.</p>
+<p><strong>Symbols (the teacher’s).</strong> <span class="math inline">\(E\)</span> Young’s modulus, <span class="math inline">\(\eta\)</span> shear modulus (<span class="math inline">\(G\)</span> in the textbooks), <span class="math inline">\(K\)</span> bulk modulus <em>or</em> strength coefficient, <span class="math inline">\(\nu\)</span> Poisson’s ratio, <span class="math inline">\(n\)</span> strain hardening exponent, <span class="math inline">\(m\)</span> strain rate sensitivity. <span class="math inline">\(\sigma_n, \varepsilon_n\)</span> are engineering values and <span class="math inline">\(\sigma_t, \varepsilon_t\)</span> true values. <span class="math inline">\(\sigma_y\)</span> is the uniaxial yield stress (<span class="math inline">\(\sigma_0\)</span> in Dieter).</p>
+<section id="what-gets-asked" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> What gets asked</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 32%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Asked in</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>True and engineering stress and strain: derive the relations</td>
+<td>16-1a, 16 CT, 18-2c, 19-1a</td>
+<td><a href="#sec-true" class="quarto-xref">Section&nbsp;3</a></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n\)</span>, <span class="math inline">\(K\)</span>, average flow stress: numerical</td>
+<td>16-1c, 16 CT, 17-1c, 18-1c, 19-1c, 20B-1c</td>
+<td><a href="#sec-problems" class="quarto-xref">Section&nbsp;11</a></td>
+</tr>
+<tr class="odd">
+<td>Yield criterion; von Mises; Tresca</td>
+<td>16-1b, 16 CT, 19-1b</td>
+<td><a href="#sec-yield" class="quarto-xref">Section&nbsp;9</a></td>
+</tr>
+<tr class="even">
+<td>Bauschinger effect: parameters, causes, consequences</td>
+<td>17-1a, 17-1b, 18-1b</td>
+<td><a href="#sec-bausch" class="quarto-xref">Section&nbsp;8</a></td>
+</tr>
+<tr class="odd">
+<td>Strain hardening: definition, mechanism, stages, effects</td>
+<td>17-4b, 18-2a, 19-1b, 20-1b, 20-2a</td>
+<td><a href="#sec-hard" class="quarto-xref">Section&nbsp;5</a></td>
+</tr>
+<tr class="even">
+<td>Tensile strength from <span class="math inline">\(K\)</span> and <span class="math inline">\(n\)</span></td>
+<td>16-4b, 19-2d</td>
+<td><a href="#sec-neck" class="quarto-xref">Section&nbsp;4.2</a></td>
+</tr>
+<tr class="odd">
+<td>Why forming rather than machining</td>
+<td>18-1a, 20-1a</td>
+<td><a href="#sec-why" class="quarto-xref">Section&nbsp;10.2</a></td>
+</tr>
+<tr class="even">
+<td>Hot and cold working: pros and cons</td>
+<td>17-4a, 19-2c, 20-1d, 20B-1b</td>
+<td><a href="#sec-hotcold" class="quarto-xref">Section&nbsp;10.3</a></td>
+</tr>
+<tr class="odd">
+<td>Strain rate, grain orientation, plastic anisotropy</td>
+<td>18-2a, 20-1c, 20-2a</td>
+<td><a href="#sec-rate" class="quarto-xref">Section&nbsp;6.1</a>, <a href="#sec-aniso" class="quarto-xref">Section&nbsp;6.3</a></td>
+</tr>
+<tr class="even">
+<td>Lüders bands</td>
+<td>16-2b, 20-7c</td>
+<td><a href="#sec-luders" class="quarto-xref">Section&nbsp;4.3</a></td>
+</tr>
+<tr class="odd">
+<td>Elastic and plastic work</td>
+<td>16 CT, 20-1b</td>
+<td><a href="#sec-work" class="quarto-xref">Section&nbsp;7</a></td>
+</tr>
+<tr class="even">
+<td>Hardening and softening mechanisms</td>
+<td>16-2a</td>
+<td><a href="#sec-soft" class="quarto-xref">Section&nbsp;5.5</a></td>
+</tr>
+<tr class="odd">
+<td>Elastic constants, modulus of rigidity, ideal curves</td>
+<td>16 CT, 19-1a</td>
+<td><a href="#sec-elastic" class="quarto-xref">Section&nbsp;2</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>If time is short:</strong> learn the true stress–strain derivation, the <span class="math inline">\(\sigma = K\varepsilon^n\)</span> problems, the Bauschinger answer and strain hardening, which keep coming back. Then learn the von Mises derivation, which was worth 6 marks in the 16 series paper.</p>
+</section>
+<section id="sec-elastic" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Elastic behaviour</h1>
+<section id="elastic-and-plastic-deformation" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="elastic-and-plastic-deformation"><span class="header-section-number">2.1</span> Elastic and plastic deformation</h2>
+<ul>
+<li><strong>Elastic:</strong> the shape comes back when the load is removed. Bonds stretch but atoms keep their neighbours.</li>
+<li><strong>Plastic:</strong> a permanent set remains. Planes slide over each other by dislocation motion, and bonds re-form with new neighbours.</li>
+</ul>
+<p>Almost all the work of elastic deformation is stored and given back on unloading (Dieter 52). In plastic deformation most of it becomes heat, and only about 10% stays in the metal, mainly as dislocations (Dieter 231).</p>
+</section>
+<section id="the-four-elastic-constants" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-four-elastic-constants"><span class="header-section-number">2.2</span> The four elastic constants</h2>
+<p><strong>Q 16 CT: What are the elastic constants? Q 19-1a: Define modulus of rigidity.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Definition</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Young’s modulus <span class="math inline">\(E\)</span></td>
+<td>longitudinal stress ÷ longitudinal strain</td>
+<td>stiffness in tension</td>
+</tr>
+<tr class="even">
+<td><strong>Modulus of rigidity <span class="math inline">\(\eta\)</span></strong></td>
+<td>tangential (shear) stress ÷ shear strain, within the elastic limit</td>
+<td>resistance to change of <em>shape</em></td>
+</tr>
+<tr class="odd">
+<td>Bulk modulus <span class="math inline">\(K\)</span></td>
+<td>hydrostatic stress ÷ volume strain</td>
+<td>resistance to change of <em>volume</em></td>
+</tr>
+<tr class="even">
+<td>Poisson’s ratio <span class="math inline">\(\nu\)</span></td>
+<td>lateral strain ÷ longitudinal strain (absolute value)</td>
+<td>sideways contraction</td>
+</tr>
+</tbody>
+</table>
+<p>For a cube of side <span class="math inline">\(L\)</span> with its base fixed and its top face moved by <span class="math inline">\(l\)</span> under a tangential force <span class="math inline">\(F\)</span> on area <span class="math inline">\(a\)</span>:</p>
+<p><span class="math display">\[
+\eta = \frac{\tau}{\theta} = \frac{F/a}{l/L} = \frac{FL}{al}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/rigidity-cube.png" class="img-fluid figure-img" style="width:40.0%"></p>
+<figcaption>Shear of a cube with its base fixed. E&amp;P slide 17 (course slides).</figcaption>
+</figure>
+</div>
+<p>An isotropic solid has only <strong>two</strong> independent constants (Meyers 231). Any two fix the others.</p>
+<table class="caption-top table">
+<caption>Typical values at room temperature. Dieter Table 2-1, p.&nbsp;49.</caption>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span> (GPa)</th>
+<th style="text-align: right;"><span class="math inline">\(\eta\)</span> (GPa)</th>
+<th style="text-align: right;"><span class="math inline">\(\nu\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aluminium alloys</td>
+<td style="text-align: right;">72.4</td>
+<td style="text-align: right;">27.5</td>
+<td style="text-align: right;">0.31</td>
+</tr>
+<tr class="even">
+<td>Copper</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">41.4</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr class="odd">
+<td>Plain carbon and low-alloy steel</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr class="even">
+<td>18-8 stainless steel</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">65.6</td>
+<td style="text-align: right;">0.28</td>
+</tr>
+<tr class="odd">
+<td>Tungsten</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="relations-between-the-constants" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="relations-between-the-constants"><span class="header-section-number">2.3</span> Relations between the constants</h2>
+<p>The course notes quote the first two relations without proof. The missing steps are below.</p>
+<p><strong>Step 1: <span class="math inline">\(E = 3K(1-2\nu)\)</span>.</strong> Each stress stretches its own direction and contracts the other two, so (Dieter 48)</p>
+<p><span class="math display">\[
+\varepsilon_x = \frac1E\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right],\quad\text{and similarly for } \varepsilon_y,\ \varepsilon_z
+\]</span></p>
+<p>Add the three. The sum of the strains is the volume strain <span class="math inline">\(\Delta\)</span>, and the sum of the stresses is <span class="math inline">\(3\sigma_m\)</span>:</p>
+<p><span class="math display">\[
+\Delta = \frac{1-2\nu}{E}\,3\sigma_m \quad\Rightarrow\quad K = \frac{\sigma_m}{\Delta} = \frac{E}{3(1-2\nu)}
+\]</span></p>
+<p><strong>Step 2: <span class="math inline">\(E = 2\eta(1+\nu)\)</span>.</strong> Pure shear <span class="math inline">\(\tau\)</span> is the same as a tension <span class="math inline">\(\sigma_1=\tau\)</span> and a compression <span class="math inline">\(\sigma_2=-\tau\)</span> at 45° (Meyers 95–96). The strain along the 45° diagonal is</p>
+<p><span class="math display">\[
+\varepsilon_1 = \frac1E(\sigma_1-\nu\sigma_2) = \frac{\tau(1+\nu)}{E}
+\]</span></p>
+<p>From the geometry of the sheared square, the diagonal strain is half the angle of shear, <span class="math inline">\(\varepsilon_1=\gamma/2=\tau/2\eta\)</span>. Equating the two gives <span class="math inline">\(\eta = E/2(1+\nu)\)</span>.</p>
+<p><strong>Step 3: eliminate <span class="math inline">\(\nu\)</span>.</strong> From step 1, <span class="math inline">\(\nu=\frac12\left(1-\frac{E}{3K}\right)\)</span>. From step 2, <span class="math inline">\(\nu=\frac{E}{2\eta}-1\)</span>. Equating them:</p>
+<p><span class="math display">\[
+\boxed{\frac9E=\frac3\eta+\frac1K}\qquad\text{or}\qquad E=\frac{9K\eta}{3K+\eta}
+\]</span></p>
+<p><strong>Limits of <span class="math inline">\(\nu\)</span>.</strong> <span class="math inline">\(K\)</span> and <span class="math inline">\(\eta\)</span> must be positive, so <span class="math inline">\(1-2\nu&gt;0\)</span> and <span class="math inline">\(1+\nu&gt;0\)</span>, giving <span class="math inline">\(-1&lt;\nu&lt;0.5\)</span>. Most metals are near 0.33. In plastic flow the volume is constant (<span class="math inline">\(\Delta=0\)</span>), so <span class="math inline">\(\nu\)</span> is taken as <span class="math inline">\(\tfrac12\)</span> (Dieter 74; Bhaduri 7).</p>
+</section>
+<section id="idealised-stressstrain-curves" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="idealised-stressstrain-curves"><span class="header-section-number">2.4</span> Idealised stress–strain curves</h2>
+<p><strong>Q 16 CT: Draw rigid, linear elastic and plastic behaviour.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/ideal-behaviours.svg" class="img-fluid figure-img"></p>
+<figcaption>Idealised stress–strain behaviours, redrawn from the course book, pp.&nbsp;7–9.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<caption>The models used in forming theory. Huda 17–18.</caption>
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rigid–perfectly plastic</td>
+<td>Severe deformation, where the elastic strain is negligible</td>
+</tr>
+<tr class="even">
+<td>Elastic–perfectly plastic</td>
+<td>Hot working, where there is no net strain hardening</td>
+</tr>
+<tr class="odd">
+<td>Rigid–linear hardening</td>
+<td>Cold working at large strains, such as wire drawing</td>
+</tr>
+<tr class="even">
+<td>Power law, <span class="math inline">\(\sigma=K\varepsilon^n\)</span></td>
+<td>Calculating real cold-working loads</td>
+</tr>
+</tbody>
+</table>
+<p>Dieter (71) adds that a heavily cold-worked ductile metal comes close to rigid–perfectly plastic, because it has little capacity left to harden.</p>
+</section>
+</section>
+<section id="sec-true" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> True and engineering stress and strain</h1>
+<section id="why-two-definitions" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="why-two-definitions"><span class="header-section-number">3.1</span> Why two definitions</h2>
+<p>Engineering values divide by the <em>original</em> dimensions. In plastic deformation the area and length change a great deal, so the instantaneous dimensions are needed (Dieter 72).</p>
+</section>
+<section id="derivation" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="derivation"><span class="header-section-number">3.2</span> Derivation</h2>
+<p><strong>Q 16-1a, 16 CT, 18-2c, 19-1a: Determine the relations between true and engineering stress and strain (3–4 marks).</strong></p>
+<p><strong>Definitions.</strong> <span class="math inline">\(F\)</span> is the load, <span class="math inline">\(A_0, l_0\)</span> the original area and length, and <span class="math inline">\(A, l\)</span> the instantaneous ones.</p>
+<p><span class="math display">\[
+\sigma_n=\frac{F}{A_0},\qquad \varepsilon_n=\frac{l-l_0}{l_0},\qquad \sigma_t=\frac{F}{A}
+\]</span></p>
+<p><strong>Strain.</strong> Each small extension <span class="math inline">\(dl\)</span> is divided by the length at that moment:</p>
+<p><span class="math display">\[
+\varepsilon_t=\int_{l_0}^{l}\frac{dl}{l}=\ln\frac{l}{l_0}
+\]</span></p>
+<p>From the definition of engineering strain, <span class="math inline">\(\varepsilon_n=\dfrac{l}{l_0}-1\)</span>, so <span class="math inline">\(\dfrac{l}{l_0}=1+\varepsilon_n\)</span> and</p>
+<p><span class="math display">\[
+\boxed{\varepsilon_t=\ln(1+\varepsilon_n)}
+\]</span></p>
+<p><strong>Stress.</strong> Volume is constant in plastic deformation, <span class="math inline">\(A_0l_0=Al\)</span>, so <span class="math inline">\(\dfrac{A_0}{A}=\dfrac{l}{l_0}=1+\varepsilon_n\)</span>. Then</p>
+<p><span class="math display">\[
+\sigma_t=\frac FA=\frac{F}{A_0}\cdot\frac{A_0}{A}\qquad\Rightarrow\qquad\boxed{\sigma_t=\sigma_n(1+\varepsilon_n)}
+\]</span></p>
+<p><strong>State the limit:</strong> both boxed results hold only while the elongation is uniform, that is, <strong>up to necking</strong>. After that use the neck area: <span class="math inline">\(\sigma_t=F/A_\text{neck}\)</span> and <span class="math inline">\(\varepsilon_t=\ln(A_0/A_\text{neck})\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/true-vs-engineering.png" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Engineering and true curves. <span class="math inline">\(M\)</span> and <span class="math inline">\(M'\)</span> mark maximum load. E&amp;P slide 25 (course slides).</figcaption>
+</figure>
+</div>
+</section>
+<section id="why-true-strain-is-better" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="why-true-strain-is-better"><span class="header-section-number">3.3</span> Why true strain is better</h2>
+<ol type="1">
+<li><strong>Tension and compression become symmetrical.</strong> Doubling the length gives <span class="math inline">\(\ln2\)</span>, and halving it gives <span class="math inline">\(-\ln2\)</span>. The engineering strains are <span class="math inline">\(+1\)</span> and <span class="math inline">\(-0.5\)</span>. Squeezing to zero height gives <span class="math inline">\(\varepsilon_t=-\infty\)</span>, which makes sense, while engineering strain gives only <span class="math inline">\(-1\)</span> (Kalpakjian 88).</li>
+<li><strong>Strains add up.</strong> Stretch a 50 mm rod by 10% three times, to 66.55 mm. The engineering steps add to 0.30 but the total is 0.331. The true strains add exactly: <span class="math inline">\(3\ln1.1=0.286=\ln(66.55/50)\)</span> (Dieter 73–74).</li>
+<li><strong>Constant volume is simple:</strong> <span class="math inline">\(\varepsilon_1+\varepsilon_2+\varepsilon_3=0\)</span> (Dieter 74).</li>
+</ol>
+<table class="caption-top table">
+<caption>Below about 0.1 the two are nearly equal. Dieter 73.</caption>
+<thead>
+<tr class="header">
+<th>True strain</th>
+<th style="text-align: right;">0.01</th>
+<th style="text-align: right;">0.10</th>
+<th style="text-align: right;">0.20</th>
+<th style="text-align: right;">0.50</th>
+<th style="text-align: right;">1.0</th>
+<th style="text-align: right;">4.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Engineering strain</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.105</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">53.6</td>
+</tr>
+</tbody>
+</table>
+<p>In forming, reduction <span class="math inline">\(r=(A_0-A_1)/A_0\)</span> is often given instead of strain. Then <span class="math inline">\(\varepsilon_t=\ln\dfrac{1}{1-r}\)</span>. For compression the usual sign convention is reversed, so that <span class="math inline">\(\varepsilon=\ln(h_0/h_1)\)</span> is positive (Merged, “Compression”).</p>
+</section>
+</section>
+<section id="the-tensile-curve" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> The tensile curve</h1>
+<section id="reading-the-curve" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="reading-the-curve"><span class="header-section-number">4.1</span> Reading the curve</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/yield-behaviour.png" class="img-fluid figure-img"></p>
+<figcaption>Stress–strain curve of a typical metal (a), and of a steel with a yield point (b). E&amp;P slide 12 (course slides).</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Elastic region:</strong> follows Hooke’s law up to the proportional limit.</li>
+<li><strong>Yield:</strong> many metals show no sharp yield point, so a line is drawn parallel to the elastic slope from a strain of 0.002. Where it meets the curve is the 0.2% offset yield strength.</li>
+<li><strong>Uniform plastic flow:</strong> the load rises because hardening outweighs the loss of area.</li>
+<li><strong>Maximum load:</strong> the ultimate tensile strength, <span class="math inline">\(F_{max}/A_0\)</span>. Necking starts here.</li>
+<li><strong>Necking to fracture:</strong> the engineering stress falls. The <em>true</em> stress at the neck keeps rising.</li>
+</ol>
+<p>On unloading from the plastic region the metal returns along a line parallel to the elastic slope. The elastic strain is recovered and the plastic strain stays.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The course book (p.&nbsp;9) calls the strength at rupture the ultimate tensile strength. The teacher’s slides, Dieter (75) and Kalpakjian (85) all use the <em>maximum</em> load. Use the maximum.</p>
+</div>
+</div>
+</section>
+<section id="sec-neck" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-neck"><span class="header-section-number">4.2</span> Necking and tensile strength</h2>
+<p>The course notes state that necking begins at <span class="math inline">\(\varepsilon=n\)</span>. The proof (Dieter 289–290):</p>
+<p>Two effects compete as the bar stretches. Strain hardening raises the load it can carry, and the shrinking area lowers it. Necking starts when they balance, at maximum load, <span class="math inline">\(dF=0\)</span>:</p>
+<p><span class="math display">\[
+F=\sigma A \;\Rightarrow\; dF=\sigma\,dA+A\,d\sigma=0 \;\Rightarrow\; \frac{d\sigma}{\sigma}=-\frac{dA}{A}
+\]</span></p>
+<p>Constant volume gives <span class="math inline">\(-dA/A=dl/l=d\varepsilon\)</span>, so</p>
+<p><span class="math display">\[
+\boxed{\frac{d\sigma}{d\varepsilon}=\sigma}\quad\text{at necking}
+\]</span></p>
+<p>With <span class="math inline">\(\sigma=K\varepsilon^n\)</span>: <span class="math inline">\(\;nK\varepsilon^{n-1}=K\varepsilon^n\)</span>, therefore</p>
+<p><span class="math display">\[
+\boxed{\varepsilon_u=n}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-8-8-considere.jpg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Considère’s construction. On axes of true stress against engineering strain, the tangent drawn from <span class="math inline">\(e=-1\)</span> touches the curve at maximum load. Dieter Fig. 8-8, p.&nbsp;290.</figcaption>
+</figure>
+</div>
+<p><strong>Tensile strength from <span class="math inline">\(K\)</span> and <span class="math inline">\(n\)</span>.</strong> At necking the true stress is <span class="math inline">\(Kn^n\)</span>, and <span class="math inline">\(A/A_0=e^{-\varepsilon_u}=e^{-n}\)</span> (here <span class="math inline">\(e=2.718\)</span>). So</p>
+<p><span class="math display">\[
+\text{true UTS}=Kn^n,\qquad \text{engineering UTS}=Kn^ne^{-n}=K\left(\frac ne\right)^n
+\]</span></p>
+</section>
+<section id="sec-luders" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-luders"><span class="header-section-number">4.3</span> Yield point and Lüders bands</h2>
+<p><strong>Q 16-2b, 20-7c: Short note on Lüders bands.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-6-8-luders.jpg" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Yield-point behaviour of low-carbon steel, with a Lüders band spreading along the specimen. Dieter Fig. 6-8, p.&nbsp;198.</figcaption>
+</figure>
+</div>
+<p><strong>What they are.</strong> Lüders bands (also <em>stretcher strains</em> or <em>Hartmann lines</em>) are visible bands of locally yielded metal, at about 45° to the tensile axis. They form in metals with a sharp yield point, mainly annealed low-carbon steel (Dieter 197–198).</p>
+<p><strong>How they form</strong></p>
+<ol type="1">
+<li>Carbon and nitrogen atoms gather at dislocations and pin them (the <em>Cottrell atmosphere</em>). As little as 0.001% is enough.</li>
+<li>At the <strong>upper yield point</strong> the stress is high enough to free the dislocations or create new ones. A band yields at a stress concentration and the load drops to the <strong>lower yield point</strong>.</li>
+<li>Dislocations pile up at grain boundaries at the edge of the band and trigger slip in the next grain, so the band spreads at nearly constant load. This is the <strong>yield-point elongation</strong>.</li>
+<li>When the bands cover the whole gauge length, normal strain hardening begins.</li>
+</ol>
+<p><strong>Why they matter.</strong> They leave surface markings on pressed and deep-drawn sheet.</p>
+<p><strong>Prevention</strong> (Dieter 201–202)</p>
+<ul>
+<li>Give the sheet a light <strong>skin-pass (temper) rolling</strong> or roller levelling, to strain it past the yield-point elongation, and form it <em>before it ages</em>.</li>
+<li>Tie up the carbon and nitrogen with Al, V, Ti, Nb or B.</li>
+</ul>
+<p><strong>Strain aging.</strong> If the strained steel is left for days at room temperature, or hours at about 400 K, carbon and nitrogen diffuse back to the dislocations. The yield point returns at a higher stress and ductility falls (Dieter 201). Recovery is the opposite kind of change: it <em>softens</em> the metal as dislocations rearrange and annihilate (Q 20B-1a).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-6-9-strain-aging.jpg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Strain aging of low-carbon steel. A: first loading. B: reloaded at once from <span class="math inline">\(X\)</span>, with no yield point. C: reloaded after aging, when the yield point returns. Dieter Fig. 6-9, p.&nbsp;202.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-hard" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Strain hardening</h1>
+<section id="definition-and-mechanism" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="definition-and-mechanism"><span class="header-section-number">5.1</span> Definition and mechanism</h2>
+<p><strong>Q 17-4b, 20-1b: Define strain hardening. Describe the mechanism.</strong></p>
+<p><strong>Strain (work) hardening</strong> is the increase in the stress needed to continue plastic deformation, caused by the previous plastic deformation (Dieter 139). It strengthens metals that do not respond to heat treatment.</p>
+<p><strong>Mechanism.</strong> Plastic flow is dislocation motion, so anything that blocks dislocations hardens the metal.</p>
+<ol type="1">
+<li>Deformation multiplies dislocations, for example by Frank–Read sources. The density rises from about <span class="math inline">\(10^{3}\)</span>–<span class="math inline">\(10^{4}\)</span> mm⁻² in a good annealed crystal to <span class="math inline">\(10^{8}\)</span>–<span class="math inline">\(10^{10}\)</span> mm⁻² after cold work (Dieter 139).</li>
+<li>The dislocations get in each other’s way (Dieter 139–141, 232):
+<ul>
+<li><strong>Pile-ups</strong> at barriers create a <em>back stress</em> that opposes further slip.</li>
+<li><strong>Sessile (Lomer–Cottrell) locks</strong> form where dislocations on intersecting planes combine.</li>
+<li><strong>Forest cutting:</strong> a moving dislocation cuts others that thread its plane, which leaves <em>jogs</em> that resist motion.</li>
+</ul></li>
+<li>Tangles grow into a <strong>cell structure</strong>: walls dense with dislocations around nearly clear interiors.</li>
+<li>In polycrystals, <strong>grain boundaries</strong> also block slip, and grains must deform on several slip systems to stay together, so they harden faster than single crystals (Bhaduri 24).</li>
+</ol>
+<p>The flow stress follows the dislocation density <span class="math inline">\(\rho\)</span> (Dieter 232):</p>
+<p><span class="math display">\[
+\sigma_0=\sigma_i+\alpha\,\eta\,b\sqrt\rho
+\]</span></p>
+<p>where <span class="math inline">\(\sigma_i\)</span> is the friction stress of the lattice, <span class="math inline">\(b\)</span> the Burgers vector and <span class="math inline">\(\alpha\)</span> a constant.</p>
+</section>
+<section id="three-stages-of-work-hardening" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="three-stages-of-work-hardening"><span class="header-section-number">5.2</span> Three stages of work hardening</h2>
+<p><strong>Q 20-2a: Briefly explain the work hardening stages.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-4-33-stages.jpg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Flow curve of an fcc single crystal. Dieter Fig. 4-33, p.&nbsp;142.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<caption>Dieter 142–143; Meyers 381–384.</caption>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 53%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What happens</th>
+<th>Hardening rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>I: easy glide</strong></td>
+<td>Slip on one system only. Dislocations travel far and many leave at the surface</td>
+<td>Very low</td>
+</tr>
+<tr class="even">
+<td><strong>II: linear hardening</strong></td>
+<td>Slip on several systems. Locks, tangles and cells form</td>
+<td>High and nearly constant, about 10 times stage I. Nearly independent of temperature</td>
+</tr>
+<tr class="odd">
+<td><strong>III: dynamic recovery</strong></td>
+<td>The stress is high enough for screw dislocations to <strong>cross-slip</strong> around obstacles and annihilate</td>
+<td>Falls steadily (parabolic)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Polycrystals have no stage I</strong>, because several slip systems act from the start (Meyers 383).</li>
+<li><strong>Stacking-fault energy</strong> decides when stage III begins. Aluminium (high) cross-slips easily, so stage II is short. Brass and austenitic stainless steel (low) cross-slip with difficulty, so stage II lasts longer and they harden strongly (Meyers 383–384).</li>
+<li>Raising the temperature shortens stages I and II (Dieter 144).</li>
+</ul>
+</section>
+<section id="the-flow-curve" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="the-flow-curve"><span class="header-section-number">5.3</span> The flow curve</h2>
+<p><span class="math display">\[
+\sigma=K\varepsilon^n \qquad\Rightarrow\qquad \log\sigma=\log K+n\log\varepsilon
+\]</span></p>
+<ul>
+<li><span class="math inline">\(K\)</span> is the true stress at <span class="math inline">\(\varepsilon=1\)</span>, and <span class="math inline">\(n\)</span> the slope of the log–log line.</li>
+<li><span class="math inline">\(n=0\)</span> is perfectly plastic and <span class="math inline">\(n=1\)</span> perfectly elastic. Most metals lie between 0.1 and 0.5.</li>
+<li>It holds only from yield to maximum load (Dieter 71).</li>
+</ul>
+<p>Typical values (Kalpakjian Table 2.3, p.&nbsp;90): annealed low-carbon steel 530 MPa and 0.26; annealed copper 315 MPa and 0.54; annealed 70-30 brass 900 MPa and 0.49; annealed 304 stainless 1275 MPa and 0.45; aluminium 6061-T6 410 MPa and 0.05.</p>
+<p><strong>Average flow stress</strong> from 0 to <span class="math inline">\(\varepsilon\)</span> is the area under the curve divided by the strain:</p>
+<p><span class="math display">\[
+\bar\sigma_f=\frac1\varepsilon\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\boxed{\frac{K\varepsilon^n}{1+n}}
+\]</span></p>
+</section>
+<section id="sec-effects" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-effects"><span class="header-section-number">5.4</span> Effects on metal working</h2>
+<p><strong>Q 19-1b: Effects of strain hardening rate in metal working. Q 18-2a: Effect of cold working.</strong></p>
+<p>The strain hardening rate is <span class="math inline">\(\dfrac{d\sigma}{d\varepsilon}=nK\varepsilon^{n-1}=\dfrac{n\sigma}{\varepsilon}\)</span>. A <strong>high rate</strong> (<span class="math inline">\(n\)</span> large):</p>
+<ul>
+<li><strong>delays necking</strong>, since <span class="math inline">\(\varepsilon_u=n\)</span>, so sheet can be stretched further. Where one region thins it hardens, and strain passes to its neighbours;</li>
+<li><strong>raises the strength</strong> of the finished part;</li>
+<li><strong>raises the load and power</strong> as the reduction increases, and so the tool wear;</li>
+<li><strong>limits the reduction per pass</strong>, so intermediate annealing is needed sooner.</li>
+</ul>
+<p>A <strong>low rate</strong> (<span class="math inline">\(n\)</span> small) gives lower loads, but strain concentrates early and the metal necks.</p>
+<p><strong>Effects of cold work on the metal</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-6-29-cold-work.jpg" class="img-fluid figure-img" style="width:48.0%"></p>
+<figcaption>Tensile properties against cold work. Dieter Fig. 6-29, p.&nbsp;232.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Strength and hardness rise; elongation and reduction of area fall.</li>
+<li>Grains are elongated in the working direction, and a texture develops at large reductions.</li>
+<li>Density and electrical conductivity fall slightly to appreciably. Corrosion resistance falls because of the stored energy (Dieter 232).</li>
+</ul>
+<p>The amount is given as <span class="math inline">\(\%CW=\dfrac{A_0-A_d}{A_0}\times100\)</span>.</p>
+</section>
+<section id="sec-soft" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-soft"><span class="header-section-number">5.5</span> Hardening and softening</h2>
+<p><strong>Q 16-2a: Differentiate between hardening and softening mechanisms. Justify the terms (6 marks).</strong></p>
+<table class="caption-top table">
+<caption>Dieter Chapter 6; Meyers 392–395.</caption>
+<colgroup>
+<col style="width: 17%">
+<col style="width: 41%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Hardening</th>
+<th>Softening</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Effect</td>
+<td>Flow stress rises, ductility usually falls</td>
+<td>Flow stress falls, ductility usually returns</td>
+</tr>
+<tr class="even">
+<td>Dislocations</td>
+<td>Multiply, or are blocked</td>
+<td>Annihilate, rearrange or are released</td>
+</tr>
+<tr class="odd">
+<td>Internal energy</td>
+<td>Stored energy rises when hardening is by cold work</td>
+<td>Stored energy is released in recovery and recrystallization</td>
+</tr>
+<tr class="even">
+<td>Favoured by</td>
+<td>Low temperature, high strain rate</td>
+<td>High temperature, long time</td>
+</tr>
+<tr class="odd">
+<td>Mechanisms</td>
+<td>Strain hardening; grain refinement; solid solution; precipitates and dispersed particles; martensite; strain aging</td>
+<td>Recovery; recrystallization; grain growth; the Bauschinger effect; heating during fast deformation; grains rotating to easier slip</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Justification.</strong> The strength of a metal is set by how easily dislocations move. <em>Hardening</em> covers every process that makes this more difficult, and <em>softening</em> every process that makes it easier. The two terms are therefore enough to describe the mechanical behaviour, because the flow stress at any moment is the balance between them:</p>
+<ul>
+<li><strong>Cold working:</strong> hardening wins, so the flow curve keeps rising.</li>
+<li><strong>Hot working:</strong> recovery and recrystallization keep pace with hardening, so the flow stress stays nearly constant (Dieter 524).</li>
+<li><strong>Annealing after cold work:</strong> only softening acts.</li>
+</ul>
+</section>
+<section id="recrystallization-temperature-of-18-8-steel" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="recrystallization-temperature-of-18-8-steel"><span class="header-section-number">5.6</span> Recrystallization temperature of 18-8 steel</h2>
+<p><strong>Q 20-2a: Find <span class="math inline">\(T_{rec}\)</span> for 18-8 stainless steel.</strong></p>
+<p>Use the teacher’s formula sheet: <span class="math inline">\(T_{rec}=0.4\,T_m\)</span> with <span class="math inline">\(T_m\)</span> in <strong>kelvin</strong>, and</p>
+<p><span class="math display">\[
+\begin{aligned}
+T_m=1537-(&amp;88C+8Si+5Mn+5Cu+1.5Cr\\
+&amp;+4Ni+2Mo+2V+30P+25S)\ °\text{C}
+\end{aligned}
+\]</span></p>
+<p>For 18% Cr and 8% Ni, ignoring the other elements:</p>
+<p><span class="math display">\[
+T_m=1537-(1.5\times18+4\times8)=1478\,°\text{C}=1751\ \text{K}
+\]</span></p>
+<p><span class="math display">\[
+T_{rec}=0.4\times1751=700\ \text{K}\approx\mathbf{427\,°C}
+\]</span></p>
+<p>This is a rule-of-thumb value. Kalpakjian (Section 1.7) gives a range of 0.3–0.5 <span class="math inline">\(T_m\)</span>. Alloying raises the recrystallization temperature and more prior cold work lowers it, so a real 18-8 steel can need a much higher temperature.</p>
+</section>
+</section>
+<section id="strain-rate-temperature-and-orientation" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Strain rate, temperature and orientation</h1>
+<section id="sec-rate" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-rate"><span class="header-section-number">6.1</span> Strain rate</h2>
+<p><strong>Q 18-2a: Effect of rate of deformation. Q 20-1c: Effect of strain rate.</strong></p>
+<p><strong>Deformation rate</strong> is the speed <span class="math inline">\(v\)</span> of the tool or crosshead, in m/s. <strong>Strain rate</strong> depends on the size of the piece too, in s⁻¹ (Dieter 296–297, 530):</p>
+<p><span class="math display">\[
+\dot\varepsilon=\frac{d\varepsilon}{dt}=\frac vl\ \text{(tension)},\qquad \dot\varepsilon=\frac vh\ \text{(upsetting)}
+\]</span></p>
+<p>At the same speed, a 20 mm piece is strained five times faster than a 100 mm piece (Kalpakjian 92).</p>
+<p><span class="math display">\[
+\sigma=C\dot\varepsilon^{\,m},\qquad m=\frac{\log(\sigma_2/\sigma_1)}{\log(\dot\varepsilon_2/\dot\varepsilon_1)}
+\]</span></p>
+<table class="caption-top table">
+<caption>Kalpakjian 93.</caption>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Typical <span class="math inline">\(m\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cold working</td>
+<td>up to 0.05</td>
+</tr>
+<tr class="even">
+<td>Hot working</td>
+<td>0.05–0.4</td>
+</tr>
+<tr class="odd">
+<td>Superplastic</td>
+<td>0.3–0.85</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Effects of a higher strain rate</strong></p>
+<ol type="1">
+<li><strong>The flow stress rises</strong>, because dislocations must move faster and have less time to pass obstacles with the help of heat.</li>
+<li><strong>The effect is much stronger when hot.</strong> For pure aluminium, raising the rate 100 times multiplies the flow stress by 1.35 at 294 K but by 2.64 at 713 K (Dieter 298).</li>
+<li><strong>The workpiece heats up</strong>, since there is no time for heat to escape. Aluminium at 200 MPa strained to 1.0 warms by about 78 K (Dieter 526). This can soften the metal locally and cause shear bands (Meyers 394–395).</li>
+<li><strong>Lubrication improves</strong>, as long as the film holds (Dieter 530).</li>
+<li>In hot working there is <strong>less time for recrystallization</strong>, so a higher working temperature is needed.</li>
+</ol>
+<p>A high <span class="math inline">\(m\)</span> delays the growth of a neck. The thin region strains faster, so it becomes stronger and passes the strain on. This is the basis of superplasticity.</p>
+<p><strong><span class="math inline">\(n\)</span> or <span class="math inline">\(m\)</span>?</strong> Strain hardening (<span class="math inline">\(n\)</span>) controls the <em>start</em> of necking and matters in cold forming. Rate hardening (<span class="math inline">\(m\)</span>) controls how fast the neck <em>grows</em> and matters in hot and superplastic forming.</p>
+</section>
+<section id="grain-orientation" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="grain-orientation"><span class="header-section-number">6.2</span> Grain orientation</h2>
+<p><strong>Q 20-1c: Effect of grain orientation on deformation.</strong></p>
+<p>Slip starts when the shear stress <em>resolved</em> on the slip plane, in the slip direction, reaches a critical value (Schmid’s law, Dieter 124–125):</p>
+<p><span class="math display">\[
+\tau_R=\sigma\cos\phi\cos\lambda
+\]</span></p>
+<p><span class="math inline">\(\phi\)</span> is the angle between the load and the slip plane normal, and <span class="math inline">\(\lambda\)</span> the angle between the load and the slip direction. <span class="math inline">\(\cos\phi\cos\lambda\)</span> is the Schmid factor, at most 0.5.</p>
+<ul>
+<li><strong>Favourable grains</strong> (both angles near 45°) yield first, at a low applied stress.</li>
+<li><strong>Unfavourable grains</strong> need a much higher stress. If the slip plane is parallel or perpendicular to the load, <span class="math inline">\(\tau_R=0\)</span> and there is no slip on it.</li>
+<li><strong>Random grains</strong> average out, so the metal is nearly isotropic.</li>
+<li><strong>Aligned grains (texture)</strong> make it anisotropic.</li>
+</ul>
+</section>
+<section id="sec-aniso" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-aniso"><span class="header-section-number">6.3</span> Plastic anisotropy</h2>
+<p><strong>Q 20-2a: Express the concept of plastic anisotropy.</strong></p>
+<p><strong>Plastic anisotropy</strong> means that yield stress and plastic flow depend on the direction of loading. It has two sources (Meyers 231; Bhaduri 457–458):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Crystallographic texture</th>
+<th>Mechanical fibering</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cause</td>
+<td>Grains rotate to a preferred orientation in heavy rolling or drawing</td>
+<td>Inclusions, cavities and second phases line up along the working direction</td>
+</tr>
+<tr class="even">
+<td>Mainly affects</td>
+<td>Yield strength</td>
+<td>Ductility and fracture</td>
+</tr>
+<tr class="odd">
+<td>Example</td>
+<td><em>Ears</em> on a deep-drawn cup</td>
+<td>Sheet cracks more easily when bent along the stringers</td>
+</tr>
+</tbody>
+</table>
+<p>In sheet it is measured by the plastic strain ratio (Bhaduri 704):</p>
+<p><span class="math display">\[
+r=\frac{\varepsilon_w}{\varepsilon_t}=\frac{\ln(w_0/w)}{\ln(t_0/t)},\qquad \bar r=\frac{r_0+2r_{45}+r_{90}}{4}
+\]</span></p>
+<p>Here <span class="math inline">\(w\)</span> is the width, <span class="math inline">\(t\)</span> the thickness, and the subscripts are angles to the rolling direction. <span class="math inline">\(r=1\)</span> is isotropic. A high <span class="math inline">\(\bar r\)</span> means the sheet resists <em>thinning</em>, which is good for deep drawing. Variation of <span class="math inline">\(r\)</span> within the plane of the sheet causes earing.</p>
+</section>
+</section>
+<section id="sec-work" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Work of deformation</h1>
+<p><strong>Q 20-1b: Derive the elastic and plastic work done in tensile deformation (3 marks).</strong></p>
+<p>For a small extension <span class="math inline">\(dl\)</span> under force <span class="math inline">\(F\)</span>, with <span class="math inline">\(F=\sigma A\)</span> and <span class="math inline">\(dl=l\,d\varepsilon\)</span>:</p>
+<p><span class="math display">\[
+dW=F\,dl=\sigma A\,l\,d\varepsilon=V\sigma\,d\varepsilon \quad\Rightarrow\quad W=V\int\sigma\,d\varepsilon
+\]</span></p>
+<p>So the work per unit volume is the area under the true stress–strain curve.</p>
+<p><strong>Elastic:</strong> <span class="math inline">\(\sigma=E\varepsilon\)</span></p>
+<p><span class="math display">\[
+W_{el}=V\int_0^\varepsilon E\varepsilon\,d\varepsilon=\frac{VE\varepsilon^2}{2}=\frac{V\sigma\varepsilon}{2}=\boxed{\frac{V\sigma^2}{2E}}
+\]</span></p>
+<p><strong>Plastic:</strong> <span class="math inline">\(\sigma=K\varepsilon^n\)</span></p>
+<p><span class="math display">\[
+W_{pl}=V\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\frac{VK\varepsilon^{n+1}}{n+1}=\boxed{\frac{V\sigma\varepsilon}{n+1}}
+\]</span></p>
+<p>In force and extension, the elastic work is <span class="math inline">\(W=\tfrac12Fl\)</span>, with <span class="math inline">\(l\)</span> the extension. The elastic part is usually tiny: about 1% of the total in the course book’s Problem 3 (Merged, “Book Problem 3”).</p>
+</section>
+<section id="sec-bausch" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> The Bauschinger effect</h1>
+<section id="definition" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="definition"><span class="header-section-number">8.1</span> Definition</h2>
+<p>If a metal is strained plastically in one direction, unloaded, and then loaded in the <strong>opposite</strong> direction, it yields at a <strong>lower stress</strong> than it would have done without the pre-strain. This is the <strong>Bauschinger effect</strong> (1881). It is reversible: pre-compression lowers the tensile yield stress in the same way (Dieter 236–237).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/bauschinger-loop-notes.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Tension followed by compression. The starred point is the lowered yield point. IMW p.&nbsp;103 (lecture notes).</figcaption>
+</figure>
+</div>
+<p>The metal is therefore not simply “harder” after cold work. It is harder in the direction it was strained and softer in reverse.</p>
+</section>
+<section id="parameters" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="parameters"><span class="header-section-number">8.2</span> Parameters</h2>
+<p><strong>Q 17-1a: Derive <span class="math inline">\(\beta_{\sigma1},\beta_{\sigma2},\beta_{\sigma3},\beta_\varepsilon,\beta_E\)</span> and discuss the impact on metal working (6 marks).</strong> The paper prints the first three as <span class="math inline">\(\beta_{\alpha1}\)</span> and so on.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/bauschinger-parameters.png" class="img-fluid figure-img"></p>
+<figcaption>(a) Stress parameters. (b) Strain and energy parameters. The reverse curve is drawn on the same side for comparison. Course book Fig. 4, p.&nbsp;4.</figcaption>
+</figure>
+</div>
+<p>Each parameter is a loss, or a recovery, divided by the pre-strain value, which makes it dimensionless. Without a Bauschinger effect the reverse curve would yield at the pre-stress <span class="math inline">\(\sigma_p\)</span>.</p>
+<p><strong>Stress.</strong> The drop from the expected stress <span class="math inline">\(\sigma_p\)</span> to the actual reverse stress, as a fraction of <span class="math inline">\(\sigma_p\)</span>. The three differ only in where the reverse stress is read:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 37%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Reverse stress read at</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\beta_{\sigma1}=\dfrac{\sigma_p-\sigma_r}{\sigma_p}\)</span></td>
+<td>first yield, <span class="math inline">\(\sigma_r\)</span> (about 0.1% strain)</td>
+<td>short-range softening</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_{\sigma2}=\dfrac{\sigma_p-\sigma_{r0.2}}{\sigma_p}\)</span></td>
+<td>0.2% reverse strain</td>
+<td>long-range softening</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_{\sigma3}=\dfrac{\sigma_p-\sigma_{r0.5}}{\sigma_p}\)</span></td>
+<td>0.5% reverse strain</td>
+<td>long-range softening</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\beta_\sigma=0\)</span> means no effect. Since <span class="math inline">\(\sigma_r&lt;\sigma_{r0.2}&lt;\sigma_{r0.5}\)</span>, it follows that <span class="math inline">\(\beta_{\sigma1}&gt;\beta_{\sigma2}&gt;\beta_{\sigma3}\)</span>: the softening fades as reverse straining goes on.</p>
+<p><strong>Strain.</strong> The reverse strain <span class="math inline">\(\varepsilon_r\)</span> needed to climb back to <span class="math inline">\(\sigma_p\)</span>, relative to the pre-strain <span class="math inline">\(\varepsilon_p\)</span>:</p>
+<p><span class="math display">\[
+\beta_\varepsilon=\frac{\varepsilon_r}{\varepsilon_p}
+\]</span></p>
+<p><strong>Energy.</strong> Work per unit volume is <span class="math inline">\(\int\sigma\,d\varepsilon\)</span>. The shaded area <span class="math inline">\(E_s\)</span>, between the level <span class="math inline">\(\sigma_p\)</span> and the reverse curve, is the energy saved. Relative to the pre-strain energy <span class="math inline">\(E_p\)</span>:</p>
+<p><span class="math display">\[
+\beta_E=\frac{E_s}{E_p}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources differ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dieter (237) uses one measure, the <em>Bauschinger strain</em> <span class="math inline">\(\beta\)</span>: the difference in strain between the tension and compression curves at a given stress. The teacher uses the ratios above. Use the teacher’s.</p>
+</div>
+</div>
+</section>
+<section id="causes" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="causes"><span class="header-section-number">8.3</span> Causes</h2>
+<p><strong>Q 17-1b (3 marks), 18-1b (5 marks with consequences).</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/back-stress.svg" class="img-fluid figure-img"></p>
+<figcaption>A moving dislocation meeting (a) another dislocation and (b) particles. Redrawn from course book Fig. 5, p.&nbsp;6.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Back stress</strong> (the teacher’s main explanation). In forward straining, dislocations pile up at grain boundaries, precipitates and other dislocations. The pile-up pushes back on the dislocations behind it. When the load is reversed, this back stress acts <em>with</em> the load, so less applied stress is needed.</li>
+<li><strong>Weaker obstacles behind.</strong> On reversal, dislocations move back through the region they have just crossed, where the barriers are weaker and further apart than those ahead (Orowan; Dieter 237).</li>
+<li><strong>Annihilation.</strong> Sources now produce dislocations of opposite sign. These attract and cancel the existing ones, softening the lattice (Dieter 140; Bhaduri 104).</li>
+<li><strong>Residual stresses between grains</strong> (polycrystals only). Grains yield by different amounts in the first loading. After unloading some are left in compression, and these yield early when the metal is compressed (Bhaduri 105).</li>
+</ol>
+<p><strong>What makes it larger:</strong> more dislocations and more (or finer) precipitates give more back stress. Incoherent particles are bypassed by bowing, so their <em>spacing</em> matters. Coherent ones are cut, so their <em>strength</em> matters (Merged, “Causes: back stress”).</p>
+</section>
+<section id="consequences" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="consequences"><span class="header-section-number">8.4</span> Consequences</h2>
+<ul>
+<li><strong>Work softening</strong> when a cold-worked metal is stressed in reverse. Roller levelling of drawn bar and rolled sheet bends the metal back and forth, which <strong>lowers the yield strength and raises the elongation</strong> (Dieter 237). This is useful when more cold drawing follows.</li>
+<li><strong>Lower strength in service</strong> if a part cold formed in tension later carries compression. Meyers (187–188) warns that the drop is significant and grows with pre-strain, so design must allow for it.</li>
+<li>It matters in <strong>bending of plate</strong> (Dieter 237), where metal is bent and then straightened or loaded in reverse.</li>
+<li><strong>Fatigue:</strong> a larger Bauschinger strain goes with a shorter fatigue life (Merged). Repeated reversal traces a hysteresis loop.</li>
+<li><strong>Theory:</strong> simple plasticity ignores the effect and takes equal yield stresses in tension and compression (Dieter 71), which introduces error when loading reverses.</li>
+</ul>
+</section>
+</section>
+<section id="sec-yield" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Yield criteria</h1>
+<section id="what-a-yield-criterion-is" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="what-a-yield-criterion-is"><span class="header-section-number">9.1</span> What a yield criterion is</h2>
+<p><strong>Q 16-1b, 16 CT, 19-1b.</strong> A <strong>yield criterion</strong> is a mathematical rule that predicts when plastic deformation begins under <em>any combination</em> of stresses. It is needed because a tensile test gives the yield stress for one simple case only, while forming involves stresses in two or three directions.</p>
+<p>A valid criterion for ductile metals must (Dieter 76)</p>
+<ul>
+<li>be <strong>independent of hydrostatic stress</strong>, since uniform pressure does not make metals yield;</li>
+<li>not depend on the choice of axes, for an isotropic metal.</li>
+</ul>
+<p>Both point to the <strong>stress deviator</strong>, the part of the stress left after removing the mean stress <span class="math inline">\(\sigma_m=\frac13(\sigma_1+\sigma_2+\sigma_3)\)</span>. The mean part changes only the volume. The deviator changes the shape.</p>
+</section>
+<section id="von-mises-criterion" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="von-mises-criterion"><span class="header-section-number">9.2</span> Von Mises criterion</h2>
+<p><strong>Q 16-1b: Derive the von Mises criterion and reduce it for principal plane stress (6 marks).</strong></p>
+<p><strong>Statement.</strong> Yielding begins when the second invariant of the stress deviator, <span class="math inline">\(J_2\)</span>, reaches a critical value <span class="math inline">\(k^2\)</span>. Equivalently, it begins when the <strong>distortion energy</strong> per unit volume equals that at yield in simple tension.</p>
+<p><strong>Derivation from distortion energy.</strong> The course slides state the result. Dieter (78–79) and the steps here derive it.</p>
+<p><em>1. Total elastic energy</em> per unit volume, using Hooke’s law in <span class="math inline">\(U=\frac12(\sigma_1\varepsilon_1+\sigma_2\varepsilon_2+\sigma_3\varepsilon_3)\)</span>:</p>
+<p><span class="math display">\[
+U=\frac{1}{2E}\left[\sigma_1^2+\sigma_2^2+\sigma_3^2-2\nu(\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_3\sigma_1)\right]
+\]</span></p>
+<p><em>2. Energy of volume change</em>, from the mean stress and the volume strain <span class="math inline">\(\Delta=\frac{3(1-2\nu)}{E}\sigma_m\)</span>:</p>
+<p><span class="math display">\[
+U_v=\tfrac12\sigma_m\Delta=\frac{1-2\nu}{6E}(\sigma_1+\sigma_2+\sigma_3)^2
+\]</span></p>
+<p><em>3. Distortion energy</em> is the difference:</p>
+<p><span class="math display">\[
+U_d=U-U_v=\frac{1+\nu}{6E}\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]
+\]</span></p>
+<p><em>4. At yield in simple tension</em>, <span class="math inline">\(\sigma_1=\sigma_y\)</span> and <span class="math inline">\(\sigma_2=\sigma_3=0\)</span>:</p>
+<p><span class="math display">\[
+U_d=\frac{1+\nu}{6E}\,2\sigma_y^2
+\]</span></p>
+<p><em>5. Equate</em> steps 3 and 4:</p>
+<p><span class="math display">\[
+\boxed{(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2=2\sigma_y^2}
+\]</span></p>
+<p><strong>The same result from <span class="math inline">\(J_2\)</span> (the teacher’s form).</strong> With <span class="math inline">\(J_2=\frac16[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]=k^2\)</span>:</p>
+<ul>
+<li>simple tension gives <span class="math inline">\(\frac16(2\sigma_y^2)=k^2\)</span>, so <span class="math inline">\(\sigma_y=\sqrt3\,k\)</span>;</li>
+<li>pure shear, <span class="math inline">\(\sigma_1=-\sigma_3=\tau\)</span> and <span class="math inline">\(\sigma_2=0\)</span>, gives <span class="math inline">\(\frac16(\tau^2+\tau^2+4\tau^2)=k^2\)</span>, so <span class="math inline">\(\tau=k\)</span>.</li>
+</ul>
+<p>So <span class="math inline">\(k\)</span> is the yield stress in <strong>pure shear</strong>, and</p>
+<p><span class="math display">\[
+k=\frac{\sigma_y}{\sqrt3}=0.577\,\sigma_y
+\]</span></p>
+<p><strong>Principal plane stress.</strong> Put <span class="math inline">\(\sigma_3=0\)</span> in the boxed equation:</p>
+<p><span class="math display">\[
+(\sigma_1-\sigma_2)^2+\sigma_2^2+\sigma_1^2=2\sigma_y^2
+\]</span></p>
+<p><span class="math display">\[
+\boxed{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_y^2=3k^2}
+\]</span></p>
+<p>This is an <strong>ellipse</strong> in the <span class="math inline">\(\sigma_1\)</span>–<span class="math inline">\(\sigma_2\)</span> plane, with semi-axes <span class="math inline">\(\sqrt2\,\sigma_y\)</span> and <span class="math inline">\(\sqrt{2/3}\,\sigma_y\)</span>. Points inside are elastic, and points on it yield.</p>
+<p>With shear stresses present, the general form is</p>
+<p><span class="math display">\[
+\sigma_y=\frac{1}{\sqrt2}\left[(\sigma_x-\sigma_y')^2+(\sigma_y'-\sigma_z)^2+(\sigma_z-\sigma_x)^2+6(\tau_{xy}^2+\tau_{yz}^2+\tau_{zx}^2)\right]^{1/2}
+\]</span></p>
+<p>where <span class="math inline">\(\sigma_y'\)</span> is the normal stress in the <span class="math inline">\(y\)</span> direction, written with a prime only to separate it from the yield stress.</p>
+</section>
+<section id="tresca-criterion" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="tresca-criterion"><span class="header-section-number">9.3</span> Tresca criterion</h2>
+<p><strong>Q 16 CT: Describe the Tresca criterion for uniaxial tension and pure shear (3 marks).</strong></p>
+<p><strong>Statement.</strong> Yielding begins when the maximum shear stress reaches the value it has at yield in simple tension.</p>
+<p><span class="math display">\[
+\tau_{max}=\frac{\sigma_1-\sigma_3}{2}\qquad(\sigma_1\text{ largest},\ \sigma_3\text{ smallest, with sign})
+\]</span></p>
+<ul>
+<li><strong>Uniaxial tension:</strong> <span class="math inline">\(\sigma_1=\sigma_y\)</span>, <span class="math inline">\(\sigma_2=\sigma_3=0\)</span>, so <span class="math inline">\(\tau_{max}=\sigma_y/2\)</span>. The criterion is therefore</li>
+</ul>
+<p><span class="math display">\[
+\boxed{\sigma_1-\sigma_3=\sigma_y}
+\]</span></p>
+<ul>
+<li><strong>Pure shear:</strong> <span class="math inline">\(\sigma_1=-\sigma_3=k\)</span>, <span class="math inline">\(\sigma_2=0\)</span>, so <span class="math inline">\(2k=\sigma_y\)</span> and <span class="math inline">\(\boxed{k=\sigma_y/2}\)</span>.</li>
+</ul>
+</section>
+<section id="comparison" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="comparison"><span class="header-section-number">9.4</span> Comparison</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/01-fundamentals/dieter-3-5-yield-locus.jpg" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>The two criteria in plane stress. The third principal stress is called <span class="math inline">\(\sigma_3\)</span> here, and <span class="math inline">\(\sigma_2=0\)</span>. Dieter Fig. 3-5, p.&nbsp;82.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Von Mises</th>
+<th>Tresca</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Based on</td>
+<td>Distortion energy</td>
+<td>Maximum shear stress</td>
+</tr>
+<tr class="even">
+<td>Stresses used</td>
+<td>All three</td>
+<td>Largest and smallest only</td>
+</tr>
+<tr class="odd">
+<td>Surface in stress space</td>
+<td>Circular cylinder</td>
+<td>Hexagonal prism inside it</td>
+</tr>
+<tr class="even">
+<td>Yield in pure shear</td>
+<td><span class="math inline">\(0.577\,\sigma_y\)</span></td>
+<td><span class="math inline">\(0.5\,\sigma_y\)</span></td>
+</tr>
+<tr class="odd">
+<td>Accuracy for ductile metals</td>
+<td>Better</td>
+<td>Conservative (safe)</td>
+</tr>
+<tr class="even">
+<td>Need to rank the stresses first?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>They agree in uniaxial and equal biaxial tension. They differ most in <strong>pure shear</strong>, where von Mises gives a yield stress 15.5% higher (Dieter 81).</p>
+<p><strong>Worked example (Dieter 77, 80).</strong> Aluminium alloy, <span class="math inline">\(\sigma_y=500\)</span> MPa, with <span class="math inline">\(\sigma_x=200\)</span>, <span class="math inline">\(\sigma_y'=100\)</span>, <span class="math inline">\(\sigma_z=-50\)</span> and <span class="math inline">\(\tau_{xy}=30\)</span> MPa. Does it yield?</p>
+<p><em>Von Mises:</em></p>
+<p><span class="math display">\[
+\sigma_v=\sqrt{\tfrac12\left[100^2+150^2+250^2+6(30)^2\right]}=\sqrt{\tfrac12(100\,400)}=\mathbf{224\ MPa}
+\]</span></p>
+<p>This is below 500 MPa, so it does not yield. The safety factor is <span class="math inline">\(500/224=2.2\)</span>.</p>
+<p><em>Tresca:</em> first find the principal stresses. In the <span class="math inline">\(x\)</span>–<span class="math inline">\(y\)</span> plane they are <span class="math inline">\(150\pm\sqrt{50^2+30^2}=208.3\)</span> and <span class="math inline">\(91.7\)</span> MPa, and the third is <span class="math inline">\(-50\)</span> MPa. So <span class="math inline">\(\sigma_1-\sigma_3=\mathbf{258\ MPa}\)</span>, with a safety factor of 1.9.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dieter (80) uses <span class="math inline">\(\sigma_x-\sigma_z=250\)</span> MPa for Tresca, leaving out the shear stress, so <span class="math inline">\(\sigma_x\)</span> is not quite a principal stress. The difference is small and the conclusion is the same.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="metal-forming" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Metal forming</h1>
+<section id="definition-and-classes" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="definition-and-classes"><span class="header-section-number">10.1</span> Definition and classes</h2>
+<p><strong>Metal forming</strong> gives a metal the required shape and size by <strong>plastic deformation</strong>, with no removal of material. The mass and volume stay constant. (The teacher expects “plastic deformation” in the definition.)</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>By</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Product</td>
+<td>Bulk (rolling, forging, extrusion, wire drawing); sheet (bending, deep drawing, blanking); powder forming</td>
+</tr>
+<tr class="even">
+<td>Stage</td>
+<td>Primary: ingot to sheet, plate, bar. Secondary: to the final shape</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>Cold, warm, hot</td>
+</tr>
+<tr class="even">
+<td>Type of force (Dieter 504–505)</td>
+<td>Direct compression (forging, rolling); indirect compression (drawing, extrusion, deep drawing); tension (stretch forming); bending; shearing</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-why" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-why"><span class="header-section-number">10.2</span> Why form instead of machine</h2>
+<p><strong>Q 18-1a, 20-1a: Why study metal forming? Why is it more efficient and sustainable than subtractive methods? (3 marks each)</strong></p>
+<ol type="1">
+<li><strong>Less waste.</strong> Metal is moved, not cut away.</li>
+</ol>
+<table class="caption-top table">
+<caption>Approximate scrap. Kalpakjian Table 40.4, p.&nbsp;1265.</caption>
+<thead>
+<tr class="header">
+<th>Process</th>
+<th style="text-align: right;">Scrap (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Machining</td>
+<td style="text-align: right;">10–80</td>
+</tr>
+<tr class="even">
+<td>Hot forging</td>
+<td style="text-align: right;">20–25</td>
+</tr>
+<tr class="odd">
+<td>Sheet-metal forming</td>
+<td style="text-align: right;">10–25</td>
+</tr>
+<tr class="even">
+<td>Hot extrusion</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td>Rolling</td>
+<td style="text-align: right;">&lt; 1</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="1">
+<li><strong>Less energy and raw material overall.</strong> Every kilogram of chips has to be mined, melted and rolled, then remelted. Kalpakjian’s guidelines for sustainable manufacturing name “forming instead of machining” as a way to cut scrap (42).</li>
+<li><strong>Better properties.</strong> Strain hardening raises strength. Hot working closes pores and refines the coarse cast grains, which improves ductility and toughness (Dieter 503, 527). Machining does none of this.</li>
+<li><strong>Continuous grain flow.</strong> Fibres follow the shape of the part. Machining cuts through them.</li>
+<li><strong>High production rate.</strong> Rolling, extrusion and stamping are continuous, or take one stroke per part.</li>
+<li><strong>Near-net shape,</strong> with less finishing.</li>
+<li><strong>It is the starting point for other processes.</strong> The bar, plate and sheet that are machined or welded were first rolled or extruded.</li>
+</ol>
+<p><strong>Limits to mention:</strong> high forces, costly presses and dies (so it suits large quantities), and less freedom of shape and tolerance than machining. Small batches and very precise features are still machined.</p>
+</section>
+<section id="sec-hotcold" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-hotcold"><span class="header-section-number">10.3</span> Hot and cold working</h2>
+<p><strong>Q 17-4a, 19-2c, 20-1d, 20B-1b: Advantages and disadvantages (2–3 marks).</strong></p>
+<p>The dividing line is <strong>recrystallization</strong>, not a fixed temperature. Lead worked at room temperature is hot worked, and tungsten at 1100 °C is cold worked (Dieter 525).</p>
+<table class="caption-top table">
+<caption>Merged, “Classification by temperature”; Dieter 524–529; Bhaduri 421–422.</caption>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Cold working</th>
+<th>Hot working</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strain hardening</td>
+<td>Stays</td>
+<td>Removed as it forms</td>
+</tr>
+<tr class="even">
+<td>Flow curve</td>
+<td>Rises with strain</td>
+<td>Nearly flat</td>
+</tr>
+<tr class="odd">
+<td>Force and power</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>Possible deformation</td>
+<td>Limited, needs intermediate annealing</td>
+<td>Very large</td>
+</tr>
+<tr class="odd">
+<td>Surface</td>
+<td>Clean and bright</td>
+<td>Oxide scale; steel may decarburize</td>
+</tr>
+<tr class="even">
+<td>Tolerance</td>
+<td>Close</td>
+<td>Wider, because of thermal contraction</td>
+</tr>
+<tr class="odd">
+<td>Strength of product</td>
+<td>High</td>
+<td>Lower</td>
+</tr>
+<tr class="even">
+<td>Ductility of product</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr class="odd">
+<td>Cast defects</td>
+<td>Not removed</td>
+<td>Pores closed, segregation reduced</td>
+</tr>
+<tr class="even">
+<td>Structure</td>
+<td>Elongated grains, anisotropic</td>
+<td>Equiaxed grains, but finer at the surface than inside</td>
+</tr>
+<tr class="odd">
+<td>Residual stress</td>
+<td>Can be high</td>
+<td>Low</td>
+</tr>
+<tr class="even">
+<td>Equipment</td>
+<td>Powerful presses</td>
+<td>Furnace, hot tooling</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pick hot working</strong> to change shape quickly and cheaply. <strong>Pick cold working</strong> for strength, finish and accuracy (Bhaduri 422). <strong>Warm working</strong> is a compromise: lower forces than cold, and better finish and accuracy than hot.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources differ on the limits
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Teacher’s slides</th>
+<th>Kalpakjian Table 1.2, p.&nbsp;76</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cold</td>
+<td>below recrystallization, usually room temperature</td>
+<td>&lt; 0.3 <span class="math inline">\(T_m\)</span></td>
+</tr>
+<tr class="even">
+<td>Warm</td>
+<td>0.3 <span class="math inline">\(T_m\)</span></td>
+<td>0.3–0.5 <span class="math inline">\(T_m\)</span></td>
+</tr>
+<tr class="odd">
+<td>Hot</td>
+<td>0.5–0.75 <span class="math inline">\(T_m\)</span></td>
+<td>&gt; 0.6 <span class="math inline">\(T_m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Use the teacher’s figures, with <span class="math inline">\(T_m\)</span> in kelvin.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-problems" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Solved past problems</h1>
+<section id="find-n-from-the-average-flow-stress" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="find-n-from-the-average-flow-stress"><span class="header-section-number">11.1</span> Find <span class="math inline">\(n\)</span> from the average flow stress</h2>
+<p><strong>Q 16-1c. Find <span class="math inline">\(n\)</span> if the average flow stress is ¾ of the final flow stress.</strong></p>
+<p><span class="math display">\[
+\frac{K\varepsilon^n}{1+n}=\frac34K\varepsilon^n \;\Rightarrow\; 1+n=\frac43 \;\Rightarrow\; n=\mathbf{0.333}
+\]</span></p>
+</section>
+<section id="average-flow-stress-when-sigmak" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="average-flow-stress-when-sigmak"><span class="header-section-number">11.2</span> Average flow stress when <span class="math inline">\(\sigma=K\)</span></h2>
+<p><strong>Q 17-1c. <span class="math inline">\(K\)</span> = 700 MPa, <span class="math inline">\(n\)</span> = 0.27. Find the average flow stress if the metal is subjected to a stress equal to its strength coefficient.</strong></p>
+<p><span class="math inline">\(\sigma=K\varepsilon^n=K\)</span> gives <span class="math inline">\(\varepsilon=1\)</span>. Then</p>
+<p><span class="math display">\[
+\bar\sigma_f=\frac{K(1)^n}{1+n}=\frac{700}{1.27}=\mathbf{551\ MPa}
+\]</span></p>
+</section>
+<section id="k-and-n-from-two-points" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="k-and-n-from-two-points"><span class="header-section-number">11.3</span> <span class="math inline">\(K\)</span> and <span class="math inline">\(n\)</span> from two points</h2>
+<p><strong>Q 19-1c, 20B-1c. <span class="math inline">\(\sigma\)</span> = 217 MPa at <span class="math inline">\(\varepsilon\)</span> = 0.35, and 259 MPa at 0.68.</strong></p>
+<p>Divide the two equations so that <span class="math inline">\(K\)</span> cancels:</p>
+<p><span class="math display">\[
+n=\frac{\ln(259/217)}{\ln(0.68/0.35)}=\frac{0.1769}{0.6641}=\mathbf{0.266}
+\]</span></p>
+<p><span class="math display">\[
+K=\frac{217}{(0.35)^{0.2664}}=\mathbf{287\ MPa}
+\]</span></p>
+<p>Check with the second point: <span class="math inline">\(287(0.68)^{0.2664}=259\)</span> MPa.</p>
+</section>
+<section id="stepped-tensile-bar" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="stepped-tensile-bar"><span class="header-section-number">11.4</span> Stepped tensile bar</h2>
+<p><strong>Q 18-1c. A bar has two regions, initially 2.00 cm and 1.85 cm in diameter. After stretching they measure 1.80 cm and 1.60 cm. Find <span class="math inline">\(n\)</span>.</strong></p>
+<p><em>Idea:</em> both regions carry the <strong>same load</strong>.</p>
+<p><span class="math display">\[
+\varepsilon_1=2\ln\frac{2.00}{1.80}=0.2107,\qquad \varepsilon_2=2\ln\frac{1.85}{1.60}=0.2904
+\]</span></p>
+<p><span class="math display">\[
+K\varepsilon_1^n\,\frac\pi4(1.80)^2=K\varepsilon_2^n\,\frac\pi4(1.60)^2
+\;\Rightarrow\; \left(\frac{\varepsilon_2}{\varepsilon_1}\right)^n=\left(\frac{1.80}{1.60}\right)^2
+\]</span></p>
+<p><span class="math display">\[
+n=\frac{2\ln(1.80/1.60)}{\ln(0.2904/0.2107)}=\frac{0.2356}{0.3207}=\mathbf{0.73}
+\]</span></p>
+<p>This is high for a real metal (the usual range is 0.1–0.5), but it follows from the data. The course book’s version, with 1.9, 1.893 and 1.698 cm, gives 0.304.</p>
+</section>
+<section id="true-and-engineering-tensile-strength" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="true-and-engineering-tensile-strength"><span class="header-section-number">11.5</span> True and engineering tensile strength</h2>
+<p><strong>Q 19-2d. <span class="math inline">\(\sigma=100\,000\,\varepsilon^{0.50}\)</span> psi. Find the true and engineering UTS.</strong></p>
+<p>At maximum load <span class="math inline">\(\varepsilon=n=0.5\)</span>.</p>
+<p><span class="math display">\[
+\text{True UTS}=Kn^n=100\,000(0.5)^{0.5}=\mathbf{70\,700\ psi}
+\]</span></p>
+<p><span class="math display">\[
+\frac{A_0}{A}=e^{0.5} \;\Rightarrow\; \text{Engineering UTS}=\sigma\frac{A}{A_0}=70\,700\,e^{-0.5}=\mathbf{42\,900\ psi}
+\]</span></p>
+<p>Kalpakjian (90–91) solves the same problem with <span class="math inline">\(K\)</span> = 700 MPa, giving 495 and 300 MPa.</p>
+</section>
+<section id="cold-rolled-copper-bar" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="cold-rolled-copper-bar"><span class="header-section-number">11.6</span> Cold-rolled copper bar</h2>
+<p><strong>Q 16-4b. A copper bar is cold rolled to give a tensile strength of at least 360 MPa. The final area is 22.43 mm², <span class="math inline">\(K\)</span> = 450 MPa and <span class="math inline">\(n\)</span> = 0.33. Find (i) the tensile strength of the annealed material and (ii) the initial diameter (6 marks).</strong></p>
+<p><strong>(i)</strong> The annealed bar necks at <span class="math inline">\(\varepsilon=n\)</span>:</p>
+<p><span class="math display">\[
+\text{UTS}=K\left(\frac ne\right)^n=450\left(\frac{0.33}{2.718}\right)^{0.33}=\mathbf{224\ MPa}
+\]</span></p>
+<p>(The true stress at that point is <span class="math inline">\(450(0.33)^{0.33}=312\)</span> MPa.)</p>
+<p><strong>(ii)</strong> 360 MPa is well above 224 MPa, so the bar must be rolled beyond <span class="math inline">\(\varepsilon=n\)</span>. It then has no uniform elongation left: in a tensile test it necks as soon as it yields. Its tensile strength is therefore its flow stress after rolling:</p>
+<p><span class="math display">\[
+360=450\,\varepsilon^{0.33} \;\Rightarrow\; \varepsilon=(0.8)^{1/0.33}=0.509
+\]</span></p>
+<p>This is larger than <span class="math inline">\(n=0.33\)</span>, so the assumption holds. Then</p>
+<p><span class="math display">\[
+A_0=A\,e^{\varepsilon}=22.43\,e^{0.509}=37.3\ \text{mm}^2,\qquad d_0=\sqrt{\frac{4(37.3)}{\pi}}=\mathbf{6.9\ mm}
+\]</span></p>
+<p>The reduction in area is <span class="math inline">\(1-e^{-0.509}=40\%\)</span>. No official solution is available, so state the assumption in (ii) in the exam.</p>
+</section>
+<section id="bronze-bar-extension-and-work" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="bronze-bar-extension-and-work"><span class="header-section-number">11.7</span> Bronze bar: extension and work</h2>
+<p><strong>Q 16 CT. A bronze bar 1.7 m long and 50 mm in diameter carries 70 MN/m². <span class="math inline">\(E\)</span> = 85 GN/m². Find the extension and the work done.</strong></p>
+<p><span class="math display">\[
+l=\frac{\sigma L}{E}=\frac{70\times10^6\times1.7}{85\times10^9}=\mathbf{1.4\ mm}
+\]</span></p>
+<p><span class="math display">\[
+F=\sigma A=70\times10^6\times\frac{\pi(0.05)^2}{4}=137.4\ \text{kN},\qquad W=\tfrac12Fl=\mathbf{96.2\ J}
+\]</span></p>
+</section>
+<section id="brass-wire-strength-coefficient" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="brass-wire-strength-coefficient"><span class="header-section-number">11.8</span> Brass wire: strength coefficient</h2>
+<p><strong>Q 16 CT. <span class="math inline">\(E\)</span> for brass is 8.96 × 10¹¹ Pa. A 120 N weight hangs from an 8 m brass wire of 1.5 mm diameter. <span class="math inline">\(n\)</span> = 0.3. Find <span class="math inline">\(K\)</span>.</strong></p>
+<p>As solved in the class test solution:</p>
+<p><span class="math display">\[
+\sigma=\frac{120}{\frac\pi4(1.5\times10^{-3})^2}=67.9\ \text{MPa},\qquad \varepsilon=\frac\sigma E=\frac{67.9\times10^6}{8.96\times10^{11}}=7.58\times10^{-5}
+\]</span></p>
+<p><span class="math display">\[
+K=\frac{\sigma}{\varepsilon^n}=\frac{67.9}{(7.58\times10^{-5})^{0.3}}=1170\ \text{MPa}=\mathbf{1.17\ GPa}
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Two problems with this question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(E\)</span> should be 8.96 × 10¹⁰ Pa (89.6 GPa). The printed value, 896 GPa, is more than twice that of tungsten. With the right <span class="math inline">\(E\)</span>, <span class="math inline">\(\varepsilon=7.58\times10^{-4}\)</span> and <span class="math inline">\(K=586\)</span> MPa.</li>
+<li>The method joins Hooke’s law to <span class="math inline">\(\sigma=K\varepsilon^n\)</span> at an elastic strain, but the power law describes <em>plastic</em> flow. In the exam, follow the solution’s method with the value of <span class="math inline">\(E\)</span> given.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="formula-sheet" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Formula sheet</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>True values, up to necking</td>
+<td><span class="math inline">\(\sigma_t=\sigma_n(1+\varepsilon_n)\)</span>, <span class="math inline">\(\quad\varepsilon_t=\ln(1+\varepsilon_n)=\ln(A_0/A)=2\ln(d_0/d)\)</span></td>
+</tr>
+<tr class="even">
+<td>From reduction</td>
+<td><span class="math inline">\(\varepsilon_t=\ln\frac{1}{1-r}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Elastic constants</td>
+<td><span class="math inline">\(E=3K(1-2\nu)=2\eta(1+\nu)\)</span>, <span class="math inline">\(\quad\frac9E=\frac3\eta+\frac1K\)</span></td>
+</tr>
+<tr class="even">
+<td>Flow curve, average flow stress</td>
+<td><span class="math inline">\(\sigma=K\varepsilon^n\)</span>, <span class="math inline">\(\quad\bar\sigma_f=\dfrac{K\varepsilon^n}{1+n}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Necking</td>
+<td><span class="math inline">\(\dfrac{d\sigma}{d\varepsilon}=\sigma\)</span>, <span class="math inline">\(\quad\varepsilon_u=n\)</span></td>
+</tr>
+<tr class="even">
+<td>UTS</td>
+<td>true <span class="math inline">\(Kn^n\)</span>, engineering <span class="math inline">\(K(n/e)^n\)</span></td>
+</tr>
+<tr class="odd">
+<td>Work</td>
+<td><span class="math inline">\(W_{el}=\dfrac{V\sigma^2}{2E}\)</span>, <span class="math inline">\(\quad W_{pl}=\dfrac{V\sigma\varepsilon}{n+1}\)</span></td>
+</tr>
+<tr class="even">
+<td>Strain rate</td>
+<td><span class="math inline">\(\dot\varepsilon=v/l\)</span>, <span class="math inline">\(\quad\sigma=C\dot\varepsilon^{\,m}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Dislocation hardening</td>
+<td><span class="math inline">\(\sigma_0=\sigma_i+\alpha\eta b\sqrt\rho\)</span></td>
+</tr>
+<tr class="even">
+<td>Resolved shear stress</td>
+<td><span class="math inline">\(\tau_R=\sigma\cos\phi\cos\lambda\)</span></td>
+</tr>
+<tr class="odd">
+<td>Plastic strain ratio</td>
+<td><span class="math inline">\(r=\varepsilon_w/\varepsilon_t\)</span>, <span class="math inline">\(\quad\bar r=(r_0+2r_{45}+r_{90})/4\)</span></td>
+</tr>
+<tr class="even">
+<td>Bauschinger</td>
+<td><span class="math inline">\(\beta_\sigma=\dfrac{\sigma_p-\sigma_r}{\sigma_p}\)</span>, <span class="math inline">\(\quad\beta_\varepsilon=\dfrac{\varepsilon_r}{\varepsilon_p}\)</span>, <span class="math inline">\(\quad\beta_E=\dfrac{E_s}{E_p}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Von Mises</td>
+<td><span class="math inline">\((\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2=2\sigma_y^2\)</span>, <span class="math inline">\(\quad k=\sigma_y/\sqrt3\)</span></td>
+</tr>
+<tr class="even">
+<td>Von Mises, plane stress</td>
+<td><span class="math inline">\(\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_y^2\)</span></td>
+</tr>
+<tr class="odd">
+<td>Tresca</td>
+<td><span class="math inline">\(\sigma_1-\sigma_3=\sigma_y\)</span>, <span class="math inline">\(\quad k=\sigma_y/2\)</span></td>
+</tr>
+<tr class="even">
+<td>Strength after cold drawing (above about 10%)</td>
+<td><span class="math inline">\(S=kS_a(1+R)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Recrystallization</td>
+<td><span class="math inline">\(T_{rec}=0.4\,T_m\)</span> (kelvin)</td>
+</tr>
+</tbody>
+</table>
+<p>For more of the course book’s worked problems, and its corrections, see the <a href="../../notes/merged/01-fundamentals.html#worked-examples">merged notes</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/NabilSnigdho\.github\.io\/MSE-4233\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

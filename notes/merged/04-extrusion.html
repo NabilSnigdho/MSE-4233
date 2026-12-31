@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Extrusion – MSE-4233 Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">MSE-4233 Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../notes/index.html" aria-current="page"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/04-extrusion.html">Extrusion</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Notes">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Merged</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/02-forging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forging</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/03-rolling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rolling and roll pass design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/04-extrusion.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Extrusion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/05-wire-drawing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wire drawing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/06-sheet-metal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sheet metal and superplastic forming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/07-tmcp-recrystallization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cold and hot working, recrystallization and TMCP</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Personal</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-extrusion-is" id="toc-what-extrusion-is" class="nav-link active" data-scroll-target="#what-extrusion-is"><span class="header-section-number">1</span> What extrusion is</a>
+  <ul class="collapse">
+  <li><a href="#hot-and-cold-extrusion" id="toc-hot-and-cold-extrusion" class="nav-link" data-scroll-target="#hot-and-cold-extrusion"><span class="header-section-number">1.1</span> Hot and cold extrusion</a></li>
+  </ul></li>
+  <li><a href="#types-of-extrusion" id="toc-types-of-extrusion" class="nav-link" data-scroll-target="#types-of-extrusion"><span class="header-section-number">2</span> Types of extrusion</a>
+  <ul class="collapse">
+  <li><a href="#direct-forward-extrusion" id="toc-direct-forward-extrusion" class="nav-link" data-scroll-target="#direct-forward-extrusion"><span class="header-section-number">2.1</span> Direct (forward) extrusion</a></li>
+  <li><a href="#billet-on-billet-extrusion" id="toc-billet-on-billet-extrusion" class="nav-link" data-scroll-target="#billet-on-billet-extrusion"><span class="header-section-number">2.2</span> Billet-on-billet extrusion</a></li>
+  <li><a href="#indirect-backward-extrusion" id="toc-indirect-backward-extrusion" class="nav-link" data-scroll-target="#indirect-backward-extrusion"><span class="header-section-number">2.3</span> Indirect (backward) extrusion</a></li>
+  <li><a href="#hydrostatic-extrusion" id="toc-hydrostatic-extrusion" class="nav-link" data-scroll-target="#hydrostatic-extrusion"><span class="header-section-number">2.4</span> Hydrostatic extrusion</a></li>
+  <li><a href="#impact-extrusion" id="toc-impact-extrusion" class="nav-link" data-scroll-target="#impact-extrusion"><span class="header-section-number">2.5</span> Impact extrusion</a></li>
+  </ul></li>
+  <li><a href="#sec-tubes" id="toc-sec-tubes" class="nav-link" data-scroll-target="#sec-tubes"><span class="header-section-number">3</span> Tube extrusion</a></li>
+  <li><a href="#equipment" id="toc-equipment" class="nav-link" data-scroll-target="#equipment"><span class="header-section-number">4</span> Equipment</a>
+  <ul class="collapse">
+  <li><a href="#presses" id="toc-presses" class="nav-link" data-scroll-target="#presses"><span class="header-section-number">4.1</span> Presses</a></li>
+  <li><a href="#tooling" id="toc-tooling" class="nav-link" data-scroll-target="#tooling"><span class="header-section-number">4.2</span> Tooling</a></li>
+  <li><a href="#dies" id="toc-dies" class="nav-link" data-scroll-target="#dies"><span class="header-section-number">4.3</span> Dies</a></li>
+  </ul></li>
+  <li><a href="#extrusion-variables" id="toc-extrusion-variables" class="nav-link" data-scroll-target="#extrusion-variables"><span class="header-section-number">5</span> Extrusion variables</a>
+  <ul class="collapse">
+  <li><a href="#type-of-extrusion" id="toc-type-of-extrusion" class="nav-link" data-scroll-target="#type-of-extrusion"><span class="header-section-number">5.1</span> Type of extrusion</a></li>
+  <li><a href="#extrusion-ratio" id="toc-extrusion-ratio" class="nav-link" data-scroll-target="#extrusion-ratio"><span class="header-section-number">5.2</span> Extrusion ratio</a></li>
+  <li><a href="#temperature" id="toc-temperature" class="nav-link" data-scroll-target="#temperature"><span class="header-section-number">5.3</span> Temperature</a></li>
+  <li><a href="#extrusion-pressure" id="toc-extrusion-pressure" class="nav-link" data-scroll-target="#extrusion-pressure"><span class="header-section-number">5.4</span> Extrusion pressure</a></li>
+  <li><a href="#interaction-of-temperature-pressure-and-speed" id="toc-interaction-of-temperature-pressure-and-speed" class="nav-link" data-scroll-target="#interaction-of-temperature-pressure-and-speed"><span class="header-section-number">5.5</span> Interaction of temperature, pressure and speed</a></li>
+  <li><a href="#ram-speed" id="toc-ram-speed" class="nav-link" data-scroll-target="#ram-speed"><span class="header-section-number">5.6</span> Ram speed</a></li>
+  </ul></li>
+  <li><a href="#lubrication" id="toc-lubrication" class="nav-link" data-scroll-target="#lubrication"><span class="header-section-number">6</span> Lubrication</a>
+  <ul class="collapse">
+  <li><a href="#ugineséjournet-process" id="toc-ugineséjournet-process" class="nav-link" data-scroll-target="#ugineséjournet-process"><span class="header-section-number">6.1</span> Ugine–Séjournet process</a></li>
+  </ul></li>
+  <li><a href="#metal-flow-and-deformation" id="toc-metal-flow-and-deformation" class="nav-link" data-scroll-target="#metal-flow-and-deformation"><span class="header-section-number">7</span> Metal flow and deformation</a>
+  <ul class="collapse">
+  <li><a href="#low-friction-homogeneous-deformation-a-and-d" id="toc-low-friction-homogeneous-deformation-a-and-d" class="nav-link" data-scroll-target="#low-friction-homogeneous-deformation-a-and-d"><span class="header-section-number">7.1</span> Low friction: homogeneous deformation, (a) and (d)</a></li>
+  <li><a href="#more-wall-friction-b" id="toc-more-wall-friction-b" class="nav-link" data-scroll-target="#more-wall-friction-b"><span class="header-section-number">7.2</span> More wall friction, (b)</a></li>
+  <li><a href="#very-high-friction-c" id="toc-very-high-friction-c" class="nav-link" data-scroll-target="#very-high-friction-c"><span class="header-section-number">7.3</span> Very high friction, (c)</a></li>
+  </ul></li>
+  <li><a href="#defects" id="toc-defects" class="nav-link" data-scroll-target="#defects"><span class="header-section-number">8</span> Defects</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9</span> Summary</a></li>
+  <li><a href="#sources-and-coverage" id="toc-sources-and-coverage" class="nav-link" data-scroll-target="#sources-and-coverage"><span class="header-section-number">10</span> Sources and coverage</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/04-extrusion.html">Extrusion</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Extrusion</h1>
+<p class="subtitle lead">Merged from the course slides, Unit 6 handout and lecture notes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page merges the course material on extrusion. Each section ends with its sources, using these short names:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Short name</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td><em>Extrusion</em> slides by Pabitro Prosad Mondal (PPM), also used by AMK and Mazed (slide number)</td>
+</tr>
+<tr class="even">
+<td><strong>U6</strong></td>
+<td><em>Unit 6: Extrusion</em> handout, PPM (page)</td>
+</tr>
+<tr class="odd">
+<td><strong>HW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Sep–Dec 2023 (PDF page)</td>
+</tr>
+<tr class="even">
+<td><strong>IMW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Mar–Aug 2023 (PDF page)</td>
+</tr>
+</tbody>
+</table>
+<p>Boxes marked <strong>Correction</strong> show where a source has an error and what was changed. Boxes marked <strong>Sources disagree</strong> show where two sources say different things.</p>
+<p><strong>Symbols.</strong> <span class="math inline">\(A_0\)</span> and <span class="math inline">\(A_f\)</span> are the cross-sectional areas of the billet and the extruded product, and <span class="math inline">\(R = A_0/A_f\)</span> is the extrusion ratio. <span class="math inline">\(K\)</span> is the <strong>extrusion constant</strong>. The strength coefficient in <span class="math inline">\(\sigma = K\varepsilon^n\)</span>, which the sources also call <span class="math inline">\(K\)</span>, is written <span class="math inline">\(K_s\)</span> here.</p>
+<section id="what-extrusion-is" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> What extrusion is</h1>
+<p>Extrusion is the process by which a block of metal is <strong>reduced in cross section by forcing it to flow through a die orifice under high pressure</strong>.</p>
+<ul>
+<li><strong>Products:</strong> mostly cylindrical bars and hollow tubes. Irregular cross sections can be made from the more readily extrudable metals, such as aluminium. Extruded pipe is <strong>seamless</strong>, so it needs no welding or joining.</li>
+<li><strong>Extrusion and wire drawing</strong> both use a die. In extrusion the metal is <em>pushed</em> through it; in wire drawing it is <em>pulled</em>.</li>
+<li><strong>History:</strong> the principle was first applied to make lead pipe and the lead sheathing of electrical cables.</li>
+</ul>
+<p><strong>Why it suits metals that are hard to form.</strong> The reaction of the billet with the container and die produces <strong>high compressive stresses</strong>. These reduce cracking during the primary breakdown of the ingot. This is an important reason for the growing use of extrusion for stainless steels, nickel-base alloys, molybdenum and other high-temperature metals.</p>
+<p>There is a limit. Brittle metals such as tungsten and titanium alloys are difficult to extrude, because tensile stresses make micro-cracks grow rapidly and the metal fractures during the process.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>IMW p.&nbsp;91 says that tungsten and titanium <em>cannot</em> be extruded. U6 p.&nbsp;2 says only that they are <em>difficult</em> to extrude by the direct process.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 2–3; U6 1–2; HW 84; IMW 79, 91.</span></p>
+<section id="hot-and-cold-extrusion" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="hot-and-cold-extrusion"><span class="header-section-number">1.1</span> Hot and cold extrusion</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 50%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Hot extrusion</th>
+<th>Cold extrusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temperature</td>
+<td>Above the recrystallization temperature</td>
+<td>Below it</td>
+</tr>
+<tr class="even">
+<td>Used for</td>
+<td>Hard materials: steels, stainless steel, nickel-base alloys</td>
+<td>Soft metals: lead, tin, aluminium</td>
+</tr>
+<tr class="odd">
+<td>Why</td>
+<td>Extrusion forces are high, and the deformation resistance is lower at high temperature. <strong>Most extrusion is hot</strong></td>
+<td>Soft metals can be extruded without heating</td>
+</tr>
+</tbody>
+</table>
+<p>The lecture notes add that the process is used to reduce material loss and to increase strength.</p>
+<p><span class="small">Sources: S 3; U6 1; HW 84; IMW 91, 94.</span></p>
+</section>
+</section>
+<section id="types-of-extrusion" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Types of extrusion</h1>
+<p>The slides give four types: <strong>direct, indirect, hydrostatic and impact</strong>. U6 counts tube extrusion as a fifth; it is covered <a href="#sec-tubes">in its own section</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Direct</th>
+<th>Indirect</th>
+<th>Hydrostatic</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Product moves</td>
+<td>With the ram</td>
+<td>Against the ram</td>
+<td>With the ram</td>
+<td>Either way</td>
+</tr>
+<tr class="even">
+<td>Billet–container friction</td>
+<td>High</td>
+<td>None (no relative motion)</td>
+<td>None (no contact)</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>Pressure during the stroke</td>
+<td>Peaks, then falls</td>
+<td>Almost constant</td>
+<td>Nearly flat</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Main limit</td>
+<td>High force and power</td>
+<td>Hollow ram limits load and size</td>
+<td>Not for hot working; leaks</td>
+<td>Soft metals, short lengths</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Compiled from the sections below.</span></p>
+<section id="direct-forward-extrusion" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="direct-forward-extrusion"><span class="header-section-number">2.1</span> Direct (forward) extrusion</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/direct.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Direct extrusion. U6 p.&nbsp;1.</figcaption>
+</figure>
+</div>
+<ul>
+<li>The billet is placed in a container and driven through the die by the ram. The ram and the product move in the <strong>same direction</strong>.</li>
+<li>A <strong>dummy block</strong> (pressure plate) sits at the end of the ram, in contact with the billet.</li>
+<li>The billet slides along the container wall, so <strong>friction is high</strong>. Greater force, work and power are needed.</li>
+<li>Hollow sections such as tubes can be made with a hollow billet and a mandrel attached to the dummy block.</li>
+</ul>
+<p><span class="small">Sources: S 4; U6 1–2; HW 84; IMW 91.</span></p>
+</section>
+<section id="billet-on-billet-extrusion" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="billet-on-billet-extrusion"><span class="header-section-number">2.2</span> Billet-on-billet extrusion</h2>
+<p>This is a special method for metals and alloys that <strong>weld together easily at the extrusion temperature and pressure</strong>. One billet is followed directly by the next, which gives <strong>continuous lengths</strong> of a given shape, for example very long pipe. It is also a viable way to make coiled semi-finished products for further processing, such as rod and tube drawing.</p>
+<p>The billet in the container must weld perfectly to the following billet as the joint passes through the deformation zone. The requirements are:</p>
+<ol type="a">
+<li>good weldability at the temperature of deformation;</li>
+<li>accurate temperature control;</li>
+<li>a clean billet surface, since no bond forms if it is dirty;</li>
+<li>clean billet ends, free from grease;</li>
+<li>bleeding of air from the container at the start of extrusion, using a <strong>taper-heated billet</strong>, to avoid blisters and other defects.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/billet-on-billet.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Taper heating: the billet is hottest at the front (die end), so air is squeezed out at the back. S 6.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Corrections
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>HW p.&nbsp;85 says the billet is given a taper <em>shape</em> and blown to drive out rust and scale. The slide describes taper <em>heating</em>, whose purpose is to let <strong>air</strong> out.</li>
+<li>HW p.&nbsp;84 gives the welding pressure as “10⁶ GPa”, which is impossible. S 15 gives extrusion pressures of 800–1200 MPa, about 1 GPa.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: S 5–6; HW 84–85; IMW 91.</span></p>
+</section>
+<section id="indirect-backward-extrusion" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="indirect-backward-extrusion"><span class="header-section-number">2.3</span> Indirect (backward) extrusion</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/indirect.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Indirect extrusion. U6 p.&nbsp;2.</figcaption>
+</figure>
+</div>
+<ul>
+<li>A <strong>hollow ram carries the die</strong>. The other end of the container is closed with a plate.</li>
+<li>The product comes out through the ram, in the direction <strong>opposite</strong> to the ram’s motion.</li>
+<li>Either the ram moves against a stationary billet or, frequently, the ram and die stay still and the container moves with the billet.</li>
+<li>There is <strong>no relative motion between the billet and the container wall</strong>, so friction is lower and less power is needed than in direct extrusion.</li>
+<li><strong>Limitation:</strong> the hollow ram limits the load that can be applied, so only small sections can be extruded.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>S 7 says there is no relative motion between the container wall and the billet “in direct extrusion”. It means <em>indirect</em> extrusion, as U6 p.&nbsp;2 and S 12 say.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 7, 12; U6 2; HW 85; IMW 91.</span></p>
+</section>
+<section id="hydrostatic-extrusion" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="hydrostatic-extrusion"><span class="header-section-number">2.4</span> Hydrostatic extrusion</h2>
+<div class="quarto-layout-panel" data-layout="[60,40]">
+<div class="quarto-layout-row quarto-layout-valign-bottom">
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/hydrostatic.png" class="img-fluid figure-img"></p>
+<figcaption>Fluid surrounds the billet and presses on it from all sides. S 8.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/hydrostatic-press.png" class="img-fluid figure-img"></p>
+<figcaption>The same process with a vertical ram. U6 p.&nbsp;4.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>The space between the ram plate and the billet is filled with a liquid, so the billet is under <strong>uniform hydrostatic pressure</strong>.</li>
+<li>The billet does not touch the container wall, so there is <strong>no container–billet friction</strong>. The curve of extrusion pressure against ram travel is therefore nearly flat.</li>
+<li><strong>Large length-to-diameter ratios</strong> are possible, for example coils of wire. Stainless steel pipe can also be made.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lubrication is very effective</td>
+<td>Hot working is not possible</td>
+</tr>
+<tr class="even">
+<td>Good surface finish and dimensional accuracy</td>
+<td>Liquid often leaks, because pressures reach 1.7 GPa. A leak stops the system working</td>
+</tr>
+<tr class="odd">
+<td>Dies with a very low semi-cone angle (about 20°) can be used, because friction is less</td>
+<td>The liquid must not solidify at high pressure</td>
+</tr>
+<tr class="even">
+<td>The low angle reduces the extrusion pressure and makes deformation more homogeneous</td>
+<td>Extrusion ratios are limited to about 20:1 for mild steel and 200:1 for aluminium</td>
+</tr>
+<tr class="odd">
+<td>Redundant deformation is minimised</td>
+<td>Equipment is expensive</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>S 8 fills the container with <strong>oil</strong>; U6 p.&nbsp;4 says <strong>water</strong>. The rest of the text is the same.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 8–9; U6 4; HW 85; IMW 91–92.</span></p>
+</section>
+<section id="impact-extrusion" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="impact-extrusion"><span class="header-section-number">2.5</span> Impact extrusion</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/impact.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Impact extrusion: the punch strikes a slug, and the metal flows up around the punch. U6 p.&nbsp;3.</figcaption>
+</figure>
+</div>
+<ul>
+<li>A punch moves into the die and squeezes the metal around the die cavity. The arrangement may be direct or indirect.</li>
+<li>It is useful for <strong>short lengths of hollow shapes</strong>, such as collapsible toothpaste tubes and thin-walled cans.</li>
+<li>It is usually a <strong>cold working</strong> process, but the high speed of deformation generates heat.</li>
+<li>It is limited to <strong>soft metals</strong>: lead, tin, aluminium and copper.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Gap in the sources
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>S 11 lists “Impact extrusion vs forging (see from book)”, and HW p.&nbsp;85 notes that this comparison has to be written. None of the files here gives the answer.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 10–11; U6 3; HW 85; IMW 91.</span></p>
+</section>
+</section>
+<section id="sec-tubes" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Tube extrusion</h1>
+<p><strong>With a mandrel on the ram.</strong> A mandrel fixed to the end of the ram produces a hollow tube. The clearance between the mandrel and the die wall sets the wall thickness. The starting billet is either hollow, or solid and pierced first.</p>
+<p><strong>By piercing and extruding in one step.</strong> This is better than the method above. The piercing mandrel and the ram are driven by <strong>two separate hydraulic systems</strong>, which needs a <strong>double-action extrusion press</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/tube.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>(a) The mandrel pierces the billet. (b) The ram extrudes the billet over the mandrel. U6 pp.&nbsp;3, 16; S 24.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>The piercing mandrel is withdrawn, and the ram presses the billet.</li>
+<li>The sharp mandrel pierces the billet and ejects a metal plug through the die.</li>
+<li>The ram advances and extrudes the billet over the mandrel to form the tube.</li>
+</ol>
+<p><span class="small">Sources: S 4, 24–25; U6 2–3, 16; IMW 97.</span></p>
+</section>
+<section id="equipment" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Equipment</h1>
+<section id="presses" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="presses"><span class="header-section-number">4.1</span> Presses</h2>
+<p>Extrusion uses hydraulic presses, classed by the direction of ram travel.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 38%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Vertical press</th>
+<th>Horizontal press</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capacity</td>
+<td>3–20 MN</td>
+<td>15–50 MN</td>
+</tr>
+<tr class="even">
+<td>Alignment of ram and tools</td>
+<td>Easier, so tolerances are closer</td>
+<td>Difficult</td>
+</tr>
+<tr class="odd">
+<td>Billet cooling</td>
+<td>Uniform, so deformation is symmetrical</td>
+<td>The bottom of the billet touches the container more and cools faster than the top, so deformation is non-uniform. Remedy: heat the container walls internally</td>
+</tr>
+<tr class="even">
+<td>Space</td>
+<td>Less floor space, but more headroom, and floor pits for long extrusions</td>
+<td>Less headroom</td>
+</tr>
+<tr class="odd">
+<td>Production rate</td>
+<td>High</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Use</td>
+<td>Thin-walled tubing that needs uniform wall thickness and concentricity</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-layout-panel" data-layout="[35,65]">
+<div class="quarto-layout-row quarto-layout-valign-bottom">
+<div class="quarto-layout-cell" style="flex-basis: 35.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/vertical-press.png" class="img-fluid figure-img"></p>
+<figcaption>Vertical press, extruding a tube. U6 p.&nbsp;5.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 65.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/horizontal-press.png" class="img-fluid figure-img"></p>
+<figcaption>Horizontal press. U6 p.&nbsp;6.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The horizontal press is drawn with the die on a hollow ram, so that figure also shows <em>indirect</em> extrusion. A horizontal press does not have to work this way.</p>
+<p><strong>Ram speed.</strong> High-temperature extrusion needs higher ram speeds, to limit the heat lost to the container walls. Refractory metals are extruded at 0.4–0.6 m/s.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>U6 p.&nbsp;6 prints the lower speed as “0.4n/s”. It is 0.4 m/s.</p>
+</div>
+</div>
+<p><strong>Other systems needed:</strong></p>
+<ol type="a">
+<li>heating for the extrusion container;</li>
+<li>billet heating facilities;</li>
+<li>automatic transfer equipment to place the heated billet in the container;</li>
+<li>a hot saw to cut off the extrusion;</li>
+<li>a run-out table to catch the extrusion;</li>
+<li>a straightener to correct minor warpage.</li>
+</ol>
+<p><span class="small">Source: U6 5–6, 8.</span></p>
+</section>
+<section id="tooling" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="tooling"><span class="header-section-number">4.2</span> Tooling</h2>
+<p>Dies and tools must withstand high stress, thermal shock and oxidation. For economy, damaged parts should be easy to replace and reusable after reworking.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/tooling.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Typical tooling arrangement. U6 p.&nbsp;7.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 22%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">No.</th>
+<th>Part</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Wedge</td>
+<td>Applies pressure and seals the whole assembly</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Die head</td>
+<td>Holds parts 5, 6 and 7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Container</td>
+<td>Holds the liner</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Liner</td>
+<td>Shrunk into the container, which puts its inside surface in compressive pre-stress. Replaced periodically</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Die holder</td>
+<td>Supports the die</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Die</td>
+<td>Shapes the metal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Bolster</td>
+<td>Supports the die together with the holder</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Source: U6 6–7.</span></p>
+</section>
+<section id="dies" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="dies"><span class="header-section-number">4.3</span> Dies</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/dies.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>Flat-faced die (left) and conical die (right). <span class="math inline">\(\alpha\)</span> is the angle between the die axis and the entrance face. U6 pp.&nbsp;7–8.</figcaption>
+</figure>
+</div>
+<p><strong>Flat-faced die</strong></p>
+<ul>
+<li>Used when the metal entering the die forms a <strong>dead zone</strong> and shears internally to form its own die angle.</li>
+<li>A parallel <strong>land</strong> on the exit side strengthens the die.</li>
+<li>The land also lets the flat entrance face be reworked without increasing the exit diameter.</li>
+</ul>
+<p><strong>Conical die</strong></p>
+<ul>
+<li>The entrance is tapered. Used with <strong>good lubrication</strong>.</li>
+<li>A smaller die angle makes the deformation more homogeneous and reduces the extrusion pressure.</li>
+<li>If the angle is too small, friction on the die surface becomes too high. There is therefore an <strong>optimum angle</strong>.</li>
+</ul>
+<p><span class="small">Source: U6 7–8.</span></p>
+</section>
+</section>
+<section id="extrusion-variables" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Extrusion variables</h1>
+<p>Six variables affect the process considerably:</p>
+<ol type="1">
+<li>type of extrusion;</li>
+<li>extrusion ratio;</li>
+<li>temperature;</li>
+<li>extrusion pressure;</li>
+<li>lubrication;</li>
+<li>ram speed.</li>
+</ol>
+<section id="type-of-extrusion" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="type-of-extrusion"><span class="header-section-number">5.1</span> Type of extrusion</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/pressure-travel.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Pressure against ram travel. Sketch drawn for this page from the description in S 11–12; the sources have no figure for it, and it is not to scale.</figcaption>
+</figure>
+</div>
+<p><strong>Direct.</strong> The metal begins to flow through the die at the maximum pressure, called the <strong>breakthrough pressure</strong>. As the billet is extruded, less of it is left in the container. Friction with the wall falls, and so does the pressure.</p>
+<p><strong>Indirect.</strong> The billet does not move against the wall, so the pressure stays almost constant. It represents the stress required to deform the metal through the die. The hollow ram limits the size and pressure, so <strong>most hot extrusion is direct</strong>.</p>
+<p><strong>Discard.</strong> At the end of the ram stroke the pressure builds up rapidly. A small <strong>discard</strong> is therefore left in the container instead of being extruded.</p>
+<p><span class="small">Sources: S 11–12; U6 9; HW 86; IMW 93.</span></p>
+</section>
+<section id="extrusion-ratio" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="extrusion-ratio"><span class="header-section-number">5.2</span> Extrusion ratio</h2>
+<p><span class="math display">\[
+R = \frac{A_0}{A_f}
+\]</span></p>
+<ul>
+<li>Up to about 40:1 for hot extrusion of steel.</li>
+<li>Up to about 400:1 for aluminium.</li>
+</ul>
+<p>A small change in the fractional reduction <span class="math inline">\(r\)</span> gives a large change in <span class="math inline">\(R\)</span>. Since <span class="math inline">\(r = 1 - A_f/A_0\)</span>,</p>
+<p><span class="math display">\[
+R = \frac{1}{1-r}
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Reduction <span class="math inline">\(r\)</span></th>
+<th style="text-align: right;">0.50</th>
+<th style="text-align: right;">0.90</th>
+<th style="text-align: right;">0.95</th>
+<th style="text-align: right;">0.975</th>
+<th style="text-align: right;">0.9975</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ratio <span class="math inline">\(R\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">400</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">The formula and table are added here to illustrate the statement in S 13.</span></p>
+<p><strong>Speed of the product.</strong> The volume flow rate <span class="math inline">\(Q = Av\)</span> (m² × m/s = m³/s) is the same on both sides of the die:</p>
+<p><span class="math display">\[
+A_0v_0 = A_fv_f \;\Rightarrow\; v_f = \frac{A_0}{A_f}\,v_0 = R\,v_0
+\]</span></p>
+<p>The product leaves <span class="math inline">\(R\)</span> times faster than the ram moves, so there are <strong>high sliding velocities along the die land</strong>.</p>
+<p><span class="small">Sources: S 13; U6 9; HW 86; IMW 93.</span></p>
+</section>
+<section id="temperature" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="temperature"><span class="header-section-number">5.3</span> Temperature</h2>
+<p>Hot extrusion lowers the flow stress of the metal, but it has costs:</p>
+<ul>
+<li>the billet and the tools oxidise more;</li>
+<li>the die and tools soften;</li>
+<li>lubrication is difficult to provide.</li>
+</ul>
+<p>So use the <strong>minimum temperature</strong> that gives the metal the plasticity it needs.</p>
+<p>The <strong>upper limit</strong> is the temperature at which <strong>hot shortness</strong> occurs. The large plastic deformation also heats the metal internally, so the maximum working temperature must be safely below the melting point.</p>
+<p>Typical values: steel billets are heated to <strong>1100–1200 °C</strong>, and the tooling is preheated to <strong>350 °C</strong>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>AMK’s copy of the slides has lost the superscript of the degree sign and reads “11000 C to 12000 C”.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 14; U6 10; HW 86; IMW 94.</span></p>
+</section>
+<section id="extrusion-pressure" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="extrusion-pressure"><span class="header-section-number">5.4</span> Extrusion pressure</h2>
+<p>The usual range is <strong>800–1200 MPa</strong>. The slides give</p>
+<p><span class="math display">\[
+P = K A_0 \ln\frac{A_0}{A_f}
+\]</span></p>
+<p>where the extrusion constant <span class="math inline">\(K\)</span> accounts for flow stress, friction and inhomogeneous deformation.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The slides, U6 and IMW all call <span class="math inline">\(P\)</span> the extrusion <em>pressure</em>. With <span class="math inline">\(A_0\)</span> in the formula, <span class="math inline">\(P\)</span> is a <strong>force</strong> (stress × area). The pressure on the billet is</p>
+<p><span class="math display">\[
+p = \frac{P}{A_0} = K\ln\frac{A_0}{A_f} = K\ln R
+\]</span></p>
+</div>
+</div>
+<p><strong>From the deformation efficiency.</strong> The total work per unit volume is the sum of the ideal (homogeneous), friction and redundant work:</p>
+<p><span class="math display">\[
+w_T = w_i + w_f + w_r, \qquad \eta = \frac{w_i}{w_T}
+\]</span></p>
+<p>The efficiency <span class="math inline">\(\eta\)</span> is always below 1 and is normally about 65%. The extrusion pressure (or drawing stress) equals the total work per unit volume:</p>
+<p><span class="math display">\[
+p = \frac{1}{\eta}\int\sigma\,d\varepsilon
+\]</span></p>
+<p><strong>How the two agree.</strong> With <span class="math inline">\(\sigma = K_s\varepsilon^n\)</span> and <span class="math inline">\(\varepsilon = \ln R\)</span>, the integral is <span class="math inline">\(\bar\sigma_f\ln R\)</span>, where <span class="math inline">\(\bar\sigma_f = K_s\varepsilon^n/(1+n)\)</span> is the average flow stress. Then</p>
+<p><span class="math display">\[
+p = \frac{\bar\sigma_f}{\eta}\ln R
+\]</span></p>
+<p>so <span class="math inline">\(K = \bar\sigma_f/\eta\)</span>. This shows why <span class="math inline">\(K\)</span> contains the flow stress, friction and redundant work. <span class="small">This step is added here; the sources give the two formulas separately.</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Gap in the sources
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HW p.&nbsp;89 says to read the calculation of extrusion load from the book (“Kurny”). It is not in any of these files, and neither is a worked numerical problem on extrusion.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 13, 15; U6 9–10; HW 80; IMW 93–94.</span></p>
+</section>
+<section id="interaction-of-temperature-pressure-and-speed" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="interaction-of-temperature-pressure-and-speed"><span class="header-section-number">5.5</span> Interaction of temperature, pressure and speed</h2>
+<ul>
+<li>For a given working pressure and temperature, there is a <strong>maximum possible deformation</strong>.</li>
+<li>As the billet preheat temperature rises, the flow stress falls and more deformation is possible.</li>
+<li>At a given pressure, the extrusion ratio that can be reached increases with temperature.</li>
+<li>At a given temperature, a higher pressure gives a larger extrusion ratio.</li>
+<li>As the strain rate rises, more heat stays in the work. The starting temperature must then be lowered so that the final temperature stays below the hot-shortness temperature.</li>
+<li>The maximum billet temperature is set by the temperature at which melting is about to occur.</li>
+<li>The temperature rise during extrusion depends on the extrusion speed and the extrusion ratio.</li>
+<li>Because metal deformation is non-uniform, the response to heat treatment varies widely.</li>
+</ul>
+<p><span class="small">Sources: S 15, 17; U6 10–11.</span></p>
+</section>
+<section id="ram-speed" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="ram-speed"><span class="header-section-number">5.6</span> Ram speed</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ram speed too high</th>
+<th>Ram speed too low</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extrusion pressure increases</td>
+<td>The billet cools, so its flow stress increases</td>
+</tr>
+<tr class="even">
+<td>Greater temperature rise from deformation</td>
+<td>The hotter the billet, the greater this cooling effect</td>
+</tr>
+</tbody>
+</table>
+<p>High-strength alloys need high extrusion temperatures, so they also need <strong>high extrusion speeds</strong>. The right speed and temperature are best found by <strong>trial and error</strong> for each alloy and billet size.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>IMW p.&nbsp;94 says that ram speed <em>cannot</em> be raised for hard materials. S 16, U6 p.&nbsp;11 and HW p.&nbsp;86 say the opposite: a higher temperature calls for a higher speed. This page follows the slides. The upper limit on speed comes from the pressure and the temperature rise.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 16–17; U6 11; HW 86; IMW 94.</span></p>
+</section>
+</section>
+<section id="lubrication" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Lubrication</h1>
+<p>The pressure needed depends on how the metal flows in the container and die, and lubrication is the main control on that flow.</p>
+<p>A lubricant for hot extrusion must</p>
+<ul>
+<li>have a low shear strength;</li>
+<li>be stable enough not to break down at the working temperature, and keep working under high pressure;</li>
+<li>form a film that is <strong>complete and continuous</strong>. Any gap creates shear zones in the metal, which eventually become surface cracks.</li>
+</ul>
+<p>Low-strength alloys such as aluminium need no lubricant.</p>
+<section id="ugineséjournet-process" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="ugineséjournet-process"><span class="header-section-number">6.1</span> Ugine–Séjournet process</h2>
+<p><strong>Molten glass</strong> is the most widely used lubricant for steels and nickel-base alloys. Ordinary lubricants do not survive these temperatures. Extrusion with molten glass is called the <strong>Ugine–Séjournet process</strong>:</p>
+<ol type="1">
+<li>The billet is heated in an inert atmosphere.</li>
+<li>It is coated with glass powder before it enters the container.</li>
+<li>The glass acts as a lubricant and also as a <strong>thermal insulator</strong>, reducing heat loss from the billet to the container wall and tools.</li>
+<li>The glass film between the extrusion and the die is about <strong>25 µm</strong> thick.</li>
+</ol>
+<p><strong>Effect of ram speed on the film:</strong></p>
+<ul>
+<li><strong>Too low:</strong> the film is thick, because the initial extrusion pressure is low. The glass reservoir is used up quickly and the lubricant costs more.</li>
+<li><strong>Too high:</strong> the film becomes too thin and friction increases.</li>
+</ul>
+<p><span class="small">Sources: S 15; U6 10–11, 13–14; HW 86–87; IMW 94.</span></p>
+</section>
+</section>
+<section id="metal-flow-and-deformation" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Metal flow and deformation</h1>
+<p>Extrusion defects are related to the way the metal deforms. Friction between the billet and the container wall controls this, and a grid marked on the billet shows it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/04-extrusion/grid-patterns.png" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Grid patterns: (a) low friction, direct; (b) more wall friction; (c) very high friction; (d) indirect extrusion. U6 p.&nbsp;12; S 18.</figcaption>
+</figure>
+</div>
+<section id="low-friction-homogeneous-deformation-a-and-d" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="low-friction-homogeneous-deformation-a-and-d"><span class="header-section-number">7.1</span> Low friction: homogeneous deformation, (a) and (d)</h2>
+<p>The deformation stays uniform until close to the die entrance, where the flow is restricted. Conditions that favour it:</p>
+<ul>
+<li>low container friction;</li>
+<li>a well-lubricated billet;</li>
+<li>hydrostatic extrusion;</li>
+<li>indirect extrusion.</li>
+</ul>
+</section>
+<section id="more-wall-friction-b" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="more-wall-friction-b"><span class="header-section-number">7.2</span> More wall friction, (b)</h2>
+<ul>
+<li>The grid is severely distorted at the corners of the die, because of a <strong>dead zone</strong>.</li>
+<li>The dead zone is <strong>stagnant metal</strong> that does not deform.</li>
+<li>Grid elements at the <strong>centre</strong> of the billet undergo pure elongation into the extruded rod, since there is no friction there.</li>
+<li>Grid elements near the <strong>sides</strong> undergo shear.</li>
+<li>The shear needs extra energy, called <strong>redundant work</strong>. It contributes nothing to changing the billet into the product.</li>
+</ul>
+</section>
+<section id="very-high-friction-c" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="very-high-friction-c"><span class="header-section-number">7.3</span> Very high friction, (c)</h2>
+<ul>
+<li>Metal flow is concentrated towards the centre, and an <strong>internal shear plane</strong> develops.</li>
+<li>The same thing happens when a <strong>cold container chills the billet surface</strong>. The cooler metal at the sides has a higher flow stress than the metal at the centre.</li>
+<li>Under these sticking conditions the metal separates internally along a <strong>shear zone</strong>.</li>
+<li>The product is then clean new metal, and the outer skin of the billet stays in the container.</li>
+<li>The cost is a higher force and more work hardening.</li>
+</ul>
+<p><span class="small">Sources: S 18–20; U6 11–13; HW 87–88; IMW 95.</span></p>
+</section>
+</section>
+<section id="defects" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Defects</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Defect</th>
+<th>What it is</th>
+<th>Cause</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Laminations</strong></td>
+<td>Glass or oxide carried into the interior</td>
+<td>Improper lubrication</td>
+<td>Optimum lubrication on the outside of the billet; optimum ram speed</td>
+</tr>
+<tr class="even">
+<td><strong>2. Extrusion defect</strong></td>
+<td>An <strong>annular ring of oxide</strong>. The last third of the extrusion may hold oxides and other impurities, with poor mechanical properties, and be unfit for use</td>
+<td>The middle of the billet moves faster than the periphery, so the first two-thirds is extruded from it. Gets worse as wall friction increases</td>
+<td>A <strong>follower block</strong> (see below)</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Axial hole (funnel)</strong></td>
+<td>A hole along the axis at the back end of the extrusion</td>
+<td>Rapid radial flow while the last quarter of the billet is extruded</td>
+<td>Incline the ram face at an angle to the ram axis</td>
+</tr>
+<tr class="even">
+<td><strong>4. Surface cracking</strong></td>
+<td>A rough surface, or <strong>fir-tree cracking</strong></td>
+<td>Longitudinal tensile stresses as the metal passes through the die; ram speed too high for the temperature</td>
+<td>Optimum ram speed and billet temperature; heat the container</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Centre burst (chevron cracking)</strong></td>
+<td>Cracks along the centreline</td>
+<td>Low extrusion ratio <strong>and</strong> low friction in the deformation zone at the die</td>
+<td>Increase friction at the tool–billet interface</td>
+</tr>
+<tr class="even">
+<td><strong>6. Variation in structure and properties</strong></td>
+<td>Properties differ from the front to the back end of the product</td>
+<td>Non-uniform hot working</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The follower block.</strong> The simplest remedy for the extrusion defect is to leave the last third of the billet unextruded, but this is not economical. Instead a <strong>follower block</strong>, slightly smaller in diameter than the container, is widely used. It scalps the billet as it moves and leaves the oxide layer behind in the container.</p>
+<p><strong>Friction works both ways.</strong> More friction makes the extrusion defect worse, but too little friction at the die, with a low extrusion ratio, leads to centre burst.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>IMW p.&nbsp;96 calls the second defect an “angular ring”. It is an <strong>annular</strong> (ring-shaped) layer of oxide.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For the axial hole, IMW p.&nbsp;96 gives the cause as a rapid <em>ram speed</em> near the end, and the remedy as an optimum ram speed. The slides, U6 and HW p.&nbsp;88 give rapid <em>radial flow</em> and an inclined ram face.</p>
+</div>
+</div>
+<p><span class="small">Sources: S 21–23; U6 14–15; HW 87–88; IMW 96–97.</span></p>
+</section>
+<section id="summary" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Summary</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula or value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extrusion ratio</td>
+<td><span class="math inline">\(R = A_0/A_f = 1/(1-r)\)</span></td>
+</tr>
+<tr class="even">
+<td>Speed of the product</td>
+<td><span class="math inline">\(v_f = R\,v_0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Extrusion force</td>
+<td><span class="math inline">\(P = KA_0\ln(A_0/A_f)\)</span></td>
+</tr>
+<tr class="even">
+<td>Extrusion pressure</td>
+<td><span class="math inline">\(p = K\ln R = \dfrac1\eta\displaystyle\int\sigma\,d\varepsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td>Deformation efficiency</td>
+<td><span class="math inline">\(\eta = w_i/(w_i+w_f+w_r)\)</span>, about 65%</td>
+</tr>
+<tr class="even">
+<td>Largest ratios, hot</td>
+<td>40:1 steel, 400:1 aluminium</td>
+</tr>
+<tr class="odd">
+<td>Largest ratios, hydrostatic</td>
+<td>20:1 mild steel, 200:1 aluminium</td>
+</tr>
+<tr class="even">
+<td>Pressure range</td>
+<td>800–1200 MPa; up to 1.7 GPa in hydrostatic extrusion</td>
+</tr>
+<tr class="odd">
+<td>Temperatures for steel</td>
+<td>Billet 1100–1200 °C, tooling 350 °C</td>
+</tr>
+<tr class="even">
+<td>Glass film thickness</td>
+<td>About 25 µm</td>
+</tr>
+<tr class="odd">
+<td>Press capacity</td>
+<td>Vertical 3–20 MN, horizontal 15–50 MN</td>
+</tr>
+<tr class="even">
+<td>Ram speed, refractory metals</td>
+<td>0.4–0.6 m/s</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-and-coverage" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Sources and coverage</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extrusion (PPM).pptx</td>
+<td>Used, all 26 slides. Slide 26 is blank. The pictures on slides 2, 3, 4 and 7 are not reproduced: they show the same direct and indirect arrangements as the U6 figures</td>
+</tr>
+<tr class="even">
+<td>Extrusion (PPM).pdf, Extrusion (PPM 16 series).pdf</td>
+<td>Add nothing new: PDF copies of the same slides, with identical text</td>
+</tr>
+<tr class="odd">
+<td>Extrusion (Mazed).pptx, Extrusion (Mazed).pdf</td>
+<td>Add nothing new: the same slides, apart from formatting and typing slips</td>
+</tr>
+<tr class="even">
+<td>Extrusion (AMK).pptx</td>
+<td>Adds nothing new: the same text and pictures as Mazed’s copy</td>
+</tr>
+<tr class="odd">
+<td>Extrusion unit 6 (PPM).pdf</td>
+<td>Used, all 16 pages. Most of the slide text comes from it. Presses, tooling, dies and glass lubrication appear only here</td>
+</tr>
+<tr class="even">
+<td>Metal Working handwritten notes (PPM).pdf</td>
+<td>Used, pp.&nbsp;80 and 84–89</td>
+</tr>
+<tr class="odd">
+<td>MSE 4233 Industrial Metal Working (PPM).pdf</td>
+<td>Used, pp.&nbsp;79 and 91–97</td>
+</tr>
+<tr class="even">
+<td>Formulas (PPM).md, Formulas (Mazed).pdf</td>
+<td>Add nothing: neither has a section on extrusion</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/NabilSnigdho\.github\.io\/MSE-4233\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

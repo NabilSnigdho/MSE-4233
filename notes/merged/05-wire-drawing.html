@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Wire drawing – MSE-4233 Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">MSE-4233 Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../notes/index.html" aria-current="page"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/05-wire-drawing.html">Wire drawing</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Notes">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Merged</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/02-forging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forging</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/03-rolling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rolling and roll pass design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/04-extrusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extrusion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/05-wire-drawing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Wire drawing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/06-sheet-metal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sheet metal and superplastic forming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/merged/07-tmcp-recrystallization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cold and hot working, recrystallization and TMCP</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Personal</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/01-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamentals of elasticity and plasticity</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-drawing-is" id="toc-what-drawing-is" class="nav-link active" data-scroll-target="#what-drawing-is"><span class="header-section-number">1</span> What drawing is</a>
+  <ul class="collapse">
+  <li><a href="#drawing-and-extrusion" id="toc-drawing-and-extrusion" class="nav-link" data-scroll-target="#drawing-and-extrusion"><span class="header-section-number">1.1</span> Drawing and extrusion</a></li>
+  <li><a href="#bar-rod-and-wire" id="toc-bar-rod-and-wire" class="nav-link" data-scroll-target="#bar-rod-and-wire"><span class="header-section-number">1.2</span> Bar, rod and wire</a></li>
+  <li><a href="#starting-material" id="toc-starting-material" class="nav-link" data-scroll-target="#starting-material"><span class="header-section-number">1.3</span> Starting material</a></li>
+  <li><a href="#products-and-advantages" id="toc-products-and-advantages" class="nav-link" data-scroll-target="#products-and-advantages"><span class="header-section-number">1.4</span> Products and advantages</a></li>
+  <li><a href="#typical-reductions-and-speeds" id="toc-typical-reductions-and-speeds" class="nav-link" data-scroll-target="#typical-reductions-and-speeds"><span class="header-section-number">1.5</span> Typical reductions and speeds</a></li>
+  </ul></li>
+  <li><a href="#the-process-step-by-step" id="toc-the-process-step-by-step" class="nav-link" data-scroll-target="#the-process-step-by-step"><span class="header-section-number">2</span> The process, step by step</a>
+  <ul class="collapse">
+  <li><a href="#preparing-the-work" id="toc-preparing-the-work" class="nav-link" data-scroll-target="#preparing-the-work"><span class="header-section-number">2.1</span> Preparing the work</a></li>
+  <li><a href="#sec-lubrication" id="toc-sec-lubrication" class="nav-link" data-scroll-target="#sec-lubrication"><span class="header-section-number">2.2</span> Lubrication</a></li>
+  <li><a href="#rod-and-bar-the-draw-bench" id="toc-rod-and-bar-the-draw-bench" class="nav-link" data-scroll-target="#rod-and-bar-the-draw-bench"><span class="header-section-number">2.3</span> Rod and bar: the draw bench</a></li>
+  <li><a href="#wire-continuous-drawing" id="toc-wire-continuous-drawing" class="nav-link" data-scroll-target="#wire-continuous-drawing"><span class="header-section-number">2.4</span> Wire: continuous drawing</a></li>
+  </ul></li>
+  <li><a href="#dies" id="toc-dies" class="nav-link" data-scroll-target="#dies"><span class="header-section-number">3</span> Dies</a>
+  <ul class="collapse">
+  <li><a href="#die-geometry" id="toc-die-geometry" class="nav-link" data-scroll-target="#die-geometry"><span class="header-section-number">3.1</span> Die geometry</a></li>
+  <li><a href="#sec-die-materials" id="toc-sec-die-materials" class="nav-link" data-scroll-target="#sec-die-materials"><span class="header-section-number">3.2</span> Die materials</a></li>
+  </ul></li>
+  <li><a href="#mechanics-of-drawing" id="toc-mechanics-of-drawing" class="nav-link" data-scroll-target="#mechanics-of-drawing"><span class="header-section-number">4</span> Mechanics of drawing</a>
+  <ul class="collapse">
+  <li><a href="#constancy-of-volume" id="toc-constancy-of-volume" class="nav-link" data-scroll-target="#constancy-of-volume"><span class="header-section-number">4.1</span> Constancy of volume</a></li>
+  <li><a href="#reduction-draft-and-strain" id="toc-reduction-draft-and-strain" class="nav-link" data-scroll-target="#reduction-draft-and-strain"><span class="header-section-number">4.2</span> Reduction, draft and strain</a></li>
+  <li><a href="#sec-work" id="toc-sec-work" class="nav-link" data-scroll-target="#sec-work"><span class="header-section-number">4.3</span> The three parts of the work</a></li>
+  <li><a href="#friction" id="toc-friction" class="nav-link" data-scroll-target="#friction"><span class="header-section-number">4.4</span> Friction</a></li>
+  <li><a href="#redundant-deformation" id="toc-redundant-deformation" class="nav-link" data-scroll-target="#redundant-deformation"><span class="header-section-number">4.5</span> Redundant deformation</a></li>
+  <li><a href="#sec-delta" id="toc-sec-delta" class="nav-link" data-scroll-target="#sec-delta"><span class="header-section-number">4.6</span> Degree of redundant deformation, <span class="math inline">\(\Delta\)</span></a></li>
+  <li><a href="#sec-optimum" id="toc-sec-optimum" class="nav-link" data-scroll-target="#sec-optimum"><span class="header-section-number">4.7</span> Optimum die angle</a></li>
+  </ul></li>
+  <li><a href="#drawing-force-and-stress" id="toc-drawing-force-and-stress" class="nav-link" data-scroll-target="#drawing-force-and-stress"><span class="header-section-number">5</span> Drawing force and stress</a>
+  <ul class="collapse">
+  <li><a href="#ideal-drawing-stress" id="toc-ideal-drawing-stress" class="nav-link" data-scroll-target="#ideal-drawing-stress"><span class="header-section-number">5.1</span> Ideal drawing stress</a></li>
+  <li><a href="#sec-friction" id="toc-sec-friction" class="nav-link" data-scroll-target="#sec-friction"><span class="header-section-number">5.2</span> Drawing with friction: derivation</a></li>
+  <li><a href="#sec-schey" id="toc-sec-schey" class="nav-link" data-scroll-target="#sec-schey"><span class="header-section-number">5.3</span> With redundant work: the Schey equation</a></li>
+  <li><a href="#example-8.1-draw-stress-and-force" id="toc-example-8.1-draw-stress-and-force" class="nav-link" data-scroll-target="#example-8.1-draw-stress-and-force"><span class="header-section-number">5.4</span> Example 8.1: draw stress and force</a></li>
+  <li><a href="#example-8.2-area-reduction-stress-and-force" id="toc-example-8.2-area-reduction-stress-and-force" class="nav-link" data-scroll-target="#example-8.2-area-reduction-stress-and-force"><span class="header-section-number">5.5</span> Example 8.2: area reduction, stress and force</a></li>
+  <li><a href="#other-force-equations" id="toc-other-force-equations" class="nav-link" data-scroll-target="#other-force-equations"><span class="header-section-number">5.6</span> Other force equations</a></li>
+  <li><a href="#die-pressure" id="toc-die-pressure" class="nav-link" data-scroll-target="#die-pressure"><span class="header-section-number">5.7</span> Die pressure</a></li>
+  </ul></li>
+  <li><a href="#efficiency-and-maximum-reduction" id="toc-efficiency-and-maximum-reduction" class="nav-link" data-scroll-target="#efficiency-and-maximum-reduction"><span class="header-section-number">6</span> Efficiency and maximum reduction</a>
+  <ul class="collapse">
+  <li><a href="#deformation-efficiency" id="toc-deformation-efficiency" class="nav-link" data-scroll-target="#deformation-efficiency"><span class="header-section-number">6.1</span> Deformation efficiency</a></li>
+  <li><a href="#sec-max" id="toc-sec-max" class="nav-link" data-scroll-target="#sec-max"><span class="header-section-number">6.2</span> Maximum reduction per pass: proof of 63%</a></li>
+  <li><a href="#sec-limit" id="toc-sec-limit" class="nav-link" data-scroll-target="#sec-limit"><span class="header-section-number">6.3</span> Working limit on the draw stress</a></li>
+  </ul></li>
+  <li><a href="#sec-back-pull" id="toc-sec-back-pull" class="nav-link" data-scroll-target="#sec-back-pull"><span class="header-section-number">7</span> Back pull</a></li>
+  <li><a href="#heat-and-cooling" id="toc-heat-and-cooling" class="nav-link" data-scroll-target="#heat-and-cooling"><span class="header-section-number">8</span> Heat and cooling</a>
+  <ul class="collapse">
+  <li><a href="#where-the-heat-comes-from" id="toc-where-the-heat-comes-from" class="nav-link" data-scroll-target="#where-the-heat-comes-from"><span class="header-section-number">8.1</span> Where the heat comes from</a></li>
+  <li><a href="#cooling-between-passes" id="toc-cooling-between-passes" class="nav-link" data-scroll-target="#cooling-between-passes"><span class="header-section-number">8.2</span> Cooling between passes</a></li>
+  </ul></li>
+  <li><a href="#die-wear" id="toc-die-wear" class="nav-link" data-scroll-target="#die-wear"><span class="header-section-number">9</span> Die wear</a></li>
+  <li><a href="#tube-drawing" id="toc-tube-drawing" class="nav-link" data-scroll-target="#tube-drawing"><span class="header-section-number">10</span> Tube drawing</a></li>
+  <li><a href="#sec-defects" id="toc-sec-defects" class="nav-link" data-scroll-target="#sec-defects"><span class="header-section-number">11</span> Defects and residual stress</a>
+  <ul class="collapse">
+  <li><a href="#defects" id="toc-defects" class="nav-link" data-scroll-target="#defects"><span class="header-section-number">11.1</span> Defects</a></li>
+  <li><a href="#residual-stress" id="toc-residual-stress" class="nav-link" data-scroll-target="#residual-stress"><span class="header-section-number">11.2</span> Residual stress</a></li>
+  </ul></li>
+  <li><a href="#curling-effect" id="toc-curling-effect" class="nav-link" data-scroll-target="#curling-effect"><span class="header-section-number">12</span> Curling effect</a></li>
+  <li><a href="#special-drawing-methods" id="toc-special-drawing-methods" class="nav-link" data-scroll-target="#special-drawing-methods"><span class="header-section-number">13</span> Special drawing methods</a>
+  <ul class="collapse">
+  <li><a href="#dieless-frictionless-drawing" id="toc-dieless-frictionless-drawing" class="nav-link" data-scroll-target="#dieless-frictionless-drawing"><span class="header-section-number">13.1</span> Dieless (frictionless) drawing</a></li>
+  <li><a href="#bundle-drawing-and-metal-fibres" id="toc-bundle-drawing-and-metal-fibres" class="nav-link" data-scroll-target="#bundle-drawing-and-metal-fibres"><span class="header-section-number">13.2</span> Bundle drawing and metal fibres</a></li>
+  <li><a href="#hydrostatic-wire-extrusion" id="toc-hydrostatic-wire-extrusion" class="nav-link" data-scroll-target="#hydrostatic-wire-extrusion"><span class="header-section-number">13.3</span> Hydrostatic wire extrusion</a></li>
+  <li><a href="#ultrasonic-drawing" id="toc-ultrasonic-drawing" class="nav-link" data-scroll-target="#ultrasonic-drawing"><span class="header-section-number">13.4</span> Ultrasonic drawing</a></li>
+  </ul></li>
+  <li><a href="#computer-analysis" id="toc-computer-analysis" class="nav-link" data-scroll-target="#computer-analysis"><span class="header-section-number">14</span> Computer analysis</a></li>
+  <li><a href="#formula-summary" id="toc-formula-summary" class="nav-link" data-scroll-target="#formula-summary"><span class="header-section-number">15</span> Formula summary</a></li>
+  <li><a href="#questions-asked-in-class" id="toc-questions-asked-in-class" class="nav-link" data-scroll-target="#questions-asked-in-class">Questions asked in class</a></li>
+  <li><a href="#sec-sources" id="toc-sec-sources" class="nav-link" data-scroll-target="#sec-sources"><span class="header-section-number">16</span> Sources and coverage</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../../notes/merged/01-fundamentals.html">Merged</a></li><li class="breadcrumb-item"><a href="../../notes/merged/05-wire-drawing.html">Wire drawing</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Wire drawing</h1>
+<p class="subtitle lead">Merged from the course slides, handouts and lecture notes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page merges the course material on drawing of wire, rod, bar and tube. Each section ends with its sources, using these short names:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Short name</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>DN</strong></td>
+<td><em>Drawing</em> notes by Pabitro Prosad Mondal and Abdullah-Al-Mazed Khan (Word file, cited by heading; the PPM, AMK and Mazed copies have the same text)</td>
+</tr>
+<tr class="even">
+<td><strong>WD</strong></td>
+<td><em>Wire Drawing</em> slides, AMK (slide number)</td>
+</tr>
+<tr class="odd">
+<td><strong>L8</strong></td>
+<td><em>Lecture No.&nbsp;8, Drawing</em> by Ali H. Almaily (slide number in the AMK copy; the Mazed copy is one lower)</td>
+</tr>
+<tr class="even">
+<td><strong>Ch7</strong></td>
+<td><em>Wire Drawing</em>, Chapter 7 handout (page)</td>
+</tr>
+<tr class="odd">
+<td><strong>TW</strong></td>
+<td>“Theory of Wiredrawing”, in R. M. Shemenski (ed.), <em>Ferrous Wire Handbook</em>, Ch. 12, Wire Association International, 2008 (page printed in the file). Shared by PPM. The file does not name its book; it was identified from the publisher’s chapter list. Where the chapter credits a figure to earlier work, the caption here does too</td>
+</tr>
+<tr class="even">
+<td><strong>HW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Sep–Dec 2023 (PDF page)</td>
+</tr>
+<tr class="odd">
+<td><strong>IMW</strong></td>
+<td>Handwritten notes of PPM’s lectures, Mar–Aug 2023 (PDF page)</td>
+</tr>
+<tr class="even">
+<td><strong>Photos</strong></td>
+<td>Photos and screenshots in the <code>images</code> folder (number, in filename order; see <a href="#sec-sources">Sources</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Video</strong></td>
+<td>Recorded lecture <em>Metal Working Processes – Wire Drawing</em> (minute:second)</td>
+</tr>
+</tbody>
+</table>
+<p>Boxes marked <strong>Correction</strong> show where a source has an error and what was changed. Boxes marked <strong>Sources disagree</strong> show where two sources say different things.</p>
+<p><strong>Symbols.</strong> <span class="math inline">\(D_0, A_0\)</span> are the diameter and area before the die; <span class="math inline">\(D_f, A_f\)</span> after it. (HW and IMW write <span class="math inline">\(D_1\)</span> for the final diameter; DN and TW also use <span class="math inline">\(D_1 \to D_2\)</span>.) <span class="math inline">\(\alpha\)</span> is always the <strong>half</strong> (semi) die angle. <span class="math inline">\(L_c\)</span> is the contact length between wire and die (also written <span class="math inline">\(L_p\)</span>). <span class="math inline">\(\bar Y_f\)</span> is the average flow stress (also <span class="math inline">\(Y'\)</span>), <span class="math inline">\(P\)</span> the die pressure, <span class="math inline">\(n\)</span> the strain-hardening exponent and <span class="math inline">\(\eta\)</span> the deformation efficiency.</p>
+<section id="what-drawing-is" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> What drawing is</h1>
+<p>In drawing, the cross section of a bar, rod or wire is reduced by <strong>pulling</strong> it through a die opening. A tensile force is applied at the exit side of the die.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/process-variables.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Process variables in wire drawing. The die angle, reduction per pass, drawing speed, temperature and lubrication all affect the drawing force <span class="math inline">\(F\)</span>. Ch7 Fig. 7.1.</figcaption>
+</figure>
+</div>
+<ul>
+<li>The plastic flow is caused mainly by <strong>compression</strong>, which arises from the reaction of the metal with the die. The metal is squeezed down as it passes through the opening, so drawing is sometimes called <strong>indirect compression</strong>.</li>
+<li>The diameter falls by plastic deformation while the volume stays the same.</li>
+<li>In wire drawing the wire passes through a <em>series</em> of dies. Each die has a smaller bore than the one before.</li>
+<li>The section is usually round, but squares and other shapes are also drawn.</li>
+<li>It is usually <strong>cold working</strong>, done at room temperature. Large deformations raise the temperature considerably. Some materials, such as tungsten wire for lamp filaments, are drawn hot.</li>
+</ul>
+<p><span class="small">Sources: DN Introduction, Ideal work; WD 3–5; L8 2–3; Ch7 1, 4; IMW 79, 86.</span></p>
+<section id="drawing-and-extrusion" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="drawing-and-extrusion"><span class="header-section-number">1.1</span> Drawing and extrusion</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Drawing</th>
+<th>Extrusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Work is</td>
+<td><strong>pulled</strong> through the die</td>
+<td><strong>pushed</strong> through the die</td>
+</tr>
+<tr class="even">
+<td>Load on the work</td>
+<td>Tension, with compression from the die</td>
+<td>Compression</td>
+</tr>
+<tr class="odd">
+<td>Limit on reduction</td>
+<td>The pull must not break the drawn wire, so the reduction per pass is limited</td>
+<td>No such limit</td>
+</tr>
+</tbody>
+</table>
+<p>The main variables are similar in both: reduction in area, die angle, friction at the die–workpiece interface, and speed.</p>
+<p><span class="small">Sources: DN Wire and bar drawing; L8 2; Ch7 1; TW 19.</span></p>
+</section>
+<section id="bar-rod-and-wire" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="bar-rod-and-wire"><span class="header-section-number">1.2</span> Bar, rod and wire</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Bar and rod drawing</th>
+<th>Wire drawing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stock</td>
+<td>Large diameter</td>
+<td>Small diameter, typically below 5 mm; down to 0.03 mm</td>
+</tr>
+<tr class="even">
+<td>Form of the stock</td>
+<td>Straight pieces, because they cannot be coiled. This limits the length</td>
+<td>Coils hundreds or thousands of feet long</td>
+</tr>
+<tr class="odd">
+<td>Dies</td>
+<td>Usually a single draft through one die</td>
+<td>A series of dies, typically 4 to 12</td>
+</tr>
+<tr class="even">
+<td>Machine</td>
+<td>Draw bench</td>
+<td>Continuous drawing machine</td>
+</tr>
+</tbody>
+</table>
+<p>The principle is the same. Only the size of the equipment differs. Wire drawing is called <strong>continuous drawing</strong> because of the long production runs possible with coils. “Drawing” is also a sheet metal term (deep drawing); “wire and bar drawing” avoids confusion.</p>
+<p><span class="small">Sources: DN Wire and bar drawing, Rod and wire drawing; WD 5, 15; L8 2–3; Ch7 1.</span></p>
+</section>
+<section id="starting-material" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="starting-material"><span class="header-section-number">1.3</span> Starting material</h2>
+<ul>
+<li>Hot-rolled stock for ferrous metals; extruded stock for non-ferrous metals.</li>
+<li>The material needs <strong>high ductility and good tensile strength</strong>.</li>
+</ul>
+<p><span class="small">Sources: DN Introduction; WD 4.</span></p>
+</section>
+<section id="products-and-advantages" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="products-and-advantages"><span class="header-section-number">1.4</span> Products and advantages</h2>
+<ul>
+<li><strong>Wire:</strong> electrical wire and cable, fences.</li>
+<li><strong>Rod:</strong> nails, screws, rivets, springs, blanks for bolts.</li>
+<li><strong>Bar:</strong> shafts for power transmission, machine and structural components, stock for machining and forging.</li>
+</ul>
+<p>Advantages:</p>
+<ol type="1">
+<li>Close dimensional control</li>
+<li>Good surface finish</li>
+<li>Better mechanical properties, such as strength and hardness</li>
+<li>Suits economical batch or mass production</li>
+</ol>
+<p><span class="small">Sources: DN Wire and bar drawing; L8 3; Ch7 1, 4.</span></p>
+</section>
+<section id="typical-reductions-and-speeds" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="typical-reductions-and-speeds"><span class="header-section-number">1.5</span> Typical reductions and speeds</h2>
+<ul>
+<li>Reduction in area per pass goes up to about <strong>45%</strong>: 15–25% for fine wire, 20–45% for larger sizes. The smaller the initial section, the smaller the reduction per pass.</li>
+<li>A light <strong>sizing pass</strong> may be taken on rods to improve surface finish and dimensional accuracy.</li>
+<li>Speeds reach 50 m/s (10,000 ft/min) for very fine wire.</li>
+</ul>
+<p><span class="small">Source: Ch7 4.</span></p>
+</section>
+</section>
+<section id="the-process-step-by-step" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> The process, step by step</h1>
+<p>Hot-rolled rod → pickling and descaling → lubricating → drawing.</p>
+<section id="preparing-the-work" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="preparing-the-work"><span class="header-section-number">2.1</span> Preparing the work</h2>
+<p><strong>1. Annealing</strong> increases the ductility of the stock so that it can take the deformation. It is also done <em>between</em> passes: cold drawing and friction harden and heat the wire, and annealing between groups of dies lowers the chance of fracture. (Asked in the viva, IMW 86.)</p>
+<p><strong>2. Cleaning</strong> removes scale and rust, which damage the work surface and the die. It is done by chemical pickling, shot blasting or mechanical descaling.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/mechanical-descaling.jpg" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Mechanical descaling: the rod is bent around pulleys (guards removed). DN, WD 13.</figcaption>
+</figure>
+</div>
+<p><strong>3. Pointing</strong> reduces the starting end of the stock so that it fits through the die. It is done by swaging, rolling or turning. The pointed end is then gripped by the carriage jaws.</p>
+<p><strong>Heat treatment of carbon steel.</strong> The recorded lecture gives this cycle: heat to <span class="math inline">\(A_{c3}\)</span> + 50 °C, about 900–950 °C, hold for 30 min to 1 h, then cool in a lead bath at about 300 °C.</p>
+<p><span class="small">Sources: Ch7 5–6; WD 12–13; IMW 86; Video 11:00–12:10 (whiteboard).</span></p>
+</section>
+<section id="sec-lubrication" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-lubrication"><span class="header-section-number">2.2</span> Lubrication</h2>
+<p>Friction between die and metal can never be removed completely, so a lubricant must be used.</p>
+<ul>
+<li><strong>Soap</strong> for dry drawing</li>
+<li><strong>Oils and greases</strong> for wire drawing</li>
+<li><strong>Emulsifiable oils</strong> for wet drawing</li>
+<li><strong>Coatings of Cu or Sn</strong>, or conversion coatings such as sulphates or oxalates, for high-strength materials</li>
+</ul>
+<p><span class="small">Sources: DN Wire drawing process (figure); WD 12; HW 73, 75; IMW 84.</span></p>
+</section>
+<section id="rod-and-bar-the-draw-bench" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="rod-and-bar-the-draw-bench"><span class="header-section-number">2.3</span> Rod and bar: the draw bench</h2>
+<p>The rod is swaged → inserted through the die → clamped in the jaws of the draw head → pulled as the draw head moves.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/draw-bench.png" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Hydraulically operated draw bench for metal bars. Ch7 Fig. 7.4, L8 5. The handout took it from a textbook it does not name, where it is Figure 19.41.</figcaption>
+</figure>
+</div>
+<p>A draw bench has an entry table, a die stand (which holds the die), a carriage and an exit rack. The carriage pulls the stock. It is driven by hydraulic cylinders or motor-driven chains. The die stand often holds more than one die, so several bars can be pulled at the same time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/draw-bench-chain.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Chain-driven draw bench, here drawing a tube over a plug. DN, WD 15.</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: DN Rod and wire drawing, Drawing equipment; WD 15; L8 4–5; Ch7 4.</span></p>
+</section>
+<section id="wire-continuous-drawing" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="wire-continuous-drawing"><span class="header-section-number">2.4</span> Wire: continuous drawing</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/continuous-drawing.png" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Continuous drawing of wire. Ch7 Fig. 7.5, L8 6.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Several dies are separated by motor-driven drums called <strong>capstans</strong>, which hold several loops of wire.</li>
+<li>Each capstan pulls the wire through the die upstream of it, and keeps a modest tension on the wire going to the next die.</li>
+<li>Each die gives part of the reduction. The series gives the total.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/draw-blocks.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Drawing through two dies with draw blocks and a speed control wheel. DN, WD 6.</figcaption>
+</figure>
+</div>
+<p><strong>Stepped-cone machine.</strong> One electric motor drives a series of stepped cones, which is more economical. The diameter of each step is chosen so that its peripheral speed matches the size reduction at that die.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/stepped-cone.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Stepped-cone multiple-pass wire drawing. DN, WD 14.</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: DN Wire drawing, Stepped-cone; WD 6, 14; L8 6; Ch7 5.</span></p>
+</section>
+</section>
+<section id="dies" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Dies</h1>
+<section id="die-geometry" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="die-geometry"><span class="header-section-number">3.1</span> Die geometry</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/draw-die.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Regions of a draw die. Ch7 Fig. 7.6.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Entry (bell)</strong></td>
+<td>Bell-shaped mouth that does not touch the work. It funnels lubricant into the die and prevents scoring. Its shape raises the hydrostatic pressure, which helps the lubricant flow in</td>
+</tr>
+<tr class="even">
+<td><strong>Approach</strong></td>
+<td>Cone where the reduction happens. It gives the half die angle <span class="math inline">\(\alpha\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Bearing (land)</strong></td>
+<td>Sets the final size. It produces frictional drag, and it removes surface damage due to die wear without changing the dimensions</td>
+</tr>
+<tr class="even">
+<td><strong>Back relief</strong></td>
+<td>Exit zone. It lets the metal expand slightly on leaving, and reduces abrasion if drawing stops or the die is out of line. No further deformation happens here</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The usual half angles differ:</p>
+<ul>
+<li>Approach: 6–20° (Ch7), 8–12° and at most 16° (HW 74), 6–10° (Video).</li>
+<li>Back relief: about 30° (Ch7), 25–30° (Video).</li>
+</ul>
+<p>The best approach angle depends on the material, the reduction and the friction, so a range is expected. See <a href="#sec-optimum">optimum die angle</a>.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Wire drawing die; WD 8–9; Ch7 5; HW 74, 76; Video 4:20–6:55.</span></p>
+</section>
+<section id="sec-die-materials" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-die-materials"><span class="header-section-number">3.2</span> Die materials</h2>
+<ul>
+<li><strong>Cemented carbides</strong> (such as tungsten carbide) are the most widely used, for their strength, toughness and wear resistance.</li>
+<li><strong>Diamond</strong>, single-crystal or polycrystalline (PCD), is used for fine wire, 2 µm to 1.5 mm. PCD gives longer die life and resists wear and cracking.</li>
+<li><strong>Tool steels</strong> are also used, and <strong>cast steel</strong> for hot drawing, because it resists wear at high temperature.</li>
+</ul>
+<p>Carbide and diamond have low tensile strength and toughness. They are used as inserts (<strong>nibs</strong>) held in a thick steel casing.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/die-insert.png" class="img-fluid figure-img"></p>
+<figcaption>Tungsten carbide insert in a steel casing. DN, WD 8.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/conical-die.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Conical drawing die. DN, WD 9.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>DN and WD 10 list Ni among the carbides in cemented carbide (“carbides of Ti, W, Ni, Mo, Ta”). Nickel is not there as a carbide: it is a metal binder that holds the carbide particles together.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Die materials overview; WD 8–10; Ch7 5–6; HW 75; IMW 84.</span></p>
+</section>
+</section>
+<section id="mechanics-of-drawing" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Mechanics of drawing</h1>
+<p>Five factors influence wire drawing: wire chemistry, approach angle, lubrication, drawing speed, and reduction per pass.</p>
+<p><span class="small">Sources: DN Mechanics of wire drawing; TW 2; IMW 80.</span></p>
+<section id="constancy-of-volume" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="constancy-of-volume"><span class="header-section-number">4.1</span> Constancy of volume</h2>
+<p>The volume of wire entering a die per second equals the volume leaving it. The volumetric rate is area × velocity (m² × m/s = m³/s):</p>
+<p><span class="math display">\[
+A_0v_0 = A_fv_f
+\quad\Rightarrow\quad
+\frac{\pi D_0^2}{4}v_0 = \frac{\pi D_f^2}{4}v_f
+\quad\Rightarrow\quad
+\boxed{v_0D_0^2 = v_fD_f^2}
+\]</span></p>
+<p>So the wire must speed up at each die, and each capstan must turn to match the exit speed there. If not, the unequal tension between dies breaks the wire.</p>
+<p><strong>Example.</strong> Wire of 0.100 in. (2.5 mm) enters at 1200 ft/min and is reduced to 0.090 in. (2.286 mm) in two passes. The exit speed is</p>
+<p><span class="math display">\[
+v_f = \frac{1200 \times 0.100^2}{0.090^2} = 1481\ \text{ft/min}
+\]</span></p>
+<p><strong>Die wear.</strong> As a die wears, its bore grows, so the wire leaves <em>more slowly</em>. A capstan set for a new die then runs faster than the wire and can break it. Machines are therefore designed so that the wire can <strong>slip</strong> on the capstan. Slip is helped by using few wraps and by wetting the wire and capstan with lubricant.</p>
+<p><span class="small">Sources: TW 2–3; HW 74; IMW 80–81.</span></p>
+</section>
+<section id="reduction-draft-and-strain" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="reduction-draft-and-strain"><span class="header-section-number">4.2</span> Reduction, draft and strain</h2>
+<p><span class="math display">\[
+r = \frac{A_0-A_f}{A_0} = 1-\left(\frac{D_f}{D_0}\right)^2,
+\qquad
+\text{draft } d = D_0-D_f
+\]</span></p>
+<p>With no friction or redundant work, the true strain is</p>
+<p><span class="math display">\[
+\varepsilon = \ln\frac{A_0}{A_f} = \ln\frac{1}{1-r}
+\]</span></p>
+<p><span class="small">Sources: DN Analysis of drawing; L8 9; Ch7 1–2; HW 76; IMW 83, 86; Photos 1.</span></p>
+</section>
+<section id="sec-work" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-work"><span class="header-section-number">4.3</span> The three parts of the work</h2>
+<p>The actual work per unit volume is the sum of three parts:</p>
+<p><span class="math display">\[
+w_a = w_i + w_f + w_r
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/three-works.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>(a) Homogeneous, (b) frictional and (c) redundant work. TW Fig. 3.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it is</th>
+<th>When <span class="math inline">\(\alpha\)</span> increases</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(w_i\)</span>, ideal (homogeneous, useful)</td>
+<td>Reduces the cross section. Depends on the reduction</td>
+<td>No change</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w_f\)</span>, friction</td>
+<td>Overcomes drag at the die surface</td>
+<td><strong>Falls</strong>, because the contact length is shorter</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(w_r\)</span>, redundant (inhomogeneous)</td>
+<td>Changes the direction of flow in and out of the die</td>
+<td><strong>Rises</strong>, because the change in direction is sharper</td>
+</tr>
+</tbody>
+</table>
+<p>Typical losses are about 20% for friction and 12% for redundant work.</p>
+<p><span class="small">Sources: DN Deformation efficiency; WD 11; TW 4–5; HW 74–75, 80; IMW 81–82, 87.</span></p>
+</section>
+<section id="friction" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="friction"><span class="header-section-number">4.4</span> Friction</h2>
+<ul>
+<li>Friction work dominates at <strong>low die angles</strong>, where the contact is long.</li>
+<li>A larger approach angle reduces it. Better lubrication and die finish also help, but less.</li>
+<li>Some friction remains even with polished dies and hydrodynamic lubrication.</li>
+<li>Reducing the reduction per pass would also cut friction, but this needs more stands, so it is rarely done.</li>
+<li><span class="math inline">\(\mu\)</span> is normally <strong>0.01–0.07 for dry drawing</strong> and <strong>0.08–0.15 for wet drawing</strong>. It falls as the drawing speed rises. It can be measured with a split die.</li>
+</ul>
+<p><span class="small">Sources: TW 6–7; HW 75; IMW 82.</span></p>
+</section>
+<section id="redundant-deformation" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="redundant-deformation"><span class="header-section-number">4.5</span> Redundant deformation</h2>
+<p>In ideal deformation, plane sections stay plane. In a real die the surface layers are sheared relative to the centre.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/redundant-deformation.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Homogeneous and redundant deformation. DN, Deformation efficiency.</figcaption>
+</figure>
+</div>
+<p>Effects:</p>
+<ul>
+<li>The wire is strained more than the diameter change needs, so it hardens more and is <strong>less ductile</strong>.</li>
+<li>The strain is largest at the surface, so the properties are not uniform. A hardness survey across the section shows this.</li>
+<li>Fewer passes are possible before annealing, and the wire may crack later in bending or cold heading.</li>
+<li>Example: a stainless steel rod reached a yield strength of about 620 MPa (90 ksi) after a true strain of 0.090 in drawing, but needed 0.185 in simple tension.</li>
+<li>Residual stress grows with the approach angle: tension at the surface, compression in the core. <em>During</em> drawing it is the reverse, and the tension in the core can cause <a href="#sec-defects">centre bursts</a>.</li>
+</ul>
+<p><span class="small">Sources: DN Deformation efficiency; TW 5–7; HW 75; IMW 87.</span></p>
+</section>
+<section id="sec-delta" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-delta"><span class="header-section-number">4.6</span> Degree of redundant deformation, <span class="math inline">\(\Delta\)</span></h2>
+<p><span class="math inline">\(\Delta\)</span> describes the shape of the deformation zone. It is the average diameter divided by the contact length:</p>
+<p><span class="math display">\[
+\Delta = \frac{D_g}{L_c},\qquad D_g = \frac{D_0+D_f}{2}
+\]</span></p>
+<p><strong>Derivation.</strong> The die face is the hypotenuse of a right triangle whose height is the fall in radius, <span class="math inline">\((D_0-D_f)/2\)</span>:</p>
+<p><span class="math display">\[
+\sin\alpha = \frac{(D_0-D_f)/2}{L_c}
+\quad\Rightarrow\quad
+L_c = \frac{D_0-D_f}{2\sin\alpha}
+\]</span></p>
+<p>Substitute, then multiply top and bottom by <span class="math inline">\((D_0+D_f)\)</span>:</p>
+<p><span class="math display">\[
+\Delta = \frac{D_0+D_f}{2}\cdot\frac{2\sin\alpha}{D_0-D_f}
+= \frac{D_0+D_f}{D_0-D_f}\sin\alpha
+= \frac{(D_0+D_f)^2}{D_0^2-D_f^2}\sin\alpha
+\]</span></p>
+<p>Divide top and bottom by <span class="math inline">\(D_0^2\)</span>, and use <span class="math inline">\(r = 1-(D_f/D_0)^2\)</span>, so that <span class="math inline">\(D_f/D_0 = \sqrt{1-r}\)</span>:</p>
+<p><span class="math display">\[
+\Delta = \frac{\left(1+D_f/D_0\right)^2}{1-(D_f/D_0)^2}\sin\alpha
+\quad\Rightarrow\quad
+\boxed{\Delta = \frac{\sin\alpha}{r}\left(1+\sqrt{1-r}\right)^2}
+\]</span></p>
+<p>For small angles, <span class="math inline">\(\sin\alpha\approx\alpha\)</span> in radians, and TW writes <span class="math inline">\(\Delta = \dfrac{\alpha}{r}\left(1+\sqrt{1-r}\right)^2\)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Photo 2 writes <span class="math inline">\(\sin\alpha = L_p\big/\frac{D_1-D_2}{2}\)</span>, which is upside down. The rest of that working uses the correct form.</p>
+</div>
+</div>
+<p><strong>What <span class="math inline">\(\Delta\)</span> tells you</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Low <span class="math inline">\(\Delta\)</span></th>
+<th>High <span class="math inline">\(\Delta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comes from</td>
+<td>Small angle, high reduction</td>
+<td>Large angle, low reduction</td>
+</tr>
+<tr class="even">
+<td>Main effect</td>
+<td>More friction and surface heating</td>
+<td>More redundant deformation and surface hardening</td>
+</tr>
+<tr class="odd">
+<td>Risk</td>
+<td>Lubricant breakdown</td>
+<td>Voids and centre bursts</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>1.5</strong> works well in many commercial operations. Avoid values above <strong>3.0</strong>.</p>
+<table class="caption-top table">
+<caption>Values of <span class="math inline">\(\Delta\)</span> (TW Table 1, small-angle form)</caption>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(\alpha\)</span></th>
+<th><span class="math inline">\(r\)</span> = 5%</th>
+<th>10%</th>
+<th>15%</th>
+<th>20%</th>
+<th>25%</th>
+<th>30%</th>
+<th>35%</th>
+<th>40%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2°</td>
+<td>2.72</td>
+<td>1.33</td>
+<td>0.86</td>
+<td>0.63</td>
+<td>0.49</td>
+<td>0.39</td>
+<td>0.33</td>
+<td>0.27</td>
+</tr>
+<tr class="even">
+<td>4°</td>
+<td>5.44</td>
+<td>2.65</td>
+<td>1.72</td>
+<td>1.25</td>
+<td>0.97</td>
+<td>0.78</td>
+<td>0.65</td>
+<td>0.55</td>
+</tr>
+<tr class="odd">
+<td>6°</td>
+<td>8.17</td>
+<td>3.98</td>
+<td>2.58</td>
+<td>1.88</td>
+<td>1.46</td>
+<td>1.18</td>
+<td>0.98</td>
+<td>0.82</td>
+</tr>
+<tr class="even">
+<td>8°</td>
+<td>10.89</td>
+<td>5.30</td>
+<td>3.44</td>
+<td>2.51</td>
+<td>1.94</td>
+<td>1.57</td>
+<td>1.30</td>
+<td>1.10</td>
+</tr>
+<tr class="odd">
+<td>10°</td>
+<td>13.61</td>
+<td>6.63</td>
+<td>4.30</td>
+<td>3.13</td>
+<td>2.43</td>
+<td>1.96</td>
+<td>1.63</td>
+<td>1.37</td>
+</tr>
+<tr class="even">
+<td>12°</td>
+<td>16.33</td>
+<td>7.95</td>
+<td>5.16</td>
+<td>3.76</td>
+<td>2.92</td>
+<td>2.35</td>
+<td>1.95</td>
+<td>1.65</td>
+</tr>
+<tr class="odd">
+<td>14°</td>
+<td>19.06</td>
+<td>9.28</td>
+<td>6.02</td>
+<td>4.38</td>
+<td>3.40</td>
+<td>2.75</td>
+<td>2.28</td>
+<td>1.92</td>
+</tr>
+<tr class="even">
+<td>16°</td>
+<td>21.78</td>
+<td>10.60</td>
+<td>6.88</td>
+<td>5.01</td>
+<td>3.89</td>
+<td>3.14</td>
+<td>2.60</td>
+<td>2.20</td>
+</tr>
+<tr class="odd">
+<td>18°</td>
+<td>24.50</td>
+<td>11.93</td>
+<td>7.74</td>
+<td>5.64</td>
+<td>4.38</td>
+<td>3.53</td>
+<td>2.93</td>
+<td>2.47</td>
+</tr>
+<tr class="even">
+<td>20°</td>
+<td>27.22</td>
+<td>13.26</td>
+<td>8.60</td>
+<td>6.26</td>
+<td>4.86</td>
+<td>3.92</td>
+<td>3.25</td>
+<td>2.75</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Sources: DN Degree of redundant deformation; TW 8–9; HW 76–77; IMW 83; Photos 2–3.</span></p>
+</section>
+<section id="sec-optimum" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-optimum"><span class="header-section-number">4.7</span> Optimum die angle</h2>
+<p>Friction work falls and redundant work rises as the die angle increases. Their sum with the constant ideal work has a <strong>minimum at the optimum die angle <span class="math inline">\(\alpha^*\)</span></strong>.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/work-vs-die-angle.png" class="img-fluid figure-img"></p>
+<figcaption>Work against semi die angle. DN, Effects of die angle and reduction.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/optimum-die-angle.png" class="img-fluid figure-img"></p>
+<figcaption>Drawing force against die angle for several reductions in area (RA). TW Fig. 4, after J. G. Wistreich, <em>Metallurgical Reviews</em> 3 (1958).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>For a given reduction, the contact area falls as the die angle rises. The die pressure is almost independent of the angle, so the force on the die (pressure × area) is larger at <strong>low</strong> angles. With constant <span class="math inline">\(\mu\)</span>, <span class="math inline">\(w_f\)</span> then rises as <span class="math inline">\(\alpha\)</span> falls.</li>
+<li><span class="math inline">\(\alpha^*\)</span> <strong>increases with reduction and with friction</strong>. Efficiency also generally increases with reduction.</li>
+<li>The smaller the reduction, the smaller the force.</li>
+<li>The optimum angle also gives a better surface finish.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>DN says the force on the die increases “with greater area of contact at die angles”. The word <em>low</em> is missing: the contact area is greater at <strong>low</strong> die angles.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Effects of die angle and reduction; WD 11; TW 7–8; HW 74–75; IMW 89.</span></p>
+</section>
+</section>
+<section id="drawing-force-and-stress" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Drawing force and stress</h1>
+<section id="ideal-drawing-stress" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="ideal-drawing-stress"><span class="header-section-number">5.1</span> Ideal drawing stress</h2>
+<p>With no friction and no redundant work:</p>
+<p><span class="math display">\[
+\sigma_d = \bar Y_f\,\varepsilon = \bar Y_f\ln\frac{A_0}{A_f},
+\qquad
+F = A_f\sigma_d = \frac{\pi D_f^2}{4}\,\bar Y_f\ln\left(\frac{D_0}{D_f}\right)^2
+\]</span></p>
+<p>For an ideally plastic metal, <span class="math inline">\(\bar Y_f\)</span> is the constant yield stress <span class="math inline">\(Y\)</span>. For a metal that strain hardens as <span class="math inline">\(\sigma = K\varepsilon^n\)</span>, use the average flow stress:</p>
+<p><span class="math display">\[
+\bar Y_f = \frac1\varepsilon\int_0^\varepsilon K\varepsilon^n\,d\varepsilon = \boxed{\frac{K\varepsilon^n}{n+1}}
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>DN (Ideal work) writes <span class="math inline">\(F = K\int\varepsilon^n d\varepsilon\)</span>. The integral is a stress (work per unit volume), not a force.</li>
+<li>IMW 85 writes <span class="math inline">\(Y' = \sigma\varepsilon^n/(1+n)\)</span>. It should be <span class="math inline">\(K\)</span>, not <span class="math inline">\(\sigma\)</span>.</li>
+<li>The book page in Photo 3 also gives “<span class="math inline">\(F = \sigma_f\,\Delta l\)</span>”. This has the units of force per length, so it cannot be a force.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: DN Analysis of drawing, Ideal work; L8 9–10; Ch7 2; IMW 84–85; Photos 1, 3, 6.</span></p>
+</section>
+<section id="sec-friction" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-friction"><span class="header-section-number">5.2</span> Drawing with friction: derivation</h2>
+<p>Take the metal inside the die as a frustum of a cone. (HW 77 marks this derivation as an exam question.)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/force-balance.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Forces on the metal inside the die. Redrawn from DN and HW 77. Pressure and friction act all around the cone.</figcaption>
+</figure>
+</div>
+<p><strong>1. Contact area</strong></p>
+<p><span class="math display">\[
+A_s = \frac{2\pi r_0+2\pi r_f}{2}L_c = \pi(r_0+r_f)\frac{r_0-r_f}{\sin\alpha}
+= \frac{\pi r_0^2-\pi r_f^2}{\sin\alpha}
+= \frac{A_0-A_f}{\sin\alpha}
+\]</span></p>
+<p><strong>2. Force balance along the axis</strong></p>
+<ul>
+<li>Component of the die pressure force: <span class="math inline">\(PA_s\sin\alpha\)</span></li>
+<li>Component of the friction force: <span class="math inline">\(\mu PA_s\cos\alpha\)</span></li>
+</ul>
+<p><span class="math display">\[
+F = PA_s\sin\alpha+\mu PA_s\cos\alpha = P(A_0-A_f)(1+\mu\cot\alpha) \tag{i}
+\]</span></p>
+<p><strong>3. Eliminate the die pressure <span class="math inline">\(P\)</span>.</strong> Without friction, (i) must give the ideal force:</p>
+<p><span class="math display">\[
+P(A_0-A_f) = A_f\bar Y_f\ln\frac{A_0}{A_f}
+\quad\Rightarrow\quad
+P = \frac{A_f}{A_0-A_f}\,\bar Y_f\ln\frac{A_0}{A_f} \tag{ii}
+\]</span></p>
+<p><strong>4. Put (ii) in (i)</strong></p>
+<p><span class="math display">\[
+F = A_f\bar Y_f\ln\frac{A_0}{A_f}(1+\mu\cot\alpha)
+\quad\Rightarrow\quad
+\boxed{\sigma_d = \frac{F}{A_f} = \bar Y_f\left(1+\frac{\mu}{\tan\alpha}\right)\ln\frac{A_0}{A_f}}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>DN, HW 78, IMW 85 and Photos 4–5 use the <strong>initial</strong> area in step 3: <span class="math inline">\(F = A_0\bar Y_f\ln(A_0/A_f)\)</span>, and divide by <span class="math inline">\(A_0\)</span> at the end. The Schey equation (DN, L8, Ch7) and the book page in Photo 3 use the <strong>final</strong> area.</p>
+<p>The final area is correct, because the pull acts on the drawn wire: to draw a length <span class="math inline">\(L_f\)</span>, the work is <span class="math inline">\(FL_f = \bar Y_f\varepsilon\,(A_fL_f)\)</span>, so <span class="math inline">\(F = A_f\bar Y_f\varepsilon\)</span>. The formula for <span class="math inline">\(\sigma_d\)</span> is the same either way, but using <span class="math inline">\(A_0\)</span> makes the <em>force</em> too large by <span class="math inline">\(A_0/A_f\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Photo 5 concludes from this equation that a higher die angle needs a higher draw stress. The equation says the opposite: <span class="math inline">\(\cot\alpha\)</span> falls as <span class="math inline">\(\alpha\)</span> rises, so the friction term falls. The stress rises at large angles because of <strong>redundant work</strong>, which this equation leaves out.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Analysis of drawing; HW 77–79; IMW 84–85; Photos 4–5.</span></p>
+</section>
+<section id="sec-schey" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-schey"><span class="header-section-number">5.3</span> With redundant work: the Schey equation</h2>
+<p>Multiply by a factor <span class="math inline">\(\phi\)</span> for inhomogeneous deformation:</p>
+<p><span class="math display">\[
+\boxed{\sigma_d = \bar Y_f\left(1+\frac{\mu}{\tan\alpha}\right)\phi\ln\frac{A_0}{A_f}}
+\qquad
+\phi = 0.88+0.12\frac{D}{L_c}\ \text{(round section)}
+\]</span></p>
+<p><span class="math display">\[
+D = \frac{D_0+D_f}{2},\qquad L_c = \frac{D_0-D_f}{2\sin\alpha}
+\]</span></p>
+<p><span class="math display">\[
+F = A_f\sigma_d,\qquad \text{Power} = F\times v_f
+\]</span></p>
+<p><span class="math inline">\(D/L_c\)</span> is the same ratio as <a href="#sec-delta"><span class="math inline">\(\Delta\)</span></a>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HW 79 and Photo 5 write the factor as <span class="math inline">\(0.88+1.2\,D/L_c\)</span>. The coefficient is <strong>0.12</strong> (Ch7, IMW 85, Photo 1, and both worked examples). DN and the L8 slides print <span class="math inline">\(0.88 \pm 0.12\)</span>. The sign is <strong>plus</strong>.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Analysis of drawing; L8 10–11; Ch7 2; HW 79; IMW 85; Photos 1, 5; Video 27:00–30:20.</span></p>
+</section>
+<section id="example-8.1-draw-stress-and-force" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="example-8.1-draw-stress-and-force"><span class="header-section-number">5.4</span> Example 8.1: draw stress and force</h2>
+<p><em>Wire is drawn through a die with entrance angle 15°, from 2.5 mm to 2.0 mm. <span class="math inline">\(\mu\)</span> = 0.07, <span class="math inline">\(K\)</span> = 205 MPa, <span class="math inline">\(n\)</span> = 0.20. Find the draw stress and the draw force.</em></p>
+<p><span class="math display">\[
+D = 2.25\ \text{mm},\quad
+L_c = \frac{2.5-2.0}{2\sin15°} = 0.966\ \text{mm},\quad
+\phi = 0.88+0.12\,\frac{2.25}{0.966} = 1.16
+\]</span></p>
+<p><span class="math display">\[
+A_0 = 4.91\ \text{mm}^2,\quad A_f = 3.14\ \text{mm}^2,\quad
+\varepsilon = \ln\frac{4.91}{3.14} = 0.446
+\]</span></p>
+<p><span class="math display">\[
+\bar Y_f = \frac{205(0.446)^{0.20}}{1.20} = 145.4\ \text{MPa}
+\]</span></p>
+<p><span class="math display">\[
+\sigma_d = 145.4\left(1+\frac{0.07}{\tan15°}\right)(1.16)(0.446) = \mathbf{94.9\ MPa}
+\]</span></p>
+<p><span class="math display">\[
+F = 94.9\times3.14 = \mathbf{298\ N}
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every source that solves this gives 94.1 MPa and 295.5 N. Their numbers are right up to the last multiplication, which gives 94.9 MPa.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Example 8.1; L8 12; Ch7 3; Photos 1.</span></p>
+</section>
+<section id="example-8.2-area-reduction-stress-and-force" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="example-8.2-area-reduction-stress-and-force"><span class="header-section-number">5.5</span> Example 8.2: area reduction, stress and force</h2>
+<p><em>A spool of wire of 2.5 mm diameter is drawn through a die with a 2.1 mm opening. Entrance angle 18°, <span class="math inline">\(\mu\)</span> = 0.08, <span class="math inline">\(K\)</span> = 450 MPa, <span class="math inline">\(n\)</span> = 0.26, at room temperature. Find (a) the area reduction, (b) the draw stress, (c) the draw force.</em> (Also set in CT-04, 2023, for 10 marks.)</p>
+<p><strong>(a)</strong> <span class="math inline">\(A_0 = 0.25\pi(2.5)^2 = 4.91\)</span> mm², <span class="math inline">\(\;A_f = 0.25\pi(2.1)^2 = 3.46\)</span> mm²</p>
+<p><span class="math display">\[
+r = \frac{4.91-3.46}{4.91} = \mathbf{0.294}
+\]</span></p>
+<p><strong>(b)</strong></p>
+<p><span class="math display">\[
+\varepsilon = \ln\frac{4.91}{3.46} = 0.349,\qquad
+\bar Y_f = \frac{450(0.349)^{0.26}}{1.26} = 271.6\ \text{MPa}
+\]</span></p>
+<p><span class="math display">\[
+D = 2.30\ \text{mm},\quad
+L_c = \frac{0.5(2.5-2.1)}{\sin18°} = 0.647\ \text{mm},\quad
+\phi = 0.88+0.12\,\frac{2.30}{0.647} = 1.31
+\]</span></p>
+<p><span class="math display">\[
+\sigma_d = 271.6\left(1+\frac{0.08}{\tan18°}\right)(1.31)(0.349) = \mathbf{154.2\ MPa}
+\]</span></p>
+<p><strong>(c)</strong> <span class="math inline">\(F = 3.46\times154.2 = \mathbf{534\ N}\)</span></p>
+<p><span class="small">Sources: L8 13–14; DN Example 8.2 (question only); IMW 1.</span></p>
+</section>
+<section id="other-force-equations" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="other-force-equations"><span class="header-section-number">5.6</span> Other force equations</h2>
+<p><strong>Ferrous Committee equation.</strong> Friction and redundant work are put into one efficiency of about 60%, which works well for ferrous wire. For stand <span class="math inline">\(i\)</span>, with tensile strengths <span class="math inline">\(TS\)</span> and diameters <span class="math inline">\(d\)</span> before (<span class="math inline">\(i-1\)</span>) and after (<span class="math inline">\(i\)</span>) the die:</p>
+<p><span class="math display">\[
+F_i = 1.6\,(TS_{i-1}+TS_i)\,\frac{\pi d_i^2}{4}\ln\frac{d_{i-1}}{d_i}
+\]</span></p>
+<p>Power in horsepower, with <span class="math inline">\(F\)</span> in lbf and <span class="math inline">\(V\)</span> in ft/min:</p>
+<p><span class="math display">\[
+\text{Hp}_i = \frac{F_iV_i}{33\,000}
+\]</span></p>
+<p>Many multi-die lines use the same reduction at every stand, but equal <em>power</em> per stand is often better. Equations with only homogeneous work seriously underestimate the force.</p>
+<p><strong>Sachs equation (1927).</strong> It includes friction, die angle and back pull. With <span class="math inline">\(\Theta = \mu/\tan\alpha\)</span> and <span class="math inline">\(\bar\sigma = K\varepsilon^n/(1+n)\)</span>:</p>
+<p><span class="math display">\[
+\sigma_d = \bar\sigma\,\frac{1+\Theta}{\Theta}\left[1-\left(\frac{d_i^2}{d_{i-1}^2}\right)^{\Theta}\right]+\sigma_\text{back}\left(\frac{d_i^2}{d_{i-1}^2}\right)^{\Theta}
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>TW’s equations have printing errors:</p>
+<ul>
+<li><strong>Eq. 4</strong> prints <span class="math inline">\((TS_{i-1} = TS_i)\)</span>. It should be a plus sign. With it, the equation is the average strength × area × true strain ÷ about 0.6, as the text says.</li>
+<li><strong>Eq. 6 (Sachs)</strong> prints the ratio as <span class="math inline">\(d_{i-1}^2/d_i^2\)</span>. This is greater than 1 and would make the bracket negative. It must be <span class="math inline">\(d_i^2/d_{i-1}^2\)</span>. The exponent <span class="math inline">\(\Theta\)</span> is also missing from the back pull term.</li>
+<li><strong>Eq. 8</strong> prints <span class="math inline">\(F_\text{max} = 10.6\,\sigma_d\,\pi d_i^2/4\)</span>. Force is stress × area, so the factor 10.6 cannot be right. Use <span class="math inline">\(F = \sigma_d\,\pi d_i^2/4\)</span>, and check the <a href="#sec-limit">limit on draw stress</a> separately.</li>
+</ul>
+</div>
+</div>
+<p><span class="small">Sources: TW 9–11.</span></p>
+</section>
+<section id="die-pressure" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="die-pressure"><span class="header-section-number">5.7</span> Die pressure</h2>
+<p><span class="math display">\[
+P_\text{avg} = \bar\sigma\left(\frac{\Delta}{4}+0.6\right)
+\]</span></p>
+<p>Lower <span class="math inline">\(\Delta\)</span> (smaller angle, higher reduction) gives lower pressure and longer die life, because the same force acts on a larger contact area. But more contact also means more friction heating, which can break down the lubricant.</p>
+<p><span class="small">Source: TW 11.</span></p>
+</section>
+</section>
+<section id="efficiency-and-maximum-reduction" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Efficiency and maximum reduction</h1>
+<section id="deformation-efficiency" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="deformation-efficiency"><span class="header-section-number">6.1</span> Deformation efficiency</h2>
+<p>It is hard to find <span class="math inline">\(w_f\)</span> and <span class="math inline">\(w_r\)</span> separately, so they are combined in an efficiency:</p>
+<p><span class="math display">\[
+\eta = \frac{w_i}{w_a},
+\qquad
+\sigma_d = \frac1\eta\int_0^\varepsilon\sigma\,d\varepsilon
+\]</span></p>
+<p>For wire and rod drawing <span class="math inline">\(\eta\)</span> is often <strong>0.5–0.65</strong>, depending on lubrication, reduction and die angle.</p>
+<p><span class="small">Sources: DN Deformation efficiency; HW 80; IMW 87.</span></p>
+</section>
+<section id="sec-max" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-max"><span class="header-section-number">6.2</span> Maximum reduction per pass: proof of 63%</h2>
+<p>The drawn wire carries the pull. The maximum reduction is reached when the drawing stress equals the strength of the drawn wire. A fully strain-hardened wire has a yield strength close to its tensile strength, so either may be used. Hardening from redundant strain is neglected.</p>
+<p>With <span class="math inline">\(\sigma = K\varepsilon^n\)</span>:</p>
+<p><span class="math display">\[
+\sigma_d = \frac1\eta\cdot\frac{K\varepsilon^{n+1}}{n+1} = \frac{\sigma\,\varepsilon}{\eta(n+1)}
+\]</span></p>
+<p>At the limit, <span class="math inline">\(\sigma_d = \sigma\)</span>, so</p>
+<p><span class="math display">\[
+\varepsilon_\text{max} = \eta(n+1)
+\]</span></p>
+<p>Since <span class="math inline">\(\varepsilon = \ln(A_0/A_f)\)</span> and <span class="math inline">\(r = 1-A_f/A_0\)</span>:</p>
+<p><span class="math display">\[
+\left(\frac{A_0}{A_f}\right)_\text{max} = e^{\eta(n+1)}
+\quad\Rightarrow\quad
+\boxed{r_\text{max} = 1-e^{-\eta(n+1)}}
+\]</span></p>
+<p><strong>Conditions for 63%:</strong> an ideally plastic metal (<span class="math inline">\(n = 0\)</span>) and perfect efficiency (<span class="math inline">\(\eta = 1\)</span>). Then <span class="math inline">\(\varepsilon_\text{max} = 1\)</span> and</p>
+<p><span class="math display">\[
+r_\text{max} = 1-\frac1e = 1-\frac{1}{2.718} = 0.63 = \mathbf{63\%}
+\]</span></p>
+<p><strong>With losses:</strong> for <span class="math inline">\(n = 0\)</span> and <span class="math inline">\(\eta = 0.65\)</span>, <span class="math inline">\(r_\text{max} = 1-e^{-0.65} = 0.48 = \mathbf{48\%}\)</span>.</p>
+<p>In the exam, state the two conditions (HW 82).</p>
+<p><span class="small">Sources: DN Maximum drawing reduction; HW 80–82; IMW 87–88.</span></p>
+</section>
+<section id="sec-limit" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-limit"><span class="header-section-number">6.3</span> Working limit on the draw stress</h2>
+<p>The wire must not deform outside the die, so the yield stress of the drawn wire is the upper limit on the draw stress. In practice the draw stress is kept well below it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>TW 4 limits the draw stress to <strong>60%</strong> of the yield strength of the drawn wire. HW 74 says to work with <strong>40%</strong> of the yield strength.</p>
+</div>
+</div>
+<p><span class="small">Sources: TW 3–4; HW 74.</span></p>
+</section>
+</section>
+<section id="sec-back-pull" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Back pull</h1>
+<p>Back pull is a tension applied to the wire on the <em>entry</em> side of the die. Some is always present in multi-die drawing, because the pull of one stand acts as back pull on the next, and the capstans add more.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lower die load (up to 30% less), so longer die life and better size control</td>
+<td>The drawing force must increase for the same reduction, to keep force equilibrium</td>
+</tr>
+<tr class="even">
+<td>Less friction, so a cooler wire surface</td>
+<td>More axial tension forms internal voids and lowers ductility. The reduction of area of high carbon wire fell by 10%</td>
+</tr>
+<tr class="odd">
+<td>If well controlled, more uniform strain across the wire</td>
+<td>Smaller drafts, so more stands are needed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Upper limit.</strong> As the back pull approaches the drawing force, the die load approaches zero. The wire then simply stretches in tension, and may deform outside the die. This gives undersized or broken wire.</p>
+<p>Back pull is rarely applied on purpose, because the disadvantages outweigh the gains.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/back-pull-ductility.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Ductility falls as back pull increases. TW Fig. 5, after D. Lewis and H. J. Godfrey, <em>Wire &amp; Wire Products</em> 24 (1949).</figcaption>
+</figure>
+</div>
+<p><span class="small">Sources: TW 12–13; IMW 90.</span></p>
+</section>
+<section id="heat-and-cooling" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Heat and cooling</h1>
+<section id="where-the-heat-comes-from" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="where-the-heat-comes-from"><span class="header-section-number">8.1</span> Where the heat comes from</h2>
+<ul>
+<li>Heat comes from the work of deformation and from friction at the die surface. The surface is therefore hotter than the centre.</li>
+<li>In multi-die drawing the heat builds up from stand to stand, especially above 300 ft/min. In a single die the rise is usually too small to matter.</li>
+<li>Too much heat harms the wire properties, lubricant, surface and die. High carbon wire is worst: it generates more heat and suffers strain-age embrittlement.</li>
+<li>The adiabatic heating itself does not depend on speed.</li>
+</ul>
+<p>Wilson’s estimate of the temperature rise, in °F:</p>
+<p><span class="math display">\[
+\Delta T = \frac{1.069\times10^{-4}\,F}{C\,A_f\,\rho}
+\]</span></p>
+<p><span class="math inline">\(F\)</span> is the die pull (lbf), <span class="math inline">\(C\)</span> the specific heat of steel (0.1153 cal/g·°C at 100 °C), <span class="math inline">\(A_f\)</span> the final area (in.²) and <span class="math inline">\(\rho\)</span> the density (lb/in.³).</p>
+<p>The hottest point is where the approach meets the bearing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/temperature-field.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Measured temperature field in a single-die process. TW Fig. 6, after A. E. Ranger, <em>Journal of the Iron and Steel Institute</em> 185 (1957).</figcaption>
+</figure>
+</div>
+<p><strong>Rule of thumb, dry drawing, per pass after the first die:</strong> 60–80 °C rise for mild steel, 100–160 °C for high carbon steel. Halve these for wet drawing. Heavy back pull lowered the temperature by 40 °C in one study.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>TW 15 converts these temperature <em>differences</em> as if they were temperatures (for example, 40 °C = 104 °F). A difference of 40 °C is 72 °F. In °F the rises are 108–144 for mild steel and 180–288 for high carbon steel.</p>
+</div>
+</div>
+<p><span class="small">Sources: TW 13–15.</span></p>
+</section>
+<section id="cooling-between-passes" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="cooling-between-passes"><span class="header-section-number">8.2</span> Cooling between passes</h2>
+<p>The die removes only 5–20% of the heat, because each piece of wire touches it for thousandths of a second. For 2 mm mild steel wire it removed 7% at 200 ft/min but only 1% at 5000 ft/min. So the wire itself must be cooled.</p>
+<ul>
+<li><strong>Direct cooling:</strong> water or coolant sprayed on the wire leaving the die, or on the capstan.</li>
+<li><strong>Indirect cooling:</strong> coolant on the die casing, or inside the casing or take-up block.</li>
+<li><strong>Air blast:</strong> forced air on the wire on the block or capstan.</li>
+</ul>
+<p>Direct cooling with internal block cooling can bring the wire below 120 °C (250 °F), a reasonable starting temperature for the next die. The inside surfaces of the blocks must be kept free of oxide and fouling. The die casing also needs cooling, because a carbide insert and its steel casing expand differently.</p>
+<p>To keep the wire cool:</p>
+<ul>
+<li>let the wire enter the die as cold as practical, and avoid heavy drafts</li>
+<li>use the best possible lubrication, and consider back pull</li>
+<li>allow more time between drafts, with more wraps on the block and a larger block</li>
+</ul>
+<p><span class="small">Sources: TW 14–16.</span></p>
+</section>
+</section>
+<section id="die-wear" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Die wear</h1>
+<p>Die life depends on <strong>pressure</strong> and <strong>temperature</strong>. The pressure in wire drawing is lower than in other cold forming, so temperature is often the more critical.</p>
+<p><strong>Wear ring.</strong> Wear is greatest where the wire first touches the die. The contact point oscillates because the wire varies in size and vibrates. This loads a narrow band of the die cyclically, and it fails by fatigue, leaving a deep ring-shaped crater.</p>
+<p><strong>Bulging.</strong> Once a ring forms, the surface of the wire can back up in front of it. The bulge blocks the lubricant and speeds up wear.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/wear-ring.png" class="img-fluid figure-img"></p>
+<figcaption>Wear ring in a die. TW Fig. 7, after J. G. Wistreich, <em>Journal of the Iron and Steel Institute</em> 167 (1951).</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/bulging.png" class="img-fluid figure-img"></p>
+<figcaption>Bulging at the throat of the die. TW Fig. 8, after B. Avitzur, <em>Handbook of Metal Forming Processes</em> (Wiley, 1983), p.&nbsp;79.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>There is less wear along the rest of the approach. It is uneven too, and often makes the die oval.</p>
+<p><strong>Die life</strong> is best measured as the length of wire drawn for each 0.001 in. increase in die diameter:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Die material</th>
+<th>Average die life (miles per 0.001 in.)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mild steel</td>
+<td>0.25–1</td>
+</tr>
+<tr class="even">
+<td>High carbon steel</td>
+<td>15–40</td>
+</tr>
+<tr class="odd">
+<td>Tungsten carbide</td>
+<td>50–200</td>
+</tr>
+<tr class="even">
+<td>Synthetic diamond</td>
+<td>1–8 × 10⁶ (as printed)</td>
+</tr>
+</tbody>
+</table>
+<p>Materials with high yield strength and melting point generally wear less, but making a die harder does not by itself extend its life much.</p>
+<p><span class="small">Sources: TW 16–18.</span></p>
+</section>
+<section id="tube-drawing" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Tube drawing</h1>
+<p>Drawing reduces the diameter or wall thickness of seamless tubes that were first made by another process, such as extrusion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/tube-types.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>The basic types of tube drawing. DN, WD 16.</figcaption>
+</figure>
+</div>
+<p>There are three basic types: <strong>sinking</strong>, <strong>plug drawing</strong> (fixed or floating plug) and <strong>mandrel drawing</strong>.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/tube-sinking.png" class="img-fluid figure-img"></p>
+<figcaption>Sinking. DN, WD 17.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/tube-fixed-plug.png" class="img-fluid figure-img"></p>
+<figcaption>Fixed (stationary) plug. DN, WD 18.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/tube-floating-plug.png" class="img-fluid figure-img"></p>
+<figcaption>Floating plug. DN, WD 19.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/tube-moving-mandrel.png" class="img-fluid figure-img"></p>
+<figcaption>Moving mandrel. DN, WD 20.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 24%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Inside support</th>
+<th>Good points</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sinking</strong></td>
+<td>None</td>
+<td>Simplest method. Reduces the diameter</td>
+<td>No control of inside diameter or wall. The wall thickens slightly. Low limiting deformation</td>
+</tr>
+<tr class="even">
+<td><strong>Fixed plug</strong></td>
+<td>Conical plug on a long support bar</td>
+<td>Controls the inside size and shape. More accurate than sinking</td>
+<td>Higher load than a floating plug. Friction on the plug limits the reduction in area, seldom above 30%</td>
+</tr>
+<tr class="odd">
+<td><strong>Floating plug</strong></td>
+<td>Tapered plug that finds its own “natural” position in the die</td>
+<td>Reduction about 45%. Lower load than a fixed plug. Long lengths possible</td>
+<td>Tool design and lubrication are critical</td>
+</tr>
+<tr class="even">
+<td><strong>Moving mandrel</strong></td>
+<td>Rod that moves with the tube, <span class="math inline">\(v_\text{mandrel} = v_\text{tube}\)</span></td>
+<td>Least friction. Smooth inside surface</td>
+<td>Removing the mandrel disturbs the dimensions</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In sinking, the final wall thickness depends on the original tube diameter, the die diameter and the friction.</li>
+<li>With a moving mandrel, the force reaches the metal by the pull on the exit section <em>and</em> by friction along the tube–mandrel interface.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>DN and WD 18 say a fixed plug “can draw and coil long lengths of tubing”. L8 8, Ch7 3 and DN itself (Tube drawing) say the support bar <strong>limits</strong> the length, and that the floating plug removes this limit. The second version fits the tooling: a fixed plug needs a bar as long as the tube.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Tube drawing to Moving mandrel; WD 16–20; L8 7–8; Ch7 3.</span></p>
+</section>
+<section id="sec-defects" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Defects and residual stress</h1>
+<section id="defects" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="defects"><span class="header-section-number">11.1</span> Defects</h2>
+<ol type="1">
+<li><strong>From the starting rod:</strong> seams, slivers and pipe.</li>
+<li><strong>From drawing:</strong> centre burst, also called centre cracking or <strong>cupping</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/centre-burst.png" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Centre bursts along the axis of a drawn rod. DN, WD 21.</figcaption>
+</figure>
+</div>
+<p><strong>Centre burst</strong> comes from the high tensile stress in the core during drawing.</p>
+<ul>
+<li>It occurs at low reductions. At low die angles it appears only when the reduction is low; a larger die angle raises <span class="math inline">\(\Delta\)</span> and the risk.</li>
+<li>For a given die angle, the critical reduction to prevent it increases with friction.</li>
+<li>To avoid it, keep <span class="math inline">\(\Delta\)</span> low: use a smaller die angle or a higher reduction.</li>
+</ul>
+<p><strong>Seams</strong> are longitudinal scratches or folds. They may open during later forming, such as upsetting, heading, thread rolling or bending.</p>
+<p><strong>Scratches and die marks</strong> come from wrong process parameters, poor lubrication or a poor die.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>DN and WD 21 say only that the defect “will occur for low die angles at low reductions”. On its own this suggests that a larger angle is safer, which contradicts TW 7 and 9: large angles with low reductions (high <span class="math inline">\(\Delta\)</span>) promote centre bursts. The statement gives the <em>reduction</em> at which bursts appear when the angle is low.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Defects in rod and wire drawing; WD 21; Ch7 6; TW 7, 9.</span></p>
+</section>
+<section id="residual-stress" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="residual-stress"><span class="header-section-number">11.2</span> Residual stress</h2>
+<p>Deformation is not uniform, so cold-drawn products contain residual stress.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Reduction</th>
+<th>Surface</th>
+<th>Core</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Light</td>
+<td>Compression</td>
+<td>Tension</td>
+<td>Better fatigue life</td>
+</tr>
+<tr class="even">
+<td>Heavy</td>
+<td>Tension</td>
+<td>Compression</td>
+<td>Danger of stress-corrosion cracking</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The change happens as the reduction grows. Ch7 puts “light” at only a few percent. The recorded lecture puts it at 10–15%, and “heavy” at 25–30%.</li>
+<li>The part may <strong>warp</strong> if a layer is later removed by slitting, machining or grinding.</li>
+<li>Rods and tubes that are not straight, or come as coil, are straightened by passing them through rolls set at different axes.</li>
+</ul>
+<p><span class="small">Sources: Ch7 6; Video 18:30–19:40 (whiteboard).</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A slide about a different process
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The image <em>Defects in drawing (PPM 16 series)</em> is about <strong>deep drawing</strong> of sheet, not wire: wrinkling in the flange and wall, tearing, earring and surface scratches. It belongs to sheet metal forming.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="curling-effect" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Curling effect</h1>
+<p><strong>FCC metals</strong> harden in the classical way. The grains lengthen along the drawing direction and shrink in all directions across it.</p>
+<p><strong>BCC metals</strong>, such as low carbon and pearlitic steels, harden unexpectedly. The grains do not only lengthen along the wire axis; they also <strong>fold</strong> over each other. This is the <strong>curling effect</strong>.</p>
+<p>Why it adds strength:</p>
+<ol type="1">
+<li>Folding the grains over each other needs <strong>extra dislocations</strong>.</li>
+<li>In pearlite the cementite lamellae are hard and brittle, and the ferrite is soft. It is thought that drawing thins and bends the ferrite and, to some extent, the cementite. This creates extra dislocations in both.</li>
+<li>The cementite interface energy increases, which forces the soft ferrite lamellae to fold.</li>
+</ol>
+<p>More carbon means more cementite, more interface energy and more folding. So with increasing strain, the strength of higher carbon wire rises <strong>exponentially</strong>, while that of low carbon wire rises <strong>linearly</strong>.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/curling.jpg" class="img-fluid figure-img"></p>
+<figcaption>Folded structure of drawn steel wire. DN.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/carbon-hardening.png" class="img-fluid figure-img"></p>
+<figcaption>Strength of cold drawn wire against true strain for different carbon contents. DN Fig. 11. The lowest mark on the axis, “5”, should read 0.5 GPa.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HW 83 writes “hypo eutectic–eutectic steel”. The correct terms are <strong>hypoeutectoid</strong> and <strong>eutectoid</strong>.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Some important metallurgical factors; HW 83; IMW 90.</span></p>
+</section>
+<section id="special-drawing-methods" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Special drawing methods</h1>
+<section id="dieless-frictionless-drawing" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="dieless-frictionless-drawing"><span class="header-section-number">13.1</span> Dieless (frictionless) drawing</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/dieless.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Principle of dieless drawing. TW Fig. 9, after R. F. Dixon, <em>Wire Journal International</em> 20 (1987).</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>A heating unit heats a short length of the wire quickly.</li>
+<li>The wire is <strong>stretched in simple tension</strong> by capstans running at different speeds, so the hot part thins.</li>
+<li>A quenching unit cools it at once. This strengthens the reduced part and stops necking. (In steel the quench forms martensite, which is hard and does not deform further, HW 82.)</li>
+</ol>
+<p>The applied force sets the final diameter, so it must be controlled closely.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No die, so no die friction</td>
+<td>Equipment cost</td>
+</tr>
+<tr class="even">
+<td>A wide range of diameters in a single pass, from few starting sizes</td>
+<td>Final diameter is hard to control</td>
+</tr>
+<tr class="odd">
+<td>Little labour</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>No large stock of dies</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Sources: TW 19; HW 82; IMW 90.</span></p>
+</section>
+<section id="bundle-drawing-and-metal-fibres" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="bundle-drawing-and-metal-fibres"><span class="header-section-number">13.2</span> Bundle drawing and metal fibres</h2>
+<p>Ultrafine wire (about 50 µm) and fibres are used in filters, antistatic and conductive textiles, magnetic shielding, medical products and bonding wires in microelectronics.</p>
+<ul>
+<li><strong>Conventional drawing</strong> through ever finer dies works for most ductile metals. It needs low speeds, small reductions and diamond dies with low approach angles. The cost rises exponentially as the diameter falls.</li>
+<li><strong>Bundle drawing:</strong> a hundred to a few thousand wires are packed into a tube and drawn together. A separating material keeps the wires apart and is removed afterwards, for example by leaching. The wires come out somewhat polygonal, not round. They can also be chopped into short lengths.</li>
+<li><strong>Coil shaving:</strong> the metal is rolled into foil and coiled, and a blade cuts thin slices from the side of the coil. The fibre has a rectangular section.</li>
+<li><strong>Melt spinning</strong> is another route.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sources disagree
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Smallest diameter by bundle drawing: 4 µm for stainless steel, titanium and high-temperature alloys (Ch7 4); 1 µm for stainless steel and 8–12 µm for most metals (DN). DN adds that brittle superconductors such as NbTi and Nb₃Sn are made this way.</p>
+</div>
+</div>
+<p><span class="small">Sources: DN Drawing of metal fibers; Ch7 4.</span></p>
+</section>
+<section id="hydrostatic-wire-extrusion" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="hydrostatic-wire-extrusion"><span class="header-section-number">13.3</span> Hydrostatic wire extrusion</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/hydrostatic.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Principle of the hydrostatic process. TW Fig. 10.</figcaption>
+</figure>
+</div>
+<p>The rod is surrounded by fluid at about 200,000–300,000 psi and pushed through the die.</p>
+<ul>
+<li>The compressive stress stops voids forming, so ductility is much higher. Bridgman showed this with pressures up to 3104 MPa (450 ksi).</li>
+<li>It does not prevent necking, so the metal must be extruded rather than pulled.</li>
+<li>Very large single-pass reductions are possible: 400:1 for copper and 150:1 for aluminium, from 7.9 mm rod at up to 61 m/s, without heating.</li>
+<li>Problems: feeding the rod continuously, holding the pressure, lubrication and complex equipment. It is not used commercially.</li>
+</ul>
+<p><span class="small">Source: TW 19–20.</span></p>
+</section>
+<section id="ultrasonic-drawing" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="ultrasonic-drawing"><span class="header-section-number">13.4</span> Ultrasonic drawing</h2>
+<p>The die vibrates, usually along the drawing direction. This lowers the drawing force and allows more reduction per pass. Researchers disagree on why: less friction, a lower yield stress, or the ultrasonic stress adding to the drawing stress. Too much vibration can cause fracture; moderate levels give equal or slightly better properties. Industrial use is limited.</p>
+<p><span class="small">Source: TW 20–21.</span></p>
+</section>
+</section>
+<section id="computer-analysis" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Computer analysis</h1>
+<p>The <strong>finite element method</strong> splits the wire into many small elements joined at nodes, and solves equations for each. It can show stress, strain and temperature, and predict defects, without costly plant trials.</p>
+<ol type="1">
+<li><strong>Pre-processing:</strong> enter the geometry, material and process data.</li>
+<li><strong>Simulation:</strong> solve in small time steps, each a few thousandths of a second. For thermal effects, the deformation is solved first and then the temperature in each step.</li>
+<li><strong>Post-processing:</strong> view and analyse the results.</li>
+</ol>
+<ul>
+<li>The wire is a deformable plastic body. The die is usually treated as rigid.</li>
+<li>Symmetry means only half of the process needs modelling.</li>
+<li>Use a finer mesh where properties change steeply.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/05-wire-drawing/fem-strain.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Simulated strain in a drawn wire: it is not uniform across the section. TW Fig. 13.</figcaption>
+</figure>
+</div>
+<p>The simulated drawing force rises as the wire enters the die, then stays steady once the leading end has left it.</p>
+<p><span class="small">Source: TW 21–25.</span></p>
+</section>
+<section id="formula-summary" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Formula summary</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Constancy of volume</td>
+<td><span class="math inline">\(v_0D_0^2 = v_fD_f^2\)</span></td>
+</tr>
+<tr class="even">
+<td>Reduction, draft</td>
+<td><span class="math inline">\(r = (A_0-A_f)/A_0\)</span>, <span class="math inline">\(\quad d = D_0-D_f\)</span></td>
+</tr>
+<tr class="odd">
+<td>True strain</td>
+<td><span class="math inline">\(\varepsilon = \ln(A_0/A_f) = \ln\frac{1}{1-r}\)</span></td>
+</tr>
+<tr class="even">
+<td>Average flow stress</td>
+<td><span class="math inline">\(\bar Y_f = K\varepsilon^n/(n+1)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Contact length</td>
+<td><span class="math inline">\(L_c = (D_0-D_f)/(2\sin\alpha)\)</span></td>
+</tr>
+<tr class="even">
+<td>Contact area</td>
+<td><span class="math inline">\(A_s = (A_0-A_f)/\sin\alpha\)</span></td>
+</tr>
+<tr class="odd">
+<td>Redundant deformation</td>
+<td><span class="math inline">\(\Delta = \frac{\sin\alpha}{r}(1+\sqrt{1-r})^2\)</span></td>
+</tr>
+<tr class="even">
+<td>Ideal draw stress</td>
+<td><span class="math inline">\(\sigma_d = \bar Y_f\ln(A_0/A_f)\)</span></td>
+</tr>
+<tr class="odd">
+<td>With friction</td>
+<td><span class="math inline">\(\sigma_d = \bar Y_f(1+\mu\cot\alpha)\ln(A_0/A_f)\)</span></td>
+</tr>
+<tr class="even">
+<td>Schey</td>
+<td><span class="math inline">\(\sigma_d = \bar Y_f(1+\mu/\tan\alpha)\,\phi\ln(A_0/A_f)\)</span>, <span class="math inline">\(\;\phi = 0.88+0.12D/L_c\)</span></td>
+</tr>
+<tr class="odd">
+<td>Draw force, power</td>
+<td><span class="math inline">\(F = A_f\sigma_d\)</span>, <span class="math inline">\(\quad\)</span> Power <span class="math inline">\(= Fv_f\)</span></td>
+</tr>
+<tr class="even">
+<td>Average die pressure</td>
+<td><span class="math inline">\(P = \bar\sigma(\Delta/4+0.6)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Efficiency</td>
+<td><span class="math inline">\(\eta = w_i/w_a = w_i/(w_i+w_f+w_r)\)</span></td>
+</tr>
+<tr class="even">
+<td>Maximum reduction</td>
+<td><span class="math inline">\(r_\text{max} = 1-e^{-\eta(n+1)}\)</span>; 63% for <span class="math inline">\(n=0\)</span>, <span class="math inline">\(\eta=1\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="questions-asked-in-class" class="level1 unnumbered">
+<h1 class="unnumbered">Questions asked in class</h1>
+<p><strong>CT-04, 2023</strong> (30 minutes; IMW 1)</p>
+<ol type="1">
+<li>Derive an expression of degree of redundant deformation. (4) → <a href="#sec-delta">answer</a></li>
+<li>Describe the effect of back pull during wiredrawing. (4) → <a href="#sec-back-pull">answer</a></li>
+<li>Example 8.2 above. (10)</li>
+<li>What does it mean by curling effect in wiredrawing? (2) → <a href="#curling-effect">answer</a></li>
+</ol>
+<p><strong>Marked for the exam or viva in the lecture notes</strong></p>
+<ul>
+<li>Derive the drawing force with friction. (HW 77) → <a href="#sec-friction">answer</a></li>
+<li>Prove that the maximum possible reduction is 63%. (HW 82, DN) → <a href="#sec-max">answer</a></li>
+<li>Describe frictionless (dieless) wire drawing. (HW 82) → <a href="#dieless-frictionless-drawing">answer</a></li>
+<li>What is the curling effect? (HW 83)</li>
+<li>Effect of friction, and why a lubricant is needed. (HW 75)</li>
+<li>Why is the wire annealed between passes? (viva; IMW 86)</li>
+</ul>
+</section>
+<section id="sec-sources" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Sources and coverage</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Drawing (PPM).docx</td>
+<td>Used, all of it</td>
+</tr>
+<tr class="even">
+<td>Drawing (AMK).docx, Drawing (Mazed).docx</td>
+<td>Add nothing new: same text, with small layout differences</td>
+</tr>
+<tr class="odd">
+<td>Drawing (AMK).pdf</td>
+<td>Used, all 21 slides. Most of the text is also in the Word file</td>
+</tr>
+<tr class="even">
+<td>Wire drawing Lecture 1 (AMK).pdf</td>
+<td>Used, all 14 slides</td>
+</tr>
+<tr class="odd">
+<td>Wire Drawing 2 (Mazed).pdf</td>
+<td>Adds nothing new: the same slides without the title slide</td>
+</tr>
+<tr class="even">
+<td>Wire Drawing (PPM).pdf</td>
+<td>Used, all 6 pages</td>
+</tr>
+<tr class="odd">
+<td>Wire Drawing ch 7 (AMK).pdf, Wire Drawing ch 7 (PPM).pdf</td>
+<td>Add nothing new: same text as Wire Drawing (PPM).pdf</td>
+</tr>
+<tr class="even">
+<td>Theory of wiredrawing (PPM).pdf</td>
+<td>Used, all 27 pages, in our own words. Pages 25–27 are its reference list</td>
+</tr>
+<tr class="odd">
+<td>Defects in drawing (PPM 16 series).jpg</td>
+<td>Not wire drawing: it lists deep drawing defects</td>
+</tr>
+<tr class="even">
+<td>images (37).jpeg (Photo 1)</td>
+<td>Used: formula list and Example 8.1</td>
+</tr>
+<tr class="odd">
+<td>IMG_20220726_234839.jpg, IMG_20220726_234843.jpg (Photos 2–3)</td>
+<td>Used: <span class="math inline">\(\Delta\)</span> derivation and part of a book page. That page also shows a “Problem 2” that is cut off and cannot be solved</td>
+</tr>
+<tr class="even">
+<td>IMG_20220727_131446.jpg, IMG_20220727_131505.jpg (Photos 4–5)</td>
+<td>Used: force with friction</td>
+</tr>
+<tr class="odd">
+<td>Screenshot_2022-07-27 (Photo 6)</td>
+<td>Used: ideal drawing stress</td>
+</tr>
+<tr class="even">
+<td>Metal Working Processes - Wire Drawing.mp4</td>
+<td>Whiteboard read from sample frames; the speech was not transcribed. Adds the heat treatment cycle, die angles and residual stress ranges</td>
+</tr>
+<tr class="odd">
+<td>Wire drawing machine live.mp4</td>
+<td>Sample frames viewed: a continuous machine with capstans, running at 15 m/s. No new theory</td>
+</tr>
+<tr class="even">
+<td>Wire Drawing Process, Parts and Working.mp4</td>
+<td>Sample frames viewed: an animation of three dies, a puller and a coiling roller. No new theory</td>
+</tr>
+<tr class="odd">
+<td>Metal Working handwritten notes (PPM).pdf</td>
+<td>Used, pp.&nbsp;73–83</td>
+</tr>
+<tr class="even">
+<td>MSE 4233 Industrial Metal Working (PPM).pdf</td>
+<td>Used, pp.&nbsp;1 and 79–90</td>
+</tr>
+<tr class="odd">
+<td>Formulas (PPM).md, Formulas (Mazed).pdf</td>
+<td>Have no wire drawing section</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/NabilSnigdho\.github\.io\/MSE-4233\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
