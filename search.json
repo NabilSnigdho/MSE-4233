@@ -98,6 +98,510 @@
     ]
   },
   {
+    "objectID": "notes/personal/03-rolling.html",
+    "href": "notes/personal/03-rolling.html",
+    "title": "Rolling and roll pass design",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-6a” is the 19 series semester final, question 6(a); “CT” is a class test; “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols (the teacher’s). The metal enters with thickness \\(h_1\\) and speed \\(v_1\\) and leaves with \\(h_2\\) and \\(v_2\\). The draft is \\(\\Delta h=h_1-h_2\\) and the mean height \\(\\bar h=(h_1+h_2)/2\\). \\(W\\) is the width, \\(R\\) and \\(D\\) the roll radius and diameter, \\(v_r\\) the roll surface speed, \\(L_p\\) the length of contact, \\(\\mu\\) the friction coefficient, \\(P\\) the rolling load. \\(\\sigma_0\\) is the uniaxial yield stress, and \\(2k=\\frac{2}{\\sqrt3}\\sigma_0=1.155\\,\\sigma_0\\) the yield stress in plane strain (\\(\\sigma_0'\\) in Dieter).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#the-process",
+    "href": "notes/personal/03-rolling.html#the-process",
+    "title": "Rolling and roll pass design",
+    "section": "2.1 The process",
+    "text": "2.1 The process\nRolling is the plastic deformation of metal by passing it between rolls. The rolls squeeze the metal (compression), and friction draws it in (surface shear) (Dieter 586). About 90% of all metal made by metalworking processes is rolled (Kalpakjian 365). Three facts explain most of this page:\n\nVolume is constant, so as the thickness falls the metal gets longer and speeds up.\nFriction is needed to pull the metal in, but it also raises the load.\nThe rolls and the mill are elastic, so they flatten, bend and stretch under the load.\n\n\nDieter 590–592, 598; Kalpakjian 373.\n\n\n\n\n\n\n\n\nHot rolling\nCold rolling\n\n\n\n\nTemperature\nAbove recrystallization. Steel slabs start at 1100–1300 °C and finish at 700–900 °C\nBelow recrystallization, usually near room temperature\n\n\nPurpose\nBreak down the cast structure and change shape quickly\nGood finish, close tolerance, higher strength\n\n\nFriction\n\\(\\mu\\) from 0.2 up to sticking\n\\(\\mu\\) = 0.05–0.10 with lubricant\n\n\nStructure\nCoarse cast grains become fine wrought grains; pores close\nElongated, work-hardened grains\n\n\nLoad\nLow\nHigh\n\n\nTotal reduction\nVery large\nAbout 50–90%\n\n\n\nProducts. Ingot → bloom (about square, area above 230 cm²) → billet (down to 40 × 40 mm) → bar, rod. Ingot → slab (width at least twice the thickness) → plate (thicker than 6 mm) → sheet or strip (Dieter 586–587). The course notes put the limit between plate and sheet at 4 mm.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#types-of-mill",
+    "href": "notes/personal/03-rolling.html#types-of-mill",
+    "title": "Rolling and roll pass design",
+    "section": "2.2 Types of mill",
+    "text": "2.2 Types of mill\n\n\n\n(a) Two-high, (b) three-high, (c) four-high and (d) cluster mills. Course slide 11.\n\n\n\nDieter 587–590; Kalpakjian 376.\n\n\n\n\n\n\n\nMill\nArrangement\nWhy it is used\n\n\n\n\nTwo-high\nTwo equal rolls, one direction\nSimple, but the metal must be carried back\n\n\nTwo-high reversing\nRotation reverses after each pass\nBreakdown of ingots, with rolls of 0.6–1.4 m\n\n\nThree-high\nSee below\nRolls in both directions without reversing\n\n\nFour-high\nTwo small work rolls and two large backup rolls\nSmall rolls need less load and power; backups stop them bending\n\n\nCluster, Sendzimir\nEach work roll has two or more backups\nThin sheet and foil of strong alloys\n\n\nTandem\nStands in a row\nHigh output. Each stand runs at the exit speed of the one before\n\n\nPlanetary\nMany small rolls around a backup roll\nSlab to strip in one pass",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-threehigh",
+    "href": "notes/personal/03-rolling.html#sec-threehigh",
+    "title": "Rolling and roll pass design",
+    "section": "2.3 Three-high mill",
+    "text": "2.3 Three-high mill\nQ 16 CT4-2: Discuss the three-high rolling mill with a neat sketch (3 marks). Draw panel (b) above.\n\nIt has three rolls one above another. The top and bottom rolls are driven in the same direction, and the middle roll turns the opposite way, by friction (Dieter 588).\nThe metal goes one way between the bottom and middle rolls, is raised by an elevating table, and comes back between the middle and top rolls. So it is reduced in both directions, and the heavy rolls and motor never have to reverse.\nAdvantages: higher output than a two-high mill with one direction, and a cheaper drive than a reversing mill.\nDrawbacks: the gap cannot be changed between passes, so grooves of decreasing size are cut in the rolls. The same surfaces are used again and again, so they wear and the finish is poor. Elevating tables are needed (Merged, “Rolling mills”).\nUse: primary rolling, and bars and sections.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-thread",
+    "href": "notes/personal/03-rolling.html#sec-thread",
+    "title": "Rolling and roll pass design",
+    "section": "2.4 Thread rolling",
+    "text": "2.4 Thread rolling\nQ 16-7c: Advantages and disadvantages (3 marks). Q 16 CT2-1: Why are rolled threads used more than machined ones? Q 17 CT3-4: Choose a method for an externally threaded shaft for heavy duty (4 marks).\nThread rolling is a cold-forming process in which a round blank is rolled between hardened dies carrying the thread profile. The metal is displaced from the roots to the crests, not cut away. It uses two flat dies (one moving), or two or three cylindrical dies.\n\n\n\n\n\n\nFlat and cylindrical dies. Course slide 13.\n\n\n\n\n\n\n\nGrain flow in a cut and a rolled thread. Course slide 14.\n\n\n\n\n\n\nKalpakjian 380–381; Merged, “Thread rolling”.\n\n\n\n\n\n\nAdvantages\nDisadvantages\n\n\n\n\nStronger: the grain flow follows the thread, and the surface is cold worked\nDies are expensive and cannot usually be reground\n\n\nBetter fatigue life: compressive residual stress is left at the surface\nEach thread needs its own die set, so small batches do not pay\n\n\nNo chips, so no scrap\nThe blank must be ductile; brittle metals crumble\n\n\nVery smooth surface\nLimited thread sizes\n\n\nVery fast, up to 80 pieces per second\nMisaligned dies give a wrong thread\n\n\n\nAnswer for the heavy-duty shaft: thread rolling. A thread root is a stress concentration, so a heavily loaded shaft usually fails there by fatigue. Cutting the thread severs the fibres at the root. Rolling keeps them continuous, hardens the root and leaves it in compression, which opposes the opening of a crack. In one study surface rolling in place of cutting, without decarburization, raised the fatigue limit of steel bolts by over 400% (Bhaduri 346).\nProcedure: (1) choose a ductile steel and turn or grind the blank to the calculated diameter, which is smaller than the finished outer diameter because metal rises into the crests; (2) chamfer the end and lubricate; (3) roll between two or three cylindrical dies, which suit a large shaft better than flat dies; (4) inspect. Do any hardening heat treatment before rolling, because heating afterwards would remove the helpful residual stress.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-neutral",
+    "href": "notes/personal/03-rolling.html#sec-neutral",
+    "title": "Rolling and roll pass design",
+    "section": "3.1 Speeds, neutral point and slip",
+    "text": "3.1 Speeds, neutral point and slip\n\n\n\nForces in the roll gap. \\(X\\) is the entry, \\(N\\) the neutral point, \\(Y\\) the exit, and \\(\\alpha\\) the angle of contact. \\(h_0, h_f\\) are our \\(h_1, h_2\\). Dieter Fig. 17-5, p. 594.\n\n\nWith constant width, equal volumes pass every section each second:\n\\[\nWh_1v_1=Whv=Wh_2v_2 \\quad\\Rightarrow\\quad v_2=v_1\\frac{h_1}{h_2}&gt;v_1\n\\]\nThe roll surface moves at a constant \\(v_r\\), between \\(v_1\\) and \\(v_2\\). At one point, the neutral point \\(N\\), metal and roll move together.\n\n\n\nZone\nSpeeds\nFriction on the metal\n\n\n\n\nEntry to \\(N\\)\nmetal slower than roll\nforward: pulls it in\n\n\n\\(N\\) to exit\nmetal faster than roll\nbackward: holds it back\n\n\n\nIf \\(N\\) moves to the exit, the friction all acts one way and the rolls are about to skid. The distance of \\(N\\) from the exit is therefore a safety margin. For small angles (Ekelund; Bhaduri 540), the neutral angle is\n\\[\n\\psi=\\frac\\alpha2-\\frac{\\alpha^2}{4\\mu}\n\\]\nSo \\(\\psi=0\\) when \\(\\alpha=2\\mu\\). Compare this with the bite condition below, \\(\\alpha\\approx\\mu\\): once the metal is in, the rolls can hold twice the angle at which they can first grip it. This is why pushing the bar in allows a larger draft.\nSlip compares the speed of the metal with that of the roll:\n\\[\nS_f=\\frac{v_2-v_r}{v_r}\\ \\text{(forward)},\\qquad S_b=\\frac{v_r\\cos\\alpha-v_1}{v_r\\cos\\alpha}\\ \\text{(backward)}\n\\]\nThe teacher uses \\(v_r\\cos\\alpha\\), the horizontal roll speed at entry. Bhaduri (540) uses \\(v_r\\) itself; for small \\(\\alpha\\) the two agree. From constant flow between \\(N\\) and the exit (Fink’s formula, derived in Bhaduri 541):\n\\[\n\\frac{v_2}{v_r}=1+S_f=\\cos\\psi\\left[1+\\frac{D(1-\\cos\\psi)}{h_2}\\right],\\qquad S_f\\approx\\frac{R\\psi^2}{h_2}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-bite",
+    "href": "notes/personal/03-rolling.html#sec-bite",
+    "title": "Rolling and roll pass design",
+    "section": "3.2 Condition for bite",
+    "text": "3.2 Condition for bite\nAt the entry each roll acts on the metal with a radial force \\(P_r\\) and a friction force \\(\\mu P_r\\). Horizontally:\n\n\\(P_r\\sin\\alpha\\) pushes the metal out;\n\\(\\mu P_r\\cos\\alpha\\) pulls it in.\n\nThe bar enters unaided only if \\(\\mu P_r\\cos\\alpha\\ge P_r\\sin\\alpha\\), so\n\\[\n\\boxed{\\mu\\ge\\tan\\alpha}\n\\]\nThe limiting angle, \\(\\alpha_{max}=\\tan^{-1}\\mu\\), is the angle of bite. If \\(\\mu=0\\), no rolling is possible (Dieter 595).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-maxdraft",
+    "href": "notes/personal/03-rolling.html#sec-maxdraft",
+    "title": "Rolling and roll pass design",
+    "section": "3.3 Length of contact and maximum draft",
+    "text": "3.3 Length of contact and maximum draft\nQ 16 CT4-1, 18-5a, 20B-5b: Prove that \\(\\Delta h_{max}=\\mu^2R\\) (3–6 marks). Q 20 CT-2: Derive the length of the deformed zone and the maximum draft (5 marks).\n\n\n\nGeometry of flat rolling. RN p. 4 (course notes).\n\n\nStep 1: length of contact. Each roll presses down by \\(\\Delta h/2\\). In the right triangle with hypotenuse \\(R\\):\n\\[\nL_p^2=R^2-\\left(R-\\frac{\\Delta h}{2}\\right)^2=R\\Delta h-\\frac{\\Delta h^2}{4}\n\\]\n\\(R\\gg\\Delta h\\), so the last term is dropped:\n\\[\n\\boxed{L_p=\\sqrt{R\\,\\Delta h}}\n\\]\nStep 2: angle at entry. From the same triangle:\n\\[\n\\tan\\alpha=\\frac{L_p}{R-\\Delta h/2}\\approx\\frac{\\sqrt{R\\Delta h}}{R}=\\sqrt{\\frac{\\Delta h}{R}}\n\\]\nStep 3: bite. Draw the forces \\(P_r\\) and \\(\\mu P_r\\) at the entry point. At the limit the two horizontal components are equal:\n\\[\n\\mu P_r\\cos\\alpha=P_r\\sin\\alpha\\quad\\Rightarrow\\quad\\mu=\\tan\\alpha\n\\]\nStep 4: combine.\n\\[\n\\mu=\\sqrt{\\frac{\\Delta h_{max}}{R}}\\qquad\\Rightarrow\\qquad\\boxed{\\Delta h_{max}=\\mu^2R}\n\\]\nWhat it means. A larger draft needs rougher or larger rolls. A tractor tyre is large and has a deep tread for the same reason (Kalpakjian 368).\nHow accurate is it? Without the approximation, \\(\\Delta h=D(1-\\cos\\alpha)\\) with \\(\\tan\\alpha=\\mu\\) gives (Gupta 35)\n\\[\n\\Delta h_{max}=D\\left(1-\\frac{1}{\\sqrt{1+\\mu^2}}\\right)\n\\]\nAt \\(\\mu=0.1\\) the two differ by less than 1%. At \\(\\mu=0.6\\) the simple formula is 26% too high.\nWays to get a larger draft: ragging or knurling the rolls, ramming the bar in, or a push from the stand before. These can raise the angle of bite to 30–34°, but ragging marks the product, wears faster and uses more power (Gupta 17–18).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-sepforce",
+    "href": "notes/personal/03-rolling.html#sec-sepforce",
+    "title": "Rolling and roll pass design",
+    "section": "4.1 Roll separating force",
+    "text": "4.1 Roll separating force\nQ 20-7a: Define roll separating force. How are the forces in rolling used to find the optimum roll gap for the maximum draft? (3 marks)\nRoll separating force is the vertical force with which the metal pushes the rolls apart. It is equal and opposite to the rolling load \\(P\\), the force with which the rolls press on the metal (Dieter 594). On each element it is the sum of the vertical parts of the radial and friction forces. It bends and flattens the rolls and stretches the housing.\nFrom forces to the roll gap:\n\nHorizontal forces set the draft. The friction pull \\(\\mu P_r\\cos\\alpha\\) must at least equal the rejecting force \\(P_r\\sin\\alpha\\). So \\(\\mu=\\tan\\alpha_{max}\\) and \\(\\Delta h_{max}=\\mu^2R\\).\nThis fixes the smallest thickness that one pass can give: \\(h_2=h_1-\\mu^2R\\).\nVertical forces set the gap. Calculate the load \\(P\\) for that draft (Section 4.3). It opens the rolls by \\(P/m\\), where \\(m\\) is the mill stiffness (Section 5.4).\nSo set the gap smaller by the spring of the mill:\n\n\\[\n\\boxed{G_p=\\left(h_1-\\mu^2R\\right)-\\frac Pm}\n\\]\n\nCheck that \\(P\\) and the torque are within the strength of the rolls and the power of the motor. If not, take a smaller draft.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-hill",
+    "href": "notes/personal/03-rolling.html#sec-hill",
+    "title": "Rolling and roll pass design",
+    "section": "4.2 The friction hill",
+    "text": "4.2 The friction hill\nQ 19-6b: What does the friction hill represent? Compare forging and rolling (3 marks). Q 18 CT3-1: Significance of the friction hill.\nThe forging page has the derivation and its own comparison.\n\n\n\nRoll pressure along the arc of contact. Shaded: the part due to friction. Dieter Fig. 17-6, p. 595.\n\n\nThe friction hill is the curve of roll pressure along the length of contact. It rises from the entry to a peak at the neutral point and falls towards the exit. The reason is that friction acts towards the neutral point from both sides, so it squeezes the metal horizontally. More vertical pressure is then needed to make it yield, and the effect builds up with distance from the free ends.\nWhat it tells us\n\nTotal area = rolling load per unit width. The area under the dashed line is the load for deformation without friction. The shaded area is the extra load due to friction, which can be a large part of the total.\nPosition of the peak = neutral point, so it shows how safe the rolling is from skidding.\nCentre of gravity of the area is where the load acts. This sets the lever arm, and so the torque and power.\nIts height shows the effect of \\(\\mu\\), roll size, thickness and tension. A steep hill means a high load, more roll flattening and a greater tendency to edge cracking (Dieter 598).\nThe real peak is rounded, so the neutral “point” is really a small area (Dieter 595).\n\n\n\n\nFriction hills for sliding friction, calculated by the slab method for this page. The rolling curve assumes 30% reduction and 35% hardening.\n\n\n\nMerged, “The friction hill”; Dieter 594–595, 601.\n\n\n\n\n\n\n\n\nForging\nRolling\n\n\n\n\nPeak\nAlways at the centre\nAt the neutral point, nearer the exit, and movable by tension\n\n\nShape\nSymmetrical\nNot symmetrical\n\n\nEdge pressure\nThe same at both edges, equal to the yield stress\nHigher at the exit, because the metal has hardened on the way\n\n\nDirection of flow\nOutwards from the centre, both ways\nOne way; the metal slips backward before \\(N\\) and forward after it\n\n\nContact length\nThe die width\n\\(L_p=\\sqrt{R\\Delta h}\\), which changes with the draft\n\n\nHow it is lowered\nLubrication, smaller contact\nAlso by front and back tension and small rolls",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-load",
+    "href": "notes/personal/03-rolling.html#sec-load",
+    "title": "Rolling and roll pass design",
+    "section": "4.3 Load equations",
+    "text": "4.3 Load equations\nWithout friction, pressure is the yield stress and the area is \\(WL_p\\):\n\\[\n\\boxed{P=\\sigma_0W\\sqrt{R\\Delta h}}\n\\]\nWith friction, the teacher treats the gap as a forging with platen width \\(2a=L_p\\) and height \\(\\bar h\\):\n\\[\n\\boxed{P_\\text{sliding}=\\sigma_0WL_p\\left[1+\\frac{\\mu L_p}{2\\bar h}\\right]}\\qquad\n\\boxed{P_\\text{sticking}=\\sigma_0WL_p\\left[1+\\frac{L_p}{4\\bar h}\\right]}\n\\]\n\nUse sliding for \\(\\mu&lt;0.5\\) (most cold rolling) and sticking for \\(\\mu&gt;0.5\\) (hot rolling without lubricant).\nPlane strain: the teacher multiplies by 1.155 only when \\(L_p/\\bar h\\) is high (above about 10).\n\n\n\n\n\n\n\nNoteTeacher and textbooks differ\n\n\n\nDieter (597) and Bhaduri (545) treat flat rolling as plane strain whenever the width does not change, so they always use \\(1.155\\,\\sigma_0\\). Their sliding formula is also the full exponential:\n\\[\nP=\\frac{2}{\\sqrt3}\\sigma_0WL_p\\left[\\frac{e^Q-1}{Q}\\right],\\qquad Q=\\frac{\\mu L_p}{\\bar h}\n\\]\nSince \\((e^Q-1)/Q=1+\\frac Q2+\\frac{Q^2}{6}+\\dots\\), the teacher’s bracket is its first two terms. They agree for small \\(Q\\). At \\(Q=1\\) the teacher’s is 13% lower. The sticking formulas are the same apart from the 1.155.\nIn the exam use the teacher’s form. If the question gives the plane strain or homogeneous yield stress, do not add 1.155.\n\n\nA quick check on any answer: friction normally adds roughly 20% to the frictionless load (Kalpakjian 368; Bhaduri 544), and much more for thin strip or sticking friction.\nWorked example (Dieter 598–599). A steel slab 40 mm thick and 760 mm wide is hot rolled by 30% with 900 mm rolls and \\(\\mu=0.30\\). The plane-strain flow stress is 140 MPa at entry and 200 MPa at exit.\n\\(\\Delta h=12\\) mm, \\(\\bar h=34\\) mm, \\(L_p=\\sqrt{450\\times12}=73.5\\) mm, \\(Q=0.65\\), mean stress 170 MPa. Dieter gets 13.4 MN for sliding and 14.6 MN for sticking. The teacher’s sliding formula gives 12.6 MN.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-factors",
+    "href": "notes/personal/03-rolling.html#sec-factors",
+    "title": "Rolling and roll pass design",
+    "section": "4.4 Factors affecting the load",
+    "text": "4.4 Factors affecting the load\nQ 16-7a, 20B-5a: Explain the factors that affect the rolling load (3 marks).\nStart from the equation, then explain each term:\n\\[\nP=\\sigma_0W\\sqrt{R\\Delta h}\\left[1+\\frac{\\mu\\sqrt{R\\Delta h}}{2\\bar h}\\right]\n\\]\n\nGupta 56–58; Bhaduri 564–566; Dieter 597–600.\n\n\n\n\n\n\n\nFactor\nEffect\nWhy\n\n\n\n\nYield stress \\(\\sigma_0\\)\n\\(P\\propto\\sigma_0\\)\nHigher with carbon and alloying, work hardening and lower temperature\n\n\nWidth \\(W\\)\n\\(P\\propto W\\)\nMore contact area\n\n\nRoll radius \\(R\\)\nRises a little faster than \\(\\sqrt R\\)\nLonger arc, and more friction along it\n\n\nReduction \\(\\Delta h\\)\nRises a little faster than \\(\\sqrt{\\Delta h}\\)\nSame reason\n\n\nFriction \\(\\mu\\)\nRises\nHigher friction hill. Lubrication lowers it\n\n\nThickness \\(\\bar h\\)\nThinner stock needs more load for the same draft\nThe friction stress acts on a smaller cross-section\n\n\nTension\nFalls\nYielding needs less roll pressure. Back tension is about twice as effective\n\n\nRoll speed\nHot: load rises. Cold: little effect\nFlow stress depends on strain rate only when hot. In cold rolling speed also lowers \\(\\mu\\)\n\n\nRoll material, finish\nHard, smooth rolls lower it\nLess flattening and less friction\n\n\n\nTo lower the load (Kalpakjian 371): less friction, smaller rolls, smaller reductions per pass, a higher temperature, and strip tension.\n\n\n\n\n\n\nNoteSources differ on speed\n\n\n\nThe teacher’s handout (Gupta 56) says speed has very little effect. Bhaduri (565) separates the two cases, as in the table.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-tension",
+    "href": "notes/personal/03-rolling.html#sec-tension",
+    "title": "Rolling and roll pass design",
+    "section": "4.5 Front and back tension",
+    "text": "4.5 Front and back tension\nQ 18-5b: Effect of roll tensions on the friction hill (4 marks). Q 17 CT3-1, 18 CT3-3: Which arrangement do you prefer, and why? (4–5 marks) Q 20 CT-1: Justify that front and back tension reduce the roll pressure along the arc (5 marks).\n\nBack tension \\(\\sigma_b\\): a pull on the entry side, made by braking the uncoiler.\nFront tension \\(\\sigma_f\\): a pull on the exit side, made by running the coiler faster.\n\nWhy the pressure falls. Metal yields when the difference of the principal stresses reaches a fixed value. Take compression as positive: the roll pressure is \\(\\sigma_1=p\\) and the horizontal tension is \\(\\sigma_3=-\\sigma_t\\). In plane strain\n\\[\n\\sigma_1-\\sigma_3=2k\\;\\Rightarrow\\;p+\\sigma_t=\\frac{2}{\\sqrt3}\\sigma_0\\;\\Rightarrow\\;\\boxed{p=\\frac{2}{\\sqrt3}\\sigma_0-\\sigma_t}\n\\]\nThe pressure falls by exactly the tension applied (Dieter 600). The teacher writes \\(p=\\sigma_0-\\sigma_t\\), from the Tresca criterion. The hill is built up from its two ends, so lowering the pressure at an end lowers the whole curve on that side.\n\n\n\nEffect of strip tension on roll pressure. Dieter Fig. 17-7, p. 601.\n\n\n\nDieter 600–601; Bhaduri 565; Gupta 19.\n\n\n\n\n\n\n\n\nTension\nFriction hill and load\nNeutral point\nForward slip\n\n\n\n\nNone\nHighest\nNormal\nNormal\n\n\nBack only\nEntry side drops. About twice as effective as front\nMoves to the exit\nFalls\n\n\nFront only\nExit side drops\nMoves to the entry\nRises\n\n\nBoth\nWhole curve drops: lowest load\nLittle shift\nLittle change\n\n\n\nBhaduri (545) gives the mean pressure with both, which shows the 2 : 1 effect:\n\\[\n\\bar p=\\left[\\frac{2}{\\sqrt3}\\sigma_0-\\frac{2\\sigma_b+\\sigma_f}{3}\\right]\\frac{e^Q-1}{Q}\n\\]\nPreferred: front and back tension together.\n\nIt gives the lowest load, so less roll wear, less roll flattening and bending, and less torque.\nThe neutral point stays well inside the arc. Back tension alone can push it to the exit, and then the rolls skid.\nFront tension alone is less effective.\nThe strip stays straight and flat, with a uniform thickness.\nThinner and harder strip can be rolled.\nChanging the tension is a fast way to control the gauge (Section 5.5).\n\nLimits: the tension must stay well below the yield stress of the strip, or it will neck or tear. It is used in cold strip rolling; it is not used in hot rolling (Bhaduri 568).\n\n\n\n\n\n\nNoteSources differ\n\n\n\nWith both tensions, Dieter shows little shift of the neutral point. The teacher’s figure with three curves (Merged, “Front and back tension”) shows equal tensions moving it towards the entry. If you draw that figure, label the curves as it does. All sources agree that the load is lowest.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-flattening",
+    "href": "notes/personal/03-rolling.html#sec-flattening",
+    "title": "Rolling and roll pass design",
+    "section": "5.1 Roll flattening",
+    "text": "5.1 Roll flattening\nUnder load the contact region of the roll flattens, like a car tyre, and its radius grows from \\(R\\) to \\(R'\\) (Hitchcock; Dieter 596):\n\\[\n\\boxed{R'=R\\left[1+\\frac{CP'}{W\\Delta h}\\right]},\\qquad C=\\frac{16(1-\\nu^2)}{\\pi E}\n\\]\n\\(P'\\) depends on \\(R'\\), so solve by successive approximation:\n\nFind \\(P\\) with \\(R\\).\nPut \\(P\\) in the formula to get \\(R'\\). Always multiply the original \\(R\\).\nFind \\(P'\\) with \\(R'\\). Repeat until it settles, usually after two rounds.\n\nUse \\(R'\\) for the lever arm too.\n\nTextbook values: Bhaduri 543, and Dieter 596 for steel.\n\n\n\n\n\n\n\nRolls (\\(\\nu=0.35\\))\n\\(C\\) used in class (mm²/MN)\nTextbook \\(C\\) (mm²/MN)\n\n\n\n\nSteel\n2.2234\n21.6\n\n\nChilled iron\n2.568\n25.7\n\n\nCast iron\n4.4468\n44.5\n\n\n\n\n\n\n\n\n\nWarningThe class values are ten times too small\n\n\n\nThe course takes \\(E\\) of steel as 2.01 MN/mm². The real value is 0.201 MN/mm² (201 GPa), and both textbooks use it. So the course underestimates flattening by a factor of ten.\nThe solutions below use the class value first, because past solutions are marked with it, and then give the result with the real value (class \\(C\\times10\\)). In the exam, write down the \\(E\\) or \\(C\\) that you use. If the question gives \\(E\\), use that.\nWith \\(C\\) in mm²/MN, put \\(P\\) in MN and \\(W\\), \\(\\Delta h\\) in mm.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#limiting-thickness",
+    "href": "notes/personal/03-rolling.html#limiting-thickness",
+    "title": "Rolling and roll pass design",
+    "section": "5.2 Limiting thickness",
+    "text": "5.2 Limiting thickness\nThin, hard strip needs such a high pressure that the rolls deform more easily than the strip. Below this thickness no reduction is possible:\n\\[\nh_{lim}=C\\mu R\\sigma_0\n\\]\nThis is the teacher’s formula. Bhaduri (563) gives the same proportionality and, for steel rolls, \\(h_{min}=0.035\\,\\mu R\\sigma_0'\\) mm, with \\(R\\) in mm and \\(\\sigma_0'\\) in kN/mm². For \\(R=280\\) mm, \\(\\mu=0.135\\) and \\(\\sigma_0=530\\) MPa, the teacher’s formula gives 0.045 mm with the class \\(C\\) and 0.45 mm with the real one. Bhaduri’s gives 0.70 mm, and 0.81 mm if the yield stress is raised to plane strain.\nTo roll thinner: small, stiff rolls (tungsten carbide), good lubrication, annealed strip, tension, or pack rolling of two sheets together, as for aluminium foil (Bhaduri 564; Kalpakjian 373).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-camber",
+    "href": "notes/personal/03-rolling.html#sec-camber",
+    "title": "Rolling and roll pass design",
+    "section": "5.3 Roll bending and camber",
+    "text": "5.3 Roll bending and camber\nRolls are held at the ends and loaded in the middle, so they bend. The strip is then thicker at the centre (crown).\n\n\n\nRoll bending without camber (top) and with camber (bottom). Course slide 28.\n\n\nCamber is a slightly larger roll diameter at the centre, typically under 0.5 mm in sheet rolling (Bhaduri 543). Under load the working face becomes straight. A given camber is correct for only one load and one strip width. Other remedies are backup rolls, hydraulic jacks that bend the roll necks, controlled cooling (rolls also swell in the middle as they heat, thermal camber), and adjusting the tension to keep the load constant.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-spring",
+    "href": "notes/personal/03-rolling.html#sec-spring",
+    "title": "Rolling and roll pass design",
+    "section": "5.4 Mill spring and mill modulus",
+    "text": "5.4 Mill spring and mill modulus\nQ 18-6a: What is mill modulus? How does it affect the accuracy of gauge control? (6 marks) Q 19-6a: Define mill spring. How does the mill modulus help to correct the roll gap? (4 marks) Q 20 CT-3: How is mill modulus used to control strip thickness? (4 marks)\nMill spring is the increase in the roll gap caused by the elastic stretch of the mill (housing, screws, bearings and rolls) under the separating force. The strip is therefore thicker than the gap that was set.\n\nPassive gap \\(G_p\\): set before the metal enters.\nActive gap \\(G_a\\): the gap during rolling, which is the thickness of the strip.\n\n\\[\n\\boxed{G_a=G_p+\\frac1m L},\\qquad \\text{mill spring}=G_a-G_p\n\\]\n\\(L\\) is the rolling load. Mill modulus is the constant that links spring and load, \\(\\dfrac1m=\\dfrac{G_a-G_p}{L}\\) in mm/kN. A stiff (“hard”) mill has a small value, and a soft mill a large one.\n\n\n\n\n\n\nNoteTwo definitions\n\n\n\nThe teacher and Bhaduri (567) call \\(1/m\\) the mill modulus (mm/kN, small for a stiff mill). Dieter (601) and Gupta (22) use the inverse, load ÷ spring, which is large for a stiff mill: 1–3 GN/m for most screw-loaded mills and above 4 GN/m for hydraulic ones. State which you use.\n\n\nMeasuring it. Keep \\(G_p\\) fixed and roll pieces of different hardness or thickness. Plot load against exit thickness. The points fall on a line of slope \\(m\\) that meets zero load at \\(G_p\\).\nUsing it to set the gap\n\nFind the mill line (elastic): \\(L=m(G_a-G_p)\\).\nFind the plastic curve of the strip: load against exit thickness, for the given entry thickness \\(h_1\\).\nThe mill works where the two cross. To get a wanted thickness \\(G_a\\), read the load \\(L\\) from the plastic curve and set\n\n\\[\n\\boxed{G_p=G_a-\\frac Lm}\n\\]\n\n\n\nMill line and plastic curve for the example below. Merged notes.\n\n\nExample (the course book’s). Strip 4.0 mm thick is rolled to a wanted 3.25 mm. Trials gave a gauge of 3.50 mm at 450 kN with the gap set at 3.10 mm, and 3.02 mm at 600 kN.\n\\[\n\\frac1m=\\frac{3.50-3.10}{450}=0.889\\ \\mu\\text{m/kN}\\quad(m=1.1\\ \\text{GN/m})\n\\]\nInterpolating, 3.25 mm needs about 528 kN. So \\(G_p=3.25-0.000889\\times528=\\mathbf{2.78\\ mm}\\). Setting the gap at 3.25 mm would have given strip that is too thick.\nEffect on accuracy\n\n\n\nFriction or flow stress rises, so the plastic curve rises and the strip gets thicker, \\(h_{f1}\\to h_{f2}\\). Closing the gap restores \\(h_{f1}\\), at a still higher load \\(P_3\\). Dieter Fig. 17-13, p. 607.\n\n\n\nDieter 606–607; Bhaduri 567.\n\n\n\n\n\n\n\n\nChange\nPlastic curve\nStrip\nCorrection\n\n\n\n\nThicker entry strip\nMoves right\nThicker\nClose the gap\n\n\nHarder or colder strip, or higher \\(\\mu\\)\nRises\nThicker\nClose the gap\n\n\nMore tension\nMoves left\nThinner\nOpen the gap\n\n\nStiffer mill\n(mill line steeper)\nThinner, nearer to the gap set\n\n\n\n\n\nStiff mill: a change in load moves the gap only a little, so errors in hardness or entry thickness hardly reach the product.\nSoft mill: the same change in load gives a large gauge error.\nIf the modulus is known, the thickness can be found at any moment from the measured load, \\(G_a=G_p+L/m\\), with no gauge in the roll gap. This is how hot strip mills do it (Dieter 607).\nVery thin, hard strip has a nearly vertical plastic curve. Moving the screws then hardly changes the gauge, so tension is used (Bhaduri 568).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-agc",
+    "href": "notes/personal/03-rolling.html#sec-agc",
+    "title": "Rolling and roll pass design",
+    "section": "5.5 Automatic gauge control",
+    "text": "5.5 Automatic gauge control\nQ 16 CT4-3, 17-7c: How is automatic gauge control done? (2–3 marks)\nAutomatic gauge control (AGC) keeps the thickness constant along the length of the strip by measuring it continuously and correcting the mill. (Variation across the width is shape control.)\n\nMeasure. An X-ray or isotope gauge, or a flying micrometer, measures the exit thickness. Or the load is measured with load cells and the thickness calculated from \\(G_a=G_p+L/m\\).\nCompare with the wanted thickness. The difference is the error signal.\nCorrect, by feedback:\n\nmove the screws or hydraulic cylinders to change \\(G_p\\): used for thick strip, in hot rolling and at the first cold stand;\nchange the strip tension through the speed of the coiler or the next stand: faster, and used for thin strip at the later cold stands.\n\n\nAGC is corrective: some off-gauge strip passes before the correction acts, so a little is always produced. Tension control also lowers the load, while closing the screws raises it (Dieter 606–607; Bhaduri 568; Merged, “Mill spring and gauge control”).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-bite",
+    "href": "notes/personal/03-rolling.html#sec-p-bite",
+    "title": "Rolling and roll pass design",
+    "section": "7.1 Maximum reduction",
+    "text": "7.1 Maximum reduction\nQ 16-6b. Steel 250 mm thick. Find the maximum reduction in cold rolling (\\(\\mu\\) = 0.1) and hot rolling (\\(\\mu\\) = 0.6). What if the roll diameter changes from 500 mm to 1.5 m? (6 marks)\nWith \\(\\Delta h_{max}=\\mu^2R\\):\n\n\n\n\n\\(D\\) = 500 mm (\\(R\\) = 250)\n\\(D\\) = 1500 mm (\\(R\\) = 750)\n\n\n\n\nCold, \\(\\mu=0.1\\)\n2.5 mm (1%)\n7.5 mm (3%)\n\n\nHot, \\(\\mu=0.6\\)\n90 mm (36%)\n270 mm (more than the thickness)\n\n\nHot, exact formula\n71 mm (28.5%)\n214 mm (86%)\n\n\n\nThe maximum draft is proportional to \\(R\\), so three times the diameter gives three times the draft. The value of 270 mm is impossible. It means that bite no longer limits the draft (the load and power will), and that the small-angle formula fails at \\(\\mu=0.6\\). The exact formula, \\(D(1-1/\\sqrt{1+\\mu^2})\\), gives the last row.\nThe course book solved this with 500 and 1500 as radii. The question says diameter.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-ci",
+    "href": "notes/personal/03-rolling.html#sec-p-ci",
+    "title": "Rolling and roll pass design",
+    "section": "7.2 Cast iron rolls, steel strip",
+    "text": "7.2 Cast iron rolls, steel strip\nQ 16-6a. 0.1% C steel strip 50 mm wide is rolled from 5 to 3.5 mm at 1060 °C. Homogeneous yield stress 1.05 kN/mm², cast iron rolls of 340 mm diameter. Find the load with roll flattening (6 marks).\nNo \\(\\mu\\) is given, so use the load without friction. \\(\\Delta h=1.5\\) mm, \\(R=170\\) mm.\n\\[\nP=\\sigma_0W\\sqrt{R\\Delta h}=1.05\\times50\\sqrt{170\\times1.5}=838\\ \\text{kN}\n\\]\n\\[\nR'=170\\left[1+\\frac{4.4468\\times0.838}{50\\times1.5}\\right]=178.4\\ \\text{mm},\\qquad P'=1.05\\times50\\sqrt{178.4\\times1.5}=859\\ \\text{kN}\n\\]\nAnother round gives \\(R'=178.7\\) mm and \\(P'=\\mathbf{859\\ kN}\\), so it has settled. (Real \\(C\\): \\(R'\\) = 278 mm, \\(P'\\) = 1072 kN.)\nQ 16 CT4-4. The same strip, 6 to 3.8 mm, with 350 mm cast iron rolls. Find the load with and without flattening (8 marks).\n\\(\\Delta h=2.2\\) mm, \\(R=175\\) mm.\n\nWithout flattening: \\(P=1.05\\times50\\sqrt{175\\times2.2}=\\mathbf{1030\\ kN}\\)\nWith flattening: \\(R'=175\\left[1+\\dfrac{4.4468\\times1.030}{50\\times2.2}\\right]=182.3\\) mm, \\(P'=1051\\) kN. Next round: \\(R'=182.4\\) mm, \\(P'=\\mathbf{1052\\ kN}\\), 2% higher.\n\n(Real \\(C\\): \\(R'\\) = 265 mm, \\(P'\\) = 1267 kN, 23% higher.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-load",
+    "href": "notes/personal/03-rolling.html#sec-p-load",
+    "title": "Rolling and roll pass design",
+    "section": "7.3 Wide plate with friction",
+    "text": "7.3 Wide plate with friction\nQ 17-5b. Steel 600 mm wide and 30 mm thick is reduced by 20%. Roll diameter 800 mm, flow stress 150 MPa, \\(\\mu\\) = 0.15. Find the load (5 marks).\n\\(\\Delta h=6\\) mm, \\(\\bar h=27\\) mm, \\(L_p=\\sqrt{400\\times6}=48.99\\) mm. Check: \\(\\mu^2R=9\\) mm \\(&gt;6\\), so it can bite.\n\\[\nP=150\\times600\\times48.99\\left[1+\\frac{0.15\\times48.99}{2\\times27}\\right]=4.41\\times1.136=\\mathbf{5.01\\ MN}\n\\]\nDieter’s plane-strain formula gives 5.85 MN (\\(Q=0.272\\)), most of the difference being the factor 1.155.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-power",
+    "href": "notes/personal/03-rolling.html#sec-p-power",
+    "title": "Rolling and roll pass design",
+    "section": "7.4 Cold-rolled strip: power",
+    "text": "7.4 Cold-rolled strip: power\nQ 17-5c. Strip 185 mm wide and 2.5 mm thick is reduced by 30% in a cold mill with 650 mm rolls at 100 rpm. \\(\\mu\\) = 0.15, mean yield stress 675 N/mm². Find the power (3 marks).\n\\(\\Delta h=0.75\\) mm, \\(\\bar h=2.125\\) mm, \\(L_p=\\sqrt{325\\times0.75}=15.61\\) mm, \\(\\lambda=0.45\\).\n\\[\nP=675\\times185\\times15.61\\left[1+\\frac{0.15\\times15.61}{2\\times2.125}\\right]=3.02\\ \\text{MN}\n\\]\n\\[\na=0.45\\times15.61=7.03\\ \\text{mm},\\qquad\\text{Power}=\\frac{4\\pi(0.00703)(3.02\\times10^6)(100)}{60}=\\mathbf{445\\ kW}\n\\]\nFor 3 marks this is enough, since flattening is not mentioned. With steel rolls and the class \\(C\\): \\(R'=341\\) mm, \\(P'=3.13\\) MN and 471 kW. (Real \\(C\\): \\(R'\\approx552\\) mm, 4.37 MN and about 840 kW. Flattening matters most for thin, hard strip.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-al",
+    "href": "notes/personal/03-rolling.html#sec-p-al",
+    "title": "Rolling and roll pass design",
+    "section": "7.5 Aluminium strip, pressure given",
+    "text": "7.5 Aluminium strip, pressure given\nQ 17 CT3-3. Aluminium strip 400 mm wide is hot rolled from 25 to 20 mm with 1800 mm rolls at 250 rpm. Specific roll pressure 250 MPa. Find the load, torque and power (9 marks).\nThe specific roll pressure already includes friction, so multiply it by the contact area.\n\\[\nL_p=\\sqrt{900\\times5}=67.08\\ \\text{mm},\\qquad P=250\\times400\\times67.08=\\mathbf{6.71\\ MN}\n\\]\n\\[\na=0.5\\times67.08=33.54\\ \\text{mm},\\qquad M_t=2(6.71\\times10^6)(0.03354)=\\mathbf{0.450\\ MN\\,m}\n\\]\n\\[\n\\text{Power}=\\frac{2\\pi\\times250\\times0.450}{60}=\\mathbf{11.8\\ MW}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-hot",
+    "href": "notes/personal/03-rolling.html#sec-p-hot",
+    "title": "Rolling and roll pass design",
+    "section": "7.6 Thin hot strip",
+    "text": "7.6 Thin hot strip\nQ 18-5c. Strip 180 mm wide and 3 mm thick is reduced by 35% in a hot mill with 600 mm rolls at 150 rpm. Mean yield stress 670 N/mm². Find the load with roll flattening. (\\(E\\) = 2.01 N/mm², \\(\\nu\\) = 0.35) (4 marks)\nThe printed \\(E\\) must be MN/mm², the class value for steel. Then \\(C=\\dfrac{16(1-0.35^2)}{\\pi\\times2.01}=2.2234\\) mm²/MN.\n\\(\\Delta h=1.05\\) mm, \\(R=300\\) mm. No \\(\\mu\\) is given, so:\n\\[\nP=670\\times180\\sqrt{300\\times1.05}=2.14\\ \\text{MN}\n\\]\n\\[\nR'=300\\left[1+\\frac{2.2234\\times2.14}{180\\times1.05}\\right]=307.6\\ \\text{mm},\\qquad P'=670\\times180\\sqrt{307.6\\times1.05}=\\mathbf{2.17\\ MN}\n\\]\nThe next round changes nothing. (Real \\(E\\) = 201 GPa: \\(R'\\) = 386 mm, \\(P'\\) = 2.43 MN.)\nIf you assume sticking friction because the rolling is hot, the load is 6.34 MN with \\(R'=322\\) mm. State your assumption.\nQ 20B-6b. The same strip, with \\(\\mu\\) = 2.0 given. Find the load and power, with roll flattening (5 marks).\n\\(\\mu=2.0\\) is not physically possible, because friction cannot exceed sticking (\\(\\mu\\approx0.5\\)–0.58). It is probably a misprint for 0.20, a normal value for hot rolling. Say so and go on.\n\\(\\bar h=2.475\\) mm, \\(L_p=17.75\\) mm:\n\\[\nP=670\\times180\\times17.75\\left[1+\\frac{0.2\\times17.75}{2\\times2.475}\\right]=2.14\\times1.717=3.68\\ \\text{MN}\n\\]\n\\(R'=313.0\\) mm, then \\(P'=3.79\\) MN. It settles at \\(R'=313.4\\) mm and \\(P'=\\mathbf{3.79\\ MN}\\).\n\\[\na=0.5\\sqrt{313.4\\times1.05}=9.07\\ \\text{mm},\\qquad\\text{Power}=\\frac{4\\pi(0.00907)(3.79\\times10^6)(150)}{60}=\\mathbf{1080\\ kW}\n\\]\nIf you keep \\(\\mu=2.0\\), the rule “\\(\\mu&gt;0.5\\) means sticking” applies: \\(P'=6.34\\) MN and 1830 kW. Do not put 2.0 into the sliding formula. (Real \\(C\\) with \\(\\mu=0.2\\): \\(R'\\) = 483 mm, 5.19 MN, 1840 kW.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-chilled",
+    "href": "notes/personal/03-rolling.html#sec-p-chilled",
+    "title": "Rolling and roll pass design",
+    "section": "7.7 Chilled iron rolls, cold",
+    "text": "7.7 Chilled iron rolls, cold\nQ 18 CT3-4. Strip 400 mm wide is cold rolled from 25 to 20 mm with 1800 mm rolls at 250 rpm. \\(\\mu\\) = 0.35, \\(\\lambda\\) = 0.45, yield stress 650 MPa. Find the load, torque and power with roll flattening (8 marks).\nThe question says “chilled iron strip”. It gives no other roll material, so take chilled iron rolls, \\(C=2.568\\) mm²/MN. \\(\\bar h=22.5\\) mm, \\(L_p=67.08\\) mm.\n\\[\nP=650\\times400\\times67.08\\left[1+\\frac{0.35\\times67.08}{2\\times22.5}\\right]=17.44\\times1.522=26.5\\ \\text{MN}\n\\]\n\\[\nR'=900\\left[1+\\frac{2.568\\times26.5}{400\\times5}\\right]=930.7\\ \\text{mm}\\;\\Rightarrow\\;P'=27.1\\ \\text{MN}\\;\\Rightarrow\\;R'=931.4\\ \\text{mm},\\ P'=\\mathbf{27.2\\ MN}\n\\]\n\\[\na=0.45\\sqrt{931.4\\times5}=30.7\\ \\text{mm},\\quad M_t=2P'a=\\mathbf{1.67\\ MN\\,m},\\quad\\text{Power}=\\frac{2\\pi(250)(1.67)}{60}=\\mathbf{43.7\\ MW}\n\\]\n(Real \\(C\\): \\(R'\\) = 1293 mm, 34.0 MN, 2.46 MN m, 64 MW.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-chilled2",
+    "href": "notes/personal/03-rolling.html#sec-p-chilled2",
+    "title": "Rolling and roll pass design",
+    "section": "7.8 Chilled iron rolls, low-carbon steel",
+    "text": "7.8 Chilled iron rolls, low-carbon steel\nQ 19-6c. Low-carbon steel strip is rolled from 6 to 3.5 mm with chilled cast iron rolls 600 mm in diameter and 350 mm wide at 25 rpm. Average flow stress 180 MPa, \\(\\mu\\) = 0.12. Find the maximum possible reduction, and the load, torque and power with friction and flattening (5 marks).\nMaximum reduction: \\(\\Delta h_{max}=0.12^2\\times300=\\mathbf{4.32\\ mm}\\), or 72% of 6 mm. The draft needed is 2.5 mm, so one pass is possible.\nLoad: take \\(W=350\\) mm. \\(\\bar h=4.75\\) mm, \\(L_p=\\sqrt{300\\times2.5}=27.39\\) mm.\n\\[\nP=180\\times350\\times27.39\\left[1+\\frac{0.12\\times27.39}{2\\times4.75}\\right]=1.725\\times1.346=2.32\\ \\text{MN}\n\\]\n\\[\nR'=300\\left[1+\\frac{2.568\\times2.32}{350\\times2.5}\\right]=302.0\\ \\text{mm},\\qquad P'=\\mathbf{2.33\\ MN}\n\\]\nTorque and power: 180 MPa is a hot flow stress for steel, so take \\(\\lambda=0.5\\).\n\\[\na=0.5\\sqrt{302\\times2.5}=13.7\\ \\text{mm},\\quad M_t=\\mathbf{64.1\\ kN\\,m},\\quad\\text{Power}=\\frac{2\\pi(25)(64.1)}{60}=\\mathbf{168\\ kW}\n\\]\nWith \\(\\lambda=0.45\\) (cold) the results are 57.7 kN m and 151 kW. (Real \\(C\\): \\(R'\\) = 321 mm, 2.43 MN, 68.7 kN m, 180 kW.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-20",
+    "href": "notes/personal/03-rolling.html#sec-p-20",
+    "title": "Rolling and roll pass design",
+    "section": "7.9 Chilled iron rolls, hot steel strip",
+    "text": "7.9 Chilled iron rolls, hot steel strip\nQ 20-7b. 0.1% C steel strip 50 mm wide and 5 mm thick is reduced by 30% in one pass at 1060 °C. Homogeneous yield stress 1.05 kN/mm², chilled iron rolls of 340 mm diameter, \\(\\mu\\) = 0.40. Find (i) the force, (ii) the torque, (iii) the power (4 marks).\n\\(\\Delta h=1.5\\) mm, \\(\\bar h=4.25\\) mm, \\(L_p=\\sqrt{170\\times1.5}=15.97\\) mm. \\(\\mu&lt;0.5\\), so sliding.\n\\[\nP=1050\\times50\\times15.97\\left[1+\\frac{0.40\\times15.97}{2\\times4.25}\\right]=0.838\\times1.751=1.47\\ \\text{MN}\n\\]\n(i) The roll material is given, so allow for flattening: \\(R'=178.6\\) mm, then \\(P'=1.521\\) MN. It settles at 178.9 mm and \\(P'=\\mathbf{1.52\\ MN}\\).\n(ii) \\(a=0.5\\sqrt{178.9\\times1.5}=8.19\\) mm, so \\(M_t=2(1.52\\times10^6)(0.00819)=\\mathbf{24.9\\ kN\\,m}\\).\n(iii) The question gives no roll speed. Give the formula, then assume a speed:\n\\[\n\\text{Power}=\\frac{2\\pi NM_t}{60}=2.61\\,N\\ \\text{kW}\\qquad\\Rightarrow\\qquad\\mathbf{261\\ kW}\\text{ at an assumed }100\\ \\text{rpm}\n\\]\nWithout flattening: 1.47 MN, 23.5 kN m and 246 kW at 100 rpm. (Real \\(C\\): \\(R'\\) = 299 mm, 2.22 MN, 47.1 kN m.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-al2",
+    "href": "notes/personal/03-rolling.html#sec-p-al2",
+    "title": "Rolling and roll pass design",
+    "section": "7.10 Aluminium strip, friction not given",
+    "text": "7.10 Aluminium strip, friction not given\nQ 20 CT-4. Aluminium strip 450 mm wide is rolled from 35 to 20 mm with cast iron rolls of 1800 mm diameter at 275 rpm. Yield stress 410 N/mm² at room temperature. Find the load with flattening and friction, the torque and the power (6 marks).\n“Taking friction into account” needs a \\(\\mu\\), which is not given. It can be estimated, because the rolls must be able to bite a 15 mm draft:\n\\[\n\\mu\\ge\\sqrt{\\frac{\\Delta h}{R}}=\\sqrt{\\frac{15}{900}}=0.129\\qquad\\Rightarrow\\qquad\\text{take }\\mu=0.13\n\\]\n(The usual cold-rolling value, 0.1, would allow only 9 mm.) \\(\\bar h=27.5\\) mm, \\(L_p=\\sqrt{900\\times15}=116.2\\) mm.\n\\[\nP=410\\times450\\times116.2\\left[1+\\frac{0.13\\times116.2}{2\\times27.5}\\right]=21.4\\times1.275=27.3\\ \\text{MN}\n\\]\n\\[\nR'=900\\left[1+\\frac{4.4468\\times27.3}{450\\times15}\\right]=916.2\\ \\text{mm},\\qquad P'=\\mathbf{27.6\\ MN}\n\\]\n\\[\na=0.45\\sqrt{916.4\\times15}=52.8\\ \\text{mm},\\quad M_t=\\mathbf{2.91\\ MN\\,m},\\quad\\text{Power}=\\frac{2\\pi(275)(2.915)}{60}=\\mathbf{84\\ MW}\n\\]\nWith \\(\\mu=0.1\\) instead, the load is 26.2 MN and the power 80 MW. (Real \\(C\\): \\(R'\\) = 1081 mm, 30.6 MN, 101 MW.) Such a power is not realistic for one stand: a 43% cold reduction at this speed would be split into several passes.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-sticking",
+    "href": "notes/personal/03-rolling.html#sec-sticking",
+    "title": "Rolling and roll pass design",
+    "section": "8.1 Sticking friction",
+    "text": "8.1 Sticking friction\nQ 17 CT3-2: Derive the rate of deformation with sticking friction (3 marks).\n\n\n\nElement \\(AB\\) with sticking friction. RN p. 11 (course notes).\n\n\nWith sticking friction the metal at \\(A\\) and \\(B\\) moves with the roll surface, at speed \\(f\\) along the tangent.\n\nThe tangent at angle \\(\\theta\\) is inclined at \\(\\theta\\) to the horizontal, so the vertical component is \\(v=f\\sin\\theta\\).\n\\(A\\) moves down and \\(B\\) moves up, each at this speed. They approach each other at \\(2f\\sin\\theta\\).\nDivide by the height \\(AB=h\\):\n\n\\[\n\\boxed{\\dot\\varepsilon_k=\\frac{2f\\sin\\theta}{h_a+D(1-\\cos\\theta)}}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-slipping",
+    "href": "notes/personal/03-rolling.html#sec-slipping",
+    "title": "Rolling and roll pass design",
+    "section": "8.2 Slipping friction",
+    "text": "8.2 Slipping friction\nQ 18 CT3-2, 19-7b, 20B-6a: Derive the rate of deformation with slipping friction (3–4 marks).\n\n\n\nElement \\(AB\\) and the neutral point \\(C\\) with slipping friction. RN p. 12 (course notes).\n\n\nNow the metal moves with the roll only at the neutral point \\(C\\), at angle \\(\\alpha\\), where the height is \\(h_c\\).\n\nAt \\(C\\) the horizontal speed is \\(v_c=f\\cos\\alpha\\).\nVolume flow is constant, so at the element, where the horizontal speed is \\(v\\),\n\n\\[\nvh=v_ch_c\\quad\\Rightarrow\\quad v=\\frac{h_c}{h}f\\cos\\alpha\n\\]\n\nThe surface of the metal follows the slope of the roll, which is \\(\\tan\\theta\\). So \\(A\\) and \\(B\\) each move vertically at \\(v\\tan\\theta\\) and approach at \\(2v\\tan\\theta\\).\nDivide by \\(h\\) and substitute \\(v\\) and \\(h\\):\n\n\\[\n\\dot\\varepsilon_p=\\frac{2v\\tan\\theta}{h}=\\frac{2fh_c\\cos\\alpha\\tan\\theta}{h^2}\n\\]\n\\[\n\\boxed{\\dot\\varepsilon_p=\\frac{2fh_c\\cos\\alpha\\tan\\theta}{\\left[h_a+D(1-\\cos\\theta)\\right]^2}},\\qquad h_c=h_a+D(1-\\cos\\alpha)\n\\]\nCheck: at the neutral point \\(\\theta=\\alpha\\) and \\(h=h_c\\), so \\(\\dot\\varepsilon_p=2f\\sin\\alpha/h_c\\), the same as for sticking friction.\nHere \\(\\alpha\\) is the neutral angle (\\(\\psi\\) in Section 3.1), not the angle of contact.\nWhat the formulas show\n\nThe rate is highest near the entry and zero at the exit (\\(\\theta=0\\)).\nIt is higher for larger roll speeds and for thinner strip.\nFor load calculations a mean rate is used: the strain divided by the time in the gap (Bhaduri 561),\n\n\\[\n\\bar{\\dot\\varepsilon}=\\frac{v_r}{L_p}\\ln\\frac{h_1}{h_2}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-camber-defects",
+    "href": "notes/personal/03-rolling.html#sec-camber-defects",
+    "title": "Rolling and roll pass design",
+    "section": "9.1 Camber defects",
+    "text": "9.1 Camber defects\nQ 17-5a: Discuss the reasons for the defects in the four rolled sheets shown (4 marks).\n\n\n\nFig. Q5(a) of the paper.\n\n\nAll four come from over-cambered rolls: too much camber, or a load smaller than the camber was ground for. The gap is then smaller at the centre, so the centre is reduced and elongated more than the edges.\n\n\n\n\n\n\n\n\nFigure\nDefect\nReason\n\n\n\n\n(a)\nResidual stresses\nThe edges hold the centre back. Centre in compression, edges in tension\n\n\n(b)\nEdge cracking\nThe tension at the edges is more than the metal can take. Low ductility and rough edges make it worse\n\n\n(c)\nSplitting along the centre line\nThe uneven elongation is severe, and the centre fails lengthwise, more easily if it has pipe or inclusions\n\n\n(d)\nWavy centre (centre buckle)\nIn thin sheet the compressed centre buckles\n\n\n\nEdge cracking and centre splitting can also come from lateral spread without any camber. Friction stops the centre from spreading sideways, so it all goes into length, while the edges spread and elongate less. The edges are again in tension (Dieter 604).\nRemedies: match the camber to the load and width, use hydraulic roll bending, keep the load constant with tension, and use vertical edge rolls.\nToo little camber gives the opposite. The edges elongate more, so the edges are in compression and the centre in tension. This causes wavy edges, and short cracks (“zipper breaks”) in the centre (Dieter 602).\n\n\n\nDefects from too little camber (top) and too much (bottom). Course slide 29.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-alligator",
+    "href": "notes/personal/03-rolling.html#sec-alligator",
+    "title": "Rolling and roll pass design",
+    "section": "9.2 Alligatoring",
+    "text": "9.2 Alligatoring\nQ 16-2b(iv), 20-7c(i): Short note on alligatoring.\n\n\n\nBarrelling, overhanging edges and alligatoring. Course slide 31.\n\n\nAlligatoring (crocodile cracking) is the splitting of a slab along its horizontal mid-plane as it leaves the rolls. The two halves curl up and down with the rolls, like an open alligator’s mouth.\nCauses. Two things are needed together (Dieter 604–605):\n\nUneven deformation through the thickness. In a heavy pass the surface is held by roll friction, so the centre spreads more than the surface. This sets up secondary stresses between surface and centre.\nA weak centre line: pipe left from the ingot, especially if its surface is oxidized, or segregation and inclusions.\n\nIt is worse if one roll is above or below the centre of the gap, so that the sheet curls.\nPrevention: crop the piped end of the ingot before rolling, use clean and sound ingots, keep the rolls aligned with the pass line, and avoid an unsuitable draft per pass.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#other-defects",
+    "href": "notes/personal/03-rolling.html#other-defects",
+    "title": "Rolling and roll pass design",
+    "section": "9.3 Other defects",
+    "text": "9.3 Other defects\n\nDieter 604–605; Merged, “Defects in rolled products”.\n\n\n\n\n\n\n\nDefect\nCause\nRemedy\n\n\n\n\nOverhanging edges, then edge cracks\nLight reductions on a thick slab (\\(h/L_p&gt;2\\)) deform only the surface. The overhang is later stretched, not rolled\nHeavier passes, edge rolls\n\n\nBarrelled edges, then edge cracks\nHeavy reductions: the centre spreads more\nEdge rolls, edge-restraining bars\n\n\nCurved strip, or one wavy edge\nRolls not parallel\nAdjust the screws\n\n\nFins, then laps\nToo much metal for the groove squeezes out; the fin is rolled back in\nSmaller draft, turn the bar 90°\n\n\nLaminations, fissures\nPipe and blowholes that did not weld shut; stringers\nSound, clean ingots\n\n\nBlisters\nTrapped gas\nDegas; control annealing\n\n\nScale, scratches, slivers, seams\nPoor surface of the billet, worn guides or rolls\nCondition the billet by grinding, chipping or an oxygen lance\n\n\nLüders bands\nSharp yield point\nSkin pass",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-rpd-def",
+    "href": "notes/personal/03-rolling.html#sec-rpd-def",
+    "title": "Rolling and roll pass design",
+    "section": "11.1 Definition, purpose, characteristics",
+    "text": "11.1 Definition, purpose, characteristics\nQ 16-7a, 17-7a, 19-7a, 20B-7a: Define roll pass design. Purposes, characteristics and importance (3–4 marks).\nA pass is the opening formed by the grooves of two rolls. Roll pass design is the calculation of the number, shape, size and order of the passes that turn a billet into a given section, and the design of the rolls that carry them (Gupta 2).\nPurposes (Gupta 2; Merged)\n\nGive the metal the correct shape and size, within tolerance.\nGive the required mechanical properties and a good surface, without defects.\nFix the section, draught and temperature at every stage.\nPlace the passes on the rolls, and choose the collars and roll material.\nGet the highest output at the lowest cost.\nEnsure smooth entry and exit, with loads that the rolls and motor can stand.\n\nCharacteristics of a good design (Gupta 2–3)\n\nsmooth surface and correct dimensions\nlowest use of energy and rolls\nlowest internal stress in the product, from uniform deformation\nas few passes as possible, and little time lost in changing and adjusting rolls\nsimple, convenient work, with as much automation as possible\n\nImportance. The cross-section is reduced unevenly in shape rolling. A poor sequence causes laps, fins, cracks and twisting, wears the rolls and overloads the motor (Kalpakjian 378–379). Spread is hard to predict, so the design also needs experience. It decides the quality, the output and the cost of the mill.\nData needed: the product (size, tolerance, properties), the billet (size, grade, temperature), and the mill (stands, roll diameter, speed, power).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-passes",
+    "href": "notes/personal/03-rolling.html#sec-passes",
+    "title": "Rolling and roll pass design",
+    "section": "11.2 Types of pass",
+    "text": "11.2 Types of pass\nQ 17-7a: Define breakdown pass and skin pass.\n\nBreakdown pass: an early pass that only reduces the cross-section, without trying to form the final shape. Box, square, diamond and oval grooves are used. The metal is hot and soft, so the reductions are large.\nSkin pass (temper rolling): a very light final cold pass, 0.5–1.5% reduction, given to annealed sheet. It removes the yield point, so no Lüders bands form in later pressing, and it improves flatness and finish (Kalpakjian 374; Dieter 592).\n\nIn order of use: breakdown → roughing (moves towards the final shape) → leader (the last but one) → finishing (final size and shape, with allowance for thermal expansion).\nBy the joint between the rolls: in an open pass the parting line lies within the pass. In a closed pass it lies outside it (Bhaduri 573).\n\n\n\nCommon sequences of breakdown passes. Course slide 21.\n\n\n\nBhaduri 572–576.\n\n\n\n\n\n\n\n\nSequence\nReduction per pass\nStrong point\nWeak point\n\n\n\n\nBox\n5–15%\nShallow grooves, good descaling\nCorners not square; only for large sections\n\n\nOval–square\nUp to 42% (oval), 30% (square)\nLargest reductions, fewest passes\nUneven wear and deformation\n\n\nDiamond–square\n20–30%, 18–26%\nAccurate squares\nDeep grooves weaken the rolls; cold corners may crack\n\n\nOval–round\n20–30%, 10–20%\nUniform deformation, good surface\nMany passes, so used for finishing\n\n\n\nThe bar is turned (90°, or 45° for a square) between passes, so that it is worked on all sides.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-npasses",
+    "href": "notes/personal/03-rolling.html#sec-npasses",
+    "title": "Rolling and roll pass design",
+    "section": "11.3 Calculating the passes",
+    "text": "11.3 Calculating the passes\nCoefficients of deformation. Replace any section of area \\(F\\) and breadth \\(b\\) by a rectangle of mean height \\(h_m=F/b\\). Then\n\\[\n\\gamma=\\frac{h_{2m}}{h_{1m}}\\ \\text{(draught)},\\quad\\beta=\\frac{b_2}{b_1}\\ \\text{(spread)},\\quad\\eta=\\frac{l_2}{l_1}=\\frac{F_1}{F_2}\\ \\text{(elongation)},\\qquad\\boxed{\\gamma\\beta\\eta=1}\n\\]\nWith \\(U\\) the reduction of area in one pass, \\(\\eta=\\dfrac{1}{1-U}\\).\nNumber of passes. The elongations multiply, so \\(\\eta_m^{\\,n}=F_0/F_n\\) and\n\\[\n\\boxed{n=\\frac{\\log(F_0/F_n)}{\\log\\eta_m}}\n\\]\nBar mills use \\(\\eta_m=1.29\\), a reduction of 22.5% per pass (Merged; Huda 85).\nHow the draught is shared out (Gupta 34–35)\n\nFirst passes: limited by the angle of bite.\nMiddle passes: the largest draughts, limited by roll strength and motor power.\nLast passes: small, to limit roll wear and protect shape and finish.\n\nContinuous mills: all stands hold the bar at once, so the volume flow must be equal: \\(F_1v_1=F_2v_2=\\dots\\). If not, the bar is stretched or buckles between stands.\nHot size. The finishing groove is cut larger than the cold size by a factor of 1.011–1.015 to allow for contraction (Gupta 48).\nSpread increases with reduction, friction and roll diameter, and is negligible for wide, flat stock (Gupta 6). The merged notes give the Shinokura–Takai formula, groove proportions and twister guides.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#slit-rolling",
+    "href": "notes/personal/03-rolling.html#slit-rolling",
+    "title": "Rolling and roll pass design",
+    "section": "11.4 Slit rolling",
+    "text": "11.4 Slit rolling\nIn slit rolling the billet is rolled to a flat “dog-bone” section and split lengthwise into 2–5 bars, which are finished side by side.\n\nWhy: small bars would need a very high finishing speed to use the whole capacity of the furnace. A 10 mm bar at 80 t/h needs more than 20 m/s in one strand, but only 10 m/s in two (Gupta 247–248).\nAdvantages: more output, lower speed, fewer stands.\nDisadvantages: more guide equipment, a more complex technique, more maintenance and care (Gupta 248).\nStages: roughing → flat pass → forming pass → slitting pass → oval → finish.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-billet",
+    "href": "notes/personal/03-rolling.html#sec-p-billet",
+    "title": "Rolling and roll pass design",
+    "section": "13.1 Mild steel billet, one pass",
+    "text": "13.1 Mild steel billet, one pass\nQ 17-7b, 20B-5c. A 0.3% C steel billet 80 mm in diameter and 40 m long is rolled to 35 mm in 10 s from 900 °C. \\(\\rho\\) = 7850 kg/m³, yield stress 500 MPa. Find the temperature of the rod, considering radiation and deformation (4–6 marks).\nRise. \\(\\varepsilon=2\\ln(80/35)=1.653\\). \\(n\\) and \\(C_p\\) are not given, so take 0.25 and 620 J/(kg K):\n\\[\n\\Delta T=\\frac{500\\times10^6\\times1.653}{1.25\\times7850\\times620}=135.9\\ °\\text{C}\n\\]\nFall. \\(M=\\frac\\pi4(0.08)^2(40)(7850)=1578\\) kg. \\(F=\\pi(0.08)(40)+2\\cdot\\frac\\pi4(0.08)^2=10.06\\) m². \\(T_1=1173\\) K:\n\\[\n\\Delta t=\\frac{4(10/3600)(10.06)}{0.166\\times1578}\\left[11.73^4-74\\right]=8.0\\ °\\text{C}\n\\]\nFinal: \\(900+135.9-8.0\\approx\\mathbf{1028\\ °C}\\)\nWith \\(C_p=695\\) J/(kg K) the answer is 1013 °C. The metal gets hotter, because one very large reduction puts in far more heat than is lost in 10 s.\nQ 18 CT4-3. 0.3% C steel, 50 to 30 mm diameter, 35 m long, 7 s, from 927 °C. Yield stress 450 MPa, \\(n\\) = 0.25 (9 marks).\n\nRise: \\(\\varepsilon=2\\ln(50/30)=1.022\\), \\(\\Delta T=\\dfrac{450\\times10^6\\times1.022}{1.25\\times7850\\times620}=75.6\\) °C\nFall: \\(M=539.5\\) kg, \\(F=5.50\\) m², \\(T_1=1200\\) K, \\(\\Delta t=\\dfrac{4(7/3600)(5.50)}{0.166\\times539.5}\\left[12^4-74\\right]=9.9\\) °C\nFinal: \\(927+75.6-9.9\\approx\\mathbf{993\\ °C}\\)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-castiron",
+    "href": "notes/personal/03-rolling.html#sec-p-castiron",
+    "title": "Rolling and roll pass design",
+    "section": "13.2 Cast iron billet, several passes",
+    "text": "13.2 Cast iron billet, several passes\nQ 16-7b. A cast iron billet of 120 mm diameter and 6.5 m length is rolled through 100, 80, 60, 50, 40 and 30 mm. It starts at 1050 °C and the first pass takes 6 s. After that the time is proportional to the length of the product. \\(s\\) = 0.160 kcal/(kg °C), \\(\\rho\\) = 7300 kg/m³. Find the temperature after 3 passes (6 marks).\nNo yield stress is given, so only radiation is counted.\n\\(M=\\frac\\pi4(0.12)^2(6.5)(7300)=536.6\\) kg, constant. For each pass:\n\nproduct length, from constant volume: \\(l=6.5\\,(120/d)^2\\)\ntime: \\(z=6\\times l/9.36\\) s\n\\(F\\): the surface of the incoming bar, with its two ends.\n\nFirst pass: \\(F=\\pi(0.12)(6.5)+2\\cdot\\frac\\pi4(0.12)^2=2.473\\) m², \\(T_1=1323\\) K:\n\\[\n\\Delta t=\\frac{4(6/3600)(2.473)}{0.160\\times536.6}\\left[13.23^4-74\\right]=5.9\\ °\\text{C}\n\\]\n\n\n\n\n\n\n\n\n\n\n\n\nPass\n\\(d\\) (mm)\nProduct length (m)\nTime (s)\n\\(F\\) (m²)\nFall (°C)\nTemperature after (°C)\n\n\n\n\n1\n120 → 100\n9.36\n6.00\n2.473\n5.9\n1044.1\n\n\n2\n100 → 80\n14.63\n9.38\n2.956\n10.8\n1033.4\n\n\n3\n80 → 60\n26.0\n16.67\n3.686\n23.1\n1010\n\n\n\nThe losses grow quickly because the bar gets longer: it has more surface and spends more time in the pass. Heat from deformation would raise the result.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-intermediate",
+    "href": "notes/personal/03-rolling.html#sec-p-intermediate",
+    "title": "Rolling and roll pass design",
+    "section": "13.3 Intermediate stand",
+    "text": "13.3 Intermediate stand\nQ 18-6b. A billet 30 000 × 100 × 100 mm enters an intermediate stand at 1000 °C and leaves 60 × 60 mm. Smooth rolls, working diameter 700 mm, 85 rpm, forward slip 10%, angle at the neutral point 20°, \\(n\\) = 0.25, specific heat 0.166 kcal/(kg °C). Find the temperature on leaving. Assume any missing data (6 marks).\nThe time is not given. Find it from the exit speed, which is what the speed data are for.\nTime\n\\[\nv_r=\\frac{\\pi(0.7)(85)}{60}=3.12\\ \\text{m/s},\\qquad v_2=1.10\\,v_r=3.43\\ \\text{m/s}\n\\]\n\\[\nl_2=30\\times\\frac{100^2}{60^2}=83.3\\ \\text{m},\\qquad z=\\frac{83.3}{3.43}=24.3\\ \\text{s}\n\\]\nFall. Take \\(\\rho=7850\\) kg/m³: \\(M=2355\\) kg, \\(F=4(0.1)(30)+2(0.1)^2=12.02\\) m².\n\\[\n\\Delta t=\\frac{4(24.3/3600)(12.02)}{0.166\\times2355}\\left[12.73^4-74\\right]=21.8\\ °\\text{C}\n\\]\nRise. \\(\\varepsilon=\\ln(100^2/60^2)=1.022\\). Assume a yield stress of 450 MPa, the value in the course examples:\n\\[\n\\Delta T=\\frac{450\\times10^6\\times1.022}{1.25\\times7850\\times695}=67.4\\ °\\text{C}\n\\]\nFinal: \\(1000+67.4-21.8\\approx\\mathbf{1046\\ °C}\\)\nWith 250 MPa (used in Q 20-8b) the rise is 37.5 °C and the answer 1016 °C. Marks are for the method, so state the assumed stress clearly.\n\n\n\n\n\n\nWarningThe data do not fit together\n\n\n\nThe angle of contact here is \\(\\cos^{-1}(1-40/700)=19.5°\\), so a neutral point at 20° would lie outside the contact arc. Use the given 10% slip and ignore the angle.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-strip",
+    "href": "notes/personal/03-rolling.html#sec-p-strip",
+    "title": "Rolling and roll pass design",
+    "section": "13.4 Hot strip, two passes",
+    "text": "13.4 Hot strip, two passes\nQ 19-7c. Hot steel strip, 25 mm thick, has two passes, each reducing the thickness by 20%. It enters at 1200 °C, with 6 s between passes. (i) Find the temperature change due to radiation between passes. (ii) If 80% of the deformation work becomes heat and the deformation energy is 250 MJ/m³ per pass, find the temperature in each pass (6 marks).\nWidth and length cancel. Both faces radiate, so \\(F=2A\\), and \\(M=\\rho hA\\). Then \\(F/M=2/\\rho h\\), neglecting the edges. Thickness: \\(25\\to20\\to16\\) mm.\nRise in each pass, with \\(C_p=0.166\\times4187=695\\) J/(kg K):\n\\[\n\\Delta T=\\frac{0.80\\times250\\times10^6}{7850\\times695}=36.7\\ °\\text{C}\n\\]\nAfter pass 1: \\(1200+36.7=\\mathbf{1236.7\\ °C}\\)\n(i) Radiation between the passes, at \\(h=20\\) mm and \\(T_1=1509.7\\) K:\n\\[\n\\Delta t=\\frac{4(6/3600)}{0.166}\\cdot\\frac{2}{7850\\times0.020}\\left[15.097^4-74\\right]=\\mathbf{26.5\\ °C}\n\\]\nEntering pass 2: \\(1236.7-26.5=1210.1\\) °C\n(ii) After pass 2: \\(1210.1+36.7=\\mathbf{1246.8\\ °C}\\)\n\n\n\n\nTemperature (°C)\n\n\n\n\nEnters pass 1\n1200\n\n\nLeaves pass 1\n1236.7\n\n\nAfter 6 s of radiation\n1210.1\n\n\nLeaves pass 2\n1246.8\n\n\n\nIf (i) is answered alone, starting from 1200 °C and without the heat of pass 1, the drop is 24.0 °C. With \\(C_p=620\\) J/(kg K) the rise is 41.1 °C, and the strip leaves pass 2 at 1255 °C.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
+    "objectID": "notes/personal/03-rolling.html#sec-p-schedule",
+    "href": "notes/personal/03-rolling.html#sec-p-schedule",
+    "title": "Rolling and roll pass design",
+    "section": "13.5 Rolling schedule for 12 mm bars",
+    "text": "13.5 Rolling schedule for 12 mm bars\nQ 20-8b. A 0.2% C steel billet, 120 mm square and 12 m long, is rolled from 1140 °C to 12 mm deformed bars, with 4 roughing passes, intermediate passes, and 4-strand slitting if necessary. No pass may exceed 30% reduction. Each takes 5 s. \\(s\\) = 0.166 kcal/(kg °C), \\(\\rho\\) = 7850 kg/m³, yield stress 250 MPa. (i) Design the schedule. (ii) Find the temperature after the first pass, considering radiation and work hardening (5 marks).\nThe paper prints “120 mm × 10mm” but calls the billet square, so take 120 × 120 mm, as in the course book.\n(i) Schedule. The final bar is \\(\\frac\\pi4(12)^2=113\\) mm². Plan to slit a flat of about \\(60\\times15=900\\) mm² into 4 strands of 225 mm².\nPasses before slitting: \\(n=\\dfrac{\\ln(14\\,400/900)}{\\ln(1/0.7)}=7.8\\), so 8 (4 roughing and 4 intermediate).\nPasses after slitting: three light passes of about 20%, to protect the shape and the ribs.\n\n\n\nPass\nReduction\nArea (mm²)\n\n\n\n\nBillet\n\n14 400\n\n\nRoughing 1\n30%\n10 080\n\n\nRoughing 2\n30%\n7 056\n\n\nRoughing 3\n30%\n4 939\n\n\nRoughing 4\n30%\n3 457\n\n\nIntermediate 1\n30%\n2 420\n\n\nIntermediate 2\n30%\n1 694\n\n\nIntermediate 3\n30%\n1 186\n\n\nIntermediate 4, then slitting\n24%\n900 = 4 × 225\n\n\nFinishing 1\n20.5%\n179\n\n\nFinishing 2\n20.5%\n142\n\n\nFinishing 3\n20.5%\n113\n\n\n\nTotal: 11 passes. Two finishing passes of 29% would also meet the limit, but light final passes give a better bar.\n(ii) After the first pass\n\nRise: \\(\\varepsilon=\\ln\\dfrac{1}{0.7}=0.357\\). With \\(n=0.25\\): \\(\\Delta T=\\dfrac{250\\times10^6\\times0.357}{1.25\\times7850\\times695}=13.1\\) °C\nFall: \\(M=(0.12)^2(12)(7850)=1356\\) kg, \\(F=4(0.12)(12)+2(0.12)^2=5.79\\) m², \\(T_1=1413\\) K, so \\(\\Delta t=\\dfrac{4(5/3600)(5.79)}{0.166\\times1356}\\left[14.13^4-74\\right]=5.7\\) °C\nFinal: \\(1140+13.1-5.7\\approx\\mathbf{1147\\ °C}\\)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Rolling and roll pass design"
+    ]
+  },
+  {
     "objectID": "notes/personal/01-fundamentals.html",
     "href": "notes/personal/01-fundamentals.html",
     "title": "Fundamentals of elasticity and plasticity",
@@ -2080,7 +2584,7 @@
     "href": "notes/index.html#study-notes",
     "title": "Notes",
     "section": "Study notes",
-    "text": "Study notes\nCourse notes and textbooks combined, with past questions answered.\n\nFundamentals of elasticity and plasticity",
+    "text": "Study notes\nCourse notes and textbooks combined, with past questions answered.\n\nFundamentals of elasticity and plasticity\nForging\nRolling and roll pass design",
     "crumbs": [
       "Notes"
     ]
@@ -4241,6 +4745,438 @@
       "Notes",
       "Merged course notes",
       "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html",
+    "href": "notes/personal/02-forging.html",
+    "title": "Forging",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-5b” is the 19 series semester final, question 5(b); “CT” is a class test; “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols (the teacher’s). \\(\\sigma_0\\) yield or flow stress in simple tension, \\(k\\) critical shear stress, \\(P\\) die pressure, \\(\\bar P\\) mean pressure, \\(h\\) thickness, \\(\\mu\\) coefficient of friction. The workpiece is \\(2a\\) wide, so \\(a\\) is the half width (or the radius of a cylinder). \\(2k=\\sigma_0\\) for Tresca and \\(2k=1.155\\,\\sigma_0\\) for plane strain.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-forgeability",
+    "href": "notes/personal/02-forging.html#sec-forgeability",
+    "title": "Forging",
+    "section": "2.1 Forgeability",
+    "text": "2.1 Forgeability\nForgeability is the ability of a metal to deform in forging without cracking. Two simple tests measure it (Kalpakjian 401):\n\nUpsetting test: upset a cylinder until cracks appear on the barrelled surface. More reduction means better forgeability.\nHot-twist test: twist a hot bar until it fails, at several temperatures. The temperature that allows the most turns is the best forging temperature.\n\nIn decreasing order (Kalpakjian 402): aluminium alloys (400–550 °C), magnesium, copper, carbon and low-alloy steels (850–1150 °C), stainless steels, titanium (700–950 °C), and last the superalloys, molybdenum and tungsten alloys. The full table and the notes on light alloys are in the merged notes.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-steam",
+    "href": "notes/personal/02-forging.html#sec-steam",
+    "title": "Forging",
+    "section": "2.2 Steam drop hammer",
+    "text": "2.2 Steam drop hammer\nQ 16-3a: Briefly discuss steam drop hammer forging with a neat sketch (3 marks).\n\n\n\nBoard (gravity) hammer and steam hammer. Forging slides, slide 19 (course slides).\n\n\n\nThe ram and upper die hang from a piston in a cylinder. The lower die sits on a heavy anvil.\nSteam or air enters below the piston to lift the ram, and above it to drive the ram down. Gravity and steam pressure act together.\nThe workpiece is shaped by repeated blows. The blow energy is\n\n\\[\n\\boxed{E=\\tfrac12mv^2+pAH \\;\\;\\text{or}\\;\\; E=(mg+pA)H}\n\\]\n\n\n\n\n\n\nNoteTwo meanings of v\n\n\n\nDieter (570) prints both forms. They agree only if \\(\\tfrac12mv^2\\) stands for the energy from gravity alone, \\(mgH\\). If \\(v\\) is the real speed at impact, \\(\\tfrac12mv^2\\) is already the whole energy. Use \\((mg+pA)H\\), which is also the teacher’s form, \\((w+PA)H\\).\n\n\n\nAdvantages over the board hammer: more energy for the same ram, and the blow can be controlled by the steam pressure. A board hammer has a fixed mass and fall. Power hammers are therefore preferred for closed-die work (Dieter 570).\nDrawbacks: noise, ground shock, and less accuracy than a press. The counterblow hammer reduces the shock by driving two rams against each other.\n\nExample (Huda 109). A 130 kg ram falls 2 m, with steam at 780 kPa on a 12 cm piston: \\(E=(130\\times9.81+780\\,000\\times0.0113)\\times2=\\mathbf{20.2\\ kJ}\\). Gravity alone would give 2.6 kJ.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#energy-and-blow-efficiency",
+    "href": "notes/personal/02-forging.html#energy-and-blow-efficiency",
+    "title": "Forging",
+    "section": "2.3 Energy and blow efficiency",
+    "text": "2.3 Energy and blow efficiency\nA hammer is an energy-limited machine: the metal deforms until the energy is used up. So\n\\[\n\\eta\\,mgH = V\\int_0^\\varepsilon\\sigma\\,d\\varepsilon \\;\\approx\\; \\sigma_f\\,\\varepsilon V\\ \\ (\\text{hot},\\ n=0)\n\\]\nwhere the blow efficiency \\(\\eta\\) is the fraction of the energy that deforms the work. The rest goes into noise, heat and the foundation.\n\n\n\nBlow\nLoad and displacement\n\\(\\eta\\), teacher\n\\(\\eta\\), Bhaduri 474\n\n\n\n\nSoft\nsmall load, large displacement\nup to 0.9\n0.8–0.9\n\n\nHard\nlarge load, small displacement\n0.3 and above\n0.2–0.5\n\n\n\n\nDieter 567–568 and Table 16-1.\n\n\n\n\n\n\n\nMachine\nLimited by\nSpeed (m/s)\n\n\n\n\nGravity hammer\nenergy\n3.6–4.8\n\n\nPower hammer\nenergy\n3.0–9.0\n\n\nMechanical press\nstroke\n0.06–1.5\n\n\nHydraulic press\nload\n0.06–0.30",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-press",
+    "href": "notes/personal/02-forging.html#sec-press",
+    "title": "Forging",
+    "section": "2.4 Press forging against drop forging",
+    "text": "2.4 Press forging against drop forging\nQ 18 CT: Advantages and disadvantages of press forging over drop forging (5 marks).\nPress forging squeezes the metal slowly and continuously, usually in one stroke per die. Drop forging uses repeated blows.\nAdvantages of press forging\n\nDeformation reaches the centre. The structure and properties are uniform across the section. A hammer works mainly the surface layers, so a large ingot can stay as-cast inside (Bhaduri 465).\nBetter accuracy and smaller draft angles, since ejectors can push the part out. Less machining is needed.\nLighter dies. A mechanical press squeezes instead of striking, so its dies can be less massive and last longer than a hammer’s (Dieter 570).\nOne stroke replaces many blows, and the process is easy to automate.\nLess noise and ground vibration.\nA hydraulic press gives its full load anywhere in the stroke, which suits large forgings and extrusion-type flow (Dieter 571).\n\nDisadvantages\n\nHigh cost of the machine, so large production runs are needed.\nLong die contact. A hammer touches the work for only 1–10 ms (Dieter 570). In a press the work cools, becomes stronger, and may crack.\nDies get hotter and wear, especially in slow hydraulic presses. Heated dies are often needed.\nAll the blows of a mechanical press are equal, so preliminary and finishing steps may need separate machines (Dieter 571).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-impressions",
+    "href": "notes/personal/02-forging.html#sec-impressions",
+    "title": "Forging",
+    "section": "4.1 The impressions",
+    "text": "4.1 The impressions\nQ 16 CT, 17 CT, 18-3a: Discuss the different impressions (operations) in die drop forging (4–5 marks).\n\n\n\nA die with several impressions, and the stock after each. Forging slides, slide 21 (course slides).\n\n\n\nMerged, “Die drop forging”; Dieter 566; Bhaduri 478.\n\n\n\n\n\n\nStep\nPurpose\n\n\n\n\n1. Fullering\nReduces the section of part of the stock and lengthens it. Moves metal away from the middle\n\n\n2. Edging (preform)\nGathers the right amount of metal at each section. The teacher calls it the most important step\n\n\n3. Bending\nOnly for curved parts. Done after edging; improves the grain flow\n\n\n4. Blocking (semi-finishing)\nBrings the work close to the final shape, with large radii. No flash in the teacher’s scheme. Usually the greatest change of shape, which spares the finishing die (Dieter 566)\n\n\n5. Finishing\nGives the exact shape. Excess metal comes out as flash, which shows that the cavity is full\n\n\n6. Trimming\nCuts off the flash in a separate die\n\n\n\nExample: a connecting rod goes through all of these. Several steps are used because metal does not flow easily into deep or sharp corners in one blow. A gradual change of shape avoids laps and lowers the load and die wear.\nPreform rules (Dieter 578–580)\n\nArea at each section = finished area + flash.\nConcave radii larger than on the finished part.\nSection higher and narrower than the final one, so that the metal fills by upsetting (easy) and not by extrusion (hard).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-flash",
+    "href": "notes/personal/02-forging.html#sec-flash",
+    "title": "Forging",
+    "section": "4.2 Flash",
+    "text": "4.2 Flash\n\n\n\nFlash and gutter. Part of the course book’s Fig. 15, p. 15.\n\n\nFlash does two jobs (Dieter 566):\n\nIt is a safety valve for the excess metal.\nIt controls the escape of metal. The flash is thin and wide, so it has a high friction hill, and it cools quickly. Squeezing metal out through it becomes harder than filling the last corner of the die, so the cavity fills.\n\nThe flash passes through the narrow land and then opens into the gutter, which stops a wide flash from forming and overloading the die.\n\n\n\nForging pressure rises when\nBecause\n\n\n\n\nthe flash is thinner\nhigher \\(a/h\\), faster cooling\n\n\nthe flash land is wider\nmore friction\n\n\n\nTypical values: thickness 3% of the maximum forging thickness, and land 2–5 times the flash thickness (Kalpakjian 404).\n\n\n\nLoad against stroke. Redrawn from the course book’s Fig. 16, p. 16.\n\n\n\nTo \\(P_1\\): the cavity is mostly filled at low load, and flash begins.\n\\(P_1\\) to \\(P_2\\): load rises sharply as the corners fill. At \\(P_2\\) the cavity is full.\n\\(P_2\\) to \\(P_3\\): the dies close to size. All the flow is now in the flash.\n\nThe area under the curve is the forging energy.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-finisher",
+    "href": "notes/personal/02-forging.html#sec-finisher",
+    "title": "Forging",
+    "section": "4.3 Designing the finisher die",
+    "text": "4.3 Designing the finisher die\nQ 20-5b (second part): Explain how a finisher die should be designed.\nThe finisher is designed first, and the blocker and preforms are worked out backwards from it.\n\nStart from the drawing of the machined part. Add machining allowance and simplify details that are hard to forge. Note the material.\nParting line: at the largest section and, if possible, in one plane, to avoid side thrust (Kalpakjian 404).\nDraft: taper on the walls so that the part comes out. External 3–5°, internal 7–10°. The internal angle is larger because the forging shrinks onto the inner projections as it cools (Kalpakjian 404).\nRadii: as large as the design allows. Sharp corners cause cold shuts, die wear and die cracking.\nFlash and gutter: a compromise. Thin and wide enough to fill the die, but not so much that the die breaks by fatigue.\nEstimate load and stress, by the slab method or FEM, and keep them below the limits of the die and machine. Place the cavities around the centre of loading to avoid tilting the ram.\nDie material: strong and tough when hot, hardenable, and resistant to wear and to mechanical and thermal shock. Usually Cr–Ni–Mo–V die steel (Kalpakjian 405).\n\n\n\n\nRib, web and draft angle. Thin webs and tall ribs are the hardest to fill, because they cool fast and have much friction surface. Dieter Fig. 16-4, p. 567.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#estimating-the-load",
+    "href": "notes/personal/02-forging.html#estimating-the-load",
+    "title": "Forging",
+    "section": "4.4 Estimating the load",
+    "text": "4.4 Estimating the load\n\\[\nF=C\\,\\sigma_fA\n\\]\n\\(A\\) is the projected area including the flash, and \\(C\\) allows for friction and complexity (Kalpakjian 394–396):\n\n\n\nShape\n\\(C\\)\n\n\n\n\nSimple, no flash\n3–5\n\n\nSimple, with flash\n5–8\n\n\nComplex, with flash\n8–12",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-rules",
+    "href": "notes/personal/02-forging.html#sec-rules",
+    "title": "Forging",
+    "section": "5.1 The three rules",
+    "text": "5.1 The three rules\nQ 17-2a, 20-5b: Write down the fundamental rules for designing parts in upset forging (1½–3 marks).\nThe danger is buckling of the free length. \\(L\\) is the unsupported length, \\(d\\) the bar diameter and \\(D\\) the die cavity diameter.\n\nFree upsetting: \\(L\\le3d\\) can be upset in one blow.\nLonger bars, \\(L&gt;3d\\): possible in one blow only inside a die cavity with \\(D\\le1.5d\\). The wall then stops the bar from bending far.\nIf \\(L&gt;3d\\) and \\(D\\le1.5d\\), the length beyond the face of the die must be at most \\(d\\).\n\n\n\n\nRule 1 (left) and rule 2 (right). Forging slides, slides 23–24 (course slides).\n\n\n\n\n\n\n\n\nNoteSources disagree on rule 3\n\n\n\nThe slides and lecture notes say \\(1.5d\\) beyond the die. The course book (p. 13) and Bhaduri (467) say \\(d\\). The textbook value is used here. Write \\(1.5d\\) if your answer has to match the slides, and name the source if there is room.\n\n\nPractice is stricter than rule 1. Schuler (477) limits \\(h_0/d_0\\) to 2.3 for one stroke, 4.5 for two and 8.0 for three. Huda (106) plans two operations once the ratio passes 2.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-grainflow",
+    "href": "notes/personal/02-forging.html#sec-grainflow",
+    "title": "Forging",
+    "section": "6.1 What it is and why it matters",
+    "text": "6.1 What it is and why it matters\nQ 19-5a: Importance of grain flow in forged components, and its effect on mechanical properties (3 marks).\nGrain flow (fibre structure) is the lining up of inclusions, second phases and segregation along the direction of greatest deformation. It is seen as flow lines on an etched section. All wrought metals have it. It is not a defect.\n\n\n\nLeft: grain flow in cast, machined and forged parts. Centre: bolts. Right: an etched forging. Forging slides, slide 41 (course slides).\n\n\nEffect on properties\n\nAlong the fibres: high ductility, toughness and fatigue strength.\nAcross the fibres: these are lower, because the inclusions lie flat across the load and act as crack starters.\nYield and tensile strength hardly change with direction. Dieter (323) found no such variation in a 4340 steel forging, while reduction of area fell sharply.\n\n\n\n\nReduction of area against the angle between the specimen and the forging direction, 4340 steel. Dieter Fig. 8-31, p. 323.\n\n\nWhy it is important\n\nFibres that follow the contour lie along the main stress, so the strength is where it is needed.\nWhere fibres meet the surface end-on (end grains), the surface is attacked more easily by corrosion and becomes rough, which raises stress (Kalpakjian 403). Good die design avoids this.\nToo much deformation in one direction makes the transverse properties poor. Reduction is often limited to 50–70% (Dieter 583).\n\n\n\n\n\n\n\nNoteSources differ\n\n\n\nThe teacher’s notes say that strength and toughness are greater along the fibres. Dieter’s data show the effect mainly in ductility, and Bhaduri (511) adds impact and fatigue properties. In the exam, name ductility, toughness and fatigue strength first.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-fibre",
+    "href": "notes/personal/02-forging.html#sec-fibre",
+    "title": "Forging",
+    "section": "6.2 Fibre control as forging’s main advantage",
+    "text": "6.2 Fibre control as forging’s main advantage\nQ 18-8b: “The control of the fibre flow is the principal advantage of forging over all other working processes.” Evaluate (4 marks).\nFor the statement\n\nRolling, drawing and extrusion have essentially one axis of deformation. Their fibres run straight along the product.\nForging can move metal in several directions, by choosing the sequence of fullering, edging, bending and finishing. The fibres can be made to follow a crankshaft, a hook or a bolt head.\nService stress is usually triaxial with one large component. Lining the fibres up with it uses the metal efficiently. An isotropic part has strength to spare in the other directions.\nCasting has no fibres, and machining cuts through them.\n\nLimits\n\nIt works only if the die and preform are well designed. Poor design gives improper grain flow, which is a defect.\nThe transverse direction stays weaker, so the gain is lost if the load direction is not known.\nForging has other real advantages: closing pores, refining grains, and saving metal. Cross rolling also gives some control.\n\nVerdict: the statement is justified. Other processes also refine grains and close pores, but only forging can direct the fibres in three dimensions.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-hook",
+    "href": "notes/personal/02-forging.html#sec-hook",
+    "title": "Forging",
+    "section": "6.3 Why a forged crane hook performs so well",
+    "text": "6.3 Why a forged crane hook performs so well\nQ 20 CT: “Forged crank hook shows excellent performance.” Justify (3 marks). (“Crank” is printed for “crane”.)\n\n\n\nGrain flow in forged and machined parts and a hook. Forging slides, slide 42 (course slides).\n\n\n\nA loaded hook is bent and pulled at once. The inner side is in tension, and the stress is three-dimensional.\nIn a forged hook the fibres are bent around the curve, so they lie along this tension. A crack would have to cut across them.\nIn a hook cut from plate, the fibres run straight and come out at the curved surface. Cracks can start there and run between the fibres.\nForging also closes pores and refines the grains, which gives the toughness and fatigue strength that repeated, sudden loads need.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-bolt",
+    "href": "notes/personal/02-forging.html#sec-bolt",
+    "title": "Forging",
+    "section": "6.4 Why a forged bolt is stronger than a machined one",
+    "text": "6.4 Why a forged bolt is stronger than a machined one\nQ 17 CT (2 marks).\n\nForged: the head is upset, so the fibres turn and follow the contour from shank to head. They are not cut.\nMachined: the head is left by cutting away a thicker bar, so the fibres are cut and end at the surface under the head. That is where the head shears off.\nMachining marks and sharp corners concentrate stress. Cold heading also strain hardens the metal.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-friction",
+    "href": "notes/personal/02-forging.html#sec-friction",
+    "title": "Forging",
+    "section": "7.1 Effects of friction",
+    "text": "7.1 Effects of friction\nQ 17-2b, 17 CT, 20B-6c: Discuss the effects of friction on forging.\n\n\n\nBarrelling in open-die forging. Redrawn from the course book’s Fig. 23, p. 23.\n\n\n\nBarrelling. Friction holds the faces while the middle spreads. Hot work between cold dies barrels even more, because the chilled faces are stronger (Kalpakjian 391).\nRedundant work. The deformation is no longer uniform, so it needs extra energy.\nHigher pressure and load. The pressure climbs from the edge to the centre: the friction hill.\nCracks. Bulging causes circumferential tension and internal cracks. Sticking friction can shear the metal below the surface.\nDie wear and heating.\nA useful effect: friction in the flash holds the metal back so that the die fills.\n\nTo reduce it: use a lubricant, smooth or heated dies, or concave dies. A lubricant also insulates the work from the cold die and helps it release (Kalpakjian 405).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sliding-or-sticking",
+    "href": "notes/personal/02-forging.html#sliding-or-sticking",
+    "title": "Forging",
+    "section": "7.2 Sliding or sticking",
+    "text": "7.2 Sliding or sticking\n\n\n\n\n\n\n\n\n\nSliding (Coulomb)\nSticking\n\n\n\n\nFriction stress\n\\(\\tau=\\mu P\\)\n\\(\\tau=k\\)\n\n\nCondition\n\\(\\mu P&lt;k\\)\n\\(\\mu P\\) would exceed \\(k\\); always so when \\(\\mu\\ge0.5\\)\n\n\nAt the surface\nMetal slides on the die\nMetal stays still, and shear takes place inside it\n\n\nTypical of\nCold working, lubricated\nHot working\n\n\n\nWhy 0.5? The friction stress can never exceed \\(k\\). The pressure is at least \\(2k\\), so \\(\\mu P=k\\) needs \\(\\mu\\) of no more than \\(k/2k=0.5\\).\nDieter (542) gives 0.577. That is for a cylinder with the von Mises criterion, where \\(P\\ge\\sigma_0\\) and \\(k=\\sigma_0/\\sqrt3\\). The teacher uses 0.5.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-slab",
+    "href": "notes/personal/02-forging.html#sec-slab",
+    "title": "Forging",
+    "section": "7.3 The slab: equilibrium and yield",
+    "text": "7.3 The slab: equilibrium and yield\nQ 20-5a, 20 CT: these steps start every friction hill derivation.\nA strip of thickness \\(h\\), width \\(2a\\) and length \\(l\\) is pressed in plane strain (\\(l\\) does not change).\nAssumptions: uniform deformation with no barrelling; \\(P\\) constant through the thickness; \\(P\\) and \\(Q\\) principal stresses; no strain hardening.\n\n\n\nForces on a vertical element of width \\(dx\\). Redrawn from the course book’s Fig. 25, p. 24.\n\n\nEquilibrium. \\(Q\\) is the horizontal stress. The metal flows outwards, so friction \\(\\tau\\) acts inwards on the top and bottom faces. Measuring \\(x\\) outwards from the centre:\n\\[\nQhl-(Q+dQ)hl-2\\tau\\,l\\,dx=0 \\quad\\Rightarrow\\quad \\frac{dQ}{dx}=-\\frac{2\\tau}{h}\\tag{1}\n\\]\nYield. \\(P\\) is the largest and \\(Q\\) the smallest compressive stress:\n\\[\nP-Q=2k=\\text{constant}\\quad\\Rightarrow\\quad dP=dQ\n\\]\nPut this into (1):\n\\[\n\\boxed{\\frac{dP}{dx}=-\\frac{2\\tau}{h}}\\tag{2}\n\\]\nBoundary condition. The edge \\(x=a\\) is free, so \\(Q=0\\) and \\(P=2k\\).\n(Here \\(Q\\) is on the inner face and \\(Q+dQ\\) on the outer one. The figure labels them the other way round. The result is the same: \\(Q\\) falls towards the edge.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-sticking",
+    "href": "notes/personal/02-forging.html#sec-sticking",
+    "title": "Forging",
+    "section": "7.4 Sticking friction",
+    "text": "7.4 Sticking friction\nQ 17 CT, 18-3b, 18 CT, 20-5a, 20 CT: Derive the friction hill for sticking friction (5–10 marks). Write Section 7.3 first, then:\nPut \\(\\tau=k\\) into (2) and integrate:\n\\[\n\\int dP=-\\frac{2k}{h}\\int dx\\quad\\Rightarrow\\quad P=-\\frac{2kx}{h}+C\n\\]\nAt \\(x=a\\), \\(P=2k\\), so \\(C=2k+\\dfrac{2ka}{h}\\). Then\n\\[\n\\boxed{P=2k\\left(1+\\frac{a-x}{h}\\right)}\\tag{3}\n\\]\n\nEdge: \\(P_{min}=2k\\)\nCentre: \\(P_{max}=2k\\left(1+\\dfrac ah\\right)\\)\nMean: the sides are straight, so the mean is halfway:\n\n\\[\n\\boxed{\\bar P=2k\\left(1+\\frac{a}{2h}\\right)}\\tag{4}\n\\]\n\nLoad: \\(F=\\bar P\\,(2a\\,l)\\)\n\n\n\n\nFriction hills for \\(a/h=4\\). The lower band is homogeneous deformation and the part above it is friction. After the course book’s Fig. 26 and the teacher’s Friction Derivation, pp. 2–4.\n\n\nDieter’s (16-14) and (16-15) on p. 574 are the same, with \\(\\sigma_0'=2k=1.155\\,\\sigma_0\\).\nHow friction changes the pressure distribution (Q 20-5a). Without friction, \\(P=2k\\) everywhere. With friction it rises towards the centre: exponentially for sliding and in a straight line for sticking. The edge value does not change. The rise is steeper for a larger \\(\\mu\\) and a larger \\(a/h\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-sliding",
+    "href": "notes/personal/02-forging.html#sec-sliding",
+    "title": "Forging",
+    "section": "7.5 Sliding friction",
+    "text": "7.5 Sliding friction\nQ 16-3b: Prove that \\(P_{mean}=\\left(1+\\dfrac{\\mu a}{h}\\right)\\) (5 marks). As printed, this is the mean pressure divided by the yield stress. Write Section 7.3 first, then:\nPut \\(\\tau=\\mu P\\) into (2):\n\\[\n\\int\\frac{dP}{P}=-\\frac{2\\mu}{h}\\int dx\\quad\\Rightarrow\\quad\\ln P=-\\frac{2\\mu x}{h}+C\n\\]\nAt \\(x=a\\), \\(P=2k\\), so \\(C=\\ln 2k+\\dfrac{2\\mu a}{h}\\) and\n\\[\n\\boxed{P=2k\\exp\\left[\\frac{2\\mu(a-x)}{h}\\right]}\\tag{5}\n\\]\nFor small \\(\\mu\\), \\(e^y\\approx1+y\\):\n\\[\nP\\approx2k\\left[1+\\frac{2\\mu(a-x)}{h}\\right]\\tag{6}\n\\]\nSo \\(P_{min}=2k\\) at the edge, and \\(P_{max}=2k\\left(1+\\dfrac{2\\mu a}{h}\\right)\\) at the centre. The sides of (6) are straight, so\n\\[\n\\bar P=\\frac{P_{min}+P_{max}}2\\quad\\Rightarrow\\quad\\boxed{\\frac{\\bar P}{2k}=1+\\frac{\\mu a}{h}}\\tag{7}\n\\]\nHow good is the approximation? Averaging (5) exactly gives (Dieter 573)\n\\[\n\\frac{\\bar P}{2k}=\\frac{e^{2\\mu a/h}-1}{2\\mu a/h}\n\\]\n\nMean pressure over \\(2k\\), calculated from the formulas. Equation (7) is poor for thin, wide pieces.\n\n\n\\(a/h\\)\n(7), \\(\\mu=0.1\\)\nExact, \\(\\mu=0.1\\)\nSticking, (4)\n\n\n\n\n1\n1.10\n1.11\n1.5\n\n\n2\n1.20\n1.23\n2.0\n\n\n4\n1.40\n1.53\n3.0\n\n\n8\n1.80\n2.47\n5.0",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-mixed",
+    "href": "notes/personal/02-forging.html#sec-mixed",
+    "title": "Forging",
+    "section": "7.6 Sliding at the edge, sticking in the middle",
+    "text": "7.6 Sliding at the edge, sticking in the middle\nOften both occur. Near the edge \\(P\\) is low and the metal slides. Further in, \\(\\mu P\\) reaches \\(k\\) and it sticks. Setting \\(\\mu P=k\\) in (5) gives the boundary (Dieter 574):\n\\[\nx_1=a-\\frac{h}{2\\mu}\\ln\\frac1{2\\mu}\n\\]\nThe metal slides for \\(x&gt;x_1\\) and sticks for \\(x&lt;x_1\\). If \\(x_1\\le0\\), it slides everywhere. If \\(\\mu\\ge0.5\\), it sticks everywhere.\nWorked example (Dieter 574–575). A lead block 25 × 25 × 150 mm is pressed to 6.25 × 100 × 150 mm. \\(\\sigma_0=6.9\\) MPa and \\(\\mu=0.25\\). Find the load.\nThe 150 mm side does not change, so this is plane strain: \\(2k=1.155\\times6.9=7.97\\) MPa, \\(a=50\\) mm, \\(h=6.25\\) mm.\n\\[\nx_1=50-\\frac{6.25}{0.5}\\ln2=41.3\\ \\text{mm}\n\\]\nIt sticks over the inner 41.3 mm of the 50 mm half width, so use sticking friction for the whole piece:\n\\[\n\\bar P=7.97\\left(1+\\frac{50}{2\\times6.25}\\right)=39.8\\ \\text{MPa},\\qquad F=39.8\\times100\\times150=\\mathbf{597\\ kN}\n\\]\n\n\n\nThe true hill for this example: sliding at the edges and sticking in the middle. Calculated from equations (2) and (5).\n\n\nAdding the two zones of this hill gives 554 kN, so full sticking overestimates the load by about 8%. Using the sliding formula to the centre would give a false peak of 435 MPa.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-disk",
+    "href": "notes/personal/02-forging.html#sec-disk",
+    "title": "Forging",
+    "section": "7.7 Cylindrical billet",
+    "text": "7.7 Cylindrical billet\nQ 19-5b: A cylindrical billet is forged between flat dies. Derive the forging load for sticking friction by slab analysis (5 marks).\nThe teacher’s notes derive the strip only. For a cylinder of radius \\(a\\) the slab is a sector of a ring. The steps are Dieter’s (540–542) and Bhaduri’s (499–503).\n\n\n\nElement of a flat disk, of angle \\(d\\theta\\) and width \\(dr\\).\n\n\n1. Radial equilibrium, with compression positive and friction \\(\\tau\\) acting inwards on two faces:\n\\[\n\\sigma_rh\\,r\\,d\\theta-(\\sigma_r+d\\sigma_r)h(r+dr)\\,d\\theta+2\\sigma_\\theta h\\,dr\\sin\\frac{d\\theta}2-2\\tau r\\,d\\theta\\,dr=0\n\\]\nUse \\(\\sin\\frac{d\\theta}2\\approx\\frac{d\\theta}2\\), drop the product of small terms, and divide by \\(d\\theta\\):\n\\[\n-\\sigma_rh\\,dr-hr\\,d\\sigma_r+\\sigma_\\theta h\\,dr-2\\tau r\\,dr=0\n\\]\n2. Symmetry. The radial and hoop strains are equal, so \\(\\sigma_\\theta=\\sigma_r\\). Two terms cancel:\n\\[\n\\frac{d\\sigma_r}{dr}=-\\frac{2\\tau}{h}\n\\]\n3. Yield. With two equal stresses, von Mises and Tresca both give \\(P-\\sigma_r=\\sigma_0\\), so \\(dP=d\\sigma_r\\). Use \\(\\sigma_0\\) here, not \\(1.155\\,\\sigma_0\\), because this is not plane strain.\n4. Sticking friction, \\(\\tau=k\\). Integrate, with \\(P=\\sigma_0\\) at \\(r=a\\):\n\\[\nP=\\sigma_0+\\frac{2k}{h}(a-r)\n\\]\n5. Load. Each ring has area \\(2\\pi r\\,dr\\):\n\\[\nF=\\int_0^a P\\,2\\pi r\\,dr=\\pi a^2\\left(\\sigma_0+\\frac{2ka}{3h}\\right)\n\\]\n\n\n\n\n\n\n\n\n\nTresca, \\(k=\\sigma_0/2\\)\nVon Mises, \\(k=\\sigma_0/\\sqrt3\\)\n\n\n\n\nPressure\n\\(P=\\sigma_0\\left[1+\\dfrac{a-r}{h}\\right]\\)\n\\(P=\\sigma_0\\left[1+\\dfrac{2(a-r)}{\\sqrt3\\,h}\\right]\\)\n\n\nLoad\n\\(\\boxed{F=\\pi a^2\\sigma_0\\left(1+\\dfrac{a}{3h}\\right)}\\)\n\\(\\boxed{F=\\pi a^2\\sigma_0\\left(1+\\dfrac{2a}{3\\sqrt3\\,h}\\right)}\\)\n\n\n\nTresca matches the teacher’s \\(k=\\sigma_0/2\\). Von Mises is the textbook form (Bhaduri 503). State which one you use.\nThe mean is not halfway up the hill here. The peak covers only a small area, so the friction term is a third of its peak value, and not half as in the strip.\nSliding friction gives \\(P=\\sigma_0\\,e^{2\\mu(a-r)/h}\\), and for small \\(\\mu\\) the load is (Kalpakjian 392)\n\\[\nF=\\pi a^2\\sigma_0\\left(1+\\frac{2\\mu a}{3h}\\right)\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-kf",
+    "href": "notes/personal/02-forging.html#sec-kf",
+    "title": "Forging",
+    "section": "7.8 The shape factor \\(K_f\\)",
+    "text": "7.8 The shape factor \\(K_f\\)\nFor upsetting problems the teacher uses\n\\[\n\\boxed{F=K_fY_fA},\\qquad K_f=1+\\frac{0.4\\mu D}{h},\\qquad Y_f=K\\varepsilon^n,\\qquad\\varepsilon=\\ln\\frac{h_0}h\n\\]\nThis is the sliding formula above with a slightly larger constant: \\(\\dfrac{2\\mu a}{3h}=\\dfrac{0.33\\mu D}h\\). The extra allows for barrelling. In hot work \\(n=0\\), so \\(Y_f\\) is the yield stress.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-significance",
+    "href": "notes/personal/02-forging.html#sec-significance",
+    "title": "Forging",
+    "section": "7.9 What the friction hill tells us",
+    "text": "7.9 What the friction hill tells us\nQ 17-2b, 18 CT, 19-6b, 20B-6c, 20 CT: What does the friction hill represent, and what is its significance? (2–3 marks)\nThe friction hill is the curve of die pressure across the contact, lowest at the edges and highest at the centre.\n\nIt gives the load. The area under the curve is the forging load per unit length. The mean height is \\(\\bar P\\).\nIt separates the work. The part below \\(2k\\) is needed for deformation itself. The part above is spent on friction and can be reduced by lubrication.\nIt shows the effect of shape. The height depends on \\(a/h\\), so thin, wide pieces need very high loads. This sets a practical limit on how thin a section can be forged.\nIt shows where the die is most stressed: at the centre. This guides die design and machine choice.\nIt explains die filling. A thin flash has a large \\(a/h\\), so its hill blocks the escape of metal.\nIt locates the neutral plane. Metal flows outwards on both sides of the peak.\n\n\n\n\nMean pressure on a disk against \\(a/h\\) for different \\(\\mu\\). Dieter Fig. 15-23, p. 541.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-hillcompare",
+    "href": "notes/personal/02-forging.html#sec-hillcompare",
+    "title": "Forging",
+    "section": "7.10 Friction hill in forging and in rolling",
+    "text": "7.10 Friction hill in forging and in rolling\nQ 19-6b: Differentiate the friction hill for forging and rolling.\n\nMerged, “What the friction hill tells us”, and the merged rolling notes. \\(\\bar h\\) is the mean thickness.\n\n\n\n\n\n\n\n\nForging\nRolling\n\n\n\n\nContact\nFlat dies, width \\(2a\\)\nArc of contact, \\(L_p=\\sqrt{R\\,\\Delta h}\\)\n\n\nPeak\nAt the centre\nAt the neutral point, which can be anywhere in the arc\n\n\nShape\nSymmetrical\nNot symmetrical\n\n\nEdge pressures\nEqual, \\(2k\\)\nHigher at the exit than at the entry, because the metal work hardens on the way\n\n\nDirection of friction\nInwards from both edges\nForwards before the neutral point, backwards after it\n\n\nChanged by\n\\(\\mu\\), \\(a/h\\)\n\\(\\mu\\), \\(L_p/\\bar h\\), and also front and back tension\n\n\nThickness\nThe same across the contact\nFalls from entry to exit\n\n\n\\(\\bar P\\), sliding\n\\(2k\\left(1+\\dfrac{\\mu a}{h}\\right)\\)\n\\(2k\\left(1+\\dfrac{\\mu L_p}{2\\bar h}\\right)\\)\n\n\n\\(\\bar P\\), sticking\n\\(2k\\left(1+\\dfrac{a}{2h}\\right)\\)\n\\(2k\\left(1+\\dfrac{L_p}{4\\bar h}\\right)\\)\n\n\n\nThe formulas are the same if \\(2a\\) is replaced by \\(L_p\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-surface",
+    "href": "notes/personal/02-forging.html#sec-surface",
+    "title": "Forging",
+    "section": "8.1 Surface cracking",
+    "text": "8.1 Surface cracking\nQ 17-2d, 17 CT: Causes and remedies of surface cracking (2 marks).\n\n\n\n\n\n\n\nCause\nRemedy\n\n\n\n\nToo much surface working at too low a temperature\nRaise the forging temperature; reheat between steps; heat the dies\n\n\nHot shortness: sulfur from the furnace gas or the steel forms low-melting FeS at the grain boundaries\nLow-sulfur fuel and steel; enough Mn to tie up the sulfur as MnS\n\n\nSteep temperature difference between surface and centre (Bhaduri 509)\nHeat and cool slowly and evenly\n\n\nSticking friction, with high shear at the surface\nLubricate\n\n\nSurface flaws already in the stock\nClean and condition the stock\n\n\n\nThe manganese remedy is standard steelmaking practice and is not in the forging chapters. The course notes say only “control sulfur”.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-flashcrack",
+    "href": "notes/personal/02-forging.html#sec-flashcrack",
+    "title": "Forging",
+    "section": "8.2 Cracking at the flash",
+    "text": "8.2 Cracking at the flash\nThe crack runs from the flash into the body when the flash is trimmed. It is more common when the flash is thin compared with the forging.\nRemedies (Dieter 582): thicker flash; move the flash to a less critical region; trim hot; or stress relieve before cold trimming.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-coldshut",
+    "href": "notes/personal/02-forging.html#sec-coldshut",
+    "title": "Forging",
+    "section": "8.3 Cold shut",
+    "text": "8.3 Cold shut\nQ 16-2b(iii), 17 CT, 18 CT: What is a cold shut? Causes and remedies (2–3 marks).\nA cold shut (fold or lap) is a surface discontinuity formed when two surfaces of metal fold against each other without welding completely. It looks like a fine crack and acts as a stress raiser, so it can start fatigue cracks.\n\n\n\nCold shuts in forged parts. Forging slides, slide 51 (course slides); right: course book Fig. 33.\n\n\nCauses (Dieter 582; Bhaduri 510)\n\nDie radius too small: metal shoots past a sharp corner, then folds back as the cavity fills. This is the most common cause.\nMetal chilled by the die, so that it cannot weld.\nOxide or scale on the meeting surfaces.\nHigh friction.\nA fin from one step pressed into the surface by the next.\n\nPrevention\n\nLarger fillet and corner radii.\nBetter preform, so that the metal keeps flowing in one direction.\nCorrect forging temperature, heated dies, descaled stock and good lubrication.\nIn cogging, keep \\(h_0/h_1\\le1.3\\).\n\nRemoving one that has formed. It is a surface defect, so a shallow cold shut can be ground or machined out if the allowance permits. Otherwise the part is scrapped. (This is general practice; the sources give only prevention.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-orange",
+    "href": "notes/personal/02-forging.html#sec-orange",
+    "title": "Forging",
+    "section": "8.4 Orange peel",
+    "text": "8.4 Orange peel\nQ 20B-8c(i): Short note on orange peel in forging (2 marks).\nOrange peel is a rough, pebbled surface on regions that have been heavily deformed.\n\nCause: coarse grains. Each grain deforms by a different amount according to its orientation, so the grains stand out in relief (Dieter 676).\nWhere: on free surfaces, such as the bulged side of an upset cylinder. Surfaces pressed against the die are smoothed by it. It also appears in bulk deformation, not only in sheet (Kalpakjian 76).\nWorse with larger grains and larger strain.\nRemedy: fine-grained stock. Avoid overheating and long soaking, which make the grains grow.\nEffect: mainly appearance and finish.\n\nThe course notes cover it under sheet metal only (merged notes).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-16",
+    "href": "notes/personal/02-forging.html#sec-p-16",
+    "title": "Forging",
+    "section": "9.1 Warm upsetting, 50 × 45 mm",
+    "text": "9.1 Warm upsetting, 50 × 45 mm\nQ 16-3c. \\(D_0\\) = 50 mm, \\(h_0\\) = 45 mm, final height 25 mm, \\(\\mu\\) = 0.20, yield strength 280 MPa, \\(K\\) = 600 MPa, \\(n\\) = 0.12. Find the force (a) at yield (strain 0.002) and (b) at a height of 35 mm.\n\\[\nV=\\frac\\pi4(50)^2(45)=88\\,357\\ \\text{mm}^3\n\\]\n(a) \\(h=45-0.002(45)=44.91\\) mm, \\(A=1967\\) mm², \\(D=50.05\\) mm.\n\\[\nY_f=600(0.002)^{0.12}=284.7\\ \\text{MPa},\\qquad K_f=1+\\frac{0.4(0.2)(50.05)}{44.91}=1.089\n\\]\n\\[\nF=1.089\\times284.7\\times1967=\\mathbf{610\\ kN}\n\\]\nWith the given yield strength, 280 MPa, it is 600 kN. The course book’s solution uses \\(K\\varepsilon^n\\).\n(b) \\(h=35\\) mm:\n\\[\n\\varepsilon=\\ln\\frac{45}{35}=0.2513,\\quad Y_f=600(0.2513)^{0.12}=508.4\\ \\text{MPa},\\quad A=2524\\ \\text{mm}^2,\\quad D=56.7\\ \\text{mm}\n\\]\n\\[\nK_f=1+\\frac{0.08(56.7)}{35}=1.130,\\qquad F=1.130\\times508.4\\times2524=\\mathbf{1450\\ kN}\n\\]\n(At the final height of 25 mm the same steps give 2417 kN.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-18",
+    "href": "notes/personal/02-forging.html#sec-p-18",
+    "title": "Forging",
+    "section": "9.2 Warm upsetting at yield, 45 × 38 mm",
+    "text": "9.2 Warm upsetting at yield, 45 × 38 mm\nQ 18-3c. \\(D_0\\) = 45 mm, \\(h_0\\) = 38 mm, final height 23 mm. Find the force just at yield, where the strain is 0.0025. \\(\\mu\\) = 0.20, yield strength 285 MPa, \\(K\\) = 600 MPa, \\(n\\) = 0.12.\n\\[\nV=\\frac\\pi4(45)^2(38)=60\\,436\\ \\text{mm}^3,\\qquad h=38(1-0.0025)=37.905\\ \\text{mm}\n\\]\n\\[\nA=\\frac{60\\,436}{37.905}=1594\\ \\text{mm}^2,\\qquad D=45.06\\ \\text{mm},\\qquad K_f=1+\\frac{0.08(45.06)}{37.905}=1.095\n\\]\n\\[\nY_f=600(0.0025)^{0.12}=292.4\\ \\text{MPa}\\quad\\Rightarrow\\quad F=1.095\\times292.4\\times1594=\\mathbf{511\\ kN}\n\\]\nUsing the given yield strength, 285 MPa, gives 498 kN. Either is acceptable if you say which you used.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-hot",
+    "href": "notes/personal/02-forging.html#sec-p-hot",
+    "title": "Forging",
+    "section": "9.3 Hot upsetting, 30 × 50 mm",
+    "text": "9.3 Hot upsetting, 30 × 50 mm\nQ 16 CT. \\(D_0\\) = 30 mm, \\(h_0\\) = 50 mm, upset to 45 mm diameter. Yield stress 90 MPa, \\(\\mu\\) = 0.40. Find (a) the final height and (b) the maximum force.\n\\[\nh_f=50\\left(\\frac{30}{45}\\right)^2=\\mathbf{22.2\\ mm}\n\\]\nHot work, so \\(n=0\\) and \\(Y_f=90\\) MPa. The force is greatest at the end:\n\\[\nA_f=\\frac\\pi4(45)^2=1590\\ \\text{mm}^2,\\qquad K_f=1+\\frac{0.4(0.4)(45)}{22.2}=1.324\n\\]\n\\[\nF=1.324\\times90\\times1590=\\mathbf{189.5\\ kN}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-19",
+    "href": "notes/personal/02-forging.html#sec-p-19",
+    "title": "Forging",
+    "section": "9.4 Perfectly plastic billet with barrelling",
+    "text": "9.4 Perfectly plastic billet with barrelling\nQ 19-5c. \\(h_0\\) = 60 mm, \\(D_0\\) = 80 mm, final height 30 mm. Perfectly plastic, strength coefficient 180 MPa, \\(\\mu\\) = 0.20. Find the forging force.\nPerfectly plastic means \\(n=0\\), so \\(Y_f=K=180\\) MPa at any strain.\n\\[\nD=80\\sqrt{\\frac{60}{30}}=113.1\\ \\text{mm},\\qquad A=\\frac\\pi4(113.1)^2=10\\,053\\ \\text{mm}^2\n\\]\n\\[\nK_f=1+\\frac{0.4(0.2)(113.1)}{30}=1.302,\\qquad F=1.302\\times180\\times10\\,053=\\mathbf{2.36\\ MN}\n\\]\nKalpakjian’s formula, \\(1+2\\mu a/3h\\), gives 2.26 MN. The shape factor allows for barrelling, which the question mentions, so use \\(K_f\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-nail1",
+    "href": "notes/personal/02-forging.html#sec-p-nail1",
+    "title": "Forging",
+    "section": "9.5 Cold heading a nail, 600 MPa",
+    "text": "9.5 Cold heading a nail, 600 MPa\nQ 18 CT. \\(K\\) = 600 MPa, \\(n\\) = 0.22, \\(\\mu\\) = 0.14. Wire 5 mm; head 9.5 mm in diameter and 1.6 mm thick; nail 120 mm long. Find (a) the length of stock that must project and (b) the maximum punch force.\n(a) Volume of stock = volume of head:\n\\[\nh_0=1.6\\left(\\frac{9.5}{5}\\right)^2=\\mathbf{5.78\\ mm}\n\\]\nThis is \\(1.16d\\), well inside rule 1, so it does not buckle.\n(b) At the end of the stroke:\n\\[\n\\varepsilon=\\ln\\frac{5.78}{1.6}=1.284,\\qquad Y_f=600(1.284)^{0.22}=633.9\\ \\text{MPa}\n\\]\n\\[\nA=\\frac\\pi4(9.5)^2=70.9\\ \\text{mm}^2,\\qquad K_f=1+\\frac{0.4(0.14)(9.5)}{1.6}=1.333\n\\]\n\\[\nF=1.333\\times633.9\\times70.9=\\mathbf{59.9\\ kN}\n\\]\nThe nail length is not needed.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-nail2",
+    "href": "notes/personal/02-forging.html#sec-p-nail2",
+    "title": "Forging",
+    "section": "9.6 Cold heading a nail, 550 MPa",
+    "text": "9.6 Cold heading a nail, 550 MPa\nQ 20-5c. \\(K\\) = 550 MPa, \\(n\\) = 0.25, \\(\\mu\\) = 0.15. Wire 5 mm; head 9.5 mm in diameter and 1.5 mm thick; nail 115 mm long. Find the force (i) at yield (strain 0.002) and (ii) at the maximum. (The printed question has words missing; “head” is added here, as in the handwritten note on one copy.)\nProjecting length: \\(h_0=1.5\\left(\\dfrac{9.5}{5}\\right)^2=5.415\\) mm.\n(i) \\(h=5.415(0.998)=5.404\\) mm, \\(A=19.67\\) mm², \\(D=5.005\\) mm.\n\\[\nY_f=550(0.002)^{0.25}=116.3\\ \\text{MPa},\\qquad K_f=1+\\frac{0.4(0.15)(5.005)}{5.404}=1.056\n\\]\n\\[\nF=1.056\\times116.3\\times19.67=\\mathbf{2.42\\ kN}\n\\]\n(ii)\n\\[\n\\varepsilon=\\ln\\frac{5.415}{1.5}=1.284,\\qquad Y_f=550(1.284)^{0.25}=585.4\\ \\text{MPa},\\qquad K_f=1+\\frac{0.06(9.5)}{1.5}=1.38\n\\]\n\\[\nF=1.38\\times585.4\\times70.9=\\mathbf{57.3\\ kN}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-304",
+    "href": "notes/personal/02-forging.html#sec-p-304",
+    "title": "Forging",
+    "section": "9.7 Stainless steel cylinder, 40% reduction",
+    "text": "9.7 Stainless steel cylinder, 40% reduction\nQ 20 CT. 304 stainless steel, 150 mm in diameter and 100 mm high, cold forged to a 40% reduction in height. \\(\\mu\\) = 0.2, \\(n\\) = 0.4. Find the force at the end of the stroke.\nThe third digit of \\(K\\) cannot be read on the scan (“12?0 MPa”). 1200 MPa is assumed here.\n\\[\nh=60\\ \\text{mm},\\qquad A=\\frac{\\frac\\pi4(150)^2(100)}{60}=29\\,452\\ \\text{mm}^2,\\qquad D=193.6\\ \\text{mm}\n\\]\n\\[\n\\varepsilon=\\ln\\frac{100}{60}=0.511,\\qquad Y_f=1200(0.511)^{0.4}=917\\ \\text{MPa},\\qquad K_f=1+\\frac{0.08(193.6)}{60}=1.258\n\\]\n\\[\nF=1.258\\times917\\times29\\,452=\\mathbf{34.0\\ MN}\n\\]\nThe force is proportional to \\(K\\), so for another value multiply by \\(K/1200\\). For example, 1270 MPa gives 36.0 MN. The question follows Kalpakjian’s Example 14.1 (392–393), whose formula \\(1+2\\mu a/3h\\) gives 32.8 MN.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/02-forging.html#sec-p-billet",
+    "href": "notes/personal/02-forging.html#sec-p-billet",
+    "title": "Forging",
+    "section": "9.8 Long billet: loads at the start and end",
+    "text": "9.8 Long billet: loads at the start and end\nQ 17-2c, 20B-7c. A 26 m billet is forged from one of 18 m × 0.8 m × 0.3 m. The width stays constant (plane strain). The tool bite is 0.4 m. The yield stress is 50 MN/m² at the start and 150 MN/m² at the end. Calculate and compare the loads.\nFinal thickness, from constant volume at constant width:\n\\[\n18\\times0.3=26\\,h_2\\quad\\Rightarrow\\quad h_2=0.2077\\ \\text{m}\n\\]\nWhat is \\(2a\\)? It is the contact length in the direction in which the metal flows. The width is fixed, so the metal flows along the billet, and the contact in that direction is the bite: \\(2a=0.4\\) m, \\(a=0.2\\) m. The contact area is \\(0.4\\times0.8=0.32\\) m².\nHot forging, so friction is sticking, and plane strain gives \\(2k=1.155\\,\\sigma_0\\):\n\\[\nF=1.155\\,\\sigma_0\\left(1+\\frac a{2h}\\right)A\n\\]\n\\[\nF_1=1.155\\times50\\left(1+\\frac{0.2}{2\\times0.3}\\right)(0.32)=\\mathbf{24.6\\ MN}\n\\]\n\\[\nF_2=1.155\\times150\\left(1+\\frac{0.2}{2\\times0.2077}\\right)(0.32)=\\mathbf{82.1\\ MN}\n\\]\nComparison: the final load is 3.3 times the first. The yield stress is three times higher, and the friction term grows from 1.33 to 1.48 as the billet gets thinner.\n\n\n\n\n\n\nNoteAnother method from the October 2026 lecture\n\n\n\nThe latest lecture notes take \\(2a\\) as the billet width (merged notes, Problem 2). With \\(a=0.4\\) m this gives \\(F_1=30.8\\) MN and \\(F_2=108.8\\) MN. It treats the metal as flowing across the width, which the question rules out. The bite method is the course book’s. Ask which one is expected.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Forging"
     ]
   },
   {
