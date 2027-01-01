@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e352efe81a5c1f9fb6ec1d5c456e50cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e67d272f840b3375907c012a7faa47dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e352efe81a5c1f9fb6ec1d5c456e50cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -366,6 +366,30 @@ window.Quarto = {
  <span class="menu-text">Rolling and roll pass design</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/04-extrusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extrusion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/05-wire-drawing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wire drawing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/06-sheet-metal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sheet metal and superplastic forming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/personal/07-tmcp-recrystallization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cold and hot working, recrystallization and TMCP</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -499,7 +523,11 @@ window.Quarto = {
   <li><a href="#slit-rolling" id="toc-slit-rolling" class="nav-link" data-scroll-target="#slit-rolling"><span class="header-section-number">12</span> Slit rolling</a>
   <ul class="collapse">
   <li><a href="#stages" id="toc-stages" class="nav-link" data-scroll-target="#stages"><span class="header-section-number">12.1</span> Stages</a></li>
-  <li><a href="#designing-a-schedule" id="toc-designing-a-schedule" class="nav-link" data-scroll-target="#designing-a-schedule"><span class="header-section-number">12.2</span> Designing a schedule</a></li>
+  <li><a href="#designing-a-schedule" id="toc-designing-a-schedule" class="nav-link" data-scroll-target="#designing-a-schedule"><span class="header-section-number">12.2</span> Designing a schedule</a>
+  <ul class="collapse">
+  <li><a href="#sec-slit-temperature" id="toc-sec-slit-temperature" class="nav-link" data-scroll-target="#sec-slit-temperature"><span class="header-section-number">12.2.1</span> Final temperature, structure and properties</a></li>
+  <li><a href="#sec-slit-productivity" id="toc-sec-slit-productivity" class="nav-link" data-scroll-target="#sec-slit-productivity"><span class="header-section-number">12.2.2</span> Gain in productivity</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#forging-and-rolling-compared" id="toc-forging-and-rolling-compared" class="nav-link" data-scroll-target="#forging-and-rolling-compared"><span class="header-section-number">13</span> Forging and rolling compared</a></li>
   <li><a href="#formula-summary" id="toc-formula-summary" class="nav-link" data-scroll-target="#formula-summary"><span class="header-section-number">14</span> Formula summary</a></li>
@@ -3424,12 +3452,334 @@ v_N = v_r\cos\delta, \qquad \boxed{v_r = \frac{\pi D_wn}{60}}
 <p>Book 61 prints the billet as “120 × 10 mm” (its area is given as 14,400 mm²), the third area as 5,040 mm² (30% gives 4,939), and the last intermediate pass as “IP-24”.</p>
 </div>
 </div>
-<p><strong>Two further problems follow in the book without solutions</strong> (p.&nbsp;62). They refer to “Problem 7”, which is this one.</p>
+<p><strong>Two further problems follow in the book without solutions</strong> (p.&nbsp;62, its Problems 8 and 9). They refer to “Problem 7”, which is the schedule above. Both are <strong>solved for this page</strong>, so the assumptions are ours and not the book’s.</p>
+<section id="sec-slit-temperature" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="sec-slit-temperature"><span class="header-section-number">12.2.1</span> Final temperature, structure and properties</h3>
+<p><strong>The billet is 0.2% C steel and the same schedule is used. What will be the final rolling temperature, the microstructure and the properties of the bars? Ignore the effect of grain size.</strong> (Book p.&nbsp;62, “Problem 8”)</p>
+<p><strong>Assumptions</strong></p>
 <ul>
-<li>If the billet is 0.2% C steel and the same schedule is used, what will be the final rolling temperature, the microstructure and the properties of the bars? Ignore the effect of grain size.</li>
-<li>How much does slitting increase the productivity over ordinary rolling? Each pass before slitting takes 10 s, and after it the time is proportional to the length.</li>
+<li><em>Times:</em> the book gives none here, so use those of the next problem: 10 s for each pass up to slitting, then in proportion to the length. Each pass time includes the gap before the next pass.</li>
+<li><em>Heat:</em> radiation and deformation only, with <span class="math inline">\(\varepsilon C_s=4\)</span>, <span class="math inline">\(s=0.166\)</span> kcal/(kg °C) (695 J/(kg K)) and <span class="math inline">\(n=0.25\)</span>.</li>
+<li><em>Flow stress:</em> <span class="math inline">\(\sigma=250\)</span> MPa in every pass, the value given for this billet in the 20 series final (question 8b).</li>
+<li><em>Shape:</em> square up to slitting, then four round strands. Slitting itself takes no time.</li>
+<li><em>Finishing passes:</em> 20.5% each, to end at exactly 113.1 mm².</li>
 </ul>
-<p><span class="small">Sources: Book 61–62.</span></p>
+<p><strong>Method.</strong> <span class="math inline">\(V=0.12^2\times12=0.1728\)</span> m³ and <span class="math inline">\(M=1356\)</span> kg. Slitting divides the bar lengthwise, so each strand is as long as the bar it came from: <span class="math inline">\(0.1728/(900\times10^{-6})=192\)</span> m. In each pass</p>
+<p><span class="math display">\[
+T_\text{out}=T_\text{in}+\frac{\sigma\varepsilon}{(n+1)\rho C_p}-\frac{4zF}{0.166M}\left[\left(\frac{T_\text{in}}{100}\right)^4-74\right]
+\]</span></p>
+<p>with <span class="math inline">\(T_\text{in}\)</span> in K inside the bracket, and <span class="math inline">\(F\)</span> the surface of the incoming bar, or of all four strands.</p>
+<p><em>First pass:</em> <span class="math inline">\(F=4(0.12)(12)+2(0.12)^2=5.79\)</span> m² and <span class="math inline">\(\varepsilon=\ln(1/0.7)=0.357\)</span>. The rise is 13.1 °C and the drop 11.4 °C, so <span class="math inline">\(T=1140+13.1-11.4=1141.7\)</span> °C.</p>
+<p><em>Ninth pass, the first after slitting:</em> each strand is 16.9 mm in diameter and 192 m long, so <span class="math inline">\(F=4\pi(0.0169)(192)=40.8\)</span> m². The flat would have had only 28.8 m².</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pass</th>
+<th style="text-align: right;">Area (mm²)</th>
+<th style="text-align: right;">Length (m)</th>
+<th style="text-align: right;">Time (s)</th>
+<th style="text-align: right;"><span class="math inline">\(F\)</span> (m²)</th>
+<th style="text-align: right;">Rise (°C)</th>
+<th style="text-align: right;">Drop (°C)</th>
+<th style="text-align: right;">Temperature after (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RP-1</td>
+<td style="text-align: right;">10,080</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">1142</td>
+</tr>
+<tr class="even">
+<td>RP-2</td>
+<td style="text-align: right;">7,056</td>
+<td style="text-align: right;">24.5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6.9</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">1141</td>
+</tr>
+<tr class="odd">
+<td>RP-3</td>
+<td style="text-align: right;">4,939</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8.2</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">1138</td>
+</tr>
+<tr class="even">
+<td>RP-4</td>
+<td style="text-align: right;">3,457</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9.8</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">19.2</td>
+<td style="text-align: right;">1132</td>
+</tr>
+<tr class="odd">
+<td>IP-1</td>
+<td style="text-align: right;">2,420</td>
+<td style="text-align: right;">71.4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">1122</td>
+</tr>
+<tr class="even">
+<td>IP-2</td>
+<td style="text-align: right;">1,694</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">26.2</td>
+<td style="text-align: right;">1109</td>
+</tr>
+<tr class="odd">
+<td>IP-3</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">30.2</td>
+<td style="text-align: right;">1092</td>
+</tr>
+<tr class="even">
+<td>IP-4</td>
+<td style="text-align: right;">900 = 4 × 225</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20.1</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">34.3</td>
+<td style="text-align: right;">1068</td>
+</tr>
+<tr class="odd">
+<td>FP-1</td>
+<td style="text-align: right;">4 × 178.9</td>
+<td style="text-align: right;">241.5</td>
+<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">40.8</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">995</td>
+</tr>
+<tr class="even">
+<td>FP-2</td>
+<td style="text-align: right;">4 × 142.2</td>
+<td style="text-align: right;">303.7</td>
+<td style="text-align: right;">15.8</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">911</td>
+</tr>
+<tr class="odd">
+<td>FP-3</td>
+<td style="text-align: right;">4 × 113.1</td>
+<td style="text-align: right;">382.0</td>
+<td style="text-align: right;">19.9</td>
+<td style="text-align: right;">51.4</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;"><strong>821</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Final rolling temperature ≈ 820 °C.</strong> Most of the heat is lost after slitting, when the surface is large and the passes are longer.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How far to trust 820 °C
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The answer depends mainly on the assumed times and flow stress:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th style="text-align: right;">Final temperature (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>As above</td>
+<td style="text-align: right;">821</td>
+</tr>
+<tr class="even">
+<td>Drop worked out continuously as the bar cools, not from the temperature at the start of the pass</td>
+<td style="text-align: right;">850</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sigma=150\)</span> MPa</td>
+<td style="text-align: right;">802</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sigma=450\)</span> MPa, as in Book Problem 16</td>
+<td style="text-align: right;">855</td>
+</tr>
+<tr class="odd">
+<td>Every pass takes 5 s, as in the 20 series final</td>
+<td style="text-align: right;">1046</td>
+</tr>
+</tbody>
+</table>
+<p>Convection and contact with the rolls and guides are left out; they would lower it. Gupta gives 850–950 °C as the usual finishing temperature for rounds (p.&nbsp;222).</p>
+</div>
+</div>
+<p><strong>Microstructure</strong></p>
+<ul>
+<li>On the Fe–C diagram a 0.2% C steel becomes fully austenitic at about 850 °C (the <span class="math inline">\(A_3\)</span> line, read from Kalpakjian Fig. 4.6, p.&nbsp;142). Every pass but the last therefore ends in the <strong>austenite</strong> range, where the steel recrystallizes between passes.</li>
+<li>The last pass ends close to <span class="math inline">\(A_3\)</span>. On cooling, the change starts somewhat below the equilibrium line (Gupta p.&nbsp;66), so the steel can still be mostly austenite. If ferrite has already formed, it is deformed and the grains are slightly elongated.</li>
+<li>The bars are assumed to <strong>cool in air</strong>. Ferrite forms first at the austenite grain boundaries, and the remaining austenite changes to pearlite at about 727 °C. By the lever rule, with 0.022% C in ferrite and 0.77% C in pearlite:</li>
+</ul>
+<p><span class="math display">\[
+\text{pearlite}=\frac{0.20-0.022}{0.77-0.022}=0.24,\qquad \text{ferrite}=0.76
+\]</span></p>
+<p><strong>About 76% ferrite and 24% pearlite.</strong> Air cooling is faster than equilibrium, so the real bar has a little more pearlite, and finer.</p>
+<p><strong>Properties.</strong> With grain size ignored, the properties follow from the amounts of ferrite and pearlite, that is from the carbon content. So the typical values for as-rolled AISI 1020 steel apply (Kalpakjian Table 5.3, p.&nbsp;175):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Tensile strength</th>
+<th style="text-align: right;">Yield strength</th>
+<th style="text-align: right;">Elongation in 50 mm</th>
+<th style="text-align: right;">Reduction of area</th>
+<th style="text-align: right;">Hardness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">448 MPa</td>
+<td style="text-align: right;">346 MPa</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">59%</td>
+<td style="text-align: right;">143 HB</td>
+</tr>
+</tbody>
+</table>
+<p>The bars are <strong>soft, ductile and easy to weld, with moderate strength</strong>. In practice the low finishing temperature would give finer grains and a higher yield strength. Water quenching after the last pass (TMT) would give more than 500 MPa (Gupta p.&nbsp;70).</p>
+</section>
+<section id="sec-slit-productivity" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="sec-slit-productivity"><span class="header-section-number">12.2.2</span> Gain in productivity</h3>
+<p><strong>How much does slitting increase the productivity over conventional rolling? Each pass before slitting takes 10 s, and after it the time is proportional to the length of the workpiece.</strong> (Book p.&nbsp;62, “Problem 9”)</p>
+<p><strong>Assumptions</strong></p>
+<ul>
+<li>The same billet is rolled both ways, and the first 8 passes are the same.</li>
+<li>The conventional mill rolls the 900 mm² bar as <strong>one strand</strong> to 113.1 mm². It uses as few passes as the 30% limit allows.</li>
+<li>The last pass before slitting gives 192 m in 10 s. The same rate holds afterwards, so <span class="math inline">\(z=10\,L/192\)</span> s, with <span class="math inline">\(L\)</span> the length after the pass. The four strands are rolled side by side.</li>
+<li>One billet is finished before the next one starts.</li>
+</ul>
+<p><strong>With slitting.</strong> Each strand grows from 192 m to 241.5, 303.7 and 382.0 m:</p>
+<p><span class="math display">\[
+z=8\times10+(12.6+15.8+19.9)=80+48.3=\mathbf{128.3\ s}
+\]</span></p>
+<p><strong>Conventional.</strong> <span class="math inline">\(n=\dfrac{\ln(900/113.1)}{\ln(1/0.7)}=5.8\)</span>, so 6 passes of 29.2%:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Pass</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">11</th>
+<th style="text-align: right;">12</th>
+<th style="text-align: right;">13</th>
+<th style="text-align: right;">14</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Area (mm²)</td>
+<td style="text-align: right;">637</td>
+<td style="text-align: right;">451</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">113.1</td>
+</tr>
+<tr class="even">
+<td>Length (m)</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">542</td>
+<td style="text-align: right;">765</td>
+<td style="text-align: right;">1081</td>
+<td style="text-align: right;">1528</td>
+</tr>
+<tr class="odd">
+<td>Time (s)</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">28.2</td>
+<td style="text-align: right;">39.9</td>
+<td style="text-align: right;">56.3</td>
+<td style="text-align: right;">79.6</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+z=80+238.1=\mathbf{318.1\ s}
+\]</span></p>
+<p><strong>Comparison.</strong> Both make the same 1356 kg of bar, so the productivity is inversely proportional to the time:</p>
+<p><span class="math display">\[
+\frac{318.1}{128.3}=2.48\quad\Rightarrow\quad\textbf{about 150\% more output}
+\]</span></p>
+<p>That is 38.1 t/h instead of 15.4 t/h. Slitting also saves three passes, since <span class="math inline">\(6-3=3\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>If the assumptions change
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Conventional passes as light as the finishing passes</strong> (20.6%): 9 passes are needed, 418 s in total. Slitting then gives 3.26 times the output, or 226% more.</li>
+<li><strong>Continuous mill,</strong> with a billet in every stand: the slowest pass sets the output. It is the last one in both cases, 79.6 s against 19.9 s, so slitting gives <strong>4 times</strong> the output, one for each strand. This is the upper limit.</li>
+</ul>
+<p>The single strand would also be 1528 m long and, with the drop worked out continuously, would cool to about 700 °C before the last pass. At these speeds conventional rolling from this billet would not be practical. A real mill would run faster or use a smaller billet.</p>
+</div>
+</div>
+<p><span class="small">Sources: Book 61–62; solutions worked out for this page, with data from Kalpakjian &amp; Schmid, <em>Manufacturing Engineering and Technology</em>, 8th ed.&nbsp;SI, and Gupta, <em>Steel Rolling</em> (2021).</span></p>
+</section>
 </section>
 </section>
 <section id="forging-and-rolling-compared" class="level1" data-number="13">

@@ -98,6 +98,606 @@
     ]
   },
   {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html",
+    "href": "notes/personal/07-tmcp-recrystallization.html",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-4b” is the 19 series semester final, question 4(b); “CT” is a class test; “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols (the teacher’s). \\(T_m\\) is the melting point and \\(T_{rex}\\) the recrystallization temperature. Fractions such as \\(0.4\\,T_m\\) are in kelvin. \\(D\\) is grain size, \\(d\\) subgrain size, \\(\\gamma\\) austenite, \\(\\alpha\\) ferrite. SFE is stacking-fault energy. \\(T_{NR}\\) is the temperature below which austenite no longer recrystallizes between passes.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#what-cold-work-does",
+    "href": "notes/personal/07-tmcp-recrystallization.html#what-cold-work-does",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "2.1 What cold work does",
+    "text": "2.1 What cold work does\n\nDislocations multiply, from \\(10^4\\)–\\(10^6\\) to about \\(10^{10}\\) per mm² (Bhaduri 418), and block each other.\nHardness and strength rise to about 2.5–3 times the annealed value, and ductility falls sharply (Bhaduri 418).\nEquiaxed grains become elongated, and at very high strain fibrous. Properties become directional.\nA small part of the work stays in the metal as stored energy. This is the driving force for recovery and recrystallization.\n\n\\[\n\\%CW=\\frac{A_0-A_d}{A_0}\\times100\n\\]\nHow much energy is stored? The course notes give 1–10% (Ch. 2) and 1–15% (slides). Meyers (393–394) calculates it for copper with \\(\\rho=10^{15}\\) m⁻², \\(G=48.3\\) GPa and \\(b=0.25\\) nm:\n\\[\nU=\\frac{\\rho Gb^2}{2}=1.5\\times10^6\\ \\text{J/m}^3\n\\]\nThe work done to a strain of 0.5 is \\(1.41\\times10^8\\) J/m³, so only about 1% is stored. (Meyers prints 1.4%, but these numbers give 1.1%.) The rest becomes heat.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#strain-rate-and-necking",
+    "href": "notes/personal/07-tmcp-recrystallization.html#strain-rate-and-necking",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "2.2 Strain rate and necking",
+    "text": "2.2 Strain rate and necking\nHot metal is sensitive to strain rate, \\(\\sigma=C\\dot\\varepsilon^{\\,m}\\). Typical values are \\(m\\le0.05\\) cold, 0.05–0.4 hot and 0.3–0.85 superplastic (Merged, “Strain rate sensitivity”). With both strain and strain rate hardening, a small reduction in section changes at the rate\n\\[\n\\frac{d\\dot A}{dA}=\\dot\\varepsilon\\,\\frac{1-(n/\\varepsilon)-m}{m}\n\\]\nThe neck starts to grow when this stops being negative, so the uniform strain is\n\\[\n\\boxed{\\varepsilon_u=\\frac{n}{1-m}}\n\\]\nWith \\(m=0\\) this is the Considère result, \\(\\varepsilon_u=n\\). With \\(n=0.2\\) and \\(m=0.5\\) it is 0.4, twice as much. The full derivation is in the merged notes.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-hottemp",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-hottemp",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "2.3 Choosing the hot working temperature",
+    "text": "2.3 Choosing the hot working temperature\n\n\n\n\n\n\n\nLimit\nSet by\n\n\n\n\nUpper\nMelting or excessive oxidation. Usually 50 °C below the melting point, because segregated regions melt first. A thin liquid film at the grain boundaries makes the metal crumble: hot shortness (Dieter 527–528)\n\n\nLower\nThe lowest temperature at which recrystallization removes the hardening in the time available (Dieter 527)\n\n\n\n\nHeavier deformation lowers the lower limit, because it lowers \\(T_{rex}\\).\nFast working makes more heat, so the starting temperature must be lower to stay clear of hot shortness.\nFinish just above the minimum \\(T_{rex}\\) with a fairly large last reduction. This gives fine grains that have no time to grow (Dieter 528).\n\nFor steel, the teacher’s formula is (wt%):\n\\[\n\\begin{aligned}\nT_m=1537-(&88C+8Si+5Mn+5Cu+1.5Cr\\\\\n&+4Ni+2Mo+2V+30P+25S)\\ °\\text{C}\n\\end{aligned}\n\\]\n\\[\nT_{rex}\\approx0.4\\,T_m\\ \\text{(both in K)}\n\\]\nExample. 0.40 C, 0.25 Si, 0.80 Mn: \\(T_m=1537-41.2=1495.8\\) °C \\(=1769\\) K, so \\(T_{rex}\\approx708\\) K \\(\\approx435\\) °C. Convert to kelvin before multiplying by 0.4.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#warm-working",
+    "href": "notes/personal/07-tmcp-recrystallization.html#warm-working",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "2.4 Warm working",
+    "text": "2.4 Warm working\nWarm working is done between room temperature and the recrystallization range. Compared with cold forging it needs lower loads and fewer anneals. Compared with hot forging it gives better accuracy and surface, and uses less energy (Dieter 530).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-recovery-mech",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-recovery-mech",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "4.1 Mechanisms",
+    "text": "4.1 Mechanisms\nQ 20B-1a: Explain the mechanism of recovery with neat sketches.\nIn order of increasing temperature:\n\nPoint defects disappear. Vacancies and interstitials diffuse to dislocations, grain boundaries and surfaces.\nDislocations annihilate. Two dislocations of opposite sign attract, meet by climb or cross-slip, and cancel.\nPolygonization. The dislocations left over, mostly of one sign, line up into walls. These are low-angle boundaries.\nCoalescence. Walls merge and subgrains grow.\n\n\n\n\nAnnihilation, polygonization and coalescence in a bent crystal. The circled pairs cancel. Course book Ch. 2, Fig. 16, p. 23.\n\n\nThe other half of this question, recovery against strain aging, is in Fundamentals.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-polygon",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-polygon",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "4.2 Polygonization",
+    "text": "4.2 Polygonization\nQ 18-2b: Define polygonization.\nPolygonization is the rearrangement of the excess dislocations of one sign into low-angle boundaries during recovery, which divides a bent grain into slightly tilted, nearly strain-free subgrains.\n\n\n\nPolygonization. Left: a bent crystal with dislocations along its slip planes. Right: after annealing they have climbed into vertical walls, and the smooth curve has become a polygon. Dieter Fig. 6-6, p. 196.\n\n\n\nWhy it happens: edge dislocations of the same sign repel when side by side on one slip plane. Stacked one above another, the compressed side of one meets the stretched side of the next, so their strain fields partly cancel.\nHow: by climb, which needs diffusion, and so heat.\nTilt angle of the wall: \\(\\theta\\approx b/D\\), where \\(D\\) here is the spacing of the dislocations in the wall (Dieter 194).\nEdge dislocations form tilt boundaries, and screw dislocations form twist boundaries.\nIt is also called recrystallization in situ (Dieter 195). It is most visible after a small strain of 1–10%.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-recovery-structure",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-recovery-structure",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "4.3 Structural changes",
+    "text": "4.3 Structural changes\nQ 19-2a: Briefly describe the structural changes during recovery.\n\n\n\nFrom tangles, through cells, to subgrains. Course book Ch. 2, Fig. 19, p. 25.\n\n\n\nRandom tangles rearrange into cells: thick, tangled walls around cleaner interiors. In high-SFE metals this already happens during deformation.\nFree dislocations inside the cells are removed.\nCell walls collapse into thin, neat subgrain boundaries.\nSubgrains grow, which lowers the energy further: \\(d^{\\,n}-d_0^{\\,n}=k_3t\\), with \\(n\\) between 2 and 7.\n\nNone of this is visible in an optical microscope: the grains look the same.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-rex",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-rex",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "5.1 Development of the microstructure",
+    "text": "5.1 Development of the microstructure\nQ 18-2b, 19-2a: Discuss the microstructural development during recrystallization with a neat sketch.\nSketch pictures (a) to (e) of the figure above, then describe:\n\nStart. Elongated grains with a high dislocation density, partly recovered into subgrains.\nNucleation. Small strain-free regions appear where the lattice is most distorted: grain boundaries, deformation and shear bands, and around large hard particles. There are two main mechanisms (Dieter 234–235):\n\nStrain-induced boundary migration. Part of an existing grain boundary bulges into the neighbour with the higher dislocation density and leaves a clean region behind.\nSubgrain growth. A subgrain grows until its boundary has a large enough misorientation to move quickly. This is the main mechanism at high strains.\n\nGrowth. The high-angle boundary sweeps through the deformed metal and removes the dislocations in its path.\nImpingement. The new grains meet. When no deformed metal is left, primary recrystallization is complete, and the grains are fine and equiaxed.\nAfter that, further heating only causes grain growth.\n\n\n\n\nStrain-induced boundary migration: the boundary moves into the side with more dislocations. RR slide 8 (course slides).\n\n\nIt is not like solidification. The driving force is too small for classical nucleation. The “nucleus” is already present as a subgrain in the deformed metal. Only subgrains with a misorientation above about 10–15° have mobile boundaries, so only a few become grains (Ch. 2, pp. 27–28). The speed of the boundary is mobility times pressure:\n\\[\nV=M\\left(\\alpha\\rho Gb^2+\\frac{2\\gamma_b}{r}\\right)\n\\]\nThe first term comes from the dislocations and the second from the curvature of the boundary.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-trex",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-trex",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "5.2 Recrystallization temperature",
+    "text": "5.2 Recrystallization temperature\n\\(T_{rex}\\) is the temperature at which a heavily cold-worked metal recrystallizes completely in 1 hour (Dieter 235; Kalpakjian 75; Ch. 2). Some of the course slides use 50% in 1 hour. It is not a fixed property:\n\nDieter 235; Bhaduri 419–420; Merged.\n\n\n\n\n\n\n\nChange\n\\(T_{rex}\\)\nRecrystallized grain size\n\n\n\n\nMore cold work\nLower\nFiner (more nuclei)\n\n\nFiner starting grains\nLower\nFiner\n\n\nLonger time\nLower. Doubling the time is worth only about 10 °C\nCoarser\n\n\nHigher annealing temperature\n–\nCoarser\n\n\nSolutes and impurities\nHigher (solute drag)\nFiner if they are insoluble particles\n\n\nHigher working temperature\nHigher (less energy stored)\n–\n\n\nFaster heating\n–\nFiner\n\n\n\nA critical amount of cold work, about 5–7%, is needed before anything happens (Bhaduri 418). Just above it very few nuclei form, so the grains are very coarse.\nPurity matters. 99.999% aluminium recrystallizes near 75 °C, and commercial aluminium near 275 °C (Merged). In steel, \\(T_{rex}\\approx0.4\\,T_m\\). The 18-8 stainless steel problem (Q 20-2a) is in Fundamentals.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#kinetics",
+    "href": "notes/personal/07-tmcp-recrystallization.html#kinetics",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "5.3 Kinetics",
+    "text": "5.3 Kinetics\nThe recrystallized fraction \\(X\\) after time \\(t\\) follows the Avrami equation (Huda 64):\n\\[\nX=1-\\exp(-kt^n),\\qquad \\text{rate}=\\frac1{t_{0.5}}\n\\]\nExample (Huda 68–69). With \\(n=3.5\\) and 50% complete after 150 s, when is 98% complete?\n\\[\nk=\\frac{-\\ln(1-0.5)}{150^{3.5}}=1.68\\times10^{-8}\n\\]\n\\[\nt=\\left[\\frac{-\\ln(1-0.98)}{k}\\right]^{1/3.5}=\\mathbf{246\\ s}\n\\]\nThe curve of \\(X\\) against \\(\\log t\\) is S-shaped: slow while nuclei form, then fast, then slow as the grains meet.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-particles",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-particles",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "5.4 Effect of second phase particles",
+    "text": "5.4 Effect of second phase particles\nQ 20-2c: Briefly explain the possible effect of different types of second phase particles on recrystallization.\nParticles act in two opposite ways:\n\nHelp nucleation: particle stimulated nucleation (PSN). Dislocations pile up around a large, hard particle, and the distorted zone around it gives nuclei. The new grains have random orientations.\nHinder growth: Zener pinning. A boundary that meets a particle loses some of its area. It must create that area again to break away, so the particle holds it back.\n\n\nCourse book Ch. 2, pp. 29–30. The last column is a summary made for this page.\n\n\n\n\n\n\n\n\nType of particle\nNucleation\nGrowth\nNet effect\n\n\n\n\nLarge, hard, non-shearable (over about 1 µm)\nHelped by PSN\nWeak pinning\nFaster; finer, random grains\n\n\nFine and closely spaced (e.g. NbC, AlN)\nNot helped\nStrong pinning\nSlower or stopped\n\n\nCoherent (e.g. Cu–3% Co)\nNo effect\nPinned\nSlower\n\n\nShearable, pores, gas bubbles\nNo effect\nPinned\nSlower\n\n\nBrittle plates that fracture (some carbides)\nMay help, by localizing strain\nPinned\nDepends on the amount\n\n\nSoft second phase\nNo effect: no deformed zone\nPinned, most if continuous\nSlower\n\n\nPrecipitating during the anneal\nHindered, because recovery is slowed\nStrong pinning\nMuch slower\n\n\n\nThe dislocation density around a particle, and the limiting grain size with pinning, are\n\\[\n\\rho=\\frac{3F_vs}{rb},\\qquad D_\\text{Zener}=\\frac{4r}{3F_v}\n\\]\nwhere \\(F_v\\) is the volume fraction, \\(r\\) the particle radius, \\(s\\) the shear strain and \\(b\\) the Burgers vector.\nExample. At \\(F_v=0.01\\), particles of \\(r=0.1\\) µm limit the grain size to \\(4(0.1)/0.03\\approx13\\) µm. Particles of 0.05 µm limit it to about 7 µm. Finer particles and more of them give finer grains.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-flowcurves",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-flowcurves",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "7.1 Flow curves, cold and hot",
+    "text": "7.1 Flow curves, cold and hot\nQ 19-2b: Illustrate typical flow curves during cold and hot deformation of metals.\n\n\n\nFlow curves in cold and hot deformation. CH slide 59 (course slides).\n\n\n\n\n\n\n\n\n\n\nCurve\nShape\nReason\n\n\n\n\nCold working\nRises all the time\nToo cold for softening, so dislocations pile up\n\n\nHot, dynamic recovery\nRises, then flat\nDislocations are removed as fast as they form\n\n\nHot, dynamic recrystallization\nRises to a peak, falls, then flat\nHardening until new soft grains form; then a balance\n\n\n\nA higher temperature or a lower strain rate lowers both hot curves.\n\n\n\n\n\n\nNoteWhich hot curve is higher?\n\n\n\nThe course figure draws the recrystallization curve below the recovery curve. Dieter draws it above, and says that the dislocation density and flow stress are higher in dynamic recrystallization (Dieter 534–536). The two curves belong to different metals, so their heights are only schematic. What matters is the shape: a plateau against a peak. For this course, draw the teacher’s version.\n\n\n\n(a) Dynamic recovery; (b) dynamic recrystallization. Dieter Fig. 15-19, p. 534.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-drx",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-drx",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "7.2 Dynamic recrystallization",
+    "text": "7.2 Dynamic recrystallization\nQ 16-4a, 18-2b, 20-2b: Define dynamic recrystallization. Describe the development of microstructure during it, with schematics (4–6 marks).\nDefinition. Dynamic recrystallization (DRX) is the formation and growth of new strain-free grains during hot deformation, once the dislocation density reaches a critical value. It is the main softening process in hot working of fcc metals except aluminium: copper, nickel, austenitic stainless steel, and austenite in steel (Dieter 529, 536).\nWhy these metals? They have low SFE, so dislocations are widely split and cannot easily cross-slip or climb. Recovery is slow, and stored energy builds up until recrystallization starts.\n\n\n\nStructure and flow stress during (a) dynamic recovery and (b) dynamic recrystallization. Course book Ch. 2, Fig. 22, p. 32.\n\n\nDevelopment of the microstructure (curve b):\n\nInitial structure. Equiaxed grains with few dislocations.\nHardening. Dislocations multiply, grains elongate, and the stress rises steeply.\nFirst new grains. At a critical strain, just before the peak stress, small strain-free grains form along the old grain boundaries.\nNecklace structure. New grains cover the old boundaries like beads on a string, then spread inwards layer by layer. The stress falls.\nDynamic equilibrium. The new grains are deformed in turn, harden, and recrystallize again. Hardening and softening balance, and the stress is steady. The structure is a mixture of fresh and deformed grains that stays equiaxed, with a constant average size.\n\nGrain size. The steady grain size is smaller at lower temperature and higher strain rate, and then the flow stress is higher: \\(\\sigma=\\sigma_2+k_2D_{rex}^{-n_2}\\), with \\(n_2\\approx0.5\\)–0.8 (Merged). One large peak is usual. Several peaks appear at high temperature and low strain rate, when each round of recrystallization finishes before the next begins.\n\nDieter 535–536; Merged.\n\n\n\n\n\n\n\n\nDynamic recovery\nDynamic recrystallization\n\n\n\n\nMetals\nHigh SFE: Al, α-iron, most bcc\nLow SFE: Cu, Ni, γ-iron\n\n\nMechanism\nCross-slip and climb\nNew grains form and grow\n\n\nGrains\nElongated, with equiaxed subgrains of 1–10 µm\nNew equiaxed grains\n\n\nFlow curve\nPlateau\nPeak, then plateau\n\n\nAfter deformation\nStructure can be kept by fast cooling\nStatic recrystallization follows at once, so it is hard to keep\n\n\n\nImportance\n\nIt restores ductility during working, so very large strains are possible.\nIt refines the grains.\nMoving boundaries isolate small cavities, so they do not join into a crack (Dieter 536).\nRisk: the drop in stress can localize the flow into shear bands (Dieter 536).\n\nMetadynamic recrystallization: nuclei formed during deformation go on growing after it stops.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-control",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-control",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "8.1 Microstructural control",
+    "text": "8.1 Microstructural control\nQ 19-4c, 20B-4b, 20 CT-1: Illustrate and explain the microstructural control during TMCP.\n\n\n\nThermal cycle and structure at each step. TMCP slide 11 (course slides).\n\n\n\nMerged, “How the microstructure is controlled” and “Conventional and controlled rolling compared”.\n\n\n\n\n\n\n\n\nStep\nTemperature\nWhat happens\nAim\n\n\n\n\n1. Reheating\nAbout 1100 °C, lower than the usual 1200–1250 °C\nMicroalloys partly dissolve. Undissolved particles pin \\(\\gamma\\) boundaries\nSmall starting \\(\\gamma\\) grains\n\n\n2. Roughing\nAbove \\(T_{NR}\\) (above about 900 °C)\n\\(\\gamma\\) recrystallizes after each pass\nFiner equiaxed \\(\\gamma\\)\n\n\n3. Holding\nCooling through \\(T_{NR}\\)\nNo rolling\nAvoids rolling while \\(\\gamma\\) recrystallizes only partly, which gives mixed grain sizes\n\n\n4. Finishing\nBelow \\(T_{NR}\\) (about 800 °C)\n\\(\\gamma\\) no longer recrystallizes. It is flattened into pancakes full of deformation bands\nMany nucleation sites for \\(\\alpha\\)\n\n\n5. Accelerated cooling\nFrom above \\(A_3\\) to about 500 °C, at 10–15 °C/s at most\n\\(\\alpha\\) nucleates on boundaries and inside the grains, and has little time to grow\nVery fine \\(\\alpha\\), with some bainite\n\n\n6. Air cooling\nBelow 500 °C\nFine carbides precipitate in \\(\\alpha\\)\nExtra strength\n\n\n\nThe cooling pattern decides the final structure:\n\n\n\nMicrostructural control during TMCP. TMCP slide 7 (course slides); also course book Ch. 8, Fig. 4, p. 209.\n\n\n\n\n\n\n\n\n\n\nCooling after rolling\nStructure\nResult\n\n\n\n\nAir cooling\nFerrite + pearlite\nModerate strength, good toughness\n\n\nAccelerated cooling (ACC)\nFine ferrite + bainite\nHigh strength and toughness\n\n\nDirect quenching (DQ)\nMartensite\nHighest strength, low toughness\n\n\nDirect quenching and tempering (DQ-T)\nTempered martensite with precipitates\nHigh strength and good toughness\n\n\n\nToo fast is harmful: too much bainite adds strength but lowers toughness (Ch. 8, p. 228).\nTogether, controlled rolling and accelerated cooling raise the yield strength by about 50 MPa and lower the fracture transition temperature by about 70 °C (Ch. 8, p. 228).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-micro",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-micro",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "8.2 Effect of microalloying elements",
+    "text": "8.2 Effect of microalloying elements\nQ 19-4c, 20B-4b, 20 CT-1: Describe the effect of microalloying elements on steel in TMCP.\nMicroalloying means adding less than about 0.1% of Nb, Ti or V to a low carbon steel. They form very stable carbides, nitrides and carbonitrides. Yield strength rises from about 210 MPa in mild steel to 350–550 MPa (Bhaduri 242).\n\n\n\nNiobium at each stage of TMCP, compared with a steel without niobium. TMCP slide 8 (course slides); also course book Ch. 8, Fig. 5, p. 210.\n\n\n\nCourse book Ch. 8, pp. 209–211.\n\n\n\n\n\n\n\n\nStage\nPrecipitates\nWithout Nb\nWith Nb\n\n\n\n\nReheating, 1000 °C or more\nabout 300 nm\n\\(\\gamma\\) grains grow\nParticles pin the boundaries\n\n\nFinish rolling, about 800 °C\nabout 50 nm\n\\(\\gamma\\) recrystallizes\nFine particles formed on dislocations stop recrystallization, so \\(\\gamma\\) stays pancaked\n\n\nTransformation, about 600 °C\n1 nm (text) or 10 nm (figure)\n\\(\\alpha\\) forms only at \\(\\gamma\\) boundaries\n\\(\\alpha\\) also forms on ledges and deformation bands; precipitates harden the ferrite\n\n\n\n\nCh. 8, pp. 228–229. For refining ferrite at equal content, Bhaduri (242) ranks Nb &gt; Ti &gt; V.\n\n\n\n\n\n\nElement\nMain role\n\n\n\n\nNb\nBest at retarding recrystallization. Raises \\(T_{NR}\\), so finishing can be done hotter and with less force\n\n\nTi\nTiN is stable above 1200 °C, so it stops \\(\\gamma\\) grain growth in reheating and in the weld heat affected zone\n\n\nV\nDissolves above about 1000 °C and precipitates late, so it mainly gives precipitation strengthening. Weak effect on recrystallization\n\n\nAl\nAlN pins grain boundaries and ties up nitrogen\n\n\n\nSome niobium must stay dissolved for the later stages. Precipitates formed early are too coarse to strengthen the ferrite. The solubility (wt%, \\(T\\) in K) is\n\\[\n\\log_{10}\\left([Nb]\\left[C+\\tfrac{12}{14}N\\right]\\right)=2.26-\\frac{6770}{T}\n\\]\nThe course book prints this with a wrong minus sign; see the merged notes.\nExample (made for this page). At what temperature does all the niobium dissolve in a steel with 0.03% Nb, 0.08% C and 0.005% N?\n\\[\n[Nb][C+\\tfrac{12}{14}N]=0.03\\times0.0843=2.53\\times10^{-3}\n\\]\n\\[\nT=\\frac{6770}{2.26-\\log_{10}(2.53\\times10^{-3})}=\\frac{6770}{4.857}=1394\\ \\text{K}\\approx\\mathbf{1121\\ °C}\n\\]\nReheating is therefore a compromise: hot enough to dissolve niobium, but cool enough to avoid coarse \\(\\gamma\\).\n\n\n\n\n\n\nNoteSources differ on reheating\n\n\n\nThe course book limits reheating to about 1100 °C for controlled rolling. Bhaduri (242) heats to about 1300 °C to dissolve the microalloying elements fully. For this course use the lower value and give the reason: small starting grains.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-refine",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-refine",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "8.3 How TMCP refines the grains",
+    "text": "8.3 How TMCP refines the grains\nQ 20-4c: How does TMCP refine grain structure through controlled rolling and cooling, and what roles do recrystallization, phase transformation and microalloying play in achieving high strength and toughness?\nFerrite nucleates mostly at austenite boundaries, so the fineness of the ferrite depends on the austenite just before it transforms (Meyers 586). More nucleation sites and less growth give finer grains.\n\n\n\n\n\n\n\nRole\nContribution\n\n\n\n\nRecrystallization\nUsed above \\(T_{NR}\\): repeated recrystallization breaks up coarse \\(\\gamma\\). Prevented below \\(T_{NR}\\): strain builds up and the \\(\\gamma\\) grains become pancakes, with more boundary area and with deformation bands\n\n\nPhase transformation\nAccelerated cooling lowers the transformation temperature. This raises the driving force and the nucleation rate and slows growth. Meyers (586) gives 5–10 µm ferrite. Bainite adds strength\n\n\nMicroalloying\nPins \\(\\gamma\\) in reheating, raises \\(T_{NR}\\), and precipitates in ferrite\n\n\n\nWhy both strength and toughness improve. The yield strength follows Hall–Petch:\n\\[\n\\sigma_y=\\sigma_i+k_yD^{-1/2}\n\\]\n\nStrength: grain boundaries stop dislocations, so finer grains need a higher stress.\nToughness: a cleavage crack must change direction at every grain boundary, and shorter pile-ups start fewer cracks. The transition temperature therefore falls.\nPrecipitation and bainite add strength but cost some toughness. Grain refinement more than makes up for it.\n\nExample (made for this page). With \\(k_y=0.71\\) MN m\\(^{-3/2}\\) for bcc iron (Bhaduri 27), refining ferrite from 20 µm to 5 µm gives\n\\[\n\\Delta\\sigma_y=0.71\\left(\\frac1{\\sqrt{5\\times10^{-6}}}-\\frac1{\\sqrt{20\\times10^{-6}}}\\right)\\approx\\mathbf{159\\ MPa}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-vs-tmt",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-vs-tmt",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "9.1 Why TMCP is more advanced than TMT",
+    "text": "9.1 Why TMCP is more advanced than TMT\nQ 20-4a: Explain why TMCP is considered more advanced than TMT from a metallurgical perspective (2 marks).\nTMT changes the structure only after rolling, and only by cooling. TMCP controls the structure at every step, from reheating to final cooling.\n\nMade from the two descriptions above.\n\n\n\n\n\n\n\n\nTMT bar\nTMCP\n\n\n\n\nWhat is controlled\nCooling after rolling\nReheating, deformation and cooling\n\n\nAustenite before cooling\nAs rolled; not conditioned\nRefined, then pancaked below \\(T_{NR}\\)\n\n\nMain strengthening\nHard tempered martensite rim\nGrain refinement through the section, plus bainite and precipitates\n\n\nMicroalloying\nNot needed\nUsed at each stage\n\n\nStructure\nDifferent at rim and core\nFine and nearly uniform\n\n\nToughness\nGood\nVery good: grain refinement lowers the transition temperature\n\n\nProducts\nReinforcing bar\nPlate, line pipe, ships, offshore structures\n\n\n\nIn one line: TMT makes a strong skin on a soft core, while TMCP designs the austenite first and so refines the whole section. TMT is still the better choice for rebar, because it is simple and cheap.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-bh",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-bh",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "10.1 Bake hardening steel",
+    "text": "10.1 Bake hardening steel\nA bake hardening (BH) steel is a low carbon sheet steel that is soft when pressed and gains yield strength when the paint is baked. The mechanism is strain aging:\n\nThe sheet is made with a little carbon or nitrogen in solution.\nPressing creates many new dislocations.\nBaking at about 170 °C for 20–30 min lets the carbon diffuse to the dislocations and lock them.\n\n\n\n\nPressing creates dislocations, and baking locks them with carbon. Course book Ch. 8, Fig. 15, p. 220.\n\n\nThe yield strength rises by about 50 MPa, so door panels and hoods resist dents and can be thinner. The tensile strength hardly changes (Altan 76). Steels with no free carbon or nitrogen cannot bake harden.\n\n\n\n\n\n\nNoteSources differ on IF steel\n\n\n\nThe course book says IF (interstitial-free) steels show no bake hardening, because Ti or Nb ties up all the carbon. Altan (76) lists continuously annealed IF steels among those that do. The mechanism is the same in both: bake hardening appears only if some carbon is left in solution. In the exam, give the teacher’s answer.\n\n\n\n10.1.1 Flowchart for making BH steel\nQ 20-4b: Construct a flowchart for the production of BH steel.\n\n\n\nProduction of BH steel and its use. Drawn for this page from course book Ch. 8, Fig. 13, p. 218, and the text on pp. 218–220.\n\n\nThe key step is fast cooling after annealing. Slow cooling would let the carbon precipitate, and nothing would be left to lock the dislocations. This is why continuous annealing is preferred. The course book figure, however, shows a batch cycle of 700 °C for 12 h, and Altan (76) accepts both routes for plain low carbon steel.\n\n\n10.1.2 BH2\nQ 19-4b: What does “BH2” steel mean?\nBH2 is the increase in yield strength on baking, measured after a 2% tensile pre-strain. The 2% stands for the strain of press forming.\n\\[\n\\boxed{BH_2=LYS-PS_{2\\%}}\n\\]\n\\(PS_{2\\%}\\) is the flow stress at 2% strain, and \\(LYS\\) is the lower yield stress after baking (about 170 °C for 20 min). Work hardening is not included. A BH2 steel is a steel graded by this value.\nExample. If a sheet yields at 220 MPa, reaches 260 MPa at 2% strain, and has a lower yield stress of 305 MPa after baking, then the work hardening is \\(260-220=40\\) MPa and \\(BH_2=305-260=45\\) MPa. (Invented numbers.)\n\n\n10.1.3 BH2 and BH3\nQ 20 CT-2: What is the difference between BH2 and BH3 steel?\n\n\n\n\n\n\nWarningBH3 is not in the course material\n\n\n\nNone of the course files or textbooks defines BH3, and a web search did not find a definition either. The answer below is an inference from the definition of BH2. Ask the teacher to confirm it.\n\n\nBy analogy, the number is the percentage of pre-strain before baking:\n\n\n\n\n\n\n\n\n\nBH2\nBH3 (inferred)\n\n\n\n\nPre-strain before baking\n2%\n3%\n\n\nDefinition\n\\(LYS-PS_{2\\%}\\)\n\\(LYS-PS_{3\\%}\\)\n\n\nWork hardening before baking\nLess\nMore\n\n\nRepresents\nLightly formed panels\nMore heavily formed panels\n\n\n\nMore pre-strain makes more dislocations, so the same amount of free carbon is shared between more of them. The bake hardening part may therefore be a little smaller, while the final yield strength is higher because of the extra work hardening.\n\n\n10.1.4 Tensile behaviour after paint baking\nQ 20 CT-2: Briefly explain the tensile behaviour of steel sheet after paint bake hardening, using neat sketches.\n\n\n\nTensile behaviour after 2% strain and baking. UYS and LYS: upper and lower yield stress. PS: stress at 2% pre-strain. Course book Ch. 8, Fig. 16, p. 220.\n\n\n\nFirst loading. The sheet yields smoothly at YS, because few dislocations are locked.\n2% pre-strain. The stress rises from YS to PS. This is work hardening. The sheet is then unloaded.\nBaking, 170 °C for 20 min. Carbon atoms move to the dislocations and pin them.\nReloading. The stress must rise to the upper yield stress to tear the dislocations free. It then drops to the lower yield stress, with a short jagged plateau (Lüders strain). After that it hardens normally.\nTotal gain \\(=(PS-YS)+(LYS-PS)=\\) work hardening + bake hardening.\n\nThe yield point has come back, which is the sign of strain aging (Dieter 201–202). The ductility falls slightly, but this does not matter because forming is finished.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-dp",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-dp",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "10.2 Dual phase steel",
+    "text": "10.2 Dual phase steel\nDP steel has islands of hard martensite in soft ferrite, 5–20% by volume in Meyers (590). It is made by intercritical annealing:\n\n\n\nProcessing of cold rolled DP steel. Course book Ch. 8, Fig. 17, p. 221.\n\n\n\nCold roll.\nSoak between \\(A_1\\) and \\(A_3\\), at about 800 °C, to get ferrite + 10–20% austenite.\nCool fast past the pearlite and bainite noses. The austenite becomes martensite.\n\nProperties: low yield strength, no yield point, very fast work hardening and a UTS of 500–1000 MPa. Martensite takes up more volume than austenite, so its formation leaves free dislocations in the ferrite around it. That is why yielding is smooth.\nUse: crash parts, beams and cross members.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-trip",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-trip",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "10.3 TRIP steel",
+    "text": "10.3 TRIP steel\nQ 19-4b, 20 CT-3: Explain the processing scheme and structural changes in TRIP steel with neat sketches. Q 20B-4c: Explain how thermo-mechanical processing through the cold rolling route improves the mechanical properties of a low carbon TRIP steel.\nTRIP means transformation induced plasticity. The steel has ferrite + bainite + 5–20% retained austenite (Kalpakjian 178; about 10% in the course book), and some grades have a little martensite. During forming, the retained austenite turns into martensite.\nTypical composition: 0.1–0.2% C, about 1.5% Mn, and 0.7–1.5% Si or Al. Carbon and Mn stabilize the austenite. Si or Al stops carbides forming, so the carbon stays in the austenite.\n\n10.3.1 Two-step heat treatment\n\n\n\nTwo-step heat treatment after cold rolling. Course book Ch. 8, Fig. 18, p. 224.\n\n\n\nCourse book Ch. 8, pp. 223–225. The slides give 780–880 °C and 350–450 °C.\n\n\n\n\n\n\nStep\nStructure\n\n\n\n\nCold rolled sheet\nDeformed ferrite + pearlite\n\n\nHeating\nFerrite recrystallizes to fine grains\n\n\nStep 1: intercritical soak, just above \\(A_{c1}\\), e.g. 750 °C for 4 min\nPearlite → carbon-rich austenite. Structure: \\(\\alpha+\\gamma\\)\n\n\nFast cooling to 350–400 °C\nNo new ferrite or pearlite\n\n\nStep 2: bainite hold, 350–400 °C\nPart of \\(\\gamma\\) → bainite. Bainite rejects carbon into the remaining \\(\\gamma\\), so its \\(M_s\\) falls below room temperature\n\n\nCooling to room temperature\n\\(\\alpha\\) + bainite + retained austenite\n\n\n\n\n\n\nEffect of the time at 350–400 °C (top row) on the structure at room temperature (bottom row). Course book Ch. 8, Fig. 19, p. 225.\n\n\n\n\n\n\n\n\n\nHold time\nAt room temperature\n\n\n\n\nNone\nMostly martensite, little retained austenite\n\n\nShort\nBainite + some martensite + more retained austenite\n\n\nRight\nBainite + all the remaining austenite retained\n\n\nToo long\nAustenite breaks down into carbides and ferrite, and the TRIP effect is lost\n\n\n\n\n\n10.3.2 How this improves the properties\nDuring straining, martensite forms first where the strain is highest. That spot becomes harder, so the strain moves elsewhere. This delays necking, so strength and ductility are high together (Meyers 606–607).\n\n\n\nRetained austenite is used up as the strain rises. Course book Ch. 8, Fig. 20, p. 226.\n\n\n\nMerged, “TRIP steels”; \\(n\\) from Kalpakjian Table 5.4, p. 177.\n\n\n\n\n\n\nProcessing step\nImprovement\n\n\n\n\nCold rolling, then recrystallization\nFine ferrite: strength and ductility\n\n\nLow intercritical soak\nFine austenite, rich in carbon\n\n\nBainite hold\nStrong bainite; stable austenite\n\n\nForming\nAustenite → martensite: high work hardening, \\(n\\approx0.23\\)\n\n\nCrash\nVery stable austenite transforms only at high strain, so it absorbs energy\n\n\n\nHot rolling route. The austenite is deformed below its recrystallization temperature, cooled to about 400 °C and held for bainite. The structure is finer, but the process is hard to control (Merged).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-compare",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-compare",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "10.4 DP, TRIP and BH compared",
+    "text": "10.4 DP, TRIP and BH compared\nQ 20-4b: Differentiate among DP, TRIP and BH steel regarding their processing scheme.\n\nMerged, “Steels for car bodies”; UTS, \\(n\\) and elongation for the grades in Kalpakjian Table 5.4, p. 177.\n\n\n\n\n\n\n\n\n\nBH\nDP\nTRIP\n\n\n\n\nAnnealing\nBelow or near \\(A_1\\) (about 700 °C): recrystallize\nIntercritical, about 800 °C\nIntercritical, just above \\(A_{c1}\\), about 750 °C\n\n\nCooling\nFast enough to keep C in solution\nVery fast, straight to below \\(M_s\\)\nFast, stopped at 350–400 °C\n\n\nSecond hold\nNone at the mill. Baked at 170 °C after forming\nNone\n350–400 °C, to form bainite\n\n\nKey alloying\nVery low C, with a little free C or N\nMn, Cr, Mo for hardenability\nC, Mn, and high Si or Al\n\n\nStructure\nFerrite + solute carbon\nFerrite + martensite\nFerrite + bainite + retained austenite\n\n\nHardens by\nCarbon locking dislocations in paint baking\nMartensite; fast work hardening\nAustenite → martensite in forming\n\n\nUTS\n340–370 MPa\n600–1000 MPa\n600–800 MPa\n\n\n\\(n\\)\n0.13–0.18\n0.13–0.14\n0.23–0.24\n\n\nElongation\n32–36%\n15–27%\n29–30%\n\n\nUse\nOuter panels: doors, hoods\nBeams, crash parts\nCross members, bumper reinforcements\n\n\n\nIn one line: BH is a single anneal plus paint baking, DP is one intercritical step plus a quench, and TRIP is two steps, with a bainite hold that saves the austenite.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/07-tmcp-recrystallization.html#sec-al",
+    "href": "notes/personal/07-tmcp-recrystallization.html#sec-al",
+    "title": "Cold and hot working, recrystallization and TMCP",
+    "section": "10.5 Al-killed steel for deep drawing",
+    "text": "10.5 Al-killed steel for deep drawing\nNot asked so far, but it is in the course. Fine AlN controls the texture. Grains with \\(\\langle111\\rangle\\) normal to the sheet have the highest driving force and recrystallize in spite of the AlN, while other orientations are held back. This texture gives a high \\(\\bar r\\) and good deep drawing.\n\nSoak above 1200 °C to dissolve the AlN: \\(\\log[Al][N]=-6770/T+1.033\\).\nCoil below 600 °C, so that no coarse AlN forms.\nHeat slowly in annealing, so that fine AlN forms just before recrystallization.\n\nProblem (course book, p. 216). Find the wt% N that fully uses the Al at a solution temperature of 1200 °C, with 0.05% total Al and 0.005% O.\n\\[\nAl=0.05-1.125(0.005)=0.0444,\\qquad [Al][N]=10^{-6770/1473+1.033}=2.73\\times10^{-4}\n\\]\n\\[\nN=\\frac{2.73\\times10^{-4}}{0.0444}\\approx\\mathbf{0.0062\\ wt\\%}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Cold and hot working, recrystallization and TMCP"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html",
+    "href": "notes/personal/05-wire-drawing.html",
+    "title": "Wire drawing",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-8c” is the 19 series semester final, question 8(c); “CT” is a class test; “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols (the teacher’s). \\(D_0, A_0\\) before the die and \\(D_f, A_f\\) after it. \\(\\alpha\\) is always the half die angle. \\(r\\) is the reduction in area, \\(\\varepsilon\\) the true strain and \\(L_c\\) the contact length. \\(\\bar Y_f\\) (or \\(Y'\\)) is the average flow stress, \\(P\\) the die pressure, \\(\\mu\\) the friction coefficient, \\(\\phi\\) the redundant work factor and \\(\\eta\\) the deformation efficiency. Dieter writes \\(b\\) and \\(a\\) for before and after, and \\(B=\\mu\\cot\\alpha\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#bar-rod-and-wire",
+    "href": "notes/personal/05-wire-drawing.html#bar-rod-and-wire",
+    "title": "Wire drawing",
+    "section": "2.1 Bar, rod and wire",
+    "text": "2.1 Bar, rod and wire\n\nDieter 635–637; Kalpakjian 436.\n\n\n\n\n\n\n\n\nBar and rod\nWire\n\n\n\n\nSize\nLarge, straight lengths\nGenerally under 5 mm, coiled\n\n\nMachine\nDraw bench: one die, pulled by a chain or hydraulic cylinder\nBlock (capstan) machine: many dies in line\n\n\nLength\nLimited by the bench, about 30 m\nVery long",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#speed-of-the-wire",
+    "href": "notes/personal/05-wire-drawing.html#speed-of-the-wire",
+    "title": "Wire drawing",
+    "section": "2.2 Speed of the wire",
+    "text": "2.2 Speed of the wire\nThe volume passing per second is the same on both sides of the die, so \\(A_0v_0=A_fv_f\\) and\n\\[\n\\boxed{v_0D_0^2=v_fD_f^2}\n\\]\nThe wire speeds up at each die, so each capstan must turn faster than the one before. A stepped-cone machine does this with one motor: each step has the diameter that gives the right surface speed (Dieter 637). Where the speeds do not match, the wire slips on the drum, which makes heat.\nHow many dies? With the same \\(r\\) at each die, \\(D_f=D_0(1-r)^{N/2}\\), so\n\\[\nN=\\frac{2\\ln(D_0/D_f)}{\\ln\\left[1/(1-r)\\right]}\n\\]\nFrom 8 mm to 3.2 mm at \\(r=0.20\\) gives \\(N=8.2\\). Huda (151–152) works through it die by die and takes 8 dies, which stop at 3.28 mm. To reach 3.2 mm with 8 dies, \\(r\\) must be slightly more than 20%.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-advantages",
+    "href": "notes/personal/05-wire-drawing.html#sec-advantages",
+    "title": "Wire drawing",
+    "section": "2.3 Advantages of drawing",
+    "text": "2.3 Advantages of drawing\n\nClose dimensional control\nGood surface finish\nHigher strength and hardness, from cold working\nBetter machinability\nEconomical batch or mass production\nVery high speeds for fine wire\n\n(Merged, “Products and advantages”; Huda 144.)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#parts-of-a-die",
+    "href": "notes/personal/05-wire-drawing.html#parts-of-a-die",
+    "title": "Wire drawing",
+    "section": "3.1 Parts of a die",
+    "text": "3.1 Parts of a die\n\n\n\nRegions of a draw die. Course handout, Ch. 7, Fig. 7.6.\n\n\n\nDieter 635–636.\n\n\n\n\n\n\nRegion\nFunction\n\n\n\n\nEntry (bell)\nDraws lubricant in and builds up its pressure. Does not touch the wire\n\n\nApproach\nThe cone where the reduction happens. Its half angle is \\(\\alpha\\)\n\n\nBearing (land)\nSets the final size. Lets the approach cone be re-ground without changing the exit diameter\n\n\nBack relief\nLets the metal expand slightly on leaving, and prevents abrasion if the drawing stops or the die is out of line",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-die-materials",
+    "href": "notes/personal/05-wire-drawing.html#sec-die-materials",
+    "title": "Wire drawing",
+    "section": "3.2 Die materials",
+    "text": "3.2 Die materials\nQ 16-5c, 20-3a: List some die materials.\n\nKalpakjian 435; Wright 94–98; Bhaduri 659.\n\n\n\n\n\n\n\nMaterial\nUsed for\nWhy\n\n\n\n\nTool steel\nLarge sizes, shaped sections, short runs\nCheap and easy to make, but wears faster\n\n\nCemented carbide (WC with cobalt binder)\nMost wire drawing\nHard and wear resistant; the cobalt gives toughness\n\n\nDiamond, single crystal\nFine wire, 2 µm to 1.5 mm, with the smoothest finish\nHighest wear resistance, but brittle and wears unevenly\n\n\nDiamond, polycrystalline (PCD)\nFine wire\nWears more evenly and is tougher than a single crystal\n\n\nCast steel\nHot drawing\nResists wear at high temperature\n\n\n\nCarbide and diamond are weak in tension, so they are used as small inserts (nibs) supported by a steel casing.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-diamond",
+    "href": "notes/personal/05-wire-drawing.html#sec-diamond",
+    "title": "Wire drawing",
+    "section": "3.3 When to choose a diamond die",
+    "text": "3.3 When to choose a diamond die\nQ 18-7a (first part): Identify practical situations when you would prefer a diamond die over other dies.\nChoose diamond when:\n\nThe wire is fine, about 1.5 mm down to 2 µm (Kalpakjian 435). A little wear is then a large error in size.\nThe run is long and fast. Die life is often about 100 times that of carbide (Wright 96). The die changes saved pay for the higher price.\nThe tolerance is close. The bore keeps its size over a long length of wire.\nThe surface must be very smooth and bright, as for copper magnet wire. Single-crystal diamond takes a very fine polish (Wright 97).\nLow friction matters. In tests on copper, carbide dies generally gave higher friction than diamond (Wright 98–99).\nThe metal is non-ferrous and abrasive or hard, such as tungsten.\n\nDo not choose it for large sizes, shock loading or short runs, because it is brittle and expensive. Wright (97) adds that it seems to react with carbide-forming metals such as iron, which limits its use on steel. Steel is still drawn through diamond, but only through flawless, well-supported stones (Ferrous Wire 345).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#methods-and-lubricants",
+    "href": "notes/personal/05-wire-drawing.html#methods-and-lubricants",
+    "title": "Wire drawing",
+    "section": "4.1 Methods and lubricants",
+    "text": "4.1 Methods and lubricants\nQ 20-3a: Name some lubricants for wire drawing.\n\nBhaduri 656–662; Kalpakjian 436; Wright 75–76 (coatings); Ferrous Wire 369 (brass and bronze).\n\n\n\n\n\n\n\nMethod\nLubricant\nUsed for\n\n\n\n\nDry drawing\nSoap powder (calcium or aluminium stearate), often over lime, borax or phosphate. The wire passes through a soap box\nSteel above about 0.5–1 mm\n\n\nWet drawing\nOil, or an oil-in-water emulsion, with EP additives. Wire and dies are immersed\nNon-ferrous metals and fine steel wire\n\n\nMetal coating\nCopper or tin; brass and bronze also\nHigh-strength steel\n\n\nConversion coating\nPhosphate for steel, oxalate for stainless steel\nCarrier that holds the soap\n\n\n\n“Dry” means that the lubricant is solid, not that there is none.\nWhat lubrication does: lowers the force and the heat, reduces die wear, and improves the surface.\n\nApproximate values. Wright Table 8.1, p. 70. A bright wire does not prove good lubrication.\n\n\nLubrication\n\\(\\mu\\)\nWire surface\n\n\n\n\nThick film\n0.03\nDull, matte\n\n\nBoundary (thin film)\n0.10\nSmooth, bright\n\n\nLocal sticking\n0.15\n“Crow’s feet” cracks\n\n\nGross sticking\n0.25\nHeavy striations, cracking",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-copper",
+    "href": "notes/personal/05-wire-drawing.html#sec-copper",
+    "title": "Wire drawing",
+    "section": "4.2 Why copper or brass coating for high-strength steel",
+    "text": "4.2 Why copper or brass coating for high-strength steel\nQ 18-7a (second part): Explain why copper/brass coating is better as a lubricant for drawing high-strength steel wire.\nHigh-strength steel has a high flow stress, so the die pressure and the temperature are high. Soap or oil can be squeezed out or break down, and steel then touches the die, sticks and scores. A thin copper or brass film solves this:\n\nIt shears easily. Friction force is (real contact area) × (shear strength of the interface). The hard steel underneath keeps the contact area small, and the soft film keeps the shear strength low. Both factors are low, so friction is low.\nIt stays in place. The film is solid and bonded to the steel. It is ductile, so it stretches with the wire over several passes.\nIt separates steel from the die, which prevents pick-up and lengthens die life.\nIt allows heavy drafts. Coppering gives \\(\\mu\\) = 0.08–0.12 and makes drawing at large drafts and pressures easier (Bhaduri 657).\nIt leaves a clean, bright wire when used with wet lubricants (Ferrous Wire 369), and gives some protection from rust.\nIt can be useful in the product. The brass on tyre cord bonds the steel to the rubber (Wright 250).\n\n\n\n\n\n\n\nNoteA limit to the claim\n\n\n\nPhosphate with soap gives even lower friction, \\(\\mu\\) = 0.04–0.06 (Bhaduri 657). Copper or brass is the better choice where the pressure is high, the wire is fine or wet-drawn, or the coating is wanted on the product. Points 1–3 are general friction theory; the books quoted here give only the results.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#ideal-draw-stress",
+    "href": "notes/personal/05-wire-drawing.html#ideal-draw-stress",
+    "title": "Wire drawing",
+    "section": "7.1 Ideal draw stress",
+    "text": "7.1 Ideal draw stress\nWith no friction or redundant work, the work per unit volume is the area under the flow curve:\n\\[\n\\sigma_d=\\int_0^\\varepsilon K\\varepsilon^n\\,d\\varepsilon=\\frac{K\\varepsilon^{n+1}}{n+1}=\\bar Y_f\\,\\varepsilon,\n\\qquad \\bar Y_f=\\frac{K\\varepsilon^n}{n+1},\\qquad \\varepsilon=\\ln\\frac{A_0}{A_f}=\\ln\\frac1{1-r}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-derive",
+    "href": "notes/personal/05-wire-drawing.html#sec-derive",
+    "title": "Wire drawing",
+    "section": "7.2 Derivation with friction and redundant work",
+    "text": "7.2 Derivation with friction and redundant work\nQ 16-5b, 18-8a, 20B-7b: Derive \\(\\sigma_d=Y'(1+\\mu\\cot\\alpha)\\,\\phi\\,\\ln\\dfrac{A_0}{A_f}\\). (The 16 series paper writes \\(\\theta\\) for \\(\\phi\\).)\nAssumptions: the die pressure \\(P\\) and \\(\\mu\\) are constant over the contact, and the average flow stress \\(\\bar Y_f\\) is used.\n\n\n\nForces on the metal inside the die. Pressure and friction act all around the cone. Redrawn from the course notes.\n\n\n1. Contact area. The metal in the die is a frustum of slant length \\(L_c=(r_0-r_f)/\\sin\\alpha\\), where \\(r_0\\) and \\(r_f\\) are the radii:\n\\[\nA_s=\\pi(r_0+r_f)L_c=\\frac{\\pi(r_0^2-r_f^2)}{\\sin\\alpha}=\\frac{A_0-A_f}{\\sin\\alpha}\n\\]\n2. Balance the forces along the axis. The normal force \\(PA_s\\) has the axial component \\(PA_s\\sin\\alpha\\). The friction force \\(\\mu PA_s\\) has the axial component \\(\\mu PA_s\\cos\\alpha\\). Both oppose the pull:\n\\[\nF=PA_s\\sin\\alpha+\\mu PA_s\\cos\\alpha=P(A_0-A_f)(1+\\mu\\cot\\alpha)\\tag{i}\n\\]\n3. Find \\(P\\) from the frictionless case. With \\(\\mu=0\\), (i) must give the ideal force:\n\\[\nP(A_0-A_f)=A_f\\bar Y_f\\ln\\frac{A_0}{A_f}\\tag{ii}\n\\]\n4. Put (ii) in (i) and divide by the drawn area \\(A_f\\):\n\\[\n\\sigma_d=\\frac F{A_f}=\\bar Y_f(1+\\mu\\cot\\alpha)\\ln\\frac{A_0}{A_f}\n\\]\n5. Include redundant work. It raises the flow stress by the factor \\(\\phi\\):\n\\[\n\\boxed{\\sigma_d=\\bar Y_f\\left(1+\\frac{\\mu}{\\tan\\alpha}\\right)\\phi\\,\\ln\\frac{A_0}{A_f}},\\qquad \\phi=0.88+0.12\\frac{D}{L_c}\n\\]\nThis is the Schey equation. Steps 1–4 are the Johnson and Rowe analysis in Dieter (640), and step 5 is his Eq. 19-11 (641). Then \\(F=\\sigma_dA_f\\) and power \\(=Fv_f\\).\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nSeveral of the class notes use the initial area \\(A_0\\) in step 3 and divide by \\(A_0\\) at the end. The result for \\(\\sigma_d\\) is the same. Dieter and the Schey equation use \\(A_f\\), which is correct because the pull acts on the drawn wire. Always use \\(F=\\sigma_dA_f\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-sachs",
+    "href": "notes/personal/05-wire-drawing.html#sec-sachs",
+    "title": "Wire drawing",
+    "section": "7.3 The other derivation: Sachs",
+    "text": "7.3 The other derivation: Sachs\nDieter (639–640) and Bhaduri (662–665) balance the forces on a thin slice instead. This gives the version with back pull, so it is worth knowing. For a slice of diameter \\(D\\) with \\(B=\\mu\\cot\\alpha\\):\n\\[\nD\\,d\\sigma_x=-2\\left[\\sigma_x+p(1+B)\\right]dD\n\\]\nFor wire the yield condition is \\(p+\\sigma_x=\\sigma_0\\). Put \\(p=\\sigma_0-\\sigma_x\\):\n\\[\n\\frac{d\\sigma_x}{B\\sigma_x-\\sigma_0(1+B)}=\\frac{2\\,dD}{D}\n\\]\nIntegrate from the entry (\\(D=D_0\\), \\(\\sigma_x=\\sigma_b\\), the back pull) to the exit (\\(D=D_f\\)):\n\\[\n\\boxed{\\sigma_d=\\sigma_0\\,\\frac{1+B}{B}\\left[1-(1-r)^B\\right]+\\sigma_b(1-r)^B}\n\\]\nWith strain hardening, use \\(\\bar Y_f\\) for \\(\\sigma_0\\). Redundant work is not included.\nThe two compared (Dieter 640–641). A 10 mm stainless wire, \\(r=0.20\\), \\(\\alpha=6°\\), \\(\\mu=0.09\\), \\(\\sigma=1300\\,\\varepsilon^{0.30}\\) MPa. Here \\(B=0.857\\), \\(\\varepsilon=0.223\\) and \\(\\bar Y_f=637\\) MPa.\n\nSachs: \\(637\\times\\dfrac{1.857}{0.857}\\left[1-0.8^{0.857}\\right]=240\\) MPa\nForce balance: \\(637\\times1.857\\times\\ln1.25=264\\) MPa\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nDieter then gives the force as 12.06 kN and the power at 3 m/s as 36.18 kW. He has reduced the diameter by 20%, from 10 to 8 mm. A 20% reduction in area leaves \\(0.8\\times78.5=62.8\\) mm², so the force is \\(240\\times62.8=15.1\\) kN and the power is 45 kW.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-optimum",
+    "href": "notes/personal/05-wire-drawing.html#sec-optimum",
+    "title": "Wire drawing",
+    "section": "8.1 Finding the optimum die angle",
+    "text": "8.1 Finding the optimum die angle\nQ 18 CT4-2: How do you find the minimum die angle in wire drawing? (This means the angle that gives the minimum force.)\nBy experiment or graph. Draw the same wire at the same reduction and lubrication through dies of different angle, and measure the force. Plot \\(\\sigma_d\\) against \\(\\alpha\\). The lowest point is \\(\\alpha^*\\).\nBy calculation. Write the draw stress in terms of \\(\\alpha\\) and set the derivative to zero. For small angles \\(\\tan\\alpha\\approx\\sin\\alpha\\approx\\alpha\\), and \\(\\Delta=c\\,\\alpha\\) with \\(c=\\left[1+\\sqrt{1-r}\\right]^2/r\\). The teacher’s equation gives\n\\[\n\\frac{\\sigma_d}{\\bar Y_f\\,\\varepsilon}=\\left(1+\\frac\\mu\\alpha\\right)(0.88+0.12\\,c\\,\\alpha)\n=\\underbrace{0.88+0.12\\,c\\mu}_{\\text{constant}}+\\underbrace{\\frac{0.88\\mu}{\\alpha}}_{\\text{friction}}+\\underbrace{0.12\\,c\\,\\alpha}_{\\text{redundant}}\n\\]\nDifferentiate with respect to \\(\\alpha\\):\n\\[\n-\\frac{0.88\\mu}{\\alpha^2}+0.12\\,c=0\\quad\\Rightarrow\\quad\n\\boxed{\\alpha^*=\\sqrt{\\frac{0.88\\,\\mu}{0.12\\,c}}=\\frac{2.71\\sqrt{\\mu r}}{1+\\sqrt{1-r}}\\ \\text{rad}}\n\\]\nSo \\(\\alpha^*\\) increases with friction and with reduction, as the graph shows.\nThis version is worked out here from the teacher’s \\(\\phi\\). Wright (35) does the same with \\(\\phi=0.8+\\Delta/4.4\\) and gets \\(1.89\\) in place of \\(2.71\\). For \\(\\mu=0.07\\), \\(r=0.36\\), the constants give 13.7° and 9.5°.\nIn practice:\n\nThe curve is flat near the minimum. In the 2.5 → 2.0 mm problem below, \\(\\sigma_d\\) stays between 94.8 and 96.8 MPa from 10° to 20°.\nAngles below the optimum are often chosen, because low \\(\\Delta\\) gives less die wear, less hardening and less risk of centre burst (Wright 92–93).\nCommon half angles are 6–10° (Dieter 643). Typical optimum values are 24° for aluminium, 12° for copper and 6° for steel (Bhaduri 669).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-both",
+    "href": "notes/personal/05-wire-drawing.html#sec-both",
+    "title": "Wire drawing",
+    "section": "8.2 Friction up and die angle down together",
+    "text": "8.2 Friction up and die angle down together\nQ 20-3b: How would the force change if friction increases while the die angle is reduced, and why might the two effects not cancel?\nAnswer: the force normally rises. The two changes do not oppose each other in the friction term. They add.\n\nThe friction term is \\(\\mu\\cot\\alpha\\). A higher \\(\\mu\\) raises it, and a smaller \\(\\alpha\\) raises it again, because the contact length is longer. The two multiply.\nThe only saving is in redundant work, which falls with \\(\\alpha\\). At small angles it is already a small part of the total, so there is little to save.\nThe two depend on different things: friction on \\(\\mu\\) and contact area, redundant work on \\(\\Delta\\). There is no reason for equal and opposite changes.\nMore friction also means more heat. The lubricant may break down, and \\(\\mu\\) then rises further.\n\nExample, \\(r=0.20\\), using the Schey equation:\n\n\n\n\n\\(\\alpha=12°\\), \\(\\mu=0.05\\)\n\\(\\alpha=6°\\), \\(\\mu=0.10\\)\nChange\n\n\n\n\nFriction factor \\(1+\\mu\\cot\\alpha\\)\n1.24\n1.95\n+58%\n\n\nRedundant factor \\(\\phi\\)\n1.33\n1.11\n−17%\n\n\n\\(\\sigma_d/(\\bar Y_f\\varepsilon)\\)\n1.64\n2.16\n+31%\n\n\n\nWhen the force could stay the same or fall: if the die started well above the optimum angle, and friction rose only slightly. A lower angle can also help a thick lubricant film to form, which lowers \\(\\mu\\) (Wright 91). So the net effect depends on where the die is relative to \\(\\alpha^*\\), and \\(\\alpha^*\\) itself moves up when \\(\\mu\\) rises.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-rmax",
+    "href": "notes/personal/05-wire-drawing.html#sec-rmax",
+    "title": "Wire drawing",
+    "section": "9.1 Derivation with all the work included",
+    "text": "9.1 Derivation with all the work included\nQ 18 CT4-1: Calculate the maximum reduction possible considering all the work done.\nThe drawn wire carries the pull. The limit is reached when the draw stress equals the flow stress of the wire leaving the die, \\(\\sigma_d=\\sigma_\\varepsilon\\).\n\n\n\nThe limit is where the draw stress curve meets the flow curve. Losses (\\(\\eta&lt;1\\)) raise the draw stress curve, so the two meet sooner. Dieter Fig. 19-8, p. 644.\n\n\nWith \\(\\sigma=K\\varepsilon^n\\) and friction and redundant work included through \\(\\eta\\) (Dieter 644–645):\n\\[\n\\sigma_d=\\frac1\\eta\\int_0^\\varepsilon K\\varepsilon^n\\,d\\varepsilon=\\frac{K\\varepsilon^n\\cdot\\varepsilon}{\\eta(n+1)}=\\frac{\\sigma_\\varepsilon\\,\\varepsilon}{\\eta(n+1)}\n\\]\nSetting \\(\\sigma_d=\\sigma_\\varepsilon\\):\n\\[\n\\varepsilon_\\text{max}=\\eta(n+1)\n\\quad\\Rightarrow\\quad\n\\left(\\frac{A_0}{A_f}\\right)_\\text{max}=e^{\\eta(n+1)}\n\\quad\\Rightarrow\\quad\n\\boxed{r_\\text{max}=1-e^{-\\eta(n+1)}}\n\\]\nWith typical losses, \\(\\eta=0.65\\) and \\(n=0\\): \\(r_\\text{max}=1-e^{-0.65}=0.478\\approx\\mathbf{48\\%}\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-63",
+    "href": "notes/personal/05-wire-drawing.html#sec-63",
+    "title": "Wire drawing",
+    "section": "9.2 Proof of 63%",
+    "text": "9.2 Proof of 63%\nQ 17-6a: Prove that the maximum possible reduction in wire drawing is 63%.\nState the conditions first: ideal work only, with no friction and no redundant work (\\(\\eta=1\\)), and a perfectly plastic metal that does not strain harden (\\(n=0\\), so \\(\\sigma=Y\\) is constant).\n\\[\n\\sigma_d=Y\\ln\\frac{A_0}{A_f}=Y\\ln\\frac1{1-r}\n\\]\nThe wire outside the die yields when \\(\\sigma_d=Y\\), so\n\\[\n\\ln\\frac1{1-r_\\text{max}}=1\\;\\Rightarrow\\;\\frac1{1-r_\\text{max}}=e\\;\\Rightarrow\\;\nr_\\text{max}=1-\\frac1e=1-\\frac1{2.718}=0.632\\approx\\mathbf{63\\%}\n\\]\nFor example, a 10 mm rod could at best be drawn to 6.1 mm in one pass (Kalpakjian 433).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-n",
+    "href": "notes/personal/05-wire-drawing.html#sec-n",
+    "title": "Wire drawing",
+    "section": "9.3 Why the limit rises with \\(n\\)",
+    "text": "9.3 Why the limit rises with \\(n\\)\nQ 18-8c: Explain why the maximum reduction per pass should increase as \\(n\\) increases.\n\nThe equation gives \\(\\varepsilon_\\text{max}=\\eta(n+1)\\), which rises with \\(n\\).\nPhysical reason: the metal hardens as it passes through the die. The draw stress depends on the average flow stress, \\(\\bar Y_f=\\sigma_\\varepsilon/(n+1)\\), while the wire that carries the pull has the final flow stress \\(\\sigma_\\varepsilon\\). The larger \\(n\\) is, the stronger the exit wire is compared with the average, so it can carry a bigger reduction before yielding.\n\n\n\n\n\\(r_\\text{max}\\)\n\\(n=0\\)\n\\(n=0.2\\)\n\\(n=0.5\\)\n\n\n\n\n\\(\\eta=1\\)\n63%\n70%\n78%\n\n\n\\(\\eta=0.65\\)\n48%\n54%\n62%\n\n\n\nAfter several passes the wire is already hardened and \\(n\\) falls towards zero, so the allowable reduction falls too (Dieter 645).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#working-limit",
+    "href": "notes/personal/05-wire-drawing.html#working-limit",
+    "title": "Wire drawing",
+    "section": "9.4 Working limit",
+    "text": "9.4 Working limit\nReal passes stay well below the maximum. The pull is rarely above 60% of the strength of the drawn wire (Wright 3). Breaks become frequent when \\(\\sigma_d/\\bar Y_f\\) goes above about 0.7 (Wright 168), because even very small flaws then grow.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-p-20",
+    "href": "notes/personal/05-wire-drawing.html#sec-p-20",
+    "title": "Wire drawing",
+    "section": "11.1 2.5 mm to 2.0 mm",
+    "text": "11.1 2.5 mm to 2.0 mm\nQ 17-6b, 19-8c, 20B-2b, 20 CT-2: Wire is drawn through a die with entrance angle 15°, from 2.5 mm to 2.0 mm. \\(K\\) = 205 MPa, \\(\\mu\\) = 0.07, \\(n\\) = 0.2. Find the draw stress and the draw force.\nAreas and strain\n\\[\nA_0=\\frac\\pi4(2.5)^2=4.909\\ \\text{mm}^2,\\quad A_f=\\frac\\pi4(2.0)^2=3.142\\ \\text{mm}^2,\\quad\n\\varepsilon=\\ln\\frac{4.909}{3.142}=0.446\n\\]\nAverage flow stress\n\\[\n\\bar Y_f=\\frac{K\\varepsilon^n}{1+n}=\\frac{205(0.446)^{0.2}}{1.2}=145.4\\ \\text{MPa}\n\\]\nRedundant work factor\n\\[\nD=\\frac{2.5+2.0}2=2.25\\ \\text{mm},\\quad L_c=\\frac{2.5-2.0}{2\\sin15°}=0.966\\ \\text{mm},\\quad\n\\phi=0.88+0.12\\,\\frac{2.25}{0.966}=1.16\n\\]\nDraw stress\n\\[\n\\sigma_d=145.4\\left(1+\\frac{0.07}{\\tan15°}\\right)(1.16)(0.446)=\\mathbf{94.9\\ MPa}\n\\]\nDraw force\n\\[\nF=\\sigma_dA_f=94.9\\times3.142=\\mathbf{298\\ N}\n\\]\nCheck: the drawn wire has a flow stress of \\(205(0.446)^{0.2}=174\\) MPa, so the pull is 54% of it and the pass is possible. The efficiency is \\(1/(1.261\\times1.16)=0.68\\).\n\n\n\n\n\n\nNoteTwo things to watch\n\n\n\n\nThe course notes print 94.1 MPa and 295.5 N. Their steps are right, but the last multiplication gives 94.9 MPa.\nThe 17 series paper does not give \\(n\\). Say what you assume. With \\(n=0.2\\), as in the other papers, the answer is as above. With \\(n=0\\) (no hardening), \\(\\bar Y_f=205\\) MPa, \\(\\sigma_d=133.8\\) MPa and \\(F=420\\) N.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-p-21",
+    "href": "notes/personal/05-wire-drawing.html#sec-p-21",
+    "title": "Wire drawing",
+    "section": "11.2 2.5 mm to 2.1 mm",
+    "text": "11.2 2.5 mm to 2.1 mm\nQ 17 CT4-3: Wire of 2.5 mm is drawn through a 2.1 mm opening. Entrance angle 18°, \\(\\mu\\) = 0.08, \\(K\\) = 450 MPa, \\(n\\) = 0.26. Find (a) the area reduction, (b) the draw stress and (c) the draw force.\n(a) \\(A_0=4.909\\) mm², \\(\\;A_f=\\dfrac\\pi4(2.1)^2=3.464\\) mm²\n\\[\nr=\\frac{4.909-3.464}{4.909}=0.294=\\mathbf{29.4\\%}\n\\]\n(b)\n\\[\n\\varepsilon=\\ln\\frac{4.909}{3.464}=0.349,\\qquad \\bar Y_f=\\frac{450(0.349)^{0.26}}{1.26}=271.6\\ \\text{MPa}\n\\]\n\\[\nD=2.30\\ \\text{mm},\\quad L_c=\\frac{2.5-2.1}{2\\sin18°}=0.647\\ \\text{mm},\\quad \\phi=0.88+0.12\\,\\frac{2.30}{0.647}=1.306\n\\]\n\\[\n\\sigma_d=271.6\\left(1+\\frac{0.08}{\\tan18°}\\right)(1.306)(0.349)=\\mathbf{154.2\\ MPa}\n\\]\n(c) \\(F=154.2\\times3.464=\\mathbf{534\\ N}\\)",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-curl",
+    "href": "notes/personal/05-wire-drawing.html#sec-curl",
+    "title": "Wire drawing",
+    "section": "12.1 What curling is",
+    "text": "12.1 What curling is\nQ 16-5a, 17 CT4-4, 18 CT4-4: What is the curling effect in wire drawing?\nFCC metals (copper, aluminium, austenitic steel): the grains lengthen along the wire and get thinner in all directions across it.\nBCC metals (ferritic and pearlitic steel): the grains lengthen along the wire, but seen in cross section they become flat ribbons that bend and fold around each other. This is the curling effect.\n\n\n\nFolded structure of drawn steel wire. Course notes.\n\n\nCause\n\nDrawing turns the grains until a \\(\\langle110\\rangle\\) direction lies along the wire axis. This is the fibre texture of BCC metals (Dieter 238; Meyers 398).\nIn this position the active slip directions let each grain get thinner in only one transverse direction. The grain deforms in plane strain and becomes a ribbon.\nThe wire as a whole must stay round. Neighbouring ribbons can only stay in contact if they bend around one another.\n\nResult: the bending needs extra dislocations, so the wire hardens more than an FCC metal would.\nThe course notes describe the folding and the extra dislocations, but not why it happens. Steps 2–3 are from W. F. Hosford, Microstructural Changes During Deformation of [011] Fiber-Textured Metals, AIME, 1964 (abstract).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-stainless",
+    "href": "notes/personal/05-wire-drawing.html#sec-stainless",
+    "title": "Wire drawing",
+    "section": "12.2 Ferritic or austenitic stainless steel?",
+    "text": "12.2 Ferritic or austenitic stainless steel?\nQ 20-3c (first part): Which is susceptible to curling, and why?\nFerritic stainless steel, because it is BCC. It develops the single \\(\\langle110\\rangle\\) fibre texture, its grains deform in plane strain, and they must curl to stay together.\nAustenitic stainless steel is FCC. Its fibre texture is \\(\\langle111\\rangle+\\langle100\\rangle\\) (Meyers 398). More slip directions are then balanced around the wire axis, so the grains can get thinner evenly in all transverse directions and do not need to curl.\nAustenitic steel still hardens strongly in drawing, for a different reason: lean grades such as 301 partly transform to martensite as they deform (Wright 235–236).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-carbon",
+    "href": "notes/personal/05-wire-drawing.html#sec-carbon",
+    "title": "Wire drawing",
+    "section": "12.3 Effect of carbon",
+    "text": "12.3 Effect of carbon\nQ 20-3c (second part): Effect of C% on strain hardening of cold drawn wire. Q 17-8a: Sources of additional strength in high-carbon wire compared with low-carbon steel.\n\n\n\nStrength of cold drawn wire against true strain, for different carbon contents. Course notes. The lowest mark, “5”, should read 0.5 GPa.\n\n\nMore carbon raises both the starting strength and the rate of hardening. In the course notes, low-carbon wire strengthens about linearly with strain and high-carbon wire exponentially.\nSources of the extra strength in high-carbon wire\n\nMore pearlite. Hard cementite plates block dislocations in the ferrite between them. The Brinell hardness is about 650 for cementite and 82 for iron (Ferrous Wire 240).\nFiner spacing with strain. Drawing thins the plates and brings them closer together, so dislocations have less room to move. The spacing becomes even smaller than after patenting (Bhaduri 656).\nFolding of the lamellae. Ferrite and, if thin enough, cementite plates bend and curl, which stores extra dislocations in both (Merged).\nMore ferrite–cementite interface, which raises the stored energy and the folding (Merged).\nStrain aging. High-carbon wire gets hotter in drawing, which raises its strength further (Ferrous Wire 248).\n\nLow-carbon steel has little pearlite, so it gains mainly from dislocations and curling in the ferrite.\nThe cementite must be thin to bend without breaking. Plates thicker than about 0.1 µm do not deform plastically (Ferrous Wire 255). That is why high-carbon rod is patented before drawing.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-patent",
+    "href": "notes/personal/05-wire-drawing.html#sec-patent",
+    "title": "Wire drawing",
+    "section": "12.4 Patenting",
+    "text": "12.4 Patenting\nPatenting heats steel above its upper critical temperature, then transforms it in a lead or salt bath to fine pearlite. It gives the best combination of strength and ductility for drawing (Dieter 638). Strengths can reach 4.8 GPa (Bhaduri 656).\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nLead bath temperature: about 300 °C in the recorded lecture and 315 °C in Dieter (638), but 450–550 °C in Bhaduri (656) and 510–649 °C in Ferrous Wire (478). The higher range fits the purpose: fine pearlite forms near 500–600 °C, while near 300 °C the product is bainite. If asked, give about 500 °C and mention the lecture’s value.\nCarbon content: above 0.25% C in Dieter (638), above 0.45% C in Bhaduri (656).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#heat",
+    "href": "notes/personal/05-wire-drawing.html#heat",
+    "title": "Wire drawing",
+    "section": "15.1 Heat",
+    "text": "15.1 Heat\nNearly all the work becomes heat, so the average temperature rise in one pass is (Wright 44)\n\\[\n\\Delta T\\approx\\frac{\\sigma_d}{\\rho C}\n\\]\nExample (Wright 45): steel with \\(\\sigma_d=330\\) MPa, \\(\\rho=7.8\\) g/cm³ and \\(C=0.461\\) J/g·°C gives \\(\\Delta T=330/(7.8\\times0.461)=92\\) °C in one pass. The surface is briefly much hotter, because friction heat is made there.\nOver many dies the heat builds up. It breaks down the lubricant and causes strain aging in high-carbon steel. The dies remove little of it (Dieter 637–638), so the drums, and in wet drawing the wire itself, are cooled.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-burst",
+    "href": "notes/personal/05-wire-drawing.html#sec-burst",
+    "title": "Wire drawing",
+    "section": "15.2 Defects",
+    "text": "15.2 Defects\n\nDieter 638; Wright 38, 66–67, 92, 164–167; Kalpakjian 436.\n\n\n\n\n\n\n\nDefect\nCause\nRemedy\n\n\n\n\nCentre burst (chevron, cupping)\nTension at the centre from high \\(\\Delta\\): large angle, light reduction\nSmaller die angle, larger reduction, clean and sound rod\n\n\nSeams, slivers, pipe\nAlready in the starting rod\nBetter rod, inspection\n\n\nScratches, die marks\nPoor lubrication, worn die, scale\nClean the rod, polish the die\n\n\nCrow’s feet\nLocal sticking to the die\nBetter lubrication\n\n\nBreaks\nDraw stress too high, flaws, bad welds\nLower reduction and friction\n\n\n\n\n\n\n\n\n\nNoteReading Dieter on centre burst\n\n\n\nDieter (638) says it “will occur for low die angles at low reductions, and as \\(\\alpha\\) increases the critical reduction for freedom from center burst increases”. This does not mean that low angles are dangerous. At a low angle only very light passes burst. At a larger angle, heavier passes burst too. Both parts say the same thing: keep \\(\\Delta\\) low.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
+    "objectID": "notes/personal/05-wire-drawing.html#sec-residual",
+    "href": "notes/personal/05-wire-drawing.html#sec-residual",
+    "title": "Wire drawing",
+    "section": "15.3 Residual stress",
+    "text": "15.3 Residual stress\n\n\n\n\n\n\n\n\n\nReduction\nSurface\nCentre\nEffect\n\n\n\n\nVery light\nCompression\nTension\nBetter fatigue life\n\n\nNormal commercial\nTension\nCompression\nRisk of stress-corrosion cracking; warping if a layer is machined off\n\n\n\nThe change comes at about 1% reduction in Dieter (648) and “a few percent” in Kalpakjian (436). The recorded lecture calls 10–15% light and 25–30% heavy.\n\n\n\nLongitudinal residual stress in cold-drawn brass wire. It increases with the half die angle and is highest at reductions of 15 to 35%. Dieter Fig. 19-10, p. 649.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Wire drawing"
+    ]
+  },
+  {
     "objectID": "notes/personal/03-rolling.html",
     "href": "notes/personal/03-rolling.html",
     "title": "Rolling and roll pass design",
@@ -2584,7 +3184,7 @@
     "href": "notes/index.html#study-notes",
     "title": "Notes",
     "section": "Study notes",
-    "text": "Study notes\nCourse notes and textbooks combined, with past questions answered.\n\nFundamentals of elasticity and plasticity\nForging\nRolling and roll pass design",
+    "text": "Study notes\nCourse notes and textbooks combined, with past questions answered.\n\nFundamentals of elasticity and plasticity\nForging\nRolling and roll pass design\nExtrusion\nWire drawing\nSheet metal and superplastic forming\nCold and hot working, recrystallization and TMCP",
     "crumbs": [
       "Notes"
     ]
@@ -3636,7 +4236,7 @@
     "href": "notes/merged/03-rolling.html#designing-a-schedule",
     "title": "Rolling and roll pass design",
     "section": "12.2 Designing a schedule",
-    "text": "12.2 Designing a schedule\nA 0.2% C steel billet 120 × 120 mm and 12 m long is rolled from 1140 °C to 12 mm deformed bars, using 4 roughing passes, intermediate passes and 4-strand slitting. No pass may reduce the area by more than 30%. Design the schedule. (Book Problem 18)\nThe section before slitting is about \\(60\\times15 = 900\\) mm², or 225 mm² per strand. The final bar is \\(\\frac\\pi4(12)^2 = 113.1\\) mm².\n\n\n\nPass\nReduction\nArea (mm²)\n\n\n\n\nBillet\n\n14,400\n\n\nRP-1\n30%\n10,080\n\n\nRP-2\n30%\n7,056\n\n\nRP-3\n30%\n4,939\n\n\nRP-4\n30%\n3,457\n\n\nIP-1\n30%\n2,420\n\n\nIP-2\n30%\n1,694\n\n\nIP-3\n30%\n1,186\n\n\nIP-4, then slitting\n24%\n901, that is 4 × 225\n\n\nFP-1\n20%\n180\n\n\nFP-2\n20%\n144\n\n\nFP-3\n20%\n115\n\n\n\n4 roughing + 4 intermediate + 3 finishing = 11 passes. The last area is slightly above 113.1 mm²; a reduction of 20.5% in each finishing pass gives it exactly.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook 61 prints the billet as “120 × 10 mm” (its area is given as 14,400 mm²), the third area as 5,040 mm² (30% gives 4,939), and the last intermediate pass as “IP-24”.\n\n\nTwo further problems follow in the book without solutions (p. 62). They refer to “Problem 7”, which is this one.\n\nIf the billet is 0.2% C steel and the same schedule is used, what will be the final rolling temperature, the microstructure and the properties of the bars? Ignore the effect of grain size.\nHow much does slitting increase the productivity over ordinary rolling? Each pass before slitting takes 10 s, and after it the time is proportional to the length.\n\nSources: Book 61–62.",
+    "text": "12.2 Designing a schedule\nA 0.2% C steel billet 120 × 120 mm and 12 m long is rolled from 1140 °C to 12 mm deformed bars, using 4 roughing passes, intermediate passes and 4-strand slitting. No pass may reduce the area by more than 30%. Design the schedule. (Book Problem 18)\nThe section before slitting is about \\(60\\times15 = 900\\) mm², or 225 mm² per strand. The final bar is \\(\\frac\\pi4(12)^2 = 113.1\\) mm².\n\n\n\nPass\nReduction\nArea (mm²)\n\n\n\n\nBillet\n\n14,400\n\n\nRP-1\n30%\n10,080\n\n\nRP-2\n30%\n7,056\n\n\nRP-3\n30%\n4,939\n\n\nRP-4\n30%\n3,457\n\n\nIP-1\n30%\n2,420\n\n\nIP-2\n30%\n1,694\n\n\nIP-3\n30%\n1,186\n\n\nIP-4, then slitting\n24%\n901, that is 4 × 225\n\n\nFP-1\n20%\n180\n\n\nFP-2\n20%\n144\n\n\nFP-3\n20%\n115\n\n\n\n4 roughing + 4 intermediate + 3 finishing = 11 passes. The last area is slightly above 113.1 mm²; a reduction of 20.5% in each finishing pass gives it exactly.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nBook 61 prints the billet as “120 × 10 mm” (its area is given as 14,400 mm²), the third area as 5,040 mm² (30% gives 4,939), and the last intermediate pass as “IP-24”.\n\n\nTwo further problems follow in the book without solutions (p. 62, its Problems 8 and 9). They refer to “Problem 7”, which is the schedule above. Both are solved for this page, so the assumptions are ours and not the book’s.\n\n12.2.1 Final temperature, structure and properties\nThe billet is 0.2% C steel and the same schedule is used. What will be the final rolling temperature, the microstructure and the properties of the bars? Ignore the effect of grain size. (Book p. 62, “Problem 8”)\nAssumptions\n\nTimes: the book gives none here, so use those of the next problem: 10 s for each pass up to slitting, then in proportion to the length. Each pass time includes the gap before the next pass.\nHeat: radiation and deformation only, with \\(\\varepsilon C_s=4\\), \\(s=0.166\\) kcal/(kg °C) (695 J/(kg K)) and \\(n=0.25\\).\nFlow stress: \\(\\sigma=250\\) MPa in every pass, the value given for this billet in the 20 series final (question 8b).\nShape: square up to slitting, then four round strands. Slitting itself takes no time.\nFinishing passes: 20.5% each, to end at exactly 113.1 mm².\n\nMethod. \\(V=0.12^2\\times12=0.1728\\) m³ and \\(M=1356\\) kg. Slitting divides the bar lengthwise, so each strand is as long as the bar it came from: \\(0.1728/(900\\times10^{-6})=192\\) m. In each pass\n\\[\nT_\\text{out}=T_\\text{in}+\\frac{\\sigma\\varepsilon}{(n+1)\\rho C_p}-\\frac{4zF}{0.166M}\\left[\\left(\\frac{T_\\text{in}}{100}\\right)^4-74\\right]\n\\]\nwith \\(T_\\text{in}\\) in K inside the bracket, and \\(F\\) the surface of the incoming bar, or of all four strands.\nFirst pass: \\(F=4(0.12)(12)+2(0.12)^2=5.79\\) m² and \\(\\varepsilon=\\ln(1/0.7)=0.357\\). The rise is 13.1 °C and the drop 11.4 °C, so \\(T=1140+13.1-11.4=1141.7\\) °C.\nNinth pass, the first after slitting: each strand is 16.9 mm in diameter and 192 m long, so \\(F=4\\pi(0.0169)(192)=40.8\\) m². The flat would have had only 28.8 m².\n\n\n\n\n\n\n\n\n\n\n\n\n\nPass\nArea (mm²)\nLength (m)\nTime (s)\n\\(F\\) (m²)\nRise (°C)\nDrop (°C)\nTemperature after (°C)\n\n\n\n\nRP-1\n10,080\n17.1\n10\n5.8\n13.1\n11.4\n1142\n\n\nRP-2\n7,056\n24.5\n10\n6.9\n13.1\n13.6\n1141\n\n\nRP-3\n4,939\n35.0\n10\n8.2\n13.1\n16.2\n1138\n\n\nRP-4\n3,457\n50.0\n10\n9.8\n13.1\n19.2\n1132\n\n\nIP-1\n2,420\n71.4\n10\n11.8\n13.1\n22.6\n1122\n\n\nIP-2\n1,694\n102\n10\n14.1\n13.1\n26.2\n1109\n\n\nIP-3\n1,186\n146\n10\n16.8\n13.1\n30.2\n1092\n\n\nIP-4\n900 = 4 × 225\n192\n10\n20.1\n10.1\n34.3\n1068\n\n\nFP-1\n4 × 178.9\n241.5\n12.6\n40.8\n8.4\n81.7\n995\n\n\nFP-2\n4 × 142.2\n303.7\n15.8\n45.8\n8.4\n92.0\n911\n\n\nFP-3\n4 × 113.1\n382.0\n19.9\n51.4\n8.4\n98.7\n821\n\n\n\nFinal rolling temperature ≈ 820 °C. Most of the heat is lost after slitting, when the surface is large and the passes are longer.\n\n\n\n\n\n\nNoteHow far to trust 820 °C\n\n\n\nThe answer depends mainly on the assumed times and flow stress:\n\n\n\n\n\n\n\nChange\nFinal temperature (°C)\n\n\n\n\nAs above\n821\n\n\nDrop worked out continuously as the bar cools, not from the temperature at the start of the pass\n850\n\n\n\\(\\sigma=150\\) MPa\n802\n\n\n\\(\\sigma=450\\) MPa, as in Book Problem 16\n855\n\n\nEvery pass takes 5 s, as in the 20 series final\n1046\n\n\n\nConvection and contact with the rolls and guides are left out; they would lower it. Gupta gives 850–950 °C as the usual finishing temperature for rounds (p. 222).\n\n\nMicrostructure\n\nOn the Fe–C diagram a 0.2% C steel becomes fully austenitic at about 850 °C (the \\(A_3\\) line, read from Kalpakjian Fig. 4.6, p. 142). Every pass but the last therefore ends in the austenite range, where the steel recrystallizes between passes.\nThe last pass ends close to \\(A_3\\). On cooling, the change starts somewhat below the equilibrium line (Gupta p. 66), so the steel can still be mostly austenite. If ferrite has already formed, it is deformed and the grains are slightly elongated.\nThe bars are assumed to cool in air. Ferrite forms first at the austenite grain boundaries, and the remaining austenite changes to pearlite at about 727 °C. By the lever rule, with 0.022% C in ferrite and 0.77% C in pearlite:\n\n\\[\n\\text{pearlite}=\\frac{0.20-0.022}{0.77-0.022}=0.24,\\qquad \\text{ferrite}=0.76\n\\]\nAbout 76% ferrite and 24% pearlite. Air cooling is faster than equilibrium, so the real bar has a little more pearlite, and finer.\nProperties. With grain size ignored, the properties follow from the amounts of ferrite and pearlite, that is from the carbon content. So the typical values for as-rolled AISI 1020 steel apply (Kalpakjian Table 5.3, p. 175):\n\n\n\n\n\n\n\n\n\n\nTensile strength\nYield strength\nElongation in 50 mm\nReduction of area\nHardness\n\n\n\n\n448 MPa\n346 MPa\n36%\n59%\n143 HB\n\n\n\nThe bars are soft, ductile and easy to weld, with moderate strength. In practice the low finishing temperature would give finer grains and a higher yield strength. Water quenching after the last pass (TMT) would give more than 500 MPa (Gupta p. 70).\n\n\n12.2.2 Gain in productivity\nHow much does slitting increase the productivity over conventional rolling? Each pass before slitting takes 10 s, and after it the time is proportional to the length of the workpiece. (Book p. 62, “Problem 9”)\nAssumptions\n\nThe same billet is rolled both ways, and the first 8 passes are the same.\nThe conventional mill rolls the 900 mm² bar as one strand to 113.1 mm². It uses as few passes as the 30% limit allows.\nThe last pass before slitting gives 192 m in 10 s. The same rate holds afterwards, so \\(z=10\\,L/192\\) s, with \\(L\\) the length after the pass. The four strands are rolled side by side.\nOne billet is finished before the next one starts.\n\nWith slitting. Each strand grows from 192 m to 241.5, 303.7 and 382.0 m:\n\\[\nz=8\\times10+(12.6+15.8+19.9)=80+48.3=\\mathbf{128.3\\ s}\n\\]\nConventional. \\(n=\\dfrac{\\ln(900/113.1)}{\\ln(1/0.7)}=5.8\\), so 6 passes of 29.2%:\n\n\n\nPass\n9\n10\n11\n12\n13\n14\n\n\n\n\nArea (mm²)\n637\n451\n319\n226\n160\n113.1\n\n\nLength (m)\n271\n383\n542\n765\n1081\n1528\n\n\nTime (s)\n14.1\n20.0\n28.2\n39.9\n56.3\n79.6\n\n\n\n\\[\nz=80+238.1=\\mathbf{318.1\\ s}\n\\]\nComparison. Both make the same 1356 kg of bar, so the productivity is inversely proportional to the time:\n\\[\n\\frac{318.1}{128.3}=2.48\\quad\\Rightarrow\\quad\\textbf{about 150\\% more output}\n\\]\nThat is 38.1 t/h instead of 15.4 t/h. Slitting also saves three passes, since \\(6-3=3\\).\n\n\n\n\n\n\nNoteIf the assumptions change\n\n\n\n\nConventional passes as light as the finishing passes (20.6%): 9 passes are needed, 418 s in total. Slitting then gives 3.26 times the output, or 226% more.\nContinuous mill, with a billet in every stand: the slowest pass sets the output. It is the last one in both cases, 79.6 s against 19.9 s, so slitting gives 4 times the output, one for each strand. This is the upper limit.\n\nThe single strand would also be 1528 m long and, with the drop worked out continuously, would cool to about 700 °C before the last pass. At these speeds conventional rolling from this billet would not be practical. A real mill would run faster or use a smaller billet.\n\n\nSources: Book 61–62; solutions worked out for this page, with data from Kalpakjian & Schmid, Manufacturing Engineering and Technology, 8th ed. SI, and Gupta, Steel Rolling (2021).",
     "crumbs": [
       "Notes",
       "Merged course notes",
@@ -5177,6 +5777,654 @@
       "Notes",
       "Study notes",
       "Forging"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html",
+    "href": "notes/personal/04-extrusion.html",
+    "title": "Extrusion",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-8a” is the 19 series semester final, question 8(a); “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols. \\(A_0, D_0\\) and \\(A_f, D_f\\) are the area and diameter of the billet and the product. \\(R=A_0/A_f\\) is the extrusion ratio, \\(L\\) the length of billet in the container and \\(\\alpha\\) the semi-die angle. \\(K\\) is the extrusion constant. The strength coefficient in \\(\\sigma=K\\varepsilon^n\\) is written \\(K_s\\) here. \\(p\\) is a pressure and \\(P\\) a force.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#hot-and-cold-extrusion",
+    "href": "notes/personal/04-extrusion.html#hot-and-cold-extrusion",
+    "title": "Extrusion",
+    "section": "2.1 Hot and cold extrusion",
+    "text": "2.1 Hot and cold extrusion\n\nMerged; Dieter 630; Kalpakjian 426–427.\n\n\n\n\n\n\n\n\nHot\nCold\n\n\n\n\nTemperature\nAbove recrystallization\nBelow it, often room temperature\n\n\nForce\nLower\nVery high; tool stress is about the hardness of the metal\n\n\nProduct\nLong bars, tubes, sections\nSmall parts: fasteners, spark plug bodies, cans\n\n\nStrength\nLower\nHigher, from strain hardening\n\n\nSurface and tolerance\nOxide; wider tolerance\nClean; close tolerance\n\n\nLubricant for steel\nGlass\nZinc phosphate coating with soap\n\n\n\nMost extrusion is hot, because the forces are so large. Typical temperatures (Kalpakjian 423): lead 200–250 °C, aluminium alloys 375–475, copper alloys 650–975, steels 875–1300. The teacher’s figure for steel billets is 1100–1200 °C, with tooling at 350 °C.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#direct-and-indirect",
+    "href": "notes/personal/04-extrusion.html#direct-and-indirect",
+    "title": "Extrusion",
+    "section": "3.1 Direct and indirect",
+    "text": "3.1 Direct and indirect\n\n\n\n\n\n\nDirect. Unit 6 handout, p. 1.\n\n\n\n\n\n\n\nIndirect. Unit 6 handout, p. 2.\n\n\n\n\n\nDirect. The billet slides along the container wall, so the ram must overcome friction as well as deform the metal. The breakthrough pressure is higher, and friction heats the billet surface.\nIndirect. The billet does not move relative to the container, so the force is lower and does not depend on billet length. Bhaduri (602–603) lists what follows:\n\nthe maximum load is roughly 20–30% lower;\nlonger billets and higher speeds are possible;\nthe surface is heated less, so it cracks less, and the container liner lasts longer.\n\nWhy direct is still the usual choice: the hollow ram is weak, which limits the load and the size of the section. Also, in indirect extrusion the billet skin is not left behind in the container, so surface defects pass into the product unless the billet is machined first (Bhaduri 603).\nBillet-on-billet extrusion feeds billets one after another so that they weld and give a continuous length. It needs clean, grease-free ends, good temperature control and a taper-heated billet, hottest at the die end, so that air is pushed out at the back (Merged).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-hydro",
+    "href": "notes/personal/04-extrusion.html#sec-hydro",
+    "title": "Extrusion",
+    "section": "3.2 Hydrostatic extrusion",
+    "text": "3.2 Hydrostatic extrusion\nQ 16-8a(ii): Short note on hydrostatic extrusion.\n\n\n\nHydrostatic extrusion. Course slides, slide 8.\n\n\nPrinciple. The space around the billet is filled with a fluid. The ram presses the fluid, not the billet, and the fluid forces the billet through a conical die. The billet touches only the die, so there is no container friction. Fluid is also carried into the die, which lubricates it.\nTypical values: 1.4 GPa pressure, room temperature, castor or another vegetable oil (Kalpakjian 428; Bhaduri 630).\n\nDieter 630; Bhaduri 630–633; Kalpakjian 428; Merged.\n\n\n\n\n\n\nAdvantages\nLimitations\n\n\n\n\nNo container friction, so the pressure–travel curve is nearly flat and the peak is lower\nFluid pressure is limited to about 1.7 GPa by container strength and by the fluid solidifying\n\n\nLow die angle (semi-angle about 20°) can be used, so redundant work is small and flow is nearly uniform\nThis limits \\(R\\) to about 20:1 for mild steel and 200:1 for aluminium\n\n\nGood surface finish and dimensional accuracy\nHot working is not practical\n\n\nThe billet does not upset, so it can be very long (even coiled wire) or irregular in section\nSeals leak, and each billet nose must be tapered to seal the die\n\n\nThe high pressure raises ductility, so less ductile metals can be extruded\nCostly equipment and long cycle times\n\n\n\nFor brittle metals the product leaves into a second chamber that is also under pressure, but less than the first. This differential pressure method stops cracking at the die exit, where the pressure would otherwise drop to zero (Bhaduri 632).\n\n\n\n\n\n\nNoteSources disagree on the fluid\n\n\n\nThe slides say oil and the Unit 6 handout says water. Kalpakjian and Bhaduri both say vegetable oil. Write oil.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-impact",
+    "href": "notes/personal/04-extrusion.html#sec-impact",
+    "title": "Extrusion",
+    "section": "3.3 Impact extrusion",
+    "text": "3.3 Impact extrusion\n\n\n\nA punch strikes a slug and the metal flows up around it. Unit 6 handout, p. 3.\n\n\n\nA punch strikes a slug at high speed, usually cold. The gap between punch and die sets the wall thickness.\nBackward impact extrusion makes toothpaste tubes and cans. Forward impact extrusion, the Hooker process, starts from a cup and makes copper and brass tubes (Bhaduri 629).\nUsed for soft metals: lead, tin, aluminium and copper. Low-carbon steel is also possible (Bhaduri 630).\nLimits (Kalpakjian 427, 430): diameter up to about 150 mm, wall down to 0.005 of the diameter, length up to about 8 diameters so that the punch does not fail. Up to two parts per second.\n\nImpact extrusion and forging. The slides leave this comparison to “the book”. None of the textbooks used here has it as such, so this table is compiled from their separate descriptions.\n\n\n\n\n\n\n\n\n\nImpact extrusion\nForging\n\n\n\n\nMetal flow\nEscapes through the gap between punch and die\nSqueezed to fill a die cavity, or spread between dies\n\n\nProduct\nThin-walled hollow parts, one end closed\nMostly solid parts of varied shape\n\n\nMetals\nSoft non-ferrous, some mild steel\nNearly all forgeable metals, including alloy steel\n\n\nTemperature\nUsually cold\nUsually hot\n\n\nFlash\nNone\nUsual in closed dies",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-hydimp",
+    "href": "notes/personal/04-extrusion.html#sec-hydimp",
+    "title": "Extrusion",
+    "section": "3.4 Hydrostatic and impact extrusion compared",
+    "text": "3.4 Hydrostatic and impact extrusion compared\nQ 19-8a: Differentiate between hydrostatic extrusion and impact extrusion (2 marks).\n\n\n\n\n\n\n\n\n\nHydrostatic\nImpact\n\n\n\n\nForce applied by\nFluid pressure on all sides of the billet\nDirect blow from a punch\n\n\nSpeed\nSlow and steady\nVery high\n\n\nContact\nBillet touches only the die\nSlug touches punch and die\n\n\nProduct\nLong solid sections, wire, tube\nShort, thin-walled hollow parts\n\n\nMaterials\nDuctile and less ductile metals\nSoft metals: Pb, Sn, Al, Cu\n\n\nHeating\nLittle; done at room temperature\nCold process, but fast deformation heats the metal\n\n\nProduction rate\nLow\nHigh, up to two parts per second\n\n\nLimit\n1.7 GPa fluid, leaks\nLength up to about 8 diameters",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-travel",
+    "href": "notes/personal/04-extrusion.html#sec-travel",
+    "title": "Extrusion",
+    "section": "4.1 Effect of ram travel",
+    "text": "4.1 Effect of ram travel\nQ 19-8b: Briefly describe the effect of ram travel on extrusion.\n\n\n\nExtrusion pressure against ram travel. Dieter Fig. 18-5, p. 621.\n\n\n\nRapid rise. The ram squeezes the billet until it fills the container.\nBreakthrough pressure. In direct extrusion, metal starts to flow through the die at the maximum pressure. Here the whole length of billet is rubbing on the wall.\nSteady fall (direct). The billet in the container gets shorter, so the rubbing area \\(\\pi D_0L\\) and the friction get smaller.\nNearly constant (indirect). There is no wall friction. The pressure is only what is needed to push the metal through the die.\nSharp rise at the end. Only a thin disc is left and the metal must flow sideways into the die. The ram is stopped, leaving 5–15% of the billet as the discard (Bhaduri 601, 608). The discard also holds defects that are not wanted in the product.\n\nThe gap between the two curves is the work done against container friction. An exception: if the ram is slow and the billet cools, the pressure in direct extrusion can rise during the stroke, because the flow stress increases (Dieter 621).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-ratio",
+    "href": "notes/personal/04-extrusion.html#sec-ratio",
+    "title": "Extrusion",
+    "section": "4.2 Extrusion ratio",
+    "text": "4.2 Extrusion ratio\nQ 20-8a: Define extrusion ratio. It is the cross-sectional area of the billet divided by that of the product:\n\\[\n\\boxed{R=\\frac{A_0}{A_f}=\\frac{1}{1-r}},\\qquad \\varepsilon=\\ln R\n\\]\nwhere \\(r=1-A_f/A_0\\) is the fractional reduction.\n\nTypical limits: 40:1 for hot steel and 400:1 for aluminium (Dieter 620). Most work is between 10 and 100, and at least 4 is needed to deform the metal right through (Kalpakjian 421).\nWhy use \\(R\\), not \\(r\\)? At large deformations \\(r\\) hides the difference. Going from \\(r=0.95\\) to \\(0.98\\) looks small, but \\(R\\) goes from 20 to 50 (Dieter 621).\nSpeed: constant volume gives \\(A_0v_0=A_fv_f\\), so \\(v_f=Rv_0\\). At \\(R=40\\) a ram moving at 50 mm/s gives a product leaving at 2 m/s. This is why the die land slides and heats so much.\nA second effect: a larger \\(R\\) also produces more heat, which softens the metal and partly offsets the extra force (Bhaduri 610).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-temp",
+    "href": "notes/personal/04-extrusion.html#sec-temp",
+    "title": "Extrusion",
+    "section": "4.3 Temperature and ram speed",
+    "text": "4.3 Temperature and ram speed\nThe two must be chosen together, because speed decides how much heat stays in the metal.\n\n\n\nAllowable working range. \\(p_1&lt;p_2&lt;p_3\\) are working pressures. Dieter Fig. 15-15, p. 528.\n\n\n\nLeft-hand curves, set by the press. A hotter billet is softer, so a given pressure gives more deformation. A higher pressure moves the curve up.\nRight-hand curves, set by the metal. Deformation heats the metal. If it reaches the hot-shortness range it cracks. The faster the process, the less heat escapes, so the curve moves to lower starting temperatures. At infinite speed no heat escapes (adiabatic).\nThe safe region is under both curves. Maximum deformation is where they cross.\n\n\n\n\n\n\n\n\n\n\nToo high\nToo low\n\n\n\n\nTemperature\nOxidation, soft dies, lubricant breaks down, hot shortness\nHigh flow stress and force\n\n\nRam speed\nHigher pressure, large temperature rise, surface cracking, thin glass film\nBillet cools and hardens; glass pad used up early; tools stay hot longer\n\n\n\nWhich metals need which speed\n\nDieter 618; Bhaduri 612. Bhaduri gives 0.75–1.5 m/s for the first group; the teacher uses 0.4–0.6 m/s for refractory metals.\n\n\n\n\n\n\n\nMetal\nSpeed\nReason\n\n\n\n\nSteel, titanium, refractory metals\nHigh: 0.4–0.6 m/s\nVery hot billet loses heat to the tools quickly\n\n\nAluminium, magnesium, copper alloys\nLow: a few mm/s (Dieter), 15–75 mm/s (Bhaduri)\nProne to hot shortness\n\n\n\nIsothermal extrusion keeps the exit temperature constant, and so the properties along the length. Methods: taper-heat the billet so that its back end starts cooler, slow the ram during the stroke, or cool the die or container (Bhaduri 610–611).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-lub",
+    "href": "notes/personal/04-extrusion.html#sec-lub",
+    "title": "Extrusion",
+    "section": "4.4 Friction and lubrication",
+    "text": "4.4 Friction and lubrication\nA hot-extrusion lubricant must have low shear strength, stay stable at the working temperature and pressure, and form a complete, continuous film. A gap starts a shear zone, which becomes a surface crack (Dieter 623–624).\n\nAluminium is usually extruded hot with no lubricant. It shears inside itself and forms its own conical channel.\nCopper is lubricated by its own oxide above about 600 °C (Bhaduri 615).\nSteel and nickel alloys use molten glass. Below about 1000 °C, graphite and grease can be used (Bhaduri 616).\n\nUgine–Séjournet (glass) process\n\nHeat the billet in an inert atmosphere.\nRoll it in glass powder. This coats the sides, for the container wall.\nPlace a glass pad in front of the die. This is the main supply of lubricant (Dieter 623).\nDuring the stroke the hot billet melts the pad little by little and carries a film about 25 µm thick through the die.\n\nGlass also insulates, which keeps the billet hot and the tools cool. That matters as much as the lubrication above 1000 °C, since tools withstand only 500–550 °C (Bhaduri 615).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-angle",
+    "href": "notes/personal/04-extrusion.html#sec-angle",
+    "title": "Extrusion",
+    "section": "4.5 Die angle",
+    "text": "4.5 Die angle\n\n\n\nLoad against semi-die angle. Bhaduri Fig. 13.10, p. 613.\n\n\n\nSmall angle: a long contact length, so friction is high.\nLarge angle: the metal must turn sharply, so redundant work is high.\nThe sum has a minimum at the optimum angle: a semi-angle of 45–60° for most extrusion (Dieter 619), and about 20° in hydrostatic extrusion, where friction is nearly absent.\n\n\nDieter 619; Bhaduri 604–605, 615.\n\n\n\n\n\n\n\nDie\nUsed for\nHow it works\n\n\n\n\nFlat-faced (square, shear), \\(\\alpha=90°\\)\nAluminium, and steel with a glass pad\nMetal shears along a dead zone that acts as the die cone. Cheap, and the face can be reground\n\n\nConical\nSteel, titanium and strong alloys with good lubrication\nSmoother flow and lower pressure, but more costly and leaves more discard",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#the-teachers-formula",
+    "href": "notes/personal/04-extrusion.html#the-teachers-formula",
+    "title": "Extrusion",
+    "section": "6.1 The teacher’s formula",
+    "text": "6.1 The teacher’s formula\n\\[\n\\boxed{P=KA_0\\ln\\frac{A_0}{A_f}},\\qquad p=\\frac{P}{A_0}=K\\ln R\n\\]\n\\(K\\) is found by experiment and covers flow stress, friction and redundant work. \\(P\\) is a force, although the slides call it a pressure.\nWhere it comes from. Ideal work per unit volume is \\(\\int\\sigma\\,d\\varepsilon=\\bar\\sigma_f\\ln R\\). Pushing a billet of volume \\(A_0L\\) through a distance \\(L\\) does work \\(pA_0L\\), which is \\(p\\) per unit volume. So the ideal pressure is \\(\\bar\\sigma_f\\ln R\\). Real extrusion also needs friction and redundant work, which the efficiency \\(\\eta\\) (about 65%, from the slides) allows for (Dieter 625):\n\\[\np=\\frac{\\bar\\sigma_f}{\\eta}\\ln R\\qquad\\Rightarrow\\qquad K=\\frac{\\bar\\sigma_f}{\\eta}\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-slab",
+    "href": "notes/personal/04-extrusion.html#sec-slab",
+    "title": "Extrusion",
+    "section": "6.2 Separating die and container",
+    "text": "6.2 Separating die and container\nContainer friction. The friction force on the billet, \\(\\pi D_0L\\tau_i\\), acts against the ram pressure on its end (Dieter 626):\n\\[\np_f\\frac{\\pi D_0^2}{4}=\\pi D_0L\\,\\tau_i \\quad\\Rightarrow\\quad p_f=\\frac{4\\tau_iL}{D_0},\\qquad \\boxed{p=p_d+\\frac{4\\tau_iL}{D_0}}\n\\]\nWith sticking friction, \\(\\tau_i=k=\\sigma_0/\\sqrt3\\). This term explains the falling curve in Section 4.1: \\(L\\) shrinks as the ram moves.\nDie pressure \\(p_d\\), slab method (Bhaduri 616–618, shortened). Take a thin slice of diameter \\(D\\) inside a conical die. \\(\\sigma_x\\) is the axial compression, \\(q\\) the pressure of the die wall, and \\(\\mu q\\) the friction. Balancing the axial forces:\n\\[\nD\\,d\\sigma_x+2\\sigma_x\\,dD=2q(1+\\mu\\cot\\alpha)\\,dD\n\\]\nWrite \\(B=\\mu\\cot\\alpha\\). Yielding in the die gives \\(q-\\sigma_x=\\sigma_0\\). Substitute for \\(q\\):\n\\[\n\\frac{d\\sigma_x}{B\\sigma_x+(1+B)\\sigma_0}=\\frac{2\\,dD}{D}\n\\]\nIntegrate from the exit (\\(\\sigma_x=0\\) at \\(D_f\\)) to the entry (\\(\\sigma_x=p_d\\) at \\(D_0\\)), with \\((D_0/D_f)^2=R\\):\n\\[\n\\boxed{p_d=\\sigma_0\\,\\frac{1+B}{B}\\left(R^B-1\\right)}\n\\]\nAs \\(B\\to0\\) this becomes \\(\\sigma_0\\ln R\\), the ideal result. It includes die friction but not redundant work. The semi-empirical form \\(p_d=\\sigma_0(a+b\\ln R)\\), typically with \\(a=0.8\\) and \\(b=1.5\\), does allow for redundant work (Dieter 626).\n\n\n\n\n\n\nWarningCorrection\n\n\n\nDieter’s Eq. (18-7), p. 626, prints the last bracket as \\((1-R^B)\\). With \\(R=A_0/A_f&gt;1\\) that is negative. Bhaduri’s Eq. (13.15), p. 618, has the correct \\((R^B-1)\\).\n\n\nDirect extrusion in one line (Huda 128): \\(p=\\bar\\sigma_f\\left(a+b\\ln R+\\dfrac{2L}{D_0}\\right)\\). The last term is the friction term above with \\(\\tau_i=\\bar\\sigma_f/2\\). Drop it for indirect extrusion.\nStrain rate for a square die with a 45° dead zone and \\(D_0\\gg D_f\\) (Dieter 628): \\(\\dot\\varepsilon=\\dfrac{6v\\ln R}{D_0}\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-examples",
+    "href": "notes/personal/04-extrusion.html#sec-examples",
+    "title": "Extrusion",
+    "section": "6.3 Worked examples",
+    "text": "6.3 Worked examples\n1. Force from the extrusion constant (Kalpakjian 421). 70-30 brass at 675 °C, from 125 mm to 50 mm diameter, \\(K\\) = 250 MPa.\n\\[\nR=\\left(\\frac{125}{50}\\right)^2=6.25,\\qquad P=\\frac\\pi4(0.125)^2\\,(250\\times10^6)\\ln6.25=\\mathbf{5.6\\ MN}\n\\]\nThe book prints 5.5 MN.\n2. Direct against indirect (Huda 129–131). A naval brass billet, 110 mm long and 60 mm in diameter, is extruded to 28 mm. \\(K_s\\) = 585 MPa, \\(n\\) = 0.21, \\(a\\) = 0.8, \\(b\\) = 1.5.\n\\[\nR=4.59,\\quad \\ln R=1.524,\\quad \\bar\\sigma_f=\\frac{585(1.524)^{0.21}}{1.21}=528\\ \\text{MPa}\n\\]\n\\[\n\\text{Indirect: } p=528(0.8+1.5\\times1.524)=\\mathbf{1630\\ MPa}\n\\]\n\\[\n\\text{Direct, at the start: } p=528\\left(3.086+\\frac{2\\times110}{60}\\right)=\\mathbf{3570\\ MPa}\n\\]\nContainer friction more than doubles the starting pressure. As \\(L\\) falls to 90, 60 and 0 mm, the direct pressure falls to 3215, 2686 and 1630 MPa, which is the falling curve in Section 4.1.\n3. Hot aluminium through a square die (Dieter 629). From 150 mm to 50 mm diameter, billet 380 mm long, ram speed 50 mm/s, \\(\\bar\\sigma=200\\,\\dot\\varepsilon^{0.15}\\) MPa, no lubricant. Take \\(\\mu\\) = 0.1 and a dead zone equivalent to \\(\\alpha\\) = 60°.\n\\[\nR=9,\\qquad \\dot\\varepsilon=\\frac{6(50)\\ln9}{150}=4.39\\ \\text{s}^{-1},\\qquad \\sigma_0=200(4.39)^{0.15}=250\\ \\text{MPa}\n\\]\n\\[\nB=0.1\\cot60°=0.0577,\\qquad p_d=250\\,\\frac{1.0577}{0.0577}\\left(9^{0.0577}-1\\right)=620\\ \\text{MPa}\n\\]\n\\[\np_f=\\frac{4(250/\\sqrt3)(380)}{150}=1460\\ \\text{MPa},\\qquad P=(620+1460)\\times10^6\\times\\frac\\pi4(0.15)^2=\\mathbf{36.8\\ MN}\n\\]\n\n\n\n\n\n\nWarningCorrection\n\n\n\nDieter gets 797 MPa for \\(p_d\\) and 39.9 MN, because the book uses \\(9^{0.0577}=1.174\\). The value is 1.135.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-tubemethods",
+    "href": "notes/personal/04-extrusion.html#sec-tubemethods",
+    "title": "Extrusion",
+    "section": "9.1 Methods",
+    "text": "9.1 Methods\n\nDieter 631–633; Bhaduri 633–635; Kalpakjian 423.\n\n\n\n\n\n\n\nMethod\nHow\nNotes\n\n\n\n\nMandrel on the ram\nA hollow billet is pushed over a mandrel. The gap between mandrel and die is the wall thickness\nThe bore oxidizes during heating\n\n\nPierce and extrude in one press\n1. Upset the solid billet. 2. Pierce it with a pointed mandrel. 3. The ram extrudes it over the mandrel\nBetter: less oxide and no separate piercing. Needs a double-action press, which costs more\n\n\nPorthole (bridge, spider) die\nMetal splits around a bridge that holds a short mandrel, then welds together in a chamber inside the die\nFor aluminium and magnesium only. No lubricant, as it would spoil the weld\n\n\n\n\n\n\n\n\n\nPierce and extrude. Unit 6 handout, pp. 3, 16.\n\n\n\n\n\n\n\nPorthole die. Dieter Fig. 18-9, p. 632.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-pipe",
+    "href": "notes/personal/04-extrusion.html#sec-pipe",
+    "title": "Extrusion",
+    "section": "9.2 Seamless steel pipe with a 4 mm bore",
+    "text": "9.2 Seamless steel pipe with a 4 mm bore\nQ 18-7b: Would you recommend extrusion for a seamless plain carbon steel pipe of inner diameter 4 mm? Support your answer with a plan, or an alternative (4 marks).\nAnswer: not as the final operation. Make a larger seamless tube hot, by extrusion or rotary piercing, then cold draw it down to 4 mm bore.\nWhy not extrude straight to 4 mm\n\nThe mandrel would be 4 mm thick or less. It must stand inside steel at 1100–1200 °C under a pressure near 1000 MPa. It would soften and bend or break, and the bore would not be concentric.\nA porthole die avoids the long mandrel, but it works only for aluminium and similar metals. Steel needs a glass lubricant, which prevents welding.\nHot-extruded carbon steel tube has a minimum wall of about 3 mm (Kalpakjian 423), which is thick for a 4 mm bore.\nThe product would be scaled, and the tolerance poor for so small a bore.\n\nCold drawing is the standard way to get “thinner walls or smaller diameters than can be obtained with hot-forming methods” (Dieter 646).\nPlan. The sizes are chosen here as an example.\n\n\n\n\n\n\n\n\nStep\nOperation\nDetail\n\n\n\n\n1\nPrepare the billet\nPlain carbon steel, 150 mm diameter, scale removed\n\n\n2\nHeat and coat\n1100–1200 °C in an inert atmosphere; glass powder; glass pad at the die; tooling at 350 °C\n\n\n3\nPierce and extrude\nDouble-action press, 30 mm mandrel, to 38 mm outside and 30 mm inside (4 mm wall)\n\n\n4\nClean\nRemove glass and scale, pickle, then phosphate and soap\n\n\n5\nCold draw in passes\nPlug or mandrel, at most about 30% area reduction per pass, annealing between passes as needed\n\n\n6\nFinish\nLast passes on a thin hard wire as a moving mandrel, or sinking, to 8 mm outside and 4 mm inside. Anneal, straighten, inspect\n\n\n\nCheck the numbers\n\nExtrusion ratio: \\(R=\\dfrac{150^2-30^2}{38^2-30^2}=\\dfrac{21\\,600}{544}=39.7\\), just inside the limit of 40 for steel.\nForce: with \\(K\\approx\\) 200 MPa for steel near 1200 °C (read from Kalpakjian Fig. 15.5, p. 421), \\(p=200\\ln39.7=740\\) MPa. On the billet area of 16 960 mm² this is 12.5 MN, which an ordinary horizontal press can give.\nDrawing: the area goes from 427 to 37.7 mm², so \\(\\varepsilon=\\ln(427/37.7)=2.43\\). Each 30% pass gives \\(\\ln(1/0.7)=0.357\\), so at least 7 passes are needed.\n\nAlternative for step 3: rotary piercing in a Mannesmann mill, followed by plug rolling. For plain carbon steel this is generally more economical than extrusion (Dieter 633–634). Extrusion earns its cost with metals that are hard to work.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-chevron",
+    "href": "notes/personal/04-extrusion.html#sec-chevron",
+    "title": "Extrusion",
+    "section": "10.1 Chevron cracking",
+    "text": "10.1 Chevron cracking\nQ 16-2b(i), 20-7c(iii): Short note on chevron cracking. Q 18-7c, 20B-2c: What is chevron in extruded products? How would you prevent it (2–3 marks)?\n\n\n\n(a) Chevron cracks in steel bars. (b) The plastic zones do not meet at the centre. Kalpakjian Fig. 15.16, p. 430.\n\n\nWhat it is. Chevron cracks are internal, V- or arrowhead-shaped cracks repeated along the centreline of an extruded or drawn bar. Other names are centre burst and arrowhead fracture. They cannot be seen from outside, so a part can fail in service without warning (Kalpakjian 430).\nHow they form\n\nWith a low extrusion ratio or a large die angle, only the metal near the surface is deformed. The plastic zones from the two sides do not meet.\nThe surface metal moves ahead and pulls the undeformed centre along with it.\nThis puts the centre in tension (secondary tensile stress). Voids open at inclusions there and join into a crack.\nThe crack relieves the stress, which then builds up again until the next crack forms. This explains the regular spacing. (This step is added here.)\n\nWhen to expect them. Use the ratio of mean diameter to contact length (Bhaduri 628):\n\\[\n\\Delta=\\frac{D_m}{L_c}=\\frac{D_0+D_f}{D_0-D_f}\\sin\\alpha,\\qquad \\text{danger is low when } \\Delta\\le2\n\\]\nExample (Bhaduri 645–646). From 100 mm to 60 mm with \\(\\alpha\\) = 60°: \\(\\Delta=\\frac{160}{40}\\sin60°=3.46\\), so cracking is likely. For \\(\\Delta\\le2\\), \\(\\sin\\alpha\\le0.5\\), so use \\(\\alpha\\le\\) 30°.\nPrevention\n\nIncrease the extrusion ratio (reduction).\nDecrease the die angle.\nDo not let die friction become too low. Friction holds back the surface layers, so they pull less on the centre (Dieter 625; Bhaduri 628). This is the teacher’s remedy.\nUse clean metal with few inclusions, since impurities make it worse (Kalpakjian 429).\nInspect with ultrasonic testing, because the cracks are hidden.\n\n\n\n\n\n\n\nTipFriction works both ways\n\n\n\nHigh container friction causes oxide stringers, but very low die friction allows chevron cracks. When you recommend more friction, name the defect.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-stringers",
+    "href": "notes/personal/04-extrusion.html#sec-stringers",
+    "title": "Extrusion",
+    "section": "10.2 Internal oxide stringers",
+    "text": "10.2 Internal oxide stringers\nQ 16-8a(iii): Short note on internal oxide stringers.\n\n\n\n(a) and (b): how oxide stringers form. (c): the axial hole. Sketch drawn for this page from the descriptions in Dieter 624.\n\n\nWhat they are. Lines of oxide inside the back part of a direct extrusion. On a cross-section they show as an annular ring of oxide. This is the extrusion defect, also called pipe or tailpipe.\nHow they form (Dieter 624)\n\nThe billet has an oxidized skin from heating.\nWall friction holds back the skin, so the centre moves faster.\nAfter about two-thirds of the billet is extruded, the skin is drawn in towards the axis and passes through the die inside the product.\n\nWhat makes it worse: high container friction, and a hot billet in a cold container, which hardens the outer layers.\nEffect: poor mechanical properties. Up to a third of the product may have to be scrapped.\nPrevention\n\nUse a follower block slightly smaller than the container. It scalps the billet and leaves the oxidized skin behind.\nStop before the skin enters the die. This is simple but wastes up to 30% of the billet.\nLubricate well and preheat the container, or use indirect extrusion with a machined billet.\nRemove scale by machining or etching, or heat in an inert atmosphere (Kalpakjian 429).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#sec-axial",
+    "href": "notes/personal/04-extrusion.html#sec-axial",
+    "title": "Extrusion",
+    "section": "10.3 Axial hole",
+    "text": "10.3 Axial hole\nQ 20B-8c(ii): Short note on axial hole in extrusion.\nWhat it is. A hole or funnel along the axis at the back end of the product; see (c) in the sketch in Section 10.2.\nCause. When the billet left in the container is about one-quarter of its diameter long, there is no metal behind the die opening to feed the centre. Metal has to rush in radially from the sides. It cannot fill the centre, so a hole opens (Dieter 624). Container friction makes the hole deeper and makes it start earlier (Bhaduri 626).\nEffect. The hole can run some distance into the product, and that length must be cut off.\nRemedies\n\nIncline the ram face at an angle to the ram axis, which shortens the hole considerably.\nStop the stroke early and leave a discard.\nPut a graphite block behind the billet, so that the whole billet can be extruded (Bhaduri 601).\n\n\n\n\n\n\n\nNoteDo not confuse it with oxide stringers\n\n\n\nBoth occur at the back end and both are called “pipe” in some books. The axial hole is an empty hollow, from radial flow at the very end. Oxide stringers are trapped oxide in solid metal, and start at about two-thirds of the stroke. The teacher’s remedy for the axial hole is the inclined ram face. One set of lecture notes gives ram speed as the cause instead (see the merged notes).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/04-extrusion.html#surface-cracking",
+    "href": "notes/personal/04-extrusion.html#surface-cracking",
+    "title": "Extrusion",
+    "section": "10.4 Surface cracking",
+    "text": "10.4 Surface cracking\n\n\n\nFir-tree cracking. Bhaduri Fig. 13.17, p. 627.\n\n\nFriction holds back the surface while the centre moves on, so the surface is in longitudinal tension as it leaves the die.\n\nHot: fir-tree (speed) cracking. The surface overheats into the hot-shortness range and cracks along grain boundaries. The usual cause is a ram speed too high for the temperature. Lower the speed or the billet temperature.\nCooler: bamboo defect. The product sticks to the die land, pressure builds up, then it slips. This repeats and leaves evenly spaced ring cracks (Kalpakjian 429).\n\nDo not slow the ram too far. If the surface is chilled and then reheated, very coarse grains can grow there (Bhaduri 627).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Extrusion"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html",
+    "href": "notes/personal/06-sheet-metal.html",
+    "title": "Sheet metal and superplastic forming",
+    "section": "",
+    "text": "These notes follow the scope and notation of the merged course notes and add explanation, missing steps and examples from the textbooks.\nPage numbers are printed pages. Q marks a past question: “Q 19-3a” is the 19 series semester final, question 3(a); “CT” is a class test; “20B” is the 20 series backlog paper. The full papers are under Questions.\nSymbols (the teacher’s). \\(t\\) is sheet thickness, \\(r\\) the bend radius at the neutral axis, \\(\\theta\\) the bend angle. \\(D_{bl}\\) is the blank diameter, \\(D_p\\) the punch diameter and \\(B\\) the blank holder force. \\(\\sigma_f\\) is the flow stress, \\(S=(2/\\sqrt3)\\sigma_f\\) the plane strain flow stress, \\(E'=E/(1-\\nu^2)\\) and \\(\\bar R\\) the normal anisotropy. \\(m\\) is the strain rate sensitivity. Dieter writes \\(h\\) for thickness, \\(D_0\\) for the blank and \\(H\\) for the blank holder force, and measures the bend radius \\(R\\) to the inside surface, so \\(r=R+t/2\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-blanking",
+    "href": "notes/personal/06-sheet-metal.html#sec-blanking",
+    "title": "Sheet metal and superplastic forming",
+    "section": "2.1 Blanking and punching",
+    "text": "2.1 Blanking and punching\nQ 16 CT3-4: Differentiate between blanking and punching.\nBoth cut the sheet along a closed line with a punch and die. The action is the same. What differs is which piece is kept.\n\n\n\n(a) Blanking and (b) punching. Course slides.\n\n\n\nMerged; Huda 195–197.\n\n\n\n\n\n\n\n\nBlanking\nPunching (piercing)\n\n\n\n\nPiece cut out\nThe product (the blank)\nScrap (the slug)\n\n\nSheet left behind\nScrap\nThe product, with a hole\n\n\nMakes\nThe outside shape of a part\nHoles and internal shapes\n\n\nSize is set by\nThe die: die \\(=D_b\\)\nThe punch: punch \\(=D_h\\)\n\n\nClearance is taken from\nThe punch: \\(D_b-2c\\)\nThe die: \\(D_h+2c\\)\n\n\nUsual place in the sequence\nFirst, before bending or drawing\nOften on a blank or a formed part\n\n\nExample\nDisc for a can, coin blank\nBolt holes, hole in a washer\n\n\n\nA washer shows both: the centre is punched and the outside is blanked.\nForce and clearance\n\\[\nF=S_s\\,t\\,L,\\qquad c=a\\,t\\ \\ (a=0.04\\text{–}0.09)\n\\]\n\\(S_s\\) is the shear strength and \\(L\\) the length of the cut. If only the tensile strength is known, \\(F\\approx0.7\\,\\sigma_u tL\\) (Dieter 658).\nExample (Merged). A 150 mm disc is blanked from 3.2 mm steel with \\(S_s=310\\) MPa and \\(a=0.075\\):\n\n\\(c=0.075\\times3.2=0.24\\) mm, so the die is 150.00 mm and the punch \\(150-2(0.24)=\\) 149.52 mm\n\\(F=310\\times3.2\\times150\\pi=467\\,000\\) N ≈ 467 kN\n\nToo small a clearance gives a ragged edge and a higher force. Too large a clearance bends the metal into the gap and leaves a burr (Dieter 657).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-bend",
+    "href": "notes/personal/06-sheet-metal.html#sec-bend",
+    "title": "Sheet metal and superplastic forming",
+    "section": "3.1 Strain in bending",
+    "text": "3.1 Strain in bending\nThe outer side is stretched and the inner side is compressed. Between them lies the neutral axis, with no strain. A fibre at distance \\(y\\) from it has\n\\[\n\\varepsilon=\\frac{(r+y)\\theta-r\\theta}{r\\theta}=\\frac yr,\\qquad\n\\boxed{\\varepsilon_\\text{max}=\\frac t{2r}}\\ \\text{ at the surface, } y=\\frac t2\n\\]\nDieter (660) and Kalpakjian (460) write the same thing with the inside radius: \\(e=\\dfrac1{2R/t+1}\\).\nPlane strain. When the width is at least 8–10 times the thickness, the sheet cannot contract along the bend line, so \\(\\varepsilon_w=0\\). The surface stress is then \\(S=(2/\\sqrt3)\\sigma_f\\), with a transverse stress of half that (Merged). This biaxial tension lowers the ductility of the surface (Dieter 660–661).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-limit",
+    "href": "notes/personal/06-sheet-metal.html#sec-limit",
+    "title": "Sheet metal and superplastic forming",
+    "section": "3.2 Bending limit",
+    "text": "3.2 Bending limit\nThe surface cracks when its strain reaches the fracture strain in a tensile test. That true strain is \\(\\ln\\dfrac1{1-RA}\\), where \\(RA\\) is the reduction of area, so as an engineering strain it is \\(\\dfrac{RA}{1-RA}\\):\n\\[\n\\frac t{2r}\\le\\frac{RA}{1-RA}\n\\]\nWith \\(r=R+t/2\\) this becomes the textbook formula for the minimum bend radius:\n\\[\n\\frac{R_\\text{min}}t=\\frac1{2RA}-1\n\\]\n(Dieter 660, for \\(RA&lt;0.2\\). Kalpakjian 460 uses it generally, as \\(50/RA\\%-1\\).) At \\(RA=50\\%\\) the radius is zero: the sheet can be folded flat.\nTo avoid cracks: bend across the rolling direction, not parallel to it; smooth the edges; anneal; use a larger radius (Kalpakjian 460–461).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-circum",
+    "href": "notes/personal/06-sheet-metal.html#sec-circum",
+    "title": "Sheet metal and superplastic forming",
+    "section": "3.3 Effect of bending on the strain along the circumference",
+    "text": "3.3 Effect of bending on the strain along the circumference\nQ 16 CT3-1, 17 CT2-1, 18 CT2-1: Discuss the effect of bending (radius/thickness) on the strain along the circumference of sheet metal.\n1. The size of the strain depends on radius/thickness. From \\(\\varepsilon_\\text{max}=t/2r\\), a smaller radius or a thicker sheet gives a larger strain.\n\n\n\nInside radius \\(R/t\\)\n0\n0.5\n1\n2\n5\n10\n\n\n\n\n\\(r/t\\)\n0.5\n1\n1.5\n2.5\n5.5\n10.5\n\n\nSurface strain\n100%\n50%\n33%\n20%\n9%\n5%\n\n\n\n2. Whether this strain is reached depends on the length of the bend, \\(l=r\\theta\\).\n\n\n\nStrain along the bend. Redrawn from the course book chapter, Fig. 4.\n\n\nThe strain cannot jump from zero in the flat sheet to \\(t/2r\\) in the bend. Between them there is a transition zone at each end.\n\n\n\n\n\n\n\n\nCase\nBend length \\(r\\theta\\)\nStrain along the circumference\n\n\n\n\n(a) Small \\(r\\) and small \\(\\theta\\)\nShort\nThe two transition zones meet. The full \\(\\varepsilon_\\text{max}\\) is never reached\n\n\n(b) Same \\(r\\), larger \\(\\theta\\)\nLonger\nA zone of constant maximum strain appears between the transition zones\n\n\n(c) Same \\(\\theta\\), larger \\(r\\)\nLonger\nA constant zone also appears, but at a lower strain, since \\(\\varepsilon_\\text{max}=t/2r\\) is lower\n\n\n\nWhat it means\n\nThe neighbouring unbent metal supports a short bend and shares its strain. So a sheet can be bent through a small angle at a radius that would crack it at 90°.\nThe bending limit in Section 3.2 applies only when the constant zone exists.\nThe constant zone is the critical zone: it has the highest strain, so cracks start there.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sb-def",
+    "href": "notes/personal/06-sheet-metal.html#sec-sb-def",
+    "title": "Sheet metal and superplastic forming",
+    "section": "4.1 What springback is",
+    "text": "4.1 What springback is\nQ 16 CT3-5, 19-3a, 20B-3b (first part): Define springback.\n\n\n\n\n\n\nTipDefinition to write\n\n\n\nSpringback is the change in shape of a formed part when the tool is removed, caused by recovery of the elastic part of the deformation.\n\n\nIn bending, the bend angle gets smaller and the radius gets larger: \\(r_f&gt;r_0\\).\n\n\n\n\n\n\nSpringback in V-bending: (1) under load; (2) after the punch is removed. Course slides.\n\n\n\n\n\n\n\nA: end of elastic bending. B: fully loaded. C: after elastic recovery. Redrawn from the course book chapter, Fig. 5.\n\n\n\n\n\nAs a ratio, with \\(\\alpha'\\) the included angle after release and \\(\\alpha'_b\\) that of the tool: \\(SB=(\\alpha'-\\alpha'_b)/\\alpha'_b\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sb-eq",
+    "href": "notes/personal/06-sheet-metal.html#sec-sb-eq",
+    "title": "Sheet metal and superplastic forming",
+    "section": "4.2 Equation",
+    "text": "4.2 Equation\nThe course gives the result from Hosford and Caddell. The steps below show where the 3 comes from. Take an ideal plastic sheet of unit width, with the whole thickness at \\(+S\\) or \\(-S\\).\n1. Bending moment under load\n\\[\nM=2\\int_0^{t/2}S\\,y\\,dy=\\frac{St^2}4\n\\]\n2. Unloading is elastic. Removing \\(M\\) changes the curvature by \\(M/(E'I)\\), with \\(I=t^3/12\\):\n\\[\n\\frac1{r_0}-\\frac1{r_f}=\\frac{St^2/4}{E't^3/12}\n\\quad\\Rightarrow\\quad\n\\boxed{\\frac1{r_0}-\\frac1{r_f}=\\frac{3S}{tE'}}\n\\]\n3. Strain recovered at distance \\(y\\): \\(\\ \\Delta\\varepsilon=y\\left(\\dfrac1{r_0}-\\dfrac1{r_f}\\right)=\\dfrac{3yS}{tE'}\\)\nThe textbook form. Dieter (662) and Kalpakjian (461) give\n\\[\n\\frac{R_0}{R_f}=1-3\\left(\\frac{R_0\\sigma}{Et}\\right)+4\\left(\\frac{R_0\\sigma}{Et}\\right)^3\n\\]\nMultiply the boxed equation by \\(r_0\\) and the first two terms are the same. The cubic term is the small correction for the elastic core near the neutral axis, which the simple version ignores.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sb-factors",
+    "href": "notes/personal/06-sheet-metal.html#sec-sb-factors",
+    "title": "Sheet metal and superplastic forming",
+    "section": "4.3 Factors that influence springback",
+    "text": "4.3 Factors that influence springback\nQ 18-4a: Explain why and how various factors influence springback in bending.\nWhy: the recovered elastic strain is (stress)/(modulus). Anything that raises the stress, lowers the stiffness, or makes the plastic part of the strain smaller increases springback.\n\nMerged; Dieter 661–663; Kalpakjian 461.\n\n\n\n\n\n\n\nFactor\nEffect on springback\nReason\n\n\n\n\nYield or flow stress ↑\n↑\nMore elastic strain is stored (\\(\\propto S\\))\n\n\nStrain hardening ↑\n↑\nRaises the flow stress during the bend\n\n\nYoung’s modulus ↑\n↓\nLess elastic strain for the same stress (\\(\\propto1/E'\\))\n\n\nThickness ↑\n↓\nLarger strain at the same radius, so the elastic part is a smaller share (\\(\\propto1/t\\))\n\n\nBend radius (\\(r/t\\)) ↑\n↑\nGentle bends are mostly elastic. In a sharp bend plastic strain dominates\n\n\nBend angle ↑\n↑ (in degrees)\nThe same change in curvature acts over a longer arc\n\n\nTemperature ↑\n↓\nLower yield stress\n\n\nTension during bending ↑\n↓\nThe stress becomes more uniform through the thickness, so less moment is released\n\n\nBottoming (coining) force ↑\n↓\nThe compressed bend loses its elastic core\n\n\n\nHow much: using the boxed equation with \\(\\nu=0.3\\) and a 90° bend under load:\n\nWorked out for this page. The arc length stays the same, so \\(\\alpha_f=\\alpha_0r_0/r_f\\).\n\n\n\n\n\n\n\n\n\n\n\n\nCase\n\\(S\\) (MPa)\n\\(E\\) (GPa)\n\\(t\\) (mm)\n\\(r_0\\) (mm)\n\\(r_f\\) (mm)\nChange in radius\nFinal bend angle\n\n\n\n\nMild steel\n300\n200\n1\n10\n10.43\n+4%\n86.3°\n\n\nTwice the strength\n600\n200\n1\n10\n10.89\n+9%\n82.6°\n\n\nAluminium, same strength\n300\n70\n1\n10\n11.33\n+13%\n79.5°\n\n\nTwice the thickness\n300\n200\n2\n10\n10.21\n+2%\n88.2°\n\n\nGentle bend\n300\n200\n1\n50\n62.9\n+26%\n71.6°\n\n\n\n\n\n\n\n\n\nWarningCorrection\n\n\n\nHuda (226) says that springback increases with the modulus of elasticity. It is the opposite: a higher \\(E\\) gives less springback (Dieter 661; Kalpakjian 461; Merged). That is why aluminium springs back more than steel of the same strength.\n\n\nControlling it: overbend the part; bottom the punch to coin the bend; stretch the sheet while bending; form hot (Dieter 662; Kalpakjian 461). In a V-die the part can even spring inwards (negative springback).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-residual",
+    "href": "notes/personal/06-sheet-metal.html#sec-residual",
+    "title": "Sheet metal and superplastic forming",
+    "section": "4.4 How residual stress develops",
+    "text": "4.4 How residual stress develops\nQ 16 CT3-5, 19-3a, 20B-3b (second part): How does residual stress develop in sheet metal? Explain with the bending stress diagram.\n\n\n\nResidual stress as the sum of loading and unloading. Redrawn from the course book chapter, Fig. 6.\n\n\nCause. The stress from bending is not linear through the thickness, because most of the sheet has yielded. The elastic recovery is linear. The two cannot cancel at every point, so a stress remains.\n\nLoading (a). The outer fibres are in tension at \\(+S\\) and the inner fibres in compression at \\(-S\\). Only a thin core around the neutral axis is still elastic.\nUnloading (b). Releasing the moment \\(M=St^2/4\\) adds an elastic stress of opposite sign. From \\(\\Delta\\varepsilon=3yS/(tE')\\): \\[\n\\Delta\\sigma=-E'\\Delta\\varepsilon=-\\frac{3y}tS,\\qquad \\text{at the outer surface } \\left(y=\\tfrac t2\\right):\\ \\Delta\\sigma=-1.5S\n\\]\nResidual stress (c) is the sum:\n\n\n\n\n\n\n\n\n\n\n\nBending\n+ Recovery\n= Residual stress\n\n\n\n\nOuter (convex) surface\n\\(+S\\)\n\\(-1.5S\\)\n\\(-0.5S\\), compression\n\n\nAt \\(y=t/3\\)\n\\(+S\\)\n\\(-S\\)\n0\n\n\nInner (concave) surface\n\\(-S\\)\n\\(+1.5S\\)\n\\(+0.5S\\), tension\n\n\n\nPoints to state\n\nThe sign at each surface is the reverse of the sign during bending.\nThe residual stresses balance: no net force and no net moment. The part is at rest without any load.\nThe tension left on the inner surface can start cracks after bending, and can cause stress-corrosion cracking. It also makes the part distort if a layer is machined off. Stress relieving reduces it.\n\nThe lecture’s advice: do not only draw the figure with one or two lines of text. Explain it (Merged).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-dd-process",
+    "href": "notes/personal/06-sheet-metal.html#sec-dd-process",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.1 The process",
+    "text": "5.1 The process\nA punch pushes a flat blank through a die to make a cup. A blank holder presses on the flange to stop wrinkling, but still lets it slide inwards.\n\n\n\nDrawing a cup: before contact, and near the end of the stroke. Course slides.\n\n\n\nPunch–die clearance: \\(1.1t\\) in the course notes, and 7–14% more than \\(t\\) in Kalpakjian (473).\nDie radius: about \\(10t\\). A sharp punch radius causes local thinning and tearing (Dieter 669).\nLubricate the die side, not the punch. Friction on the punch helps, because it carries part of the wall load (Bhaduri 696).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-combination",
+    "href": "notes/personal/06-sheet-metal.html#sec-combination",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.2 Bending, stretching and compression",
+    "text": "5.2 Bending, stretching and compression\nQ 20-6a: “Deep drawing is considered a combination of bending, stretching and compression.” Justify this by analysing the stresses in the drawing of a cup.\nThe statement is correct. At the same moment, different parts of the blank undergo different deformation (Dieter 666–667):\n\n\n\nStresses on elements in the flange, the wall and the punch region. Dieter Fig. 20-14, p. 667.\n\n\n\n\n\n\n\n\n\n\n\nMode\nWhere\nStresses\nEvidence\n\n\n\n\nCompression\nFlange\nHoop compression with radial tension. The circumference must shrink from \\(\\pi D_{bl}\\) to \\(\\pi D_p\\)\nFlange thickens, and wrinkles without a blank holder\n\n\nBending\nOver the die radius and the punch radius\nTension outside, compression inside; then reversed as the sheet straightens into the wall\nExtra force and hardening. Thinning, because it bends under tension\n\n\nStretching\nWall, and bottom\nWall: axial tension in plane strain. Bottom: equal tension in two directions\nWall thins, most of all just above the punch radius, where the cup tears\n\n\n\nIn numbers: one measurement of the work in cupping gave 70% for radial drawing of the flange, 17% for bending and unbending, and 13% for friction (Dieter 668). So the compression of the flange is the main part, and deep drawing is not simple stretching.\nThe next two sections give the analysis of each zone and the total force. Use the flange equation from Section 5.3.1 in this answer.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-zones",
+    "href": "notes/personal/06-sheet-metal.html#sec-zones",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.3 The four zones of the cup",
+    "text": "5.3 The four zones of the cup\nQ 17-3a: Using a diagram of the stress and strain states in a deep-drawn cup, explain why the four zones develop. Q 19-3b, 20B-3a: Explain the force and stress distribution in deep drawing a cylindrical cup. (For the last two, add the force from Section 5.4.)\n\n\n\nStress and strain at points of the cup. Left: strains, with the thinning and thickening sides. Right: stresses on the yield locus. Course book chapter, Fig. 8.\n\n\nWhy zones develop at all: the punch touches only the bottom, but the metal that must change shape most is the flange. The force passes from the bottom through the wall to the flange. Each region has a different constraint, so each has a different stress and strain state.\n\n\n\n\n\n\n\n\n\n\nZone\nConstraint (the reason)\nStress\nStrain\nThickness\n\n\n\n\n1. Flange\nMust shrink in circumference as it moves in\n\\(\\sigma_{rad}&gt;0\\), \\(\\sigma_{cir}&lt;0\\)\nRadial stretch, hoop shrinkage (points C, C′, C″)\nThickens at the rim\n\n\n2. Flange to wall\nMust pass over the die radius\nBending, then unbending, under tension\nExtra strain and hardening\nThins slightly\n\n\n3. Wall\nThe punch stops it from shrinking inwards\nTension along the wall, with half as much around it\nPlane strain, \\(\\varepsilon_{cir}=0\\) (point B)\nThins\n\n\n4. Bottom\nPulled equally from all sides; friction on the punch holds it\nEquibiaxial tension (point A)\nSmall\nNearly unchanged\n\n\n\n\n5.3.1 Zone 1: the flange\nBalance the radial forces on a ring element at radius \\(\\rho\\):\n\\[\n\\frac{d\\sigma_{rad}}{d\\rho}+\\frac{\\sigma_{rad}-\\sigma_{cir}}\\rho=0\n\\]\nWith the Tresca criterion \\(\\sigma_{rad}-\\sigma_{cir}=\\sigma_f\\), and \\(\\sigma_{rad}=0\\) at the free rim \\(\\rho=D_{bl}/2\\):\n\\[\n\\sigma_{rad}=\\sigma_f\\ln\\frac{D_{bl}}{2\\rho},\\qquad \\sigma_{cir}=-(\\sigma_f-\\sigma_{rad})\n\\]\n\n\n\n\n\n\n\n\n\nPoint\n\\(\\sigma_{rad}\\)\n\\(\\sigma_{cir}\\)\nResult\n\n\n\n\nC′, rim\n0\n\\(-\\sigma_f\\)\nPure hoop compression: thickens, tends to wrinkle\n\n\nC, in between\n\\(+\\sigma_f/2\\)\n\\(-\\sigma_f/2\\)\nPure shear: no change in thickness (ideal drawing)\n\n\nC″, edge of the die hole\n\\(\\sigma_f\\ln\\dfrac{D_{bl}}{D_p}\\), the highest\nSmallest compression\nTends to thin\n\n\n\n\n\n5.3.2 Zone 2: the die radius\nThe sheet is bent and then straightened while under tension. This adds force, hardens the metal and thins it a little. If the radius is too small the sheet can break here (Altan 107).\n\n\n5.3.3 Zone 3: the wall\nThe wall does no useful forming. It only carries the punch force to the flange. It must not shrink onto the punch, so it is in plane strain and can carry \\(S=\\frac2{\\sqrt3}\\sigma_f\\), more than in simple tension. The failure load is (Dieter 669)\n\\[\nP_\\text{max}=\\frac2{\\sqrt3}\\,s_u\\,\\pi D_p\\,t\n\\]\nwhere \\(s_u\\) is the tensile strength. The cup tears just above the punch radius. That ring was neither drawn through the flange nor bent over the die, so it has hardened least.\n\n\n5.3.4 Zone 4: the bottom\nThe metal is stretched equally in two directions, but friction on the punch limits the strain. The bottom is usually assumed to keep the original thickness.\n\n\n\n\n\n\nNoteOther ways to divide the cup\n\n\n\nDieter (667) uses three regions: flange, wall and punch region. Altan (104–107) uses five, with the punch radius as a separate zone. The teacher uses four.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-force",
+    "href": "notes/personal/06-sheet-metal.html#sec-force",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.4 Punch force",
+    "text": "5.4 Punch force\nThe teacher’s equation is that of Sachs. Bhaduri (698–702) derives it:\n1. Flange. Integrate the balance in Section 5.3.1, using \\(\\sigma_{rad}-\\sigma_{cir}=1.1\\,\\sigma_f\\). The 1.1 is the average of the Tresca (1.0) and von Mises (1.155) values.\n2. Friction under the blank holder. It acts on both faces, \\(2\\mu B\\) in total, and is assumed to act at the rim. There it gives \\(\\sigma_{rad}=\\dfrac{2\\mu B}{\\pi D_{bl}t}\\). At the edge of the die hole:\n\\[\n\\sigma_{rad}=1.1\\,\\sigma_f\\ln\\frac{D_{bl}}{D_p}+\\frac{2\\mu B}{\\pi D_{bl}t}\n\\]\n3. Die radius. The sheet slides round a 90° corner like a belt on a pulley, which multiplies the stress by \\(e^{\\mu\\pi/2}\\).\n4. Multiply by the wall area \\(\\pi D_pt\\) and add the force \\(A\\) for bending and unbending:\n\\[\n\\boxed{P=\\left[\\pi D_pt\\,(1.1\\sigma_f)\\ln\\frac{D_{bl}}{D_p}+\\mu\\left(\\frac{2BD_p}{D_{bl}}\\right)\\right]\\exp\\left(\\frac{\\mu\\pi}2\\right)+A}\n\\]\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe course book, slides and formula lists close the bracket after \\(A\\), so that the exponential multiplies only the blank holder term. The form above is the one in Dieter (668, Eq. 20-11) and Bhaduri (697). Without friction both give the same answer.\n\n\nHow the force changes during the stroke\n\n\n\nPunch force against stroke. Dieter Fig. 20-15, p. 668.\n\n\n\nIdeal deformation rises, because the metal hardens.\nFriction peaks early, then falls as the flange under the blank holder gets smaller.\nIroning comes late, and only if the clearance is smaller than the thickened rim. It gives a second peak.\n\nQuick estimate of the maximum force (Merged; Kalpakjian 469):\n\\[\nF_\\text{max}=\\pi D_pt\\,(TS)\\left(\\frac{D_{bl}}{D_p}-0.7\\right)\n\\]",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-bhf",
+    "href": "notes/personal/06-sheet-metal.html#sec-bhf",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.5 Blank holder force",
+    "text": "5.5 Blank holder force\n\nToo low: the flange wrinkles.\nToo high: the flange cannot flow in, so the wall stretches and tears.\n\n\n\n\nThe allowable blank holder force narrows as the draw gets deeper. Altan Fig. 8.10, p. 112.\n\n\nGuide: a pressure of about 0.7–1.0% of (yield + tensile strength) (Kalpakjian 473), or a force of about one-third of the drawing force (Merged).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-ldr",
+    "href": "notes/personal/06-sheet-metal.html#sec-ldr",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.6 Limiting drawing ratio",
+    "text": "5.6 Limiting drawing ratio\n\\[\nLDR=\\frac{D_{bl}^{max}}{D_p}\n\\]\nIdeal limit. The largest flange stress cannot exceed the flow stress of the wall that carries it:\n\\[\n\\sigma_f\\ln\\frac{D_{bl}^{max}}{D_p}=\\sigma_f\\;\\Rightarrow\\;LDR=e=2.72\n\\]\nWith losses: \\(LDR\\approx e^\\eta\\). For \\(\\eta=0.7\\) this is about 2 (Dieter 669). The course gives 2–2.4 for real deep-drawing metals.\n\n\n\n\n\n\nWarningCorrection\n\n\n\nThe course book and slides print “\\(e\\) = 2.27”. The digits are swapped: \\(e=2.718\\).\n\n\nCup height, if the thickness does not change:\n\\[\n\\frac\\pi4D_{bl}^2=\\frac\\pi4D_p^2+\\pi D_ph\\;\\Rightarrow\\;\nh=\\frac{D_p}4\\left[\\left(\\frac{D_{bl}}{D_p}\\right)^2-1\\right]\n\\]\nAt \\(LDR=2.25\\), \\(h\\approx D_p\\): one draw can make a cup about as deep as it is wide.\nTo increase the LDR (Altan 108): less friction at the flange and die, more friction at the punch, larger punch radius, thicker sheet, higher \\(\\bar R\\).\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nDoes strain hardening help? Dieter (669) says \\(n\\) plays very little role, because the failure site hardly hardens, and Bhaduri (706) agrees. Altan (109) says the LDR tends to rise with \\(n\\). All agree that \\(\\bar R\\) matters most.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-aniso",
+    "href": "notes/personal/06-sheet-metal.html#sec-aniso",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.7 Anisotropy",
+    "text": "5.7 Anisotropy\n\\[\nR=\\frac{\\varepsilon_w}{\\varepsilon_t},\\qquad\n\\bar R=\\frac{R_0+2R_{45}+R_{90}}4,\\qquad\n\\Delta R=\\frac{R_0-2R_{45}+R_{90}}2\n\\]\n\nHigh \\(\\bar R\\) (normal anisotropy): the sheet resists thinning. The wall becomes stronger, while the flange is hardly harder to draw. The LDR rises (Dieter 671–673).\nHigh \\(\\Delta R\\) (planar anisotropy): the cup gets a wavy rim (earing), which must be trimmed.\n\nExample (Dieter 672). A tensile strip gets 30% longer and 16% narrower. Since the volume is constant,\n\\[\nR=\\frac{\\ln(w_0/w)}{\\ln(wL/w_0L_0)}=\\frac{\\ln(1/0.84)}{\\ln(0.84\\times1.30)}=1.98\n\\]\nwhich his chart relates to an LDR of about 2.7.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-redraw",
+    "href": "notes/personal/06-sheet-metal.html#sec-redraw",
+    "title": "Sheet metal and superplastic forming",
+    "section": "5.8 Redrawing and ironing",
+    "text": "5.8 Redrawing and ironing\nQ 16 CT3-2: What is meant by redrawing and ironing?\nOne draw gives a cup only about as deep as its diameter. Deeper cups need further steps.\n\n\n\nRedrawing, reverse redrawing and wall ironing. Course book chapter, Fig. 9.\n\n\nRedrawing is drawing a cup again through a smaller die. The diameter falls and the height rises, with little change in wall thickness.\n\nDirect: the outside of the cup stays outside.\nReverse: the cup is turned inside out. Wrinkling is easier to control (Dieter 670).\nEach redraw allows a smaller reduction than the one before, because the metal has hardened and friction is higher. Most metals allow a total reduction of 50–80% before annealing (Dieter 670).\n\nIroning pushes the cup through rings whose clearance is less than the wall thickness. The wall gets thinner and more uniform, and the cup taller. The diameter hardly changes and the bottom stays thick.\n\nDieter 670–671; Kalpakjian 474.\n\n\n\n\n\n\n\n\nRedrawing\nIroning\n\n\n\n\nReduces\nDiameter\nWall thickness\n\n\nClearance\nMore than the wall thickness\nLess than the wall thickness\n\n\nMain stress\nAxial tension, hoop compression\nRadial compression between punch and die\n\n\nUsed for\nTall, narrow cups, cartridge cases\nUniform thin walls, beverage cans\n\n\n\nExample: a beverage can is blanked, drawn, redrawn, ironed through two or three rings, domed and necked (Kalpakjian 474–476).\n\n\n\n\n\n\nNoteSources disagree\n\n\n\nReverse redrawing. Bhaduri (707) and the BUET slides say that reversing the bend softens the metal (Bauschinger effect), so the force is lower. One set of lecture notes says it increases work hardening.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-p-200",
+    "href": "notes/personal/06-sheet-metal.html#sec-p-200",
+    "title": "Sheet metal and superplastic forming",
+    "section": "6.1 200 mm blank to a 50 mm cup",
+    "text": "6.1 200 mm blank to a 50 mm cup\nQ 17 CT2-4, 18 CT2-4: A 200 mm blank is drawn to a 50 mm cup. Tensile strength 200 MPa, \\(t\\) = 0.5 mm. Estimate the number of draws for the ratios below, and the force for the 3rd step.\nNumber of draws. Total ratio needed: \\(200/50=4\\). Divide by each ratio in turn:\n\n\n\n\n\n\n\n\n\n\n\n\nDraw\n1st\n2nd\n3rd\n4th\n5th\n6th\n\n\n\n\nRatio\n1.43\n1.33\n1.25\n1.19\n1.14\n1.10\n\n\nDiameter after the draw (mm)\n139.9\n105.2\n84.1\n70.7\n62.0\n56.4\n\n\n\nAfter six draws the diameter is 56.4 mm, still more than 50 mm. The product of the six ratios is 3.55, less than 4. So more draws are needed:\n\n7th draw at 1.10: \\(56.4/1.10=51.3\\) mm, still too large\n8th draw: \\(51.3/50=1.03&lt;1.10\\), possible\n\nEight draws are needed, if the ratio stays at or below 1.10. A single seventh draw would need a ratio of 1.13. That is above the limit of the sixth, so it would be possible only after annealing.\nForce for the 3rd draw (\\(D_p=84.1\\) mm, from 105.2 mm), without friction and bending, and taking \\(\\sigma_f\\) as the tensile strength:\n\\[\nP=\\pi D_pt\\,(1.1\\sigma_f)\\ln\\frac{D_2}{D_3}=\\pi(84.1)(0.5)(1.1\\times200)\\ln1.25=6490\\ \\text{N}\\approx\\mathbf{6.5\\ kN}\n\\]\n\n\n\n\n\n\nNoteTwo things to watch\n\n\n\n\nThickness. The printed papers do not give \\(t\\). “\\(t\\) = 0.5 mm” is written by hand on the 17 series copy. Without it, answer \\(P=12.97\\,t\\) kN with \\(t\\) in mm.\nThe other formula gives \\(F=\\pi(84.1)(0.5)(200)(1.25-0.7)=14.5\\) kN. It estimates the maximum force with friction. State which one you use. The course uses the first.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-p-60",
+    "href": "notes/personal/06-sheet-metal.html#sec-p-60",
+    "title": "Sheet metal and superplastic forming",
+    "section": "6.2 Blank size, number of draws and force",
+    "text": "6.2 Blank size, number of draws and force\nThe course’s own example: A 0.5 mm sheet with LDR 1.9 is drawn to a container 40 mm in inside diameter and 60 mm high. Tensile strength 150 MPa. Find the blank diameter, the number of draws and the force of the first step.\nBlank (outside diameter 41 mm), by constant volume:\n\\[\n\\frac\\pi4D_{bl}^2(0.5)=\\frac\\pi4(41^2-40^2)(60)+\\frac\\pi4(40^2)(0.5)\\;\\Rightarrow\\;D_{bl}=\\mathbf{106.4\\ mm}\n\\]\nDraws: \\(106.4/40=2.66&gt;1.9\\), so one draw is not enough. The smallest first punch is \\(106.4/1.9=56\\) mm. Then \\(56/40=1.4&lt;1.9\\), so one redraw is enough: two draws in all.\nForce of the first draw:\n\\[\nP=\\pi(56)(0.5)(1.1\\times150)\\ln1.9=9320\\ \\text{N}\\approx\\mathbf{9.3\\ kN}\n\\]\nThe printed solution gives 16 kN and a handwritten correction 10.1 kN. The merged notes explain both.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-hydro-adv",
+    "href": "notes/personal/06-sheet-metal.html#sec-hydro-adv",
+    "title": "Sheet metal and superplastic forming",
+    "section": "7.1 Advantages and disadvantages over deep drawing",
+    "text": "7.1 Advantages and disadvantages over deep drawing\nQ 17 CT2-3, 18 CT2-3: Advantages and disadvantages of hydroforming over deep drawing.\n\nMerged; Kalpakjian 477–478; Altan 16–17. The equipment row is partly general knowledge.\n\n\n\n\n\n\n\n\nHydroforming\nDeep drawing\n\n\n\n\nShape\nComplex parts in one pass\nSimple cups and boxes; complex parts need several draws\n\n\nThickness\nMore uniform, closely controlled\nThins at the punch radius, thickens at the rim\n\n\nDepth\nDeeper: the fluid holds the cup against the punch, and this friction relieves the wall\nLimited by the LDR, about 2\n\n\nSpringback\nLess\nMore\n\n\nMetals\nAlso alloys of low formability, such as aluminium and high-strength steel\nNeeds good drawability\n\n\nSurface\nNo scratches on the fluid side\nScratches from the punch and die\n\n\nTooling\nOnly one solid die half: cheap, low wear\nMatched punch and die: dear\n\n\nProduction rate\nLow: filling, sealing and pressurising take time\nHigh\n\n\nEquipment\nHigh-pressure pumps, seals, large closing force\nOrdinary presses\n\n\nBest for\nPrototypes, low volumes, complex parts\nMass production\n\n\n\nSo the advantages are all the rows down to “Tooling”, and the main disadvantage is the slow cycle. Leaking seals and bursting are further risks.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-hydro-transport",
+    "href": "notes/personal/06-sheet-metal.html#sec-hydro-transport",
+    "title": "Sheet metal and superplastic forming",
+    "section": "7.2 Why it matters in transport",
+    "text": "7.2 Why it matters in transport\nQ 18-4c (first part): Why is hydroforming important in the transportation industries?\n\nLower weight. A hydroformed tube is a closed, one-piece section, stiff for its weight. A hydroformed radiator closure for a car weighs 10.5 kg, against 14.1 kg for the stamped one, and is stiffer (Kalpakjian 479). Lower weight saves fuel.\nFewer parts and welds. The same closure needs 20 welds instead of 174. An exhaust manifold needs 9 parts instead of 17 (Schuler 430).\nLower cost and faster development. For that manifold the cost is 85% and the development time 33% of the conventional design. It also lasts longer: over 1500 h against 700–1000 h (Schuler 430).\nLight and strong alloys can be formed, such as aluminium and high-strength steel, which are hard to draw.\nStrong, accurate parts. Work hardening raises strength and rigidity, and the final pressure stage gives close dimensions (Schuler 432).\nCheap tooling suits the small volumes of aircraft, rail and special vehicles.\n\nParts: exhaust manifolds, cross members, roof rails, engine and seat frames, steering columns, bicycle frames (Schuler 412; Merged).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sheet-hydro",
+    "href": "notes/personal/06-sheet-metal.html#sec-sheet-hydro",
+    "title": "Sheet metal and superplastic forming",
+    "section": "7.3 Sheet hydroforming",
+    "text": "7.3 Sheet hydroforming\nQ 18-4c, 20-6b: Explain sheet and tube hydroforming with sketches, and the influence of blank holder force and internal pressure on the strain mode.\n\n\n\nSheet hydroforming. Course book chapter, Fig. 11.\n\n\n\nThe sheet is laid on the die and clamped by the blank holder. A flexible membrane separates it from the fluid.\nThe pressure rises and the sheet bulges freely into the cavity.\nWhen most of the sheet touches the die, friction stops it from sliding. A high pressure then presses it into the corners (calibration). The smallest corner radius sets the pressure needed (Altan 17).\n\nIn a variant, a punch pushes the sheet up into the fluid, which wraps the sheet round the punch at up to 100 MPa (Kalpakjian 477; Altan 15–16).\n\n7.3.1 Blank holder force and pressure\n\n\n\nWorking window of sheet hydroforming. Redrawn from the course book chapter, Fig. 12.\n\n\nTwo strain modes\n\nStretch forming: a high blank holder force locks the flange. The sheet can only get thinner.\nDeep drawing: at a lower force the flange flows in and feeds the cavity, so there is less thinning.\n\nFollow a horizontal line on the diagram (constant blank holder force, rising pressure):\n\nAt low pressure the flange does not move: pure stretching.\nThe pull on the flange grows with pressure. At the dashed line it overcomes the friction under the blank holder and the flange slides in: stretching + deep drawing.\nAt too high a pressure the part fails in one of two ways:\n\nLow force: leaking. The fluid lifts the blank holder and the seal opens.\nHigh force: bursting. No metal is fed in, so the sheet thins until it breaks.\n\n\n\n\n\n\n\n\n\n\n\nLow pressure\nHigh pressure\n\n\n\n\nHigh blank holder force\nStretching\nBursting\n\n\nMedium force\nStretching, then mixed\nMixed: the useful region\n\n\nLow force\nMixed\nLeaking\n\n\n\nThe two failure lines meet at the right, which is the highest usable pressure. In practice the blank holder force is raised together with the pressure to stay inside the window.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-tube-hydro",
+    "href": "notes/personal/06-sheet-metal.html#sec-tube-hydro",
+    "title": "Sheet metal and superplastic forming",
+    "section": "7.4 Tube hydroforming",
+    "text": "7.4 Tube hydroforming\n\n\n\nTube hydroforming: (a) tube placed in the die; (b) ends sealed and tube filled; (c) pressure with axial feeding; (d) die opened. Course book chapter, Fig. 13.\n\n\n\nA tube, bent beforehand if necessary, is placed in the die and the die is closed.\nBoth ends are sealed and the tube is filled with fluid, usually water.\nThe pressure rises, and the seals move inwards to push metal into the cavity (axial feeding).\nThe pressure is released, the die opens and the part is removed.\n\nPressure: 2000–10 000 bar; 3000 bar is enough for many parts.\nPressure and feeding must be matched:\n\n\n\n\n\n\n\n\nFault\nCause\nReason\n\n\n\n\nBursting\nPressure rises too fast\nNot enough metal flows in, so the wall thins and splits\n\n\nBuckling or wrinkling\nAxial feeding too fast\nThe tube is a column under too much axial compression\n\n\n\nIn pressure-sequence hydroforming, a low pressure supports the tube while the die closes. The corners are then formed by bending instead of stretching, and the wall is more uniform (Kalpakjian 479).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sheet-tube",
+    "href": "notes/personal/06-sheet-metal.html#sec-sheet-tube",
+    "title": "Sheet metal and superplastic forming",
+    "section": "7.5 Sheet and tube compared",
+    "text": "7.5 Sheet and tube compared\nQ 20-6b (first part): Differentiate between sheet and tube hydroforming.\n\nMerged; Kalpakjian 477–479; Altan 16–17; Schuler 406–412.\n\n\n\n\n\n\n\n\nSheet hydroforming\nTube hydroforming\n\n\n\n\nStarting piece\nFlat blank\nTube, often bent first\n\n\nProduct\nOpen shells and panels\nClosed hollow sections\n\n\nFluid acts\nOn one side of the sheet, usually through a membrane\nInside the tube, directly\n\n\nSealing\nBlank holder round the edge\nPunches at the two ends\n\n\nMetal is fed by\nThe flange drawing in\nAxial pushing of the ends\n\n\nControl variables\nBlank holder force and pressure\nAxial feed and pressure\n\n\nPressure\nLower; up to about 100 MPa in the hydroform process\n200–1000 MPa (2000–10 000 bar)\n\n\nFailures\nLeaking, bursting, wrinkling of the flange\nBursting, buckling, wrinkling\n\n\nParts\nCar and aircraft panels, covers\nExhausts, frames, T-fittings",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sp-def",
+    "href": "notes/personal/06-sheet-metal.html#sec-sp-def",
+    "title": "Sheet metal and superplastic forming",
+    "section": "8.1 Definition",
+    "text": "8.1 Definition\nQ 20-6c (first part): Define superplasticity.\n\n\n\n\n\n\nTipDefinition to write\n\n\n\nSuperplasticity is the ability of a polycrystalline material to reach a very high elongation in tension before failure, without necking and at a very low flow stress. It needs a fine, stable grain size, a high temperature and a low strain rate.\n\n\nHow high? The course book says more than 100%, often several hundred per cent. The superplasticity slides say at least 400%. Dieter (452) mentions over 1000%. Flow stresses are about 5–30 MPa (Bhaduri 76).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-criteria",
+    "href": "notes/personal/06-sheet-metal.html#sec-criteria",
+    "title": "Sheet metal and superplastic forming",
+    "section": "8.2 Criteria for superplastic forming",
+    "text": "8.2 Criteria for superplastic forming\nQ 17 CT2-2, 18 CT2-2, 19-3c, 20-6c, 20B-3c (first part): Write down the criteria for superplastic forming.\n\nMerged; Dieter 452–453; Bhaduri 75.\n\n\n\n\n\n\n\nCriterion\nValue\nWhy\n\n\n\n\n1. High strain rate sensitivity\n\\(m\\ge0.5\\)\nA starting neck strains faster and so becomes stronger, which stops it\n\n\n2. Fine, equiaxed grains\nBelow about 10 µm\nMore grain boundary area for sliding, and short diffusion paths\n\n\n3. High temperature\n\\(&gt;0.4\\)–\\(0.5\\,T_m\\) (in kelvin)\nSliding needs diffusion to accommodate it\n\n\n4. Low strain rate\n\\(\\le10^{-2}\\) s⁻¹\nDiffusion needs time. Too fast, and ordinary slip takes over\n\n\n5. Stable structure\nNo grain growth while forming\nCoarse grains end the superplastic state. A fine second phase pins the boundaries\n\n\n\nDieter (452–453) adds: high-angle boundaries, which slide easily, and a second phase of about the same strength as the matrix, to avoid cavities.\nThe conflict: fine grains and high temperature work against each other, because hot grains grow. That is why most superplastic alloys have two phases:\n\nMicroduplex: Zn–22Al eutectoid, Pb–62Sn eutectic, Ti–6Al–4V (\\(\\alpha+\\beta\\))\nFine dispersion: Al–Cu–Zr (Supral), 7475 aluminium\n\n\n\n\n\n\n\nNoteSources disagree on m\n\n\n\nAt least 0.5 in the course book; above 0.3 in Bhaduri (75); 0.4–0.9 in Huda (39). Write \\(m\\ge0.5\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sp-m",
+    "href": "notes/personal/06-sheet-metal.html#sec-sp-m",
+    "title": "Sheet metal and superplastic forming",
+    "section": "8.3 Why a high \\(m\\) prevents necking",
+    "text": "8.3 Why a high \\(m\\) prevents necking\n\\[\n\\sigma=C\\dot\\varepsilon^{\\,m},\\qquad m=\\frac{\\ln(\\sigma_2/\\sigma_1)}{\\ln(\\dot\\varepsilon_2/\\dot\\varepsilon_1)}\n\\]\nFor a bar under load \\(P\\), put \\(\\sigma=P/A\\) and \\(\\dot\\varepsilon=-\\dfrac1A\\dfrac{dA}{dt}\\) (Bhaduri 76):\n\\[\n\\boxed{-\\frac{dA}{dt}=\\left(\\frac PC\\right)^{1/m}\\frac1{A^{(1-m)/m}}}\n\\]\n\nLow \\(m\\): thin sections shrink much faster than thick ones, so a neck runs away.\n\\(m=1\\): the rate does not depend on \\(A\\), so a neck does not grow. Hot glass behaves like this.\n\nExample. A neck has 90% of the area of the rest. The strain rate outside compared with that in the neck is \\((0.9)^{1/m}\\):\n\n\\(m=0.02\\) (cold metal): \\(0.9^{50}=0.005\\). Only the neck deforms, and it breaks.\n\\(m=0.5\\) (superplastic): \\(0.9^2=0.81\\). The whole bar keeps stretching.\n\nFinding \\(C\\) and \\(m\\). At 540 °C the stress is 160 MPa at 10 s⁻¹ and 310 MPa at 300 s⁻¹:\n\\[\nm=\\frac{\\ln(310/160)}{\\ln(300/10)}=\\mathbf{0.194},\\qquad C=\\frac{160}{10^{0.194}}=\\mathbf{102\\ MPa}\n\\]\nThis metal is not superplastic. At a lower temperature, \\(C\\) would be higher and \\(m\\) smaller.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-sp-mech",
+    "href": "notes/personal/06-sheet-metal.html#sec-sp-mech",
+    "title": "Sheet metal and superplastic forming",
+    "section": "8.4 Mechanism",
+    "text": "8.4 Mechanism\nThe main mechanism is grain boundary sliding: grains slide past each other, and slip and diffusion at the corners close the gaps.\n\nIt gives about 50–70% of the strain (Meyers 701). The superplasticity slides say all of it, when the grains are smaller than the subgrain size.\nThe grains stay equiaxed, even after very large strains. In ordinary deformation they lengthen.\nThe rate follows \\(\\dot\\varepsilon\\propto\\sigma^2/d^{\\,2\\text{–}3}\\), so \\(n=2\\) and \\(m=0.5\\) (Dieter 453). Finer grains allow faster forming.\n\n\n\n\nStress, elongation and \\(m\\) against strain rate for (1) superplastic and (2) ordinary material. Superplasticity slides.\n\n\nOnly region II, at intermediate strain rates, is superplastic. There \\(m\\approx0.5\\). In regions I and III, \\(m\\approx0.2\\).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-mg",
+    "href": "notes/personal/06-sheet-metal.html#sec-mg",
+    "title": "Sheet metal and superplastic forming",
+    "section": "8.5 Is this magnesium alloy superplastic?",
+    "text": "8.5 Is this magnesium alloy superplastic?\nQ 18-4b: A magnesium alloy has an elongation of 100% at 250 °C and 250% at 300 °C, at 10⁻⁴ s⁻¹. Can you declare it superplastic? Judge for this HCP alloy.\nAnswer: No, not from this information. The elongations are below the accepted level, and elongation alone is not proof.\n1. What the data meet\n\n\n\n\n\n\n\n\nCriterion\nData\nMet?\n\n\n\n\nTemperature\n\\(T_m\\approx923\\) K. 250 °C is 523 K \\(=0.57T_m\\); 300 °C is 573 K \\(=0.62T_m\\)\nYes\n\n\nStrain rate\n\\(10^{-4}\\) s⁻¹\nYes\n\n\nElongation\n100% and 250%\nBelow the 400% of the slides. 250% passes only the loose limit of “more than 100%”\n\n\n\\(m\\)\nNot given\nUnknown\n\n\nGrain size and stability\nNot given\nUnknown\n\n\nMechanism\nNot given\nUnknown\n\n\n\n2. Why this matters for an HCP metal\n\nAt room temperature magnesium slips mainly on the basal plane, which gives only three slip systems and low ductility (Dieter 116).\nAbove about 225 °C pyramidal slip also becomes active (Dieter 117). So a large rise in ductility between 250 and 300 °C is expected from ordinary slip. It does not prove grain boundary sliding.\nOrdinary AZ31B-H24 sheet reaches 125% at 315 °C in a normal test (Altan 86), and nobody calls that superplastic.\n200–300% is the range of quasi-superplasticity (enhanced ductility), where \\(m\\approx0.33\\) and flow is by solute-drag glide (Merged).\n\n3. Judgment\n\nAt 250 °C (100%): not superplastic. This is ordinary hot ductility.\nAt 300 °C (250%): at most quasi-superplastic. It may be approaching superplasticity.\n\n4. What would settle it\n\n\\(m\\) from a strain rate jump test: is it at least 0.5?\nGrain size before and after: below 10 µm, and still equiaxed after the test?\nTests at 350–450 °C and at other strain rates: does the elongation pass 400%?\n\nBeing HCP does not rule it out. Sliding does not need many slip systems, and fine-grained ZK60 magnesium has reached 3050% at 200 °C (Merged). This alloy could become superplastic if its grains were refined.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-signif",
+    "href": "notes/personal/06-sheet-metal.html#sec-signif",
+    "title": "Sheet metal and superplastic forming",
+    "section": "9.1 The process and its industrial significance",
+    "text": "9.1 The process and its industrial significance\nQ 17-3b: Describe superplastic forming and its industrial significance.\nProcess. A fine-grained alloy sheet is heated above about \\(0.5T_m\\) and formed slowly, at \\(10^{-4}\\)–\\(10^{-2}\\) s⁻¹, usually by gas pressure into a single die. The methods are blow or vacuum forming, thermoforming, and forming with diffusion bonding. Common alloys are Ti–6Al–4V, Zn–22Al, 7475 aluminium and some nickel alloys (Kalpakjian 484–485).\nIndustrial significance\n\nComplex shapes in one piece and one pass, with fine detail and close tolerances. Fewer joints mean less fatigue and corrosion.\nLow forces. Tools can be cheap: cast steel, graphite, ceramic or even plaster.\nHard-to-form alloys, such as titanium and nickel alloys, can be shaped.\nLight, stiff structures, above all with diffusion bonding. It is used for aircraft panels, engine compressor blades (Huda 39) and aerospace frames.\nLittle residual stress or springback, and a uniform, fine-grained structure without strong texture.\n\nLimitations\n\nSlow: from seconds to several hours per part (Kalpakjian 485). It suits small volumes of high-value parts.\nThe part must not be superplastic at its service temperature. The fine grains also give poor creep strength, so the grains may be coarsened after forming (Bhaduri 75).\nThinning and cavities must be controlled.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-blow",
+    "href": "notes/personal/06-sheet-metal.html#sec-blow",
+    "title": "Sheet metal and superplastic forming",
+    "section": "9.2 Blow forming",
+    "text": "9.2 Blow forming\nQ 17-3c: Discuss the blow forming and thermoforming processes with diagrams.\n\n\n\nBlow forming. Course book chapter, Fig. 20.\n\n\n\nThe sheet is clamped between the two halves of a heated die. Its edge is fixed.\nArgon at 10–30 bar is let in on one side. Argon is inert, so the hot sheet does not oxidise.\nThe sheet bulges freely, touches the die and is then pressed into the corners.\nThe pressure is released and the part removed.\n\n\nThe edge cannot draw in, so the sheet must get thinner. This is the main difference from deep drawing.\nA back pressure on the other side controls the strain rate and prevents cavities. For example, 30 bar above and 29 bar below.\nVacuum forming is the same, but driven by a vacuum on one side. The pressure difference is at most 1 atm, so it suits thin sheet and simple shapes.",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-thermo",
+    "href": "notes/personal/06-sheet-metal.html#sec-thermo",
+    "title": "Sheet metal and superplastic forming",
+    "section": "9.3 Thermoforming",
+    "text": "9.3 Thermoforming\nQ 17-3c, 20B-3c (second part): Discuss the thermoforming process for superplastic forming.\n\n\n\nThermoforming: the die rises, then gas presses the sheet onto it. Course book chapter, Fig. 21.\n\n\nThermoforming is borrowed from plastics. It combines a moving die with gas pressure.\n\nThe sheet is clamped at its edges and heated to the superplastic temperature.\nMechanical step: a male die moves up and stretch-forms the sheet to roughly the right shape.\nGas step: gas pressure from the other side presses the sheet against the die and into its details.\nThe gas is released, the die withdraws and the part is removed.\n\nWhy two steps? The die alone cannot form hollows and fine detail, because the sheet spans across them. The gas finishes these. The first step also spreads the strain, so the thickness can be more even than in simple blowing.\n\nThe last row is general reasoning, not from the course notes.\n\n\n\n\n\n\n\n\nBlow forming\nThermoforming\n\n\n\n\nDie\nFixed, female\nMoving, male\n\n\nFormed by\nGas pressure only\nDie first, then gas\n\n\nSheet is pressed\nAway from the gas, into the cavity\nOnto the male die\n\n\nThinnest place\nCorners and pole, which touch last\nSides, which touch last",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-spfdb",
+    "href": "notes/personal/06-sheet-metal.html#sec-spfdb",
+    "title": "Sheet metal and superplastic forming",
+    "section": "9.4 Forming with diffusion bonding: the “fast” process",
+    "text": "9.4 Forming with diffusion bonding: the “fast” process\nQ 16 CT3-3: Discuss the diffusion bonding of superplastic forming with a sketch (the paper prints “thermoplastic”). Q 17 CT2-2, 18 CT2-2, 19-3c (second part): Discuss the fast, or fastest, superplastic forming process with figures.\nThe lecture notes call SPF/DB the “faster process”, so this is the answer expected. The forming itself is not quicker. Bonding and forming are done in one heating cycle, and a whole multi-sheet structure comes out at once, with no later welding or riveting.\n\n\n\nSPF/DB. Course book chapter, Fig. 22.\n\n\nDiffusion bonding joins clean surfaces in the solid state, by atoms moving across the interface under pressure at about \\(0.5T_m\\) (Kalpakjian 1025–1026). Superplastic forming uses the same temperature, and fine grains speed up diffusion. That is why the two fit together.\n\n(a) Stack. Two or more sheets are laid together. A stop-off (yttria or boron nitride for titanium) is put where they must not join.\n(b) Bond. The stack is heated, and outside gas pressure presses the sheets together. They bond wherever there is no stop-off.\n(c) Expand. Gas is let in between the sheets. The unbonded areas open up.\n(d) Form. The outer sheets are pressed against the die. The inner sheet is stretched into ribs, so a hollow, stiffened panel is formed.\n\nAdvantages: very high stiffness-to-weight ratio; no fasteners and fewer parts; good accuracy; low residual stress (Kalpakjian 485).\nMaterials\n\nTitanium alloys are ideal. They dissolve their own oxide at the bonding temperature, so the surfaces stay clean. The process is well established in aircraft.\nAluminium alloys are difficult, because a stable oxide film blocks diffusion. Claddings, coatings or foils between the sheets have been tried.\n\nThe reason given for titanium is general knowledge. The course notes give only the result.\n\n\n\n\n\n\nWarningCorrections\n\n\n\nThe course book writes “SPD/DB” and “yttrium”. Write SPF/DB and yttria (yttrium oxide).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
+    ]
+  },
+  {
+    "objectID": "notes/personal/06-sheet-metal.html#sec-cavities",
+    "href": "notes/personal/06-sheet-metal.html#sec-cavities",
+    "title": "Sheet metal and superplastic forming",
+    "section": "9.5 Thinning and cavities",
+    "text": "9.5 Thinning and cavities\nThinning. When a sheet bulges freely, the pole is in equibiaxial tension and the edge in plane strain. The pole thins more, and the difference is larger when \\(m\\) is small.\n\n\n\nRelative wall thickness from edge to pole of a hemisphere. Course book chapter, Fig. 19.\n\n\nControl: a high \\(m\\), a grain size gradient, or a starting sheet of varying thickness.\nCavities open at triple points and hard particles when sliding is not fully accommodated. They weaken the part. The remedy is a hydrostatic gas pressure \\(p\\), which raises the smallest radius at which a cavity can survive:\n\\[\nr_c=\\frac{2\\gamma}{\\sigma-p}\n\\]\nFor one aluminium alloy the elongation rose from 330% at atmospheric pressure to 720% at 1.4 MPa, and passed 1330% without failure at 5.6 MPa (Meyers 703).",
+    "crumbs": [
+      "Notes",
+      "Study notes",
+      "Sheet metal and superplastic forming"
     ]
   },
   {
