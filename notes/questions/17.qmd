@@ -51,19 +51,19 @@ Fig. Q1(a)
 :::
 
 ::: {#q-17-3a .q}
-[Q.3(a)]{.qn} [04]{.qm} In deep drawing process, four different zones can be identified. Using a diagram for stress and strain states in various points of the cup during deep drawing, explain the reasons for developing of these four zones.
+[Q.3(a)]{.qn} [04]{.qm} [In deep drawing process, four different zones can be identified. Using a diagram for stress and strain states in various points of the cup during deep drawing, explain the reasons for developing of these four zones.](../personal/06-sheet-metal.qmd#sec-zones)
 :::
 
 ::: {#q-17-3b .q}
-[(b)]{.qn} [02]{.qm} Describe superplastic forming and its industrial significances.
+[(b)]{.qn} [02]{.qm} [Describe superplastic forming and its industrial significances.](../personal/06-sheet-metal.qmd#sec-signif)
 :::
 
 ::: {#q-17-3c .q}
-[(c)]{.qn} [03]{.qm} Discuss with suitable diagram, the blow-forming and thermo-forming processes.
+[(c)]{.qn} [03]{.qm} [Discuss with suitable diagram, the blow-forming](../personal/06-sheet-metal.qmd#sec-blow) and [thermo-forming processes.](../personal/06-sheet-metal.qmd#sec-thermo)
 :::
 
 ::: {#q-17-3d .q}
-[(d)]{.qn} [03]{.qm} Describe different defects in sheet-metal forming process that can be seen.
+[(d)]{.qn} [03]{.qm} [Describe different defects in sheet-metal forming process that can be seen.](../personal/06-sheet-metal.qmd#sec-defects)
 :::
 
 ::: {#q-17-4a .q}
@@ -163,19 +163,19 @@ Time:30 Minutes · Marks:20
 Time: 30 Minutes · Marks: 30
 
 ::: {#q-17-ct2-1 .q}
-[Q. 01]{.qn} [04]{.qm} Discuss the bending effect on the strain along the circumstance of a sheet metal.
+[Q. 01]{.qn} [04]{.qm} [Discuss the bending effect on the strain along the circumstance of a sheet metal.](../personal/06-sheet-metal.qmd#sec-circum)
 :::
 
 ::: {#q-17-ct2-2 .q}
-[Q. 02]{.qn} [05]{.qm} Write down the criteria of superplastic formation. Discuss the fast superplastic formation process with suitable figures.
+[Q. 02]{.qn} [05]{.qm} [Write down the criteria of superplastic formation.](../personal/06-sheet-metal.qmd#sec-criteria) [Discuss the fast superplastic formation process with suitable figures.](../personal/06-sheet-metal.qmd#sec-spfdb)
 :::
 
 ::: {#q-17-ct2-3 .q}
-[Q. 03]{.qn} [04]{.qm} Write down the advantages and disadvantage of hydroforming process over deep drawing.
+[Q. 03]{.qn} [04]{.qm} [Write down the advantages and disadvantage of hydroforming process over deep drawing.](../personal/06-sheet-metal.qmd#sec-hydro-adv)
 :::
 
 ::: {#q-17-ct2-4 .q}
-[Q. 04]{.qn} [07]{.qm} A 200 mm dia blank is to be drawn to a 50 mm cup having tensile strength is 200 MPa. Estimate the number of drawing required using the drawing ratio given below
+[Q. 04]{.qn} [07]{.qm} [A 200 mm dia blank is to be drawn to a 50 mm cup having tensile strength is 200 MPa. Estimate the number of drawing required using the drawing ratio given below](../personal/06-sheet-metal.qmd#sec-p-200)
 
 | Draw | 1^st^ | 2^nd^ | 3^rd^ | 4^th^ | 5^th^ | 5^th^ |
 |---|---|---|---|---|---|---|

@@ -98,15 +98,15 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-6a .q}
-[Q.6(a)]{.qn} [04]{.qm}[CO3]{.qco} "Deep drawing considered a combination of bending stretching and compression"- Justify the statement by analysis the stress development during the deep drawing of a cup.
+[Q.6(a)]{.qn} [04]{.qm}[CO3]{.qco} ["Deep drawing considered a combination of bending stretching and compression"- Justify the statement by analysis the stress development during the deep drawing of a cup.](../personal/06-sheet-metal.qmd#sec-combination)
 :::
 
 ::: {#q-20-6b .q}
-[(b)]{.qn} [04]{.qm}[CO2]{.qco} Differentiate between sheet hydroforming and tube hydroforming processes with suitable illustration. Briefly explain the influence of blank holder force and internal pressure on the strain mode during hydroforming.
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} [Differentiate between sheet hydroforming and tube hydroforming processes with suitable illustration.](../personal/06-sheet-metal.qmd#sec-sheet-tube) [Briefly explain the influence of blank holder force and internal pressure on the strain mode during hydroforming.](../personal/06-sheet-metal.qmd#sec-window)
 :::
 
 ::: {#q-20-6c .q}
-[(c)]{.qn} [02]{.qm}[CO2]{.qco} Define super plasticity. Write down the criteria for superplastic formation.
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} [Define super plasticity.](../personal/06-sheet-metal.qmd#sec-sp-def) [Write down the criteria for superplastic formation.](../personal/06-sheet-metal.qmd#sec-criteria)
 :::
 
 ::: {#q-20-7a .q}
@@ -178,15 +178,15 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-3a .q}
-[Q.3(a)]{.qn} [04]{.qm}[CO3]{.qco} Discuss about the force and stress distribution of a deep drawing cylindrical cup from a circular sheet metal bank with neat sketch.
+[Q.3(a)]{.qn} [04]{.qm}[CO3]{.qco} [Discuss about the force](../personal/06-sheet-metal.qmd#sec-force) and [stress distribution of a deep drawing cylindrical cup from a circular sheet metal bank with neat sketch.](../personal/06-sheet-metal.qmd#sec-zones)
 :::
 
 ::: {#q-20b-3b .q}
-[(b)]{.qn} [03]{.qm}[CO3]{.qco} Define spring back in sheet metal. How does residual stress develop in sheet metals? Explain with bending stress diagram.
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} [Define spring back in sheet metal.](../personal/06-sheet-metal.qmd#sec-sb-def) [How does residual stress develop in sheet metals? Explain with bending stress diagram.](../personal/06-sheet-metal.qmd#sec-residual)
 :::
 
 ::: {#q-20b-3c .q}
-[(c)]{.qn} [03]{.qm}[CO1]{.qco} Write down the criteria for superplastic formation. Also discuss the thermoforming process for superplastic formation.
+[(c)]{.qn} [03]{.qm}[CO1]{.qco} [Write down the criteria for superplastic formation.](../personal/06-sheet-metal.qmd#sec-criteria) [Also discuss the thermoforming process for superplastic formation.](../personal/06-sheet-metal.qmd#sec-thermo)
 :::
 
 ::: {#q-20b-4a .q}

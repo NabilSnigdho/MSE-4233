@@ -1,0 +1,970 @@
+---
+title: "Sheet metal and superplastic forming"
+subtitle: "Study notes: course notes, textbooks and past questions combined"
+number-sections: true
+toc-depth: 3
+---
+
+These notes follow the scope and notation of the [merged course notes](../merged/06-sheet-metal.qmd) and add explanation, missing steps and examples from the textbooks.
+
+| Short name | Source |
+|---|---|
+| **Merged** | The merged course notes, which list the original slides, book chapter and lecture notes |
+| **Dieter** | Dieter, *Mechanical Metallurgy*, SI Metric ed. |
+| **Kalpakjian** | Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 8th ed. SI |
+| **Bhaduri** | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* |
+| **Altan** | Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* |
+| **Schuler** | Schuler, *Metal Forming Handbook*, 1998 |
+| **Huda** | Huda, *Metal Forming Processes*, 2024 |
+| **Meyers** | Meyers & Chawla, *Mechanical Behavior of Materials*, 2nd ed. |
+
+: {tbl-colwidths="[15,85]"}
+
+Page numbers are printed pages. **Q** marks a past question: "Q 19-3a" is the 19 series semester final, question 3(a); "CT" is a class test; "20B" is the 20 series backlog paper. The full papers are under [Questions](../questions/index.qmd).
+
+**Symbols (the teacher's).** $t$ is sheet thickness, $r$ the bend radius at the neutral axis, $\theta$ the bend angle. $D_{bl}$ is the blank diameter, $D_p$ the punch diameter and $B$ the blank holder force. $\sigma_f$ is the flow stress, $S=(2/\sqrt3)\sigma_f$ the plane strain flow stress, $E'=E/(1-\nu^2)$ and $\bar R$ the normal anisotropy. $m$ is the strain rate sensitivity. Dieter writes $h$ for thickness, $D_0$ for the blank and $H$ for the blank holder force, and measures the bend radius $R$ to the *inside* surface, so $r=R+t/2$.
+
+# What gets asked
+
+| Topic | Asked in | Where |
+|---|---|---|
+| Springback and residual stress, with the stress diagram | 16 CT, 19-3a, 20B-3b; factors: 18-4a | @sec-springback |
+| Deep drawing: stresses, four zones, punch force | 17-3a, 19-3b, 20-6a, 20B-3a | @sec-zones, @sec-force |
+| Criteria for superplastic forming | 17 CT, 18 CT, 19-3c, 20-6c, 20B-3c; applied: 18-4b | @sec-criteria, @sec-mg |
+| SPF with diffusion bonding (the "fast" process) | 16 CT, 17 CT, 18 CT, 19-3c | @sec-spfdb |
+| Blow forming and thermoforming | 17-3c, 20B-3c | @sec-blow, @sec-thermo |
+| Superplastic forming and its industrial significance | 17-3b | @sec-signif |
+| Hydroforming: sheet and tube, force–pressure diagram, compared with deep drawing | 17 CT, 18 CT, 18-4c, 20-6b | @sec-hydro |
+| Effect of bending on strain along the circumference | 16 CT, 17 CT, 18 CT | @sec-circum |
+| Number of draws and drawing force: numerical (the same problem twice) | 17 CT, 18 CT | @sec-p-200 |
+| Redrawing and ironing | 16 CT | @sec-redraw |
+| Blanking and punching | 16 CT | @sec-blanking |
+| Defects | 17-3d | @sec-defects |
+
+: {tbl-colwidths="[50,32,18]"}
+
+**If time is short:** learn the residual stress diagram, the four zones of the cup, the superplastic criteria with SPF/DB, and the hydroforming window. These come up most often.
+
+# Basics
+
+**Sheet metal forming** plastically deforms thin metal (the slides say under 5 mm) into a shape, without removing material. It is mostly done cold.
+
+**How it differs from bulk forming** (Dieter 652–653)
+
+- The forces act mainly in the **plane of the sheet**, and are mostly tensile. In-plane compression is avoided because thin sheet buckles and wrinkles.
+- The thickness should **not** change much. Thinning leads to necking and failure.
+- The stress normal to the sheet is small, so the state is close to **plane stress**.
+
+Most parts can be treated as a mixture of three elementary processes: **bending, stretching and deep drawing** (Merged).
+
+## Blanking and punching {#sec-blanking}
+
+**Q 16 CT3-4: Differentiate between blanking and punching.**
+
+Both cut the sheet along a closed line with a punch and die. The action is the same. What differs is **which piece is kept**.
+
+![(a) Blanking and (b) punching. Course slides.](../images/06-sheet-metal/blanking-punching.png){width=55%}
+
+| | Blanking | Punching (piercing) |
+|---|---|---|
+| Piece cut out | The **product** (the *blank*) | **Scrap** (the *slug*) |
+| Sheet left behind | Scrap | The **product**, with a hole |
+| Makes | The outside shape of a part | Holes and internal shapes |
+| Size is set by | The **die**: die $=D_b$ | The **punch**: punch $=D_h$ |
+| Clearance is taken from | The punch: $D_b-2c$ | The die: $D_h+2c$ |
+| Usual place in the sequence | First, before bending or drawing | Often on a blank or a formed part |
+| Example | Disc for a can, coin blank | Bolt holes, hole in a washer |
+
+: Merged; Huda 195–197. {tbl-colwidths="[26,37,37]"}
+
+A **washer** shows both: the centre is punched and the outside is blanked.
+
+**Force and clearance**
+
+$$
+F=S_s\,t\,L,\qquad c=a\,t\ \ (a=0.04\text{–}0.09)
+$$
+
+$S_s$ is the shear strength and $L$ the length of the cut. If only the tensile strength is known, $F\approx0.7\,\sigma_u tL$ (Dieter 658).
+
+**Example (Merged).** A 150 mm disc is blanked from 3.2 mm steel with $S_s=310$ MPa and $a=0.075$:
+
+- $c=0.075\times3.2=0.24$ mm, so the die is **150.00 mm** and the punch $150-2(0.24)=$ **149.52 mm**
+- $F=310\times3.2\times150\pi=467\,000$ N ≈ **467 kN**
+
+Too small a clearance gives a ragged edge and a higher force. Too large a clearance bends the metal into the gap and leaves a burr (Dieter 657).
+
+# Bending
+
+## Strain in bending {#sec-bend}
+
+The outer side is stretched and the inner side is compressed. Between them lies the **neutral axis**, with no strain. A fibre at distance $y$ from it has
+
+$$
+\varepsilon=\frac{(r+y)\theta-r\theta}{r\theta}=\frac yr,\qquad
+\boxed{\varepsilon_\text{max}=\frac t{2r}}\ \text{ at the surface, } y=\frac t2
+$$
+
+Dieter (660) and Kalpakjian (460) write the same thing with the inside radius: $e=\dfrac1{2R/t+1}$.
+
+**Plane strain.** When the width is at least 8–10 times the thickness, the sheet cannot contract along the bend line, so $\varepsilon_w=0$. The surface stress is then $S=(2/\sqrt3)\sigma_f$, with a transverse stress of half that (Merged). This biaxial tension lowers the ductility of the surface (Dieter 660–661).
+
+## Bending limit {#sec-limit}
+
+The surface cracks when its strain reaches the fracture strain in a tensile test. That true strain is $\ln\dfrac1{1-RA}$, where $RA$ is the reduction of area, so as an engineering strain it is $\dfrac{RA}{1-RA}$:
+
+$$
+\frac t{2r}\le\frac{RA}{1-RA}
+$$
+
+With $r=R+t/2$ this becomes the textbook formula for the **minimum bend radius**:
+
+$$
+\frac{R_\text{min}}t=\frac1{2RA}-1
+$$
+
+(Dieter 660, for $RA<0.2$. Kalpakjian 460 uses it generally, as $50/RA\%-1$.) At $RA=50\%$ the radius is zero: the sheet can be folded flat.
+
+To avoid cracks: bend **across** the rolling direction, not parallel to it; smooth the edges; anneal; use a larger radius (Kalpakjian 460–461).
+
+## Effect of bending on the strain along the circumference {#sec-circum}
+
+**Q 16 CT3-1, 17 CT2-1, 18 CT2-1: Discuss the effect of bending (radius/thickness) on the strain along the circumference of sheet metal.**
+
+**1. The size of the strain depends on radius/thickness.** From $\varepsilon_\text{max}=t/2r$, a smaller radius or a thicker sheet gives a larger strain.
+
+| Inside radius $R/t$ | 0 | 0.5 | 1 | 2 | 5 | 10 |
+|---|---:|---:|---:|---:|---:|---:|
+| $r/t$ | 0.5 | 1 | 1.5 | 2.5 | 5.5 | 10.5 |
+| Surface strain | 100% | 50% | 33% | 20% | 9% | 5% |
+
+**2. Whether this strain is reached depends on the length of the bend,** $l=r\theta$.
+
+![Strain along the bend. Redrawn from the course book chapter, Fig. 4.](../images/06-sheet-metal/bend-zones.svg){width=95%}
+
+The strain cannot jump from zero in the flat sheet to $t/2r$ in the bend. Between them there is a **transition zone** at each end.
+
+| Case | Bend length $r\theta$ | Strain along the circumference |
+|---|---|---|
+| **(a) Small $r$ and small $\theta$** | Short | The two transition zones meet. The full $\varepsilon_\text{max}$ is **never reached** |
+| **(b) Same $r$, larger $\theta$** | Longer | A zone of **constant maximum strain** appears between the transition zones |
+| **(c) Same $\theta$, larger $r$** | Longer | A constant zone also appears, but at a *lower* strain, since $\varepsilon_\text{max}=t/2r$ is lower |
+
+: {tbl-colwidths="[28,18,54]"}
+
+**What it means**
+
+- The neighbouring unbent metal supports a short bend and shares its strain. So a sheet can be bent through a small angle at a radius that would crack it at 90°.
+- The bending limit in @sec-limit applies only when the constant zone exists.
+- The constant zone is the **critical zone**: it has the highest strain, so cracks start there.
+
+# Springback and residual stress {#sec-springback}
+
+## What springback is {#sec-sb-def}
+
+**Q 16 CT3-5, 19-3a, 20B-3b (first part): Define springback.**
+
+::: {.callout-tip title="Definition to write"}
+**Springback** is the change in shape of a formed part when the tool is removed, caused by **recovery of the elastic part of the deformation**.
+:::
+
+In bending, the bend angle gets smaller and the radius gets larger: $r_f>r_0$.
+
+::: {layout-ncol=2 layout-valign="bottom"}
+![Springback in V-bending: (1) under load; (2) after the punch is removed. Course slides.](../images/06-sheet-metal/springback.png)
+
+![A: end of elastic bending. B: fully loaded. C: after elastic recovery. Redrawn from the course book chapter, Fig. 5.](../images/06-sheet-metal/springback-moment.svg)
+:::
+
+As a ratio, with $\alpha'$ the included angle after release and $\alpha'_b$ that of the tool: $SB=(\alpha'-\alpha'_b)/\alpha'_b$.
+
+## Equation {#sec-sb-eq}
+
+The course gives the result from Hosford and Caddell. The steps below show where the 3 comes from. Take an ideal plastic sheet of unit width, with the whole thickness at $+S$ or $-S$.
+
+**1. Bending moment under load**
+
+$$
+M=2\int_0^{t/2}S\,y\,dy=\frac{St^2}4
+$$
+
+**2. Unloading is elastic.** Removing $M$ changes the curvature by $M/(E'I)$, with $I=t^3/12$:
+
+$$
+\frac1{r_0}-\frac1{r_f}=\frac{St^2/4}{E't^3/12}
+\quad\Rightarrow\quad
+\boxed{\frac1{r_0}-\frac1{r_f}=\frac{3S}{tE'}}
+$$
+
+**3. Strain recovered** at distance $y$: $\ \Delta\varepsilon=y\left(\dfrac1{r_0}-\dfrac1{r_f}\right)=\dfrac{3yS}{tE'}$
+
+**The textbook form.** Dieter (662) and Kalpakjian (461) give
+
+$$
+\frac{R_0}{R_f}=1-3\left(\frac{R_0\sigma}{Et}\right)+4\left(\frac{R_0\sigma}{Et}\right)^3
+$$
+
+Multiply the boxed equation by $r_0$ and the first two terms are the same. The cubic term is the small correction for the elastic core near the neutral axis, which the simple version ignores.
+
+## Factors that influence springback {#sec-sb-factors}
+
+**Q 18-4a: Explain why and how various factors influence springback in bending.**
+
+**Why:** the recovered elastic strain is (stress)/(modulus). Anything that raises the stress, lowers the stiffness, or makes the plastic part of the strain smaller increases springback.
+
+| Factor | Effect on springback | Reason |
+|---|---|---|
+| **Yield or flow stress** ↑ | ↑ | More elastic strain is stored ($\propto S$) |
+| **Strain hardening** ↑ | ↑ | Raises the flow stress during the bend |
+| **Young's modulus** ↑ | ↓ | Less elastic strain for the same stress ($\propto1/E'$) |
+| **Thickness** ↑ | ↓ | Larger strain at the same radius, so the elastic part is a smaller share ($\propto1/t$) |
+| **Bend radius** ($r/t$) ↑ | ↑ | Gentle bends are mostly elastic. In a sharp bend plastic strain dominates |
+| **Bend angle** ↑ | ↑ (in degrees) | The same change in curvature acts over a longer arc |
+| **Temperature** ↑ | ↓ | Lower yield stress |
+| **Tension during bending** ↑ | ↓ | The stress becomes more uniform through the thickness, so less moment is released |
+| **Bottoming (coining) force** ↑ | ↓ | The compressed bend loses its elastic core |
+
+: Merged; Dieter 661–663; Kalpakjian 461. {tbl-colwidths="[28,17,55]"}
+
+**How much:** using the boxed equation with $\nu=0.3$ and a 90° bend under load:
+
+| Case | $S$ (MPa) | $E$ (GPa) | $t$ (mm) | $r_0$ (mm) | $r_f$ (mm) | Change in radius | Final bend angle |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mild steel | 300 | 200 | 1 | 10 | 10.43 | +4% | 86.3° |
+| Twice the strength | **600** | 200 | 1 | 10 | 10.89 | +9% | 82.6° |
+| Aluminium, same strength | 300 | **70** | 1 | 10 | 11.33 | +13% | 79.5° |
+| Twice the thickness | 300 | 200 | **2** | 10 | 10.21 | +2% | 88.2° |
+| Gentle bend | 300 | 200 | 1 | **50** | 62.9 | +26% | 71.6° |
+
+: Worked out for this page. The arc length stays the same, so $\alpha_f=\alpha_0r_0/r_f$.
+
+::: {.callout-warning title="Correction"}
+Huda (226) says that springback increases with the modulus of elasticity. It is the opposite: a **higher** $E$ gives **less** springback (Dieter 661; Kalpakjian 461; Merged). That is why aluminium springs back more than steel of the same strength.
+:::
+
+**Controlling it:** overbend the part; bottom the punch to coin the bend; stretch the sheet while bending; form hot (Dieter 662; Kalpakjian 461). In a V-die the part can even spring *inwards* (**negative springback**).
+
+## How residual stress develops {#sec-residual}
+
+**Q 16 CT3-5, 19-3a, 20B-3b (second part): How does residual stress develop in sheet metal? Explain with the bending stress diagram.**
+
+![Residual stress as the sum of loading and unloading. Redrawn from the course book chapter, Fig. 6.](../images/06-sheet-metal/residual-stress.svg){width=95%}
+
+**Cause.** The stress from bending is *not* linear through the thickness, because most of the sheet has yielded. The elastic recovery *is* linear. The two cannot cancel at every point, so a stress remains.
+
+1. **Loading (a).** The outer fibres are in tension at $+S$ and the inner fibres in compression at $-S$. Only a thin core around the neutral axis is still elastic.
+2. **Unloading (b).** Releasing the moment $M=St^2/4$ adds an elastic stress of opposite sign. From $\Delta\varepsilon=3yS/(tE')$:
+$$
+\Delta\sigma=-E'\Delta\varepsilon=-\frac{3y}tS,\qquad \text{at the outer surface } \left(y=\tfrac t2\right):\ \Delta\sigma=-1.5S
+$$
+3. **Residual stress (c)** is the sum:
+
+| | Bending | + Recovery | = Residual stress |
+|---|---:|---:|---|
+| **Outer (convex) surface** | $+S$ | $-1.5S$ | $-0.5S$, **compression** |
+| At $y=t/3$ | $+S$ | $-S$ | 0 |
+| **Inner (concave) surface** | $-S$ | $+1.5S$ | $+0.5S$, **tension** |
+
+**Points to state**
+
+- The sign at each surface is the **reverse** of the sign during bending.
+- The residual stresses balance: no net force and no net moment. The part is at rest without any load.
+- The tension left on the **inner** surface can start cracks after bending, and can cause stress-corrosion cracking. It also makes the part distort if a layer is machined off. Stress relieving reduces it.
+
+[The lecture's advice: do not only draw the figure with one or two lines of text. Explain it (Merged).]{.small}
+
+# Deep drawing {#sec-dd}
+
+## The process {#sec-dd-process}
+
+A punch pushes a flat blank through a die to make a cup. A **blank holder** presses on the flange to stop wrinkling, but still lets it slide inwards.
+
+![Drawing a cup: before contact, and near the end of the stroke. Course slides.](../images/06-sheet-metal/deep-drawing.png){width=50%}
+
+- **Punch–die clearance:** $1.1t$ in the course notes, and 7–14% more than $t$ in Kalpakjian (473).
+- **Die radius:** about $10t$. A sharp *punch* radius causes local thinning and tearing (Dieter 669).
+- **Lubricate the die side**, not the punch. Friction on the punch helps, because it carries part of the wall load (Bhaduri 696).
+
+## Bending, stretching and compression {#sec-combination}
+
+**Q 20-6a: "Deep drawing is considered a combination of bending, stretching and compression." Justify this by analysing the stresses in the drawing of a cup.**
+
+The statement is correct. At the same moment, different parts of the blank undergo different deformation (Dieter 666–667):
+
+![Stresses on elements in the flange, the wall and the punch region. Dieter Fig. 20-14, p. 667.](../images/06-sheet-metal/dieter-20-14-stresses.jpg){width=38%}
+
+| Mode | Where | Stresses | Evidence |
+|---|---|---|---|
+| **Compression** | Flange | Hoop **compression** with radial tension. The circumference must shrink from $\pi D_{bl}$ to $\pi D_p$ | Flange thickens, and wrinkles without a blank holder |
+| **Bending** | Over the die radius and the punch radius | Tension outside, compression inside; then reversed as the sheet **straightens** into the wall | Extra force and hardening. Thinning, because it bends under tension |
+| **Stretching** | Wall, and bottom | Wall: axial tension in plane strain. Bottom: equal tension in two directions | Wall thins, most of all just above the punch radius, where the cup tears |
+
+: {tbl-colwidths="[15,20,37,28]"}
+
+**In numbers:** one measurement of the work in cupping gave 70% for radial drawing of the flange, 17% for bending and unbending, and 13% for friction (Dieter 668). So the compression of the flange is the main part, and deep drawing is *not* simple stretching.
+
+The next two sections give the analysis of each zone and the total force. Use the flange equation from @sec-z1 in this answer.
+
+## The four zones of the cup {#sec-zones}
+
+**Q 17-3a: Using a diagram of the stress and strain states in a deep-drawn cup, explain why the four zones develop. Q 19-3b, 20B-3a: Explain the force and stress distribution in deep drawing a cylindrical cup.** (For the last two, add the force from @sec-force.)
+
+![Stress and strain at points of the cup. Left: strains, with the thinning and thickening sides. Right: stresses on the yield locus. Course book chapter, Fig. 8.](../images/06-sheet-metal/cup-stress-strain.png){width=70%}
+
+**Why zones develop at all:** the punch touches only the bottom, but the metal that must change shape most is the flange. The force passes from the bottom through the wall to the flange. Each region has a different *constraint*, so each has a different stress and strain state.
+
+| Zone | Constraint (the reason) | Stress | Strain | Thickness |
+|---|---|---|---|---|
+| **1. Flange** | Must shrink in circumference as it moves in | $\sigma_{rad}>0$, $\sigma_{cir}<0$ | Radial stretch, hoop shrinkage (points C, C′, C″) | Thickens at the rim |
+| **2. Flange to wall** | Must pass over the die radius | Bending, then unbending, under tension | Extra strain and hardening | Thins slightly |
+| **3. Wall** | The punch stops it from shrinking inwards | Tension along the wall, with half as much around it | **Plane strain**, $\varepsilon_{cir}=0$ (point B) | Thins |
+| **4. Bottom** | Pulled equally from all sides; friction on the punch holds it | Equibiaxial tension (point A) | Small | Nearly unchanged |
+
+: {tbl-colwidths="[15,25,24,22,14]"}
+
+### Zone 1: the flange {#sec-z1}
+
+Balance the radial forces on a ring element at radius $\rho$:
+
+$$
+\frac{d\sigma_{rad}}{d\rho}+\frac{\sigma_{rad}-\sigma_{cir}}\rho=0
+$$
+
+With the Tresca criterion $\sigma_{rad}-\sigma_{cir}=\sigma_f$, and $\sigma_{rad}=0$ at the free rim $\rho=D_{bl}/2$:
+
+$$
+\sigma_{rad}=\sigma_f\ln\frac{D_{bl}}{2\rho},\qquad \sigma_{cir}=-(\sigma_f-\sigma_{rad})
+$$
+
+| Point | $\sigma_{rad}$ | $\sigma_{cir}$ | Result |
+|---|---|---|---|
+| **C′**, rim | 0 | $-\sigma_f$ | Pure hoop compression: **thickens**, tends to wrinkle |
+| **C**, in between | $+\sigma_f/2$ | $-\sigma_f/2$ | Pure shear: **no change** in thickness (ideal drawing) |
+| **C″**, edge of the die hole | $\sigma_f\ln\dfrac{D_{bl}}{D_p}$, the highest | Smallest compression | Tends to **thin** |
+
+### Zone 2: the die radius
+
+The sheet is bent and then straightened while under tension. This adds force, hardens the metal and thins it a little. If the radius is too small the sheet can break here (Altan 107).
+
+### Zone 3: the wall
+
+The wall does no useful forming. It only **carries the punch force to the flange**. It must not shrink onto the punch, so it is in plane strain and can carry $S=\frac2{\sqrt3}\sigma_f$, more than in simple tension. The failure load is (Dieter 669)
+
+$$
+P_\text{max}=\frac2{\sqrt3}\,s_u\,\pi D_p\,t
+$$
+
+where $s_u$ is the tensile strength. **The cup tears just above the punch radius.** That ring was neither drawn through the flange nor bent over the die, so it has hardened least.
+
+### Zone 4: the bottom
+
+The metal is stretched equally in two directions, but friction on the punch limits the strain. The bottom is usually assumed to keep the original thickness.
+
+::: {.callout-note title="Other ways to divide the cup"}
+Dieter (667) uses three regions: flange, wall and punch region. Altan (104–107) uses five, with the punch radius as a separate zone. The teacher uses four.
+:::
+
+## Punch force {#sec-force}
+
+The teacher's equation is that of Sachs. Bhaduri (698–702) derives it:
+
+**1. Flange.** Integrate the balance in @sec-z1, using $\sigma_{rad}-\sigma_{cir}=1.1\,\sigma_f$. The 1.1 is the average of the Tresca (1.0) and von Mises (1.155) values.
+
+**2. Friction under the blank holder.** It acts on both faces, $2\mu B$ in total, and is assumed to act at the rim. There it gives $\sigma_{rad}=\dfrac{2\mu B}{\pi D_{bl}t}$. At the edge of the die hole:
+
+$$
+\sigma_{rad}=1.1\,\sigma_f\ln\frac{D_{bl}}{D_p}+\frac{2\mu B}{\pi D_{bl}t}
+$$
+
+**3. Die radius.** The sheet slides round a 90° corner like a belt on a pulley, which multiplies the stress by $e^{\mu\pi/2}$.
+
+**4. Multiply by the wall area** $\pi D_pt$ and add the force $A$ for bending and unbending:
+
+$$
+\boxed{P=\left[\pi D_pt\,(1.1\sigma_f)\ln\frac{D_{bl}}{D_p}+\mu\left(\frac{2BD_p}{D_{bl}}\right)\right]\exp\left(\frac{\mu\pi}2\right)+A}
+$$
+
+::: {.callout-warning title="Correction"}
+The course book, slides and formula lists close the bracket after $A$, so that the exponential multiplies only the blank holder term. The form above is the one in Dieter (668, Eq. 20-11) and Bhaduri (697). Without friction both give the same answer.
+:::
+
+**How the force changes during the stroke**
+
+![Punch force against stroke. Dieter Fig. 20-15, p. 668.](../images/06-sheet-metal/dieter-20-15-force.jpg){width=60%}
+
+- **Ideal deformation** rises, because the metal hardens.
+- **Friction** peaks early, then falls as the flange under the blank holder gets smaller.
+- **Ironing** comes late, and only if the clearance is smaller than the thickened rim. It gives a second peak.
+
+**Quick estimate of the maximum force** (Merged; Kalpakjian 469):
+
+$$
+F_\text{max}=\pi D_pt\,(TS)\left(\frac{D_{bl}}{D_p}-0.7\right)
+$$
+
+## Blank holder force {#sec-bhf}
+
+- **Too low:** the flange wrinkles.
+- **Too high:** the flange cannot flow in, so the wall stretches and tears.
+
+![The allowable blank holder force narrows as the draw gets deeper. Altan Fig. 8.10, p. 112.](../images/06-sheet-metal/altan-8-10-window.jpg){width=42%}
+
+**Guide:** a pressure of about 0.7–1.0% of (yield + tensile strength) (Kalpakjian 473), or a force of about one-third of the drawing force (Merged).
+
+## Limiting drawing ratio {#sec-ldr}
+
+$$
+LDR=\frac{D_{bl}^{max}}{D_p}
+$$
+
+**Ideal limit.** The largest flange stress cannot exceed the flow stress of the wall that carries it:
+
+$$
+\sigma_f\ln\frac{D_{bl}^{max}}{D_p}=\sigma_f\;\Rightarrow\;LDR=e=2.72
+$$
+
+**With losses:** $LDR\approx e^\eta$. For $\eta=0.7$ this is about 2 (Dieter 669). The course gives 2–2.4 for real deep-drawing metals.
+
+::: {.callout-warning title="Correction"}
+The course book and slides print "$e$ = 2.27". The digits are swapped: $e=2.718$.
+:::
+
+**Cup height,** if the thickness does not change:
+
+$$
+\frac\pi4D_{bl}^2=\frac\pi4D_p^2+\pi D_ph\;\Rightarrow\;
+h=\frac{D_p}4\left[\left(\frac{D_{bl}}{D_p}\right)^2-1\right]
+$$
+
+At $LDR=2.25$, $h\approx D_p$: one draw can make a cup about as deep as it is wide.
+
+**To increase the LDR** (Altan 108): less friction at the flange and die, *more* friction at the punch, larger punch radius, thicker sheet, higher $\bar R$.
+
+::: {.callout-note title="Sources disagree"}
+**Does strain hardening help?** Dieter (669) says $n$ plays very little role, because the failure site hardly hardens, and Bhaduri (706) agrees. Altan (109) says the LDR tends to rise with $n$. All agree that $\bar R$ matters most.
+:::
+
+## Anisotropy {#sec-aniso}
+
+$$
+R=\frac{\varepsilon_w}{\varepsilon_t},\qquad
+\bar R=\frac{R_0+2R_{45}+R_{90}}4,\qquad
+\Delta R=\frac{R_0-2R_{45}+R_{90}}2
+$$
+
+- **High $\bar R$ (normal anisotropy):** the sheet resists thinning. The wall becomes stronger, while the flange is hardly harder to draw. The LDR rises (Dieter 671–673).
+- **High $\Delta R$ (planar anisotropy):** the cup gets a wavy rim (**earing**), which must be trimmed.
+
+**Example (Dieter 672).** A tensile strip gets 30% longer and 16% narrower. Since the volume is constant,
+
+$$
+R=\frac{\ln(w_0/w)}{\ln(wL/w_0L_0)}=\frac{\ln(1/0.84)}{\ln(0.84\times1.30)}=1.98
+$$
+
+which his chart relates to an LDR of about 2.7.
+
+## Redrawing and ironing {#sec-redraw}
+
+**Q 16 CT3-2: What is meant by redrawing and ironing?**
+
+One draw gives a cup only about as deep as its diameter. Deeper cups need further steps.
+
+![Redrawing, reverse redrawing and wall ironing. Course book chapter, Fig. 9.](../images/06-sheet-metal/redrawing-ironing.png){width=70%}
+
+**Redrawing** is drawing a cup again through a smaller die. The **diameter falls and the height rises**, with little change in wall thickness.
+
+- *Direct:* the outside of the cup stays outside.
+- *Reverse:* the cup is turned **inside out**. Wrinkling is easier to control (Dieter 670).
+- Each redraw allows a smaller reduction than the one before, because the metal has hardened and friction is higher. Most metals allow a total reduction of 50–80% before annealing (Dieter 670).
+
+**Ironing** pushes the cup through rings whose clearance is **less than the wall thickness**. The **wall gets thinner and more uniform, and the cup taller**. The diameter hardly changes and the bottom stays thick.
+
+| | Redrawing | Ironing |
+|---|---|---|
+| Reduces | Diameter | Wall thickness |
+| Clearance | More than the wall thickness | Less than the wall thickness |
+| Main stress | Axial tension, hoop compression | Radial compression between punch and die |
+| Used for | Tall, narrow cups, cartridge cases | Uniform thin walls, beverage cans |
+
+: Dieter 670–671; Kalpakjian 474. {tbl-colwidths="[18,41,41]"}
+
+**Example:** a beverage can is blanked, drawn, redrawn, ironed through two or three rings, domed and necked (Kalpakjian 474–476).
+
+::: {.callout-note title="Sources disagree"}
+**Reverse redrawing.** Bhaduri (707) and the BUET slides say that reversing the bend *softens* the metal (Bauschinger effect), so the force is lower. One set of lecture notes says it increases work hardening.
+:::
+
+# Drawing problems {#sec-dproblems}
+
+**Method:** blank size from constant volume → total ratio $D_{bl}/D_\text{cup}$ → divide by the allowed ratio, draw by draw → force from $P=\pi D_pt(1.1\sigma_f)\ln(DR)$, where $D_p$ and $DR$ are **those of that draw**.
+
+## 200 mm blank to a 50 mm cup {#sec-p-200}
+
+**Q 17 CT2-4, 18 CT2-4:** *A 200 mm blank is drawn to a 50 mm cup. Tensile strength 200 MPa, $t$ = 0.5 mm. Estimate the number of draws for the ratios below, and the force for the 3rd step.*
+
+**Number of draws.** Total ratio needed: $200/50=4$. Divide by each ratio in turn:
+
+| Draw | 1st | 2nd | 3rd | 4th | 5th | 6th |
+|---|---:|---:|---:|---:|---:|---:|
+| Ratio | 1.43 | 1.33 | 1.25 | 1.19 | 1.14 | 1.10 |
+| Diameter after the draw (mm) | 139.9 | 105.2 | **84.1** | 70.7 | 62.0 | 56.4 |
+
+After six draws the diameter is 56.4 mm, still more than 50 mm. The product of the six ratios is 3.55, less than 4. So more draws are needed:
+
+- 7th draw at 1.10: $56.4/1.10=51.3$ mm, still too large
+- 8th draw: $51.3/50=1.03<1.10$, possible
+
+**Eight draws are needed**, if the ratio stays at or below 1.10. A single seventh draw would need a ratio of 1.13. That is above the limit of the sixth, so it would be possible only after annealing.
+
+**Force for the 3rd draw** ($D_p=84.1$ mm, from 105.2 mm), without friction and bending, and taking $\sigma_f$ as the tensile strength:
+
+$$
+P=\pi D_pt\,(1.1\sigma_f)\ln\frac{D_2}{D_3}=\pi(84.1)(0.5)(1.1\times200)\ln1.25=6490\ \text{N}\approx\mathbf{6.5\ kN}
+$$
+
+::: {.callout-note title="Two things to watch"}
+- **Thickness.** The printed papers do not give $t$. "$t$ = 0.5 mm" is written by hand on the 17 series copy. Without it, answer $P=12.97\,t$ kN with $t$ in mm.
+- **The other formula** gives $F=\pi(84.1)(0.5)(200)(1.25-0.7)=14.5$ kN. It estimates the maximum force with friction. State which one you use. The course uses the first.
+:::
+
+## Blank size, number of draws and force {#sec-p-60}
+
+**The course's own example:** *A 0.5 mm sheet with LDR 1.9 is drawn to a container 40 mm in inside diameter and 60 mm high. Tensile strength 150 MPa. Find the blank diameter, the number of draws and the force of the first step.*
+
+**Blank** (outside diameter 41 mm), by constant volume:
+
+$$
+\frac\pi4D_{bl}^2(0.5)=\frac\pi4(41^2-40^2)(60)+\frac\pi4(40^2)(0.5)\;\Rightarrow\;D_{bl}=\mathbf{106.4\ mm}
+$$
+
+**Draws:** $106.4/40=2.66>1.9$, so one draw is not enough. The smallest first punch is $106.4/1.9=56$ mm. Then $56/40=1.4<1.9$, so **one redraw** is enough: two draws in all.
+
+**Force of the first draw:**
+
+$$
+P=\pi(56)(0.5)(1.1\times150)\ln1.9=9320\ \text{N}\approx\mathbf{9.3\ kN}
+$$
+
+The printed solution gives 16 kN and a handwritten correction 10.1 kN. The [merged notes](../merged/06-sheet-metal.qmd) explain both.
+
+# Hydroforming {#sec-hydro}
+
+**Hydroforming** presses a sheet or tube into a die cavity with **fluid pressure** instead of a solid punch or die.
+
+## Advantages and disadvantages over deep drawing {#sec-hydro-adv}
+
+**Q 17 CT2-3, 18 CT2-3: Advantages and disadvantages of hydroforming over deep drawing.**
+
+| | Hydroforming | Deep drawing |
+|---|---|---|
+| **Shape** | Complex parts in **one pass** | Simple cups and boxes; complex parts need several draws |
+| **Thickness** | More uniform, closely controlled | Thins at the punch radius, thickens at the rim |
+| **Depth** | Deeper: the fluid holds the cup against the punch, and this friction relieves the wall | Limited by the LDR, about 2 |
+| **Springback** | Less | More |
+| **Metals** | Also alloys of low formability, such as aluminium and high-strength steel | Needs good drawability |
+| **Surface** | No scratches on the fluid side | Scratches from the punch and die |
+| **Tooling** | Only one solid die half: cheap, low wear | Matched punch and die: dear |
+| **Production rate** | **Low**: filling, sealing and pressurising take time | **High** |
+| **Equipment** | High-pressure pumps, seals, large closing force | Ordinary presses |
+| **Best for** | Prototypes, low volumes, complex parts | Mass production |
+
+: Merged; Kalpakjian 477–478; Altan 16–17. The equipment row is partly general knowledge. {tbl-colwidths="[17,45,38]"}
+
+So the advantages are all the rows down to "Tooling", and the main **disadvantage** is the slow cycle. Leaking seals and bursting are further risks.
+
+## Why it matters in transport {#sec-hydro-transport}
+
+**Q 18-4c (first part): Why is hydroforming important in the transportation industries?**
+
+1. **Lower weight.** A hydroformed tube is a closed, one-piece section, stiff for its weight. A hydroformed radiator closure for a car weighs 10.5 kg, against 14.1 kg for the stamped one, and is stiffer (Kalpakjian 479). Lower weight saves fuel.
+2. **Fewer parts and welds.** The same closure needs 20 welds instead of 174. An exhaust manifold needs 9 parts instead of 17 (Schuler 430).
+3. **Lower cost and faster development.** For that manifold the cost is 85% and the development time 33% of the conventional design. It also lasts longer: over 1500 h against 700–1000 h (Schuler 430).
+4. **Light and strong alloys can be formed**, such as aluminium and high-strength steel, which are hard to draw.
+5. **Strong, accurate parts.** Work hardening raises strength and rigidity, and the final pressure stage gives close dimensions (Schuler 432).
+6. **Cheap tooling** suits the small volumes of aircraft, rail and special vehicles.
+
+**Parts:** exhaust manifolds, cross members, roof rails, engine and seat frames, steering columns, bicycle frames (Schuler 412; Merged).
+
+## Sheet hydroforming {#sec-sheet-hydro}
+
+**Q 18-4c, 20-6b: Explain sheet and tube hydroforming with sketches, and the influence of blank holder force and internal pressure on the strain mode.**
+
+![Sheet hydroforming. Course book chapter, Fig. 11.](../images/06-sheet-metal/sheet-hydroforming.png){width=60%}
+
+1. The sheet is laid on the die and clamped by the blank holder. A flexible membrane separates it from the fluid.
+2. The pressure rises and the sheet **bulges freely** into the cavity.
+3. When most of the sheet touches the die, friction stops it from sliding. A **high pressure** then presses it into the corners (*calibration*). The smallest corner radius sets the pressure needed (Altan 17).
+
+In a variant, a punch pushes the sheet up *into* the fluid, which wraps the sheet round the punch at up to 100 MPa (Kalpakjian 477; Altan 15–16).
+
+### Blank holder force and pressure {#sec-window}
+
+![Working window of sheet hydroforming. Redrawn from the course book chapter, Fig. 12.](../images/06-sheet-metal/hydroforming-window.svg){width=58%}
+
+**Two strain modes**
+
+- **Stretch forming:** a *high* blank holder force locks the flange. The sheet can only get thinner.
+- **Deep drawing:** at a *lower* force the flange flows in and feeds the cavity, so there is less thinning.
+
+**Follow a horizontal line on the diagram** (constant blank holder force, rising pressure):
+
+1. At low pressure the flange does not move: pure **stretching**.
+2. The pull on the flange grows with pressure. At the **dashed line** it overcomes the friction under the blank holder and the flange slides in: **stretching + deep drawing**.
+3. At too high a pressure the part fails in one of two ways:
+   - **Low force: leaking.** The fluid lifts the blank holder and the seal opens.
+   - **High force: bursting.** No metal is fed in, so the sheet thins until it breaks.
+
+| | Low pressure | High pressure |
+|---|---|---|
+| **High blank holder force** | Stretching | **Bursting** |
+| **Medium force** | Stretching, then mixed | Mixed: the **useful region** |
+| **Low force** | Mixed | **Leaking** |
+
+The two failure lines meet at the right, which is the highest usable pressure. In practice the blank holder force is raised together with the pressure to stay inside the window.
+
+## Tube hydroforming {#sec-tube-hydro}
+
+![Tube hydroforming: (a) tube placed in the die; (b) ends sealed and tube filled; (c) pressure with axial feeding; (d) die opened. Course book chapter, Fig. 13.](../images/06-sheet-metal/tube-hydroforming.png){width=65%}
+
+1. A tube, bent beforehand if necessary, is placed in the die and the die is closed.
+2. Both ends are **sealed** and the tube is **filled** with fluid, usually water.
+3. The **pressure rises**, and the seals move inwards to push metal into the cavity (**axial feeding**).
+4. The pressure is released, the die opens and the part is removed.
+
+**Pressure:** 2000–10 000 bar; 3000 bar is enough for many parts.
+
+**Pressure and feeding must be matched:**
+
+| Fault | Cause | Reason |
+|---|---|---|
+| **Bursting** | Pressure rises too fast | Not enough metal flows in, so the wall thins and splits |
+| **Buckling or wrinkling** | Axial feeding too fast | The tube is a column under too much axial compression |
+
+In *pressure-sequence* hydroforming, a low pressure supports the tube while the die closes. The corners are then formed by bending instead of stretching, and the wall is more uniform (Kalpakjian 479).
+
+## Sheet and tube compared {#sec-sheet-tube}
+
+**Q 20-6b (first part): Differentiate between sheet and tube hydroforming.**
+
+| | Sheet hydroforming | Tube hydroforming |
+|---|---|---|
+| **Starting piece** | Flat blank | Tube, often bent first |
+| **Product** | Open shells and panels | Closed hollow sections |
+| **Fluid acts** | On one side of the sheet, usually through a membrane | Inside the tube, directly |
+| **Sealing** | Blank holder round the edge | Punches at the two ends |
+| **Metal is fed by** | The flange drawing in | Axial pushing of the ends |
+| **Control variables** | **Blank holder force** and pressure | **Axial feed** and pressure |
+| **Pressure** | Lower; up to about 100 MPa in the hydroform process | 200–1000 MPa (2000–10 000 bar) |
+| **Failures** | Leaking, bursting, wrinkling of the flange | Bursting, buckling, wrinkling |
+| **Parts** | Car and aircraft panels, covers | Exhausts, frames, T-fittings |
+
+: Merged; Kalpakjian 477–479; Altan 16–17; Schuler 406–412. {tbl-colwidths="[20,40,40]"}
+
+# Superplasticity {#sec-sp}
+
+## Definition {#sec-sp-def}
+
+**Q 20-6c (first part): Define superplasticity.**
+
+::: {.callout-tip title="Definition to write"}
+**Superplasticity** is the ability of a polycrystalline material to reach a **very high elongation in tension before failure**, without necking and at a very low flow stress. It needs a fine, stable grain size, a high temperature and a low strain rate.
+:::
+
+**How high?** The course book says more than 100%, often several hundred per cent. The superplasticity slides say **at least 400%**. Dieter (452) mentions over 1000%. Flow stresses are about 5–30 MPa (Bhaduri 76).
+
+## Criteria for superplastic forming {#sec-criteria}
+
+**Q 17 CT2-2, 18 CT2-2, 19-3c, 20-6c, 20B-3c (first part): Write down the criteria for superplastic forming.**
+
+| Criterion | Value | Why |
+|---|---|---|
+| **1. High strain rate sensitivity** | $m\ge0.5$ | A starting neck strains faster and so becomes stronger, which stops it |
+| **2. Fine, equiaxed grains** | Below about 10 µm | More grain boundary area for sliding, and short diffusion paths |
+| **3. High temperature** | $>0.4$–$0.5\,T_m$ (in kelvin) | Sliding needs diffusion to accommodate it |
+| **4. Low strain rate** | $\le10^{-2}$ s⁻¹ | Diffusion needs time. Too fast, and ordinary slip takes over |
+| **5. Stable structure** | No grain growth while forming | Coarse grains end the superplastic state. A fine **second phase** pins the boundaries |
+
+: Merged; Dieter 452–453; Bhaduri 75. {tbl-colwidths="[30,24,46]"}
+
+Dieter (452–453) adds: **high-angle boundaries**, which slide easily, and a second phase of about the **same strength** as the matrix, to avoid cavities.
+
+**The conflict:** fine grains and high temperature work against each other, because hot grains grow. That is why most superplastic alloys have two phases:
+
+- **Microduplex:** Zn–22Al eutectoid, Pb–62Sn eutectic, Ti–6Al–4V ($\alpha+\beta$)
+- **Fine dispersion:** Al–Cu–Zr (Supral), 7475 aluminium
+
+::: {.callout-note title="Sources disagree on m"}
+At least 0.5 in the course book; above 0.3 in Bhaduri (75); 0.4–0.9 in Huda (39). Write **$m\ge0.5$**.
+:::
+
+## Why a high $m$ prevents necking {#sec-sp-m}
+
+$$
+\sigma=C\dot\varepsilon^{\,m},\qquad m=\frac{\ln(\sigma_2/\sigma_1)}{\ln(\dot\varepsilon_2/\dot\varepsilon_1)}
+$$
+
+For a bar under load $P$, put $\sigma=P/A$ and $\dot\varepsilon=-\dfrac1A\dfrac{dA}{dt}$ (Bhaduri 76):
+
+$$
+\boxed{-\frac{dA}{dt}=\left(\frac PC\right)^{1/m}\frac1{A^{(1-m)/m}}}
+$$
+
+- **Low $m$:** thin sections shrink much faster than thick ones, so a neck runs away.
+- **$m=1$:** the rate does not depend on $A$, so a neck does not grow. Hot glass behaves like this.
+
+**Example.** A neck has 90% of the area of the rest. The strain rate outside compared with that in the neck is $(0.9)^{1/m}$:
+
+- $m=0.02$ (cold metal): $0.9^{50}=0.005$. Only the neck deforms, and it breaks.
+- $m=0.5$ (superplastic): $0.9^2=0.81$. The whole bar keeps stretching.
+
+**Finding $C$ and $m$.** At 540 °C the stress is 160 MPa at 10 s⁻¹ and 310 MPa at 300 s⁻¹:
+
+$$
+m=\frac{\ln(310/160)}{\ln(300/10)}=\mathbf{0.194},\qquad C=\frac{160}{10^{0.194}}=\mathbf{102\ MPa}
+$$
+
+This metal is *not* superplastic. At a lower temperature, $C$ would be higher and $m$ smaller.
+
+## Mechanism {#sec-sp-mech}
+
+The main mechanism is **grain boundary sliding**: grains slide past each other, and slip and diffusion at the corners close the gaps.
+
+- It gives about 50–70% of the strain (Meyers 701). The superplasticity slides say all of it, when the grains are smaller than the subgrain size.
+- The grains **stay equiaxed**, even after very large strains. In ordinary deformation they lengthen.
+- The rate follows $\dot\varepsilon\propto\sigma^2/d^{\,2\text{–}3}$, so $n=2$ and $m=0.5$ (Dieter 453). Finer grains allow faster forming.
+
+![Stress, elongation and $m$ against strain rate for (1) superplastic and (2) ordinary material. Superplasticity slides.](../images/06-sheet-metal/regions.png){width=32%}
+
+Only **region II**, at intermediate strain rates, is superplastic. There $m\approx0.5$. In regions I and III, $m\approx0.2$.
+
+## Is this magnesium alloy superplastic? {#sec-mg}
+
+**Q 18-4b: A magnesium alloy has an elongation of 100% at 250 °C and 250% at 300 °C, at 10⁻⁴ s⁻¹. Can you declare it superplastic? Judge for this HCP alloy.**
+
+**Answer: No, not from this information.** The elongations are below the accepted level, and elongation alone is not proof.
+
+**1. What the data meet**
+
+| Criterion | Data | Met? |
+|---|---|---|
+| Temperature | $T_m\approx923$ K. 250 °C is 523 K $=0.57T_m$; 300 °C is 573 K $=0.62T_m$ | Yes |
+| Strain rate | $10^{-4}$ s⁻¹ | Yes |
+| Elongation | 100% and 250% | Below the 400% of the slides. 250% passes only the loose limit of "more than 100%" |
+| $m$ | Not given | **Unknown** |
+| Grain size and stability | Not given | **Unknown** |
+| Mechanism | Not given | **Unknown** |
+
+: {tbl-colwidths="[24,50,26]"}
+
+**2. Why this matters for an HCP metal**
+
+- At room temperature magnesium slips mainly on the basal plane, which gives only **three slip systems** and low ductility (Dieter 116).
+- Above about 225 °C **pyramidal slip** also becomes active (Dieter 117). So a large rise in ductility between 250 and 300 °C is expected from ordinary slip. It does not prove grain boundary sliding.
+- Ordinary AZ31B-H24 sheet reaches 125% at 315 °C in a normal test (Altan 86), and nobody calls that superplastic.
+- 200–300% is the range of **quasi-superplasticity** (enhanced ductility), where $m\approx0.33$ and flow is by solute-drag glide (Merged).
+
+**3. Judgment**
+
+- At **250 °C** (100%): **not** superplastic. This is ordinary hot ductility.
+- At **300 °C** (250%): at most **quasi-superplastic**. It may be *approaching* superplasticity.
+
+**4. What would settle it**
+
+- $m$ from a strain rate jump test: is it at least 0.5?
+- Grain size before and after: below 10 µm, and still **equiaxed** after the test?
+- Tests at 350–450 °C and at other strain rates: does the elongation pass 400%?
+
+Being HCP does not rule it out. Sliding does not need many slip systems, and fine-grained ZK60 magnesium has reached 3050% at 200 °C (Merged). This alloy could become superplastic if its grains were refined.
+
+# Superplastic forming {#sec-spf}
+
+## The process and its industrial significance {#sec-signif}
+
+**Q 17-3b: Describe superplastic forming and its industrial significance.**
+
+**Process.** A fine-grained alloy sheet is heated above about $0.5T_m$ and formed slowly, at $10^{-4}$–$10^{-2}$ s⁻¹, usually by gas pressure into a **single die**. The methods are blow or vacuum forming, thermoforming, and forming with diffusion bonding. Common alloys are Ti–6Al–4V, Zn–22Al, 7475 aluminium and some nickel alloys (Kalpakjian 484–485).
+
+**Industrial significance**
+
+1. **Complex shapes in one piece and one pass**, with fine detail and close tolerances. Fewer joints mean less fatigue and corrosion.
+2. **Low forces.** Tools can be cheap: cast steel, graphite, ceramic or even plaster.
+3. **Hard-to-form alloys**, such as titanium and nickel alloys, can be shaped.
+4. **Light, stiff structures**, above all with [diffusion bonding](#sec-spfdb). It is used for aircraft panels, engine compressor blades (Huda 39) and aerospace frames.
+5. **Little residual stress or springback**, and a uniform, fine-grained structure without strong texture.
+
+**Limitations**
+
+- **Slow:** from seconds to several hours per part (Kalpakjian 485). It suits small volumes of high-value parts.
+- The part must **not be superplastic at its service temperature**. The fine grains also give poor creep strength, so the grains may be coarsened after forming (Bhaduri 75).
+- Thinning and [cavities](#sec-cavities) must be controlled.
+
+## Blow forming {#sec-blow}
+
+**Q 17-3c: Discuss the blow forming and thermoforming processes with diagrams.**
+
+![Blow forming. Course book chapter, Fig. 20.](../images/06-sheet-metal/blow-forming.png){width=80%}
+
+1. The sheet is clamped between the two halves of a heated die. **Its edge is fixed.**
+2. **Argon** at 10–30 bar is let in on one side. Argon is inert, so the hot sheet does not oxidise.
+3. The sheet bulges freely, touches the die and is then pressed into the corners.
+4. The pressure is released and the part removed.
+
+- The edge cannot draw in, so the sheet **must get thinner**. This is the main difference from deep drawing.
+- A **back pressure** on the other side controls the strain rate and prevents cavities. For example, 30 bar above and 29 bar below.
+- **Vacuum forming** is the same, but driven by a vacuum on one side. The pressure difference is at most **1 atm**, so it suits thin sheet and simple shapes.
+
+## Thermoforming {#sec-thermo}
+
+**Q 17-3c, 20B-3c (second part): Discuss the thermoforming process for superplastic forming.**
+
+![Thermoforming: the die rises, then gas presses the sheet onto it. Course book chapter, Fig. 21.](../images/06-sheet-metal/thermoforming.png){width=60%}
+
+Thermoforming is borrowed from plastics. It combines a **moving die** with **gas pressure**.
+
+1. The sheet is clamped at its edges and heated to the superplastic temperature.
+2. **Mechanical step:** a male die moves up and **stretch-forms** the sheet to roughly the right shape.
+3. **Gas step:** gas pressure from the other side presses the sheet **against the die** and into its details.
+4. The gas is released, the die withdraws and the part is removed.
+
+**Why two steps?** The die alone cannot form hollows and fine detail, because the sheet spans across them. The gas finishes these. The first step also spreads the strain, so the thickness can be more even than in simple blowing.
+
+| | Blow forming | Thermoforming |
+|---|---|---|
+| Die | Fixed, female | Moving, male |
+| Formed by | Gas pressure only | Die first, then gas |
+| Sheet is pressed | Away from the gas, into the cavity | Onto the male die |
+| Thinnest place | Corners and pole, which touch last | Sides, which touch last |
+
+: The last row is general reasoning, not from the course notes.
+
+## Forming with diffusion bonding: the "fast" process {#sec-spfdb}
+
+**Q 16 CT3-3: Discuss the diffusion bonding of superplastic forming with a sketch** (the paper prints "thermoplastic"). **Q 17 CT2-2, 18 CT2-2, 19-3c (second part): Discuss the fast, or fastest, superplastic forming process with figures.**
+
+The lecture notes call **SPF/DB** the "faster process", so this is the answer expected. The forming itself is not quicker. Bonding and forming are done in **one heating cycle**, and a whole multi-sheet structure comes out at once, with no later welding or riveting.
+
+![SPF/DB. Course book chapter, Fig. 22.](../images/06-sheet-metal/spf-db.png){width=80%}
+
+**Diffusion bonding** joins clean surfaces in the solid state, by atoms moving across the interface under pressure at about $0.5T_m$ (Kalpakjian 1025–1026). Superplastic forming uses the same temperature, and fine grains speed up diffusion. That is why the two fit together.
+
+1. **(a) Stack.** Two or more sheets are laid together. A **stop-off** (yttria or boron nitride for titanium) is put where they must *not* join.
+2. **(b) Bond.** The stack is heated, and outside gas pressure presses the sheets together. They bond wherever there is no stop-off.
+3. **(c) Expand.** Gas is let in *between* the sheets. The unbonded areas open up.
+4. **(d) Form.** The outer sheets are pressed against the die. The inner sheet is stretched into ribs, so a **hollow, stiffened panel** is formed.
+
+**Advantages:** very high stiffness-to-weight ratio; no fasteners and fewer parts; good accuracy; low residual stress (Kalpakjian 485).
+
+**Materials**
+
+- **Titanium alloys** are ideal. They dissolve their own oxide at the bonding temperature, so the surfaces stay clean. The process is well established in aircraft.
+- **Aluminium alloys** are difficult, because a stable **oxide film** blocks diffusion. Claddings, coatings or foils between the sheets have been tried.
+
+[The reason given for titanium is general knowledge. The course notes give only the result.]{.small}
+
+::: {.callout-warning title="Corrections"}
+The course book writes "SPD/DB" and "yttrium". Write **SPF/DB** and **yttria** (yttrium *oxide*).
+:::
+
+## Thinning and cavities {#sec-cavities}
+
+**Thinning.** When a sheet bulges freely, the **pole** is in equibiaxial tension and the **edge** in plane strain. The pole thins more, and the difference is larger when $m$ is small.
+
+![Relative wall thickness from edge to pole of a hemisphere. Course book chapter, Fig. 19.](../images/06-sheet-metal/spf-thinning.png){width=45%}
+
+**Control:** a high $m$, a grain size gradient, or a starting sheet of varying thickness.
+
+**Cavities** open at triple points and hard particles when sliding is not fully accommodated. They weaken the part. The remedy is a **hydrostatic gas pressure** $p$, which raises the smallest radius at which a cavity can survive:
+
+$$
+r_c=\frac{2\gamma}{\sigma-p}
+$$
+
+For one aluminium alloy the elongation rose from 330% at atmospheric pressure to 720% at 1.4 MPa, and passed 1330% without failure at 5.6 MPa (Meyers 703).
+
+# Defects in sheet metal forming {#sec-defects}
+
+**Q 17-3d: Describe different defects seen in sheet metal forming.**
+
+The course book gives four main defects:
+
+| Defect | What it looks like | Cause | Remedy |
+|---|---|---|---|
+| **Lüders bands** (stretcher strains) | Flame-like marks on the surface | Yield-point elongation: dislocations pinned by C and N in steel, or by solute atoms in aluminium | Steel: **skin pass** of 0.5–2%, then form before it ages. Aluminium: grain size *above* 10–15 µm |
+| **Orange peel** | Rough, pebbled surface | **Coarse grains** deform by different amounts | Finer grains |
+| **Wrinkling** | Folds in the flange or unsupported wall | In-plane **compression** buckles the thin sheet | More blank holder force; draw beads; thicker sheet; hydroforming |
+| **Roping** | Rope-like lines along the rolling direction | Bands of similarly oriented grains, or segregation | Avoid coarse grains and segregation |
+
+: Merged; Dieter 676–677. {tbl-colwidths="[18,22,32,28]"}
+
+::: {layout="[30,45,25]" layout-valign="bottom"}
+![Orange peel.](../images/06-sheet-metal/orange-peel.png)
+
+![Wrinkling.](../images/06-sheet-metal/wrinkling.png)
+
+![Roping.](../images/06-sheet-metal/roping.png)
+:::
+
+[Photographs from the course book chapter.]{.small}
+
+**Others, mostly in drawn cups**
+
+| Defect | Cause | Remedy |
+|---|---|---|
+| **Tearing** near the bottom | Wall stress too high: large drawing ratio, blank holder force or friction; sharp punch radius | Larger punch radius, less force, lubricate the die, redraw |
+| **Earing** | Planar anisotropy $\Delta R$ | Control the texture; trim |
+| **Cracks in a bend** | Radius too small, or bend parallel to the rolling direction | Larger radius, bend across the rolling direction, smooth edges |
+| **Springback** | Elastic recovery | Overbend, bottom the punch (@sec-sb-factors) |
+| **Edge cracks in the flange** | Too little ductility for the shrinkage, often in redrawing | Anneal between draws |
+| **Scratches** | Rough tools, poor lubrication | Polish and lubricate |
+| **Miss strike** (uneven flange) | Blank not centred | Locate the blank properly |
+| **Burr** | Clearance too large, blunt tool | Correct the clearance, sharpen |
+
+: Dieter 657, 676–678; Bhaduri 715–716; Merged. {tbl-colwidths="[25,42,33]"}
+
+![Defects in drawn cups: (a) wrinkling in the flange, (b) wrinkling in the wall, (c) tearing, (d) earing, (e) scratches. Course slides.](../images/06-sheet-metal/drawing-defects.png){width=75%}
+
+Two opposite limits matter most: **too little** blank holder force gives wrinkling, **too much** gives tearing. More on [Lüders bands](01-fundamentals.qmd#sec-luders) is in the fundamentals notes.
+
+# Formability and other processes {#sec-other}
+
+None of this has been asked yet.
+
+**Forming limit diagram (FLD).** Small circles are marked on the sheet. Forming turns them into ellipses, whose axes give the **major and minor strain**. Strains above the curve mean failure (Dieter 674).
+
+![Forming limit diagram for low-carbon (aluminium-killed) steel. Dieter Fig. 20-19, p. 674.](../images/06-sheet-metal/dieter-20-19-fld.jpg){width=40%}
+
+*Example (Dieter 675):* a 2.5 mm circle becomes an ellipse of 4.5 × 2.0 mm. The strains are $+80\%$ and $-20\%$. That is on the edge of failure.
+
+- The curve is **lowest at plane strain** (zero minor strain). A negative minor strain is safer, because metal is fed in from the side.
+
+**Stretch forming.** The sheet is gripped at its ends and stretched over a form block. Springback is small, because the stress is nearly uniform through the thickness (Dieter 662–663). Used for aircraft skins.
+
+**Spinning.** A blank is pressed onto a rotating mandrel by a roller. In *shear spinning* the diameter stays the same and the wall thins to $t_\text{part}=t_\text{blank}\sin\alpha$, where $\alpha$ is the half angle of the cone.
+
+**Rubber forming.** One die half is a polyurethane pad. Tooling is cheap and the surface is protected.
+
+**Explosive and magnetic-pulse forming.** The energy comes from a shock wave in water or from opposing magnetic fields. Explosive forming suits large parts in small numbers.
+
+# Formula sheet
+
+| Quantity | Formula |
+|---|---|
+| Cutting force, clearance | $F=S_stL$, $\quad c=at$ with $a=0.04$–$0.09$ |
+| Die and punch sizes | Blanking: die $D_b$, punch $D_b-2c$. Punching: punch $D_h$, die $D_h+2c$ |
+| Surface strain in bending | $\varepsilon_\text{max}=t/2r$ |
+| Bending limit | $t/2r\le RA/(1-RA)$ |
+| Plane strain flow stress | $S=(2/\sqrt3)\,\sigma_f$ |
+| Springback | $1/r_0-1/r_f=3S/(tE')$, $\quad E'=E/(1-\nu^2)$ |
+| Residual stress | Outer $-0.5S$, inner $+0.5S$ |
+| Flange stress | $\sigma_{rad}=\sigma_f\ln(D_{bl}/D_p)$, $\quad\sigma_{cir}=-(\sigma_f-\sigma_{rad})$ |
+| Limiting drawing ratio | $D_{bl}^{max}/D_p$: ideal 2.72, real 2–2.4 |
+| Punch force, no friction | $P=\pi D_pt\,(1.1\sigma_f)\ln(D_{bl}/D_p)$ |
+| Maximum force, estimate | $F=\pi D_pt\,(TS)(D_{bl}/D_p-0.7)$ |
+| Cup height | $h=(D_p/4)\left[(D_{bl}/D_p)^2-1\right]$ |
+| Strain rate effect | $\sigma=C\dot\varepsilon^{\,m}$, $\quad m=\ln(\sigma_2/\sigma_1)/\ln(\dot\varepsilon_2/\dot\varepsilon_1)$ |
+| Neck growth | $\dot\varepsilon_\text{out}/\dot\varepsilon_\text{neck}=(A_\text{neck}/A_\text{out})^{1/m}$ |
+| Superplastic criteria | $m\ge0.5$, $d<10$ µm, $T>0.4$–$0.5\,T_m$, $\dot\varepsilon\le10^{-2}$ s⁻¹, stable grains |
+
+: {tbl-colwidths="[32,68]"}
+
+The [merged notes](../merged/06-sheet-metal.qmd) also cover the other cutting and bending operations, presses, design rules, creep mechanisms and the ways to make fine grains, none of which has been asked so far.

@@ -46,15 +46,15 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-3a .q}
-[Q.3(a)]{.qn} [03]{.qm} Define spring back. Discuss how does residual stress develop in a sheet metal with bending stress diagram.
+[Q.3(a)]{.qn} [03]{.qm} [Define spring back.](../personal/06-sheet-metal.qmd#sec-sb-def) [Discuss how does residual stress develop in a sheet metal with bending stress diagram.](../personal/06-sheet-metal.qmd#sec-residual)
 :::
 
 ::: {#q-19-3b .q}
-[(b)]{.qn} [05]{.qm} Explain the force and stress distribution of a deep drawing cylindrical cup made from a circular sheet metal blank with neat sketch.
+[(b)]{.qn} [05]{.qm} [Explain the force](../personal/06-sheet-metal.qmd#sec-force) and [stress distribution of a deep drawing cylindrical cup made from a circular sheet metal blank with neat sketch.](../personal/06-sheet-metal.qmd#sec-zones)
 :::
 
 ::: {#q-19-3c .q}
-[(c)]{.qn} [04]{.qm} Write down the criteria of superplastic formation. Briefly discuss the fastest mode of superplastic formation process with neat sketch.
+[(c)]{.qn} [04]{.qm} [Write down the criteria of superplastic formation.](../personal/06-sheet-metal.qmd#sec-criteria) [Briefly discuss the fastest mode of superplastic formation process with neat sketch.](../personal/06-sheet-metal.qmd#sec-spfdb)
 :::
 
 ::: {#q-19-4a .q}

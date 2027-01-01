@@ -54,15 +54,15 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-4a .q}
-[Q.4(a)]{.qn} [03]{.qm} Explain why and how various factors influence spring back in bending of sheet metals?
+[Q.4(a)]{.qn} [03]{.qm} [Explain why and how various factors influence spring back in bending of sheet metals?](../personal/06-sheet-metal.qmd#sec-sb-factors)
 :::
 
 ::: {#q-18-4b .q}
-[(b)]{.qn} [03]{.qm} Elongation to failure values of magnesium alloys are 100% at 250°C, 250% at 300°C at a very low rate (10^-4^ s^-1^). Can you declare this alloy as superplastic based on the information? Develop your judgment for this HCP alloy.
+[(b)]{.qn} [03]{.qm} [Elongation to failure values of magnesium alloys are 100% at 250°C, 250% at 300°C at a very low rate (10^-4^ s^-1^). Can you declare this alloy as superplastic based on the information? Develop your judgment for this HCP alloy.](../personal/06-sheet-metal.qmd#sec-mg)
 :::
 
 ::: {#q-18-4c .q}
-[(c)]{.qn} [06]{.qm} Hydroforming is a new technique used in transportation industries. Why this method of forming is important in these industries? Explain sheet hydroforming and tube hydroforming processes with the help of schematics of blank holder force v~s~ pressure.
+[(c)]{.qn} [06]{.qm} [Hydroforming is a new technique used in transportation industries. Why this method of forming is important in these industries?](../personal/06-sheet-metal.qmd#sec-hydro-transport) [Explain sheet hydroforming](../personal/06-sheet-metal.qmd#sec-sheet-hydro) and [tube hydroforming processes](../personal/06-sheet-metal.qmd#sec-tube-hydro) with the help of [schematics of blank holder force v~s~ pressure.](../personal/06-sheet-metal.qmd#sec-window)
 :::
 
 ### SECTION-B
@@ -143,19 +143,19 @@ Time: 30 Minutes
 Time: 30 Minutes · Marks: 30
 
 ::: {#q-18-ct2-1 .q}
-[Q. 01]{.qn} [04]{.qm} Discuss the bending effect on the strain along the circumstance of a sheet metal.
+[Q. 01]{.qn} [04]{.qm} [Discuss the bending effect on the strain along the circumstance of a sheet metal.](../personal/06-sheet-metal.qmd#sec-circum)
 :::
 
 ::: {#q-18-ct2-2 .q}
-[Q. 02]{.qn} [05]{.qm} Write down the criteria of superplastic formation. Discuss the fast superplastic formation process with suitable figures.
+[Q. 02]{.qn} [05]{.qm} [Write down the criteria of superplastic formation.](../personal/06-sheet-metal.qmd#sec-criteria) [Discuss the fast superplastic formation process with suitable figures.](../personal/06-sheet-metal.qmd#sec-spfdb)
 :::
 
 ::: {#q-18-ct2-3 .q}
-[Q. 03]{.qn} [04]{.qm} Write down the advantages and disadvantage of hydroforming process over deep drawing.
+[Q. 03]{.qn} [04]{.qm} [Write down the advantages and disadvantage of hydroforming process over deep drawing.](../personal/06-sheet-metal.qmd#sec-hydro-adv)
 :::
 
 ::: {#q-18-ct2-4 .q}
-[Q. 04]{.qn} [07]{.qm} A 200 mm dia blank is to be drawn to a 50 mm cup having tensile strength is 200 MPa. Estimate the number of drawing required using the drawing ratio given below
+[Q. 04]{.qn} [07]{.qm} [A 200 mm dia blank is to be drawn to a 50 mm cup having tensile strength is 200 MPa. Estimate the number of drawing required using the drawing ratio given below](../personal/06-sheet-metal.qmd#sec-p-200)
 
 | Draw | 1^st^ | 2^nd^ | 3^rd^ | 4^th^ | 5^th^ | 5^th^ |
 |---|---|---|---|---|---|---|

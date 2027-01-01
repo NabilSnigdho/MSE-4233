@@ -162,23 +162,23 @@ Time: 30 Minutes · Marks: 17
 Time: 30 minutes · Marks:17
 
 ::: {#q-16-ct3-1 .q}
-[1.]{.qn} [3]{.qm} Discuss The effect of bending (radius/thickness) on the strain along the circumference of sheet metal.
+[1.]{.qn} [3]{.qm} [Discuss The effect of bending (radius/thickness) on the strain along the circumference of sheet metal.](../personal/06-sheet-metal.qmd#sec-circum)
 :::
 
 ::: {#q-16-ct3-2 .q}
-[2.]{.qn} [3]{.qm} What does it mean by redrawing and ironing?
+[2.]{.qn} [3]{.qm} [What does it mean by redrawing and ironing?](../personal/06-sheet-metal.qmd#sec-redraw)
 :::
 
 ::: {#q-16-ct3-3 .q}
-[3.]{.qn} [4]{.qm} Discuss the diffusion bonding of thermoplastic formation with neat sketch.
+[3.]{.qn} [4]{.qm} [Discuss the diffusion bonding of thermoplastic formation with neat sketch.](../personal/06-sheet-metal.qmd#sec-spfdb)
 :::
 
 ::: {#q-16-ct3-4 .q}
-[4.]{.qn} [3]{.qm} Differentiate between blanking and punching.
+[4.]{.qn} [3]{.qm} [Differentiate between blanking and punching.](../personal/06-sheet-metal.qmd#sec-blanking)
 :::
 
 ::: {#q-16-ct3-5 .q}
-[5.]{.qn} [4]{.qm} What is spring back? How does residual stress form in sheet metal forming?
+[5.]{.qn} [4]{.qm} [What is spring back?](../personal/06-sheet-metal.qmd#sec-sb-def) [How does residual stress form in sheet metal forming?](../personal/06-sheet-metal.qmd#sec-residual)
 :::
 
 ## Class test 04 {#ct4}
