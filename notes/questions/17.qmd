@@ -127,7 +127,7 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-8b .q}
-[(b)]{.qn} [03]{.qm} Discuss the important factor to be controlled carefully in hot extrusion process.
+[(b)]{.qn} [03]{.qm} [Discuss the important factor to be controlled carefully in hot extrusion process.](../personal/04-extrusion.qmd#sec-hotcontrol)
 :::
 
 ::: {#q-17-8c .q}
@@ -135,7 +135,7 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-8d .q}
-[(d)]{.qn} [05]{.qm} Aluminum alloy (2XXX series) has to be extruded for producing cross section for window railings. There are four types of extrusion methods: direct, indirect, impact and hydrostatic extrusion. Select the suitable process for superior product quality and describe the process by showing schematic diagram of operation.
+[(d)]{.qn} [05]{.qm} [Aluminum alloy (2XXX series) has to be extruded for producing cross section for window railings. There are four types of extrusion methods: direct, indirect, impact and hydrostatic extrusion. Select the suitable process for superior product quality and describe the process by showing schematic diagram of operation.](../personal/04-extrusion.qmd#sec-railing)
 :::
 
 ## Class test 01 {#ct1}

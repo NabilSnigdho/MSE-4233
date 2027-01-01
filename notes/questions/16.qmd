@@ -36,7 +36,7 @@ iii) Use separate answer script for each section.
 ::: {#q-16-2b .q}
 [(b)]{.qn} [06]{.qm} Write short notes on following defects:
 
-[(i) Chevron Cracking]{#q-16-2b-i}\
+[(i) [Chevron Cracking](../personal/04-extrusion.qmd#sec-chevron)]{#q-16-2b-i}\
 [(ii) [Lüders Band](../personal/01-fundamentals.qmd#sec-luders)]{#q-16-2b-ii}\
 [(iii) [Cold Shuts](../personal/02-forging.qmd#sec-coldshut)]{#q-16-2b-iii}\
 [(iv) [Alligatoring](../personal/03-rolling.qmd#sec-alligator)]{#q-16-2b-iv}
@@ -111,8 +111,8 @@ The initial temperature of the billet was 1050 °C and the rolling time for the 
 [Q.8 (a)]{.qn} [12]{.qm} Briefly discuss the followings:
 
 [(i) Wire Drawing]{#q-16-8a-i}\
-[(ii) Hydrostatic Extrusion]{#q-16-8a-ii}\
-[(iii) Internal Oxide Stringers]{#q-16-8a-iii}
+[(ii) [Hydrostatic Extrusion](../personal/04-extrusion.qmd#sec-hydro)]{#q-16-8a-ii}\
+[(iii) [Internal Oxide Stringers](../personal/04-extrusion.qmd#sec-stringers)]{#q-16-8a-iii}
 :::
 
 ## Class test 01 {#ct1}

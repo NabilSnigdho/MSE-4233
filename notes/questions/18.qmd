@@ -92,11 +92,11 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-7b .q}
-[(b)]{.qn} [04]{.qm} To produce a seamless plain carbon steel pipe of inner diameter 4 mm, would you recommended extrusion process? Support your answer with proper plan of the extrusion process or alternative process.
+[(b)]{.qn} [04]{.qm} [To produce a seamless plain carbon steel pipe of inner diameter 4 mm, would you recommended extrusion process? Support your answer with proper plan of the extrusion process or alternative process.](../personal/04-extrusion.qmd#sec-pipe)
 :::
 
 ::: {#q-18-7c .q}
-[(c)]{.qn} [02]{.qm} What is chevron meaning in extruded products? How would you prevent these defects in extrusion?
+[(c)]{.qn} [02]{.qm} [What is chevron meaning in extruded products? How would you prevent these defects in extrusion?](../personal/04-extrusion.qmd#sec-chevron)
 
 [Handwritten on the scan: "marking" in place of "meaning".]{.qnote}
 :::

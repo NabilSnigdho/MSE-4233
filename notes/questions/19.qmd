@@ -111,11 +111,11 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-8a .q}
-[Q.8(a)]{.qn} [02]{.qm} Differentiate between hydrostatic extrusion and impact extrusion.
+[Q.8(a)]{.qn} [02]{.qm} [Differentiate between hydrostatic extrusion and impact extrusion.](../personal/04-extrusion.qmd#sec-hydimp)
 :::
 
 ::: {#q-19-8b .q}
-[(b)]{.qn} [03]{.qm} What are extrusion variables? Briefly describe the effect of ram travel on extrusion.
+[(b)]{.qn} [03]{.qm} [What are extrusion variables?](../personal/04-extrusion.qmd#sec-variables) [Briefly describe the effect of ram travel on extrusion.](../personal/04-extrusion.qmd#sec-travel)
 :::
 
 ::: {#q-19-8c .q}

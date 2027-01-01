@@ -118,11 +118,11 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-7c .q}
-[(c)]{.qn} [03]{.qm}[CO2]{.qco} Write short note on [(i) [Alligatoring](../personal/03-rolling.qmd#sec-alligator)]{#q-20-7c-i} [(ii) [Luder bands](../personal/01-fundamentals.qmd#sec-luders)]{#q-20-7c-ii} [(iii) Chevron cracking in extrusion.]{#q-20-7c-iii}
+[(c)]{.qn} [03]{.qm}[CO2]{.qco} Write short note on [(i) [Alligatoring](../personal/03-rolling.qmd#sec-alligator)]{#q-20-7c-i} [(ii) [Luder bands](../personal/01-fundamentals.qmd#sec-luders)]{#q-20-7c-ii} [(iii) [Chevron cracking in extrusion.](../personal/04-extrusion.qmd#sec-chevron)]{#q-20-7c-iii}
 :::
 
 ::: {#q-20-8a .q}
-[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} Define extrusion ratio. Briefly describe extrusion variables and show their effects and deformation during extrusion process with neat sketches.
+[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} [Define extrusion ratio.](../personal/04-extrusion.qmd#sec-ratio) [Briefly describe extrusion variables and show their effects](../personal/04-extrusion.qmd#sec-variables) and [deformation during extrusion process with neat sketches.](../personal/04-extrusion.qmd#sec-flow)
 :::
 
 ::: {#q-20-8b .q}
@@ -130,7 +130,7 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-8c .q}
-[(c)]{.qn} [02]{.qm}[CO2]{.qco} Aluminum alloy (2xxx series) has to be extruded for producing cross section for window railings. There are four types of extrusion methods. Name the types and select one that will be suitable for superior product quality and justify your answer.
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} Aluminum alloy (2xxx series) has to be extruded for producing cross section for window railings. There are four types of extrusion methods. [Name the types](../personal/04-extrusion.qmd#sec-types) and [select one that will be suitable for superior product quality and justify your answer.](../personal/04-extrusion.qmd#sec-railing)
 :::
 
 ## Backlog {#backlog}
@@ -174,7 +174,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-2c .q}
-[(c)]{.qn} [02]{.qm}[CO2]{.qco} What is chevron, meaning in extruded products? How would you prevent these defects in extrusion?
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} [What is chevron, meaning in extruded products? How would you prevent these defects in extrusion?](../personal/04-extrusion.qmd#sec-chevron)
 :::
 
 ::: {#q-20b-3a .q}
@@ -244,14 +244,14 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-8b .q}
-[(b)]{.qn} [03]{.qm}[CO2]{.qco} Explain the effects of extrusion variables that influence the force required to cause extrusion.
+[(b)]{.qn} [03]{.qm}[CO2]{.qco} [Explain the effects of extrusion variables that influence the force required to cause extrusion.](../personal/04-extrusion.qmd#sec-variables)
 :::
 
 ::: {#q-20b-8c .q}
 [(c)]{.qn} [04]{.qm}[CO2]{.qco} Write short notes on the following defects:
 
 [(i) [Orange peel in forging](../personal/02-forging.qmd#sec-orange)]{#q-20b-8c-i}\
-[(ii) Axial hole in extrusion.]{#q-20b-8c-ii}
+[(ii) [Axial hole in extrusion.](../personal/04-extrusion.qmd#sec-axial)]{#q-20b-8c-ii}
 :::
 
 ## Class test on forging {#ct-forging}
