@@ -1197,7 +1197,7 @@ P=\sigma_0W\sqrt{R\Delta h}\left[1+\frac{\mu\sqrt{R\Delta h}}{2\bar h}\right]
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The teacher’s handout (Gupta 56) says speed has very little effect. Bhaduri (565) separates the two cases, as in the table.</p>
+<p>The teacher’s handout (Gupta 57) says speed has very little effect. Bhaduri (565) separates the two cases, as in the table.</p>
 </div>
 </div>
 </section>
@@ -1348,7 +1348,7 @@ P=\sigma_0W\sqrt{R\Delta h}\left[1+\frac{\mu\sqrt{R\Delta h}}{2\bar h}\right]
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The course takes <span class="math inline">\(E\)</span> of steel as 2.01 MN/mm². The real value is 0.201 MN/mm² (201 GPa), and both textbooks use it. So the course underestimates flattening by a factor of ten.</p>
+<p>The course takes <span class="math inline">\(E\)</span> of steel as 2.01 MN/mm². The real value is about 0.201 MN/mm² (201 GPa). Bhaduri (543) uses 207 GPa, and the <span class="math inline">\(C\)</span> in Dieter (596) corresponds to the same value. So the course underestimates flattening by a factor of ten.</p>
 <p>The solutions below use the <strong>class value first</strong>, because past solutions are marked with it, and then give the result with the <strong>real value</strong> (class <span class="math inline">\(C\times10\)</span>). In the exam, write down the <span class="math inline">\(E\)</span> or <span class="math inline">\(C\)</span> that you use. If the question gives <span class="math inline">\(E\)</span>, use that.</p>
 <p>With <span class="math inline">\(C\)</span> in mm²/MN, put <span class="math inline">\(P\)</span> in MN and <span class="math inline">\(W\)</span>, <span class="math inline">\(\Delta h\)</span> in mm.</p>
 </div>
@@ -1550,7 +1550,32 @@ h_{lim}=C\mu R\sigma_0
 </tbody>
 </table>
 <p>The maximum draft is proportional to <span class="math inline">\(R\)</span>, so three times the diameter gives <strong>three times the draft</strong>. The value of 270 mm is impossible. It means that bite no longer limits the draft (the load and power will), and that the small-angle formula fails at <span class="math inline">\(\mu=0.6\)</span>. The exact formula, <span class="math inline">\(D(1-1/\sqrt{1+\mu^2})\)</span>, gives the last row.</p>
-<p>The course book solved this with 500 and 1500 as <em>radii</em>. The question says diameter.</p>
+<p><strong>The course book’s method</strong> uses the angle of bite, <span class="math inline">\(\theta_{max}=\tan^{-1}\mu\)</span>, with <span class="math inline">\(L_p\approx\sqrt{R\Delta h}\)</span>:</p>
+<p><span class="math display">\[
+\sin\theta_{max}=\frac{\sqrt{R\Delta h}}{R}\quad\Rightarrow\quad\Delta h_{max}=R\sin^2\theta_{max}=\frac{\mu^2R}{1+\mu^2}
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(D\)</span> = 500 mm</th>
+<th><span class="math inline">\(D\)</span> = 1500 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cold, <span class="math inline">\(\theta_{max}=5.71°\)</span></td>
+<td>2.48 mm (1%)</td>
+<td>7.43 mm (3%)</td>
+</tr>
+<tr class="even">
+<td>Hot, <span class="math inline">\(\theta_{max}=30.96°\)</span></td>
+<td>66 mm (26.5%)</td>
+<td>199 mm (79%)</td>
+</tr>
+</tbody>
+</table>
+<p>The class solution is the first table, with <span class="math inline">\(\mu^2R\)</span>. If you use it, add that 108% cannot happen, and why. The book itself put in 500 and 1500 as <em>radii</em>, so its printed answers are about twice these. The question says diameter.</p>
 </section>
 <section id="sec-p-ci" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-p-ci"><span class="header-section-number">7.2</span> Cast iron rolls, steel strip</h2>
