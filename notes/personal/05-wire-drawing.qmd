@@ -1,0 +1,816 @@
+---
+title: "Wire drawing"
+subtitle: "Study notes: course notes, textbooks and past questions combined"
+number-sections: true
+toc-depth: 3
+---
+
+These notes follow the scope and notation of the [merged course notes](../merged/05-wire-drawing.qmd) and add explanation, missing steps and examples from the textbooks.
+
+| Short name | Source |
+|---|---|
+| **Merged** | The merged course notes, which list the original slides, handouts and lecture notes |
+| **Dieter** | Dieter, *Mechanical Metallurgy*, SI Metric ed. |
+| **Wright** | Wright, *Wire Technology: Process Engineering and Metallurgy*, 2011 |
+| **Bhaduri** | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* |
+| **Kalpakjian** | Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 8th ed. SI |
+| **Huda** | Huda, *Metal Forming Processes*, 2024 |
+| **Ferrous Wire** | Dove (ed.), *Ferrous Wire*, Vol. 1, Wire Association International, 1989 |
+| **Meyers** | Meyers & Chawla, *Mechanical Behavior of Materials*, 2nd ed. |
+
+: {tbl-colwidths="[15,85]"}
+
+Page numbers are printed pages. **Q** marks a past question: "Q 19-8c" is the 19 series semester final, question 8(c); "CT" is a class test; "20B" is the 20 series backlog paper. The full papers are under [Questions](../questions/index.qmd).
+
+**Symbols (the teacher's).** $D_0, A_0$ before the die and $D_f, A_f$ after it. $\alpha$ is always the **half** die angle. $r$ is the reduction in area, $\varepsilon$ the true strain and $L_c$ the contact length. $\bar Y_f$ (or $Y'$) is the average flow stress, $P$ the die pressure, $\mu$ the friction coefficient, $\phi$ the redundant work factor and $\eta$ the deformation efficiency. Dieter writes $b$ and $a$ for before and after, and $B=\mu\cot\alpha$.
+
+# What gets asked
+
+| Topic | Asked in | Where |
+|---|---|---|
+| Draw stress and force: numerical (the same 2.5 → 2.0 mm problem each time) | 17-6b, 19-8c, 20B-2b, 20 CT; 17 CT (2.1 mm) | @sec-problems |
+| Derive the draw stress | 16-5b, 18-8a, 20B-7b | @sec-derive |
+| Deformation efficiency; parts of the work; effect of die angle | 16-5c, 17-6c, 19-8d, 20 CT | @sec-work, @sec-angle |
+| Maximum reduction: 63% proof, with losses, effect of $n$ | 17-6a, 18-8c, 18 CT | @sec-max |
+| Curling effect; carbon and strength | 16-5a, 17-8a, 17 CT, 18 CT, 20-3c | @sec-curling |
+| $\Delta$: derive it | 17 CT, 20-3a | @sec-delta |
+| Optimum die angle; friction and angle together | 18 CT, 20-3b | @sec-optimum, @sec-both |
+| Die materials, diamond dies, lubricants, copper and brass coating | 16-5c, 18-7a, 20-3a | @sec-dies, @sec-lube |
+| Describe wire drawing | 16-8a(i), 20 CT | @sec-describe |
+| Dieless (frictionless) drawing | 17-6c, 20B-8a | @sec-dieless |
+| Back pull | 17 CT | @sec-backpull |
+| Tube drawing, advantages of drawing | 20B-2a | @sec-tube |
+
+: {tbl-colwidths="[50,32,18]"}
+
+**If time is short:** learn the Schey numerical, the draw stress derivation, the three parts of the work with the die angle graph, and the 63% proof. Then learn the curling effect, which has come up in four of the five series.
+
+# The process {#sec-describe}
+
+**Q 16-8a(i), 20 CT-1: Briefly describe the wire drawing process with a suitable illustration.**
+
+**Definition.** Wire drawing reduces the cross section of a rod or wire by **pulling** it through a die, with a tensile force on the exit side. Most of the plastic flow is caused by **compression**, from the reaction of the die on the metal (Dieter 635). It is normally done cold.
+
+![Process variables in wire drawing. Course handout, Ch. 7, Fig. 7.1.](../images/05-wire-drawing/process-variables.png){width=70%}
+
+**Steps**
+
+1. **Stock:** a coil of hot-rolled rod.
+2. **Heat treatment, if needed:** annealing to restore ductility, or [patenting](#sec-patent) for high-carbon steel.
+3. **Cleaning:** pickling, shot blasting or bending over rollers removes scale, which would scratch the wire and wear the die.
+4. **Coating and lubrication:** lime, borax, phosphate or copper, then soap or oil (@sec-lube).
+5. **Pointing:** the end is swaged thin so that it passes through the die and can be gripped.
+6. **Drawing** through a *series* of dies, usually 4 to 12. Motor-driven drums (**capstans**) between the dies pull the wire.
+7. **Intermediate annealing** between groups of dies, when the wire has hardened too much.
+
+![Continuous drawing of wire. Course handout, Ch. 7, Fig. 7.5.](../images/05-wire-drawing/continuous-drawing.png){width=80%}
+
+**Typical values**
+
+- Reduction per pass: 15–25% for fine wire, 20–45% for larger sizes (Kalpakjian 434). It is rarely above 30–35% in practice (Dieter 637).
+- Speed: up to 10 m/s for steel and 30 m/s for non-ferrous wire (Dieter 637), and 50 m/s for very fine wire (Kalpakjian 434).
+
+**Why use a die instead of simply stretching the wire?** A stretched wire necks at one place and breaks, and a heavily drawn wire necks almost at once. With a die, the pull and the die pressure *together* make the metal yield, so the pull can stay below the strength of the drawn wire (Wright 2–3).
+
+## Bar, rod and wire
+
+| | Bar and rod | Wire |
+|---|---|---|
+| Size | Large, straight lengths | Generally under 5 mm, coiled |
+| Machine | **Draw bench:** one die, pulled by a chain or hydraulic cylinder | **Block (capstan) machine:** many dies in line |
+| Length | Limited by the bench, about 30 m | Very long |
+
+: Dieter 635–637; Kalpakjian 436.
+
+## Speed of the wire
+
+The volume passing per second is the same on both sides of the die, so $A_0v_0=A_fv_f$ and
+
+$$
+\boxed{v_0D_0^2=v_fD_f^2}
+$$
+
+The wire speeds up at each die, so each capstan must turn faster than the one before. A **stepped-cone** machine does this with one motor: each step has the diameter that gives the right surface speed (Dieter 637). Where the speeds do not match, the wire slips on the drum, which makes heat.
+
+**How many dies?** With the same $r$ at each die, $D_f=D_0(1-r)^{N/2}$, so
+
+$$
+N=\frac{2\ln(D_0/D_f)}{\ln\left[1/(1-r)\right]}
+$$
+
+From 8 mm to 3.2 mm at $r=0.20$ gives $N=8.2$. Huda (151–152) works through it die by die and takes 8 dies, which stop at 3.28 mm. To reach 3.2 mm with 8 dies, $r$ must be slightly more than 20%.
+
+## Advantages of drawing {#sec-advantages}
+
+1. Close dimensional control
+2. Good surface finish
+3. Higher strength and hardness, from cold working
+4. Better machinability
+5. Economical batch or mass production
+6. Very high speeds for fine wire
+
+(Merged, "Products and advantages"; Huda 144.)
+
+# Dies {#sec-dies}
+
+## Parts of a die
+
+![Regions of a draw die. Course handout, Ch. 7, Fig. 7.6.](../images/05-wire-drawing/draw-die.png){width=55%}
+
+| Region | Function |
+|---|---|
+| **Entry (bell)** | Draws lubricant in and builds up its pressure. Does not touch the wire |
+| **Approach** | The cone where the reduction happens. Its half angle is $\alpha$ |
+| **Bearing (land)** | Sets the final size. Lets the approach cone be re-ground without changing the exit diameter |
+| **Back relief** | Lets the metal expand slightly on leaving, and prevents abrasion if the drawing stops or the die is out of line |
+
+: Dieter 635–636. {tbl-colwidths="[22,78]"}
+
+## Die materials {#sec-die-materials}
+
+**Q 16-5c, 20-3a: List some die materials.**
+
+| Material | Used for | Why |
+|---|---|---|
+| **Tool steel** | Large sizes, shaped sections, short runs | Cheap and easy to make, but wears faster |
+| **Cemented carbide** (WC with cobalt binder) | Most wire drawing | Hard and wear resistant; the cobalt gives toughness |
+| **Diamond**, single crystal | Fine wire, 2 µm to 1.5 mm, with the smoothest finish | Highest wear resistance, but brittle and wears unevenly |
+| **Diamond**, polycrystalline (PCD) | Fine wire | Wears more evenly and is tougher than a single crystal |
+| **Cast steel** | Hot drawing | Resists wear at high temperature |
+
+: Kalpakjian 435; Wright 94–98; Bhaduri 659. {tbl-colwidths="[27,33,40]"}
+
+Carbide and diamond are weak in tension, so they are used as small inserts (**nibs**) supported by a steel casing.
+
+## When to choose a diamond die {#sec-diamond}
+
+**Q 18-7a (first part): Identify practical situations when you would prefer a diamond die over other dies.**
+
+Choose diamond when:
+
+1. **The wire is fine**, about 1.5 mm down to 2 µm (Kalpakjian 435). A little wear is then a large error in size.
+2. **The run is long and fast.** Die life is often about 100 times that of carbide (Wright 96). The die changes saved pay for the higher price.
+3. **The tolerance is close.** The bore keeps its size over a long length of wire.
+4. **The surface must be very smooth and bright**, as for copper magnet wire. Single-crystal diamond takes a very fine polish (Wright 97).
+5. **Low friction matters.** In tests on copper, carbide dies generally gave higher friction than diamond (Wright 98–99).
+6. **The metal is non-ferrous and abrasive or hard**, such as tungsten.
+
+Do **not** choose it for large sizes, shock loading or short runs, because it is brittle and expensive. Wright (97) adds that it seems to react with carbide-forming metals such as iron, which limits its use on steel. Steel is still drawn through diamond, but only through flawless, well-supported stones (Ferrous Wire 345).
+
+# Lubrication {#sec-lube}
+
+## Methods and lubricants
+
+**Q 20-3a: Name some lubricants for wire drawing.**
+
+| Method | Lubricant | Used for |
+|---|---|---|
+| **Dry drawing** | Soap powder (calcium or aluminium stearate), often over lime, borax or phosphate. The wire passes through a soap box | Steel above about 0.5–1 mm |
+| **Wet drawing** | Oil, or an oil-in-water emulsion, with EP additives. Wire and dies are immersed | Non-ferrous metals and fine steel wire |
+| **Metal coating** | Copper or tin; brass and bronze also | High-strength steel |
+| **Conversion coating** | Phosphate for steel, oxalate for stainless steel | Carrier that holds the soap |
+
+: Bhaduri 656–662; Kalpakjian 436; Wright 75–76 (coatings); Ferrous Wire 369 (brass and bronze). {tbl-colwidths="[20,48,32]"}
+
+"Dry" means that the lubricant is solid, not that there is none.
+
+**What lubrication does:** lowers the force and the heat, reduces die wear, and improves the surface.
+
+| Lubrication | $\mu$ | Wire surface |
+|---|---:|---|
+| Thick film | 0.03 | Dull, matte |
+| Boundary (thin film) | 0.10 | Smooth, bright |
+| Local sticking | 0.15 | "Crow's feet" cracks |
+| Gross sticking | 0.25 | Heavy striations, cracking |
+
+: Approximate values. Wright Table 8.1, p. 70. A bright wire does not prove good lubrication.
+
+## Why copper or brass coating for high-strength steel {#sec-copper}
+
+**Q 18-7a (second part): Explain why copper/brass coating is better as a lubricant for drawing high-strength steel wire.**
+
+High-strength steel has a high flow stress, so the **die pressure and the temperature are high**. Soap or oil can be squeezed out or break down, and steel then touches the die, sticks and scores. A thin copper or brass film solves this:
+
+1. **It shears easily.** Friction force is (real contact area) × (shear strength of the interface). The hard steel underneath keeps the contact area small, and the soft film keeps the shear strength low. Both factors are low, so friction is low.
+2. **It stays in place.** The film is solid and bonded to the steel. It is ductile, so it stretches with the wire over several passes.
+3. **It separates steel from the die**, which prevents pick-up and lengthens die life.
+4. **It allows heavy drafts.** Coppering gives $\mu$ = 0.08–0.12 and makes drawing at large drafts and pressures easier (Bhaduri 657).
+5. **It leaves a clean, bright wire** when used with wet lubricants (Ferrous Wire 369), and gives some protection from rust.
+6. **It can be useful in the product.** The brass on tyre cord bonds the steel to the rubber (Wright 250).
+
+::: {.callout-note title="A limit to the claim"}
+Phosphate with soap gives even lower friction, $\mu$ = 0.04–0.06 (Bhaduri 657). Copper or brass is the better choice where the pressure is high, the wire is fine or wet-drawn, or the coating is wanted on the product. Points 1–3 are general friction theory; the books quoted here give only the results.
+:::
+
+# The three parts of the work {#sec-work}
+
+**Q 17-6c, 19-8d, 20 CT-3: Define deformation efficiency, discussing the different work done in wire drawing.**
+
+The work per unit volume equals the draw stress: pulling a length $L$ of drawn wire takes work $FL$, and its volume is $A_fL$, so $w=F/A_f=\sigma_d$ (Wright 29–30). It has three parts:
+
+$$
+w_a=w_i+w_f+w_r
+$$
+
+![(a) Homogeneous, (b) frictional and (c) redundant work. "Theory of Wiredrawing", *Ferrous Wire Handbook* (2008), Fig. 3 (course reading).](../images/05-wire-drawing/three-works.png){width=42%}
+
+| Part | What it does | Depends on |
+|---|---|---|
+| **Ideal (homogeneous) work** $w_i$ | Gives the change in section. The only useful part: $w_i=\bar Y_f\ln\dfrac{A_0}{A_f}$ | Reduction only, not $\alpha$ |
+| **Friction work** $w_f$ | Overcomes drag between wire and die | $\mu$ and contact length |
+| **Redundant work** $w_r$ | Shears the metal one way as it enters the cone and back again as it leaves. The two shears cancel, so the shape is unchanged, but the work is spent | Die angle and reduction, through $\Delta$ |
+
+: {tbl-colwidths="[25,50,25]"}
+
+::: {.callout-tip title="Definition to write"}
+**Deformation efficiency** is the ratio of the ideal work of deformation to the actual work done:
+
+$$
+\eta=\frac{w_i}{w_a}=\frac{w_i}{w_i+w_f+w_r},\qquad \sigma_d=\frac1\eta\int_0^\varepsilon\sigma\,d\varepsilon
+$$
+
+In wire drawing $\eta$ is usually **0.5–0.65** (Merged). It falls with more friction and more redundant work, and is highest at the optimum die angle.
+:::
+
+**Effects of redundant work:** the surface hardens more than the centre, ductility falls, and annealing is needed sooner. In a copper rod drawn at $\Delta\approx1.3$ the hardness was uniform, at 105 KHN. At $\Delta\approx5.3$ the centre was 105 but the surface at least 120 (Wright 32).
+
+![Finding $\phi$. The flow curve of the drawn wire lies above the annealed curve. Shifted to $\varepsilon^*$ it fits, and $\phi=\varepsilon^*/\varepsilon$. Dieter Fig. 19-6, p. 642.](../images/05-wire-drawing/dieter-19-6-redundant.jpg){width=45%}
+
+# Deformation zone shape, Δ {#sec-delta}
+
+**Q 17 CT-1, 20-3a: Derive the degree of redundant deformation, $\Delta=\sin\alpha\,\dfrac{[1+(1-r)^{0.5}]^2}{r}$.** (The 20 series paper prints $\pi$ where $r$ is meant.)
+
+**Definition.** $\Delta$ is the average diameter of the deformation zone divided by its contact length:
+
+$$
+\Delta=\frac{D}{L_c},\qquad D=\frac{D_0+D_f}{2}
+$$
+
+**Contact length.** The die face is the hypotenuse of a right triangle of height $(D_0-D_f)/2$:
+
+$$
+\sin\alpha=\frac{(D_0-D_f)/2}{L_c}\quad\Rightarrow\quad L_c=\frac{D_0-D_f}{2\sin\alpha}
+$$
+
+**Substitute**, then multiply top and bottom by $(D_0+D_f)$:
+
+$$
+\Delta=\frac{D_0+D_f}{D_0-D_f}\sin\alpha=\frac{(D_0+D_f)^2}{D_0^2-D_f^2}\sin\alpha
+$$
+
+**Divide** top and bottom by $D_0^2$:
+
+$$
+\Delta=\frac{(1+D_f/D_0)^2}{1-(D_f/D_0)^2}\sin\alpha
+$$
+
+**Bring in the reduction.** $r=1-\dfrac{A_f}{A_0}=1-\left(\dfrac{D_f}{D_0}\right)^2$, so $\dfrac{D_f}{D_0}=(1-r)^{0.5}$ and
+
+$$
+\boxed{\Delta=\frac{\sin\alpha}{r}\left[1+(1-r)^{0.5}\right]^2}
+$$
+
+For small angles $\sin\alpha\approx\alpha$ in radians, which is the form in Dieter (643) and Wright (25).
+
+**Meaning**
+
+| | Low $\Delta$ | High $\Delta$ |
+|---|---|---|
+| Comes from | Small angle, heavy reduction | Large angle, light reduction |
+| Main loss | Friction | Redundant work |
+| Die pressure | Low | High: $P/\bar Y_f=\Delta/4+0.6$ (Wright 35) |
+| Risk | Heating, lubricant breakdown | Tension at the centre, [centre burst](#sec-burst) |
+
+- Commercial passes usually have $\Delta$ = 2–3 (Dieter 643). The course reading suggests about 1.5 and never above 3.0 (Merged).
+- Above about $\Delta=1.3$ the centre of the wire goes into tension (Wright 38).
+
+**Redundant work factor from $\Delta$**
+
+| Formula | Source |
+|---|---|
+| $\phi=0.88+0.12\,\Delta$ | The teacher's (Schey); also Huda 146. **Use this one** |
+| $\phi\approx0.8+\Delta/4.4$ | Dieter 643, Wright 31 (Wistreich's data) |
+| $\phi\approx1+\Delta/6$ | Bhaduri 668, from Hosford and Caddell |
+
+: The formulas do not agree closely: at $\Delta=2.33$ they give 1.16, 1.33 and 1.39.
+
+# Draw stress and force
+
+## Ideal draw stress
+
+With no friction or redundant work, the work per unit volume is the area under the flow curve:
+
+$$
+\sigma_d=\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\frac{K\varepsilon^{n+1}}{n+1}=\bar Y_f\,\varepsilon,
+\qquad \bar Y_f=\frac{K\varepsilon^n}{n+1},\qquad \varepsilon=\ln\frac{A_0}{A_f}=\ln\frac1{1-r}
+$$
+
+## Derivation with friction and redundant work {#sec-derive}
+
+**Q 16-5b, 18-8a, 20B-7b: Derive $\sigma_d=Y'(1+\mu\cot\alpha)\,\phi\,\ln\dfrac{A_0}{A_f}$.** (The 16 series paper writes $\theta$ for $\phi$.)
+
+**Assumptions:** the die pressure $P$ and $\mu$ are constant over the contact, and the average flow stress $\bar Y_f$ is used.
+
+![Forces on the metal inside the die. Pressure and friction act all around the cone. Redrawn from the course notes.](../images/05-wire-drawing/force-balance.svg){width=65%}
+
+**1. Contact area.** The metal in the die is a frustum of slant length $L_c=(r_0-r_f)/\sin\alpha$, where $r_0$ and $r_f$ are the radii:
+
+$$
+A_s=\pi(r_0+r_f)L_c=\frac{\pi(r_0^2-r_f^2)}{\sin\alpha}=\frac{A_0-A_f}{\sin\alpha}
+$$
+
+**2. Balance the forces along the axis.** The normal force $PA_s$ has the axial component $PA_s\sin\alpha$. The friction force $\mu PA_s$ has the axial component $\mu PA_s\cos\alpha$. Both oppose the pull:
+
+$$
+F=PA_s\sin\alpha+\mu PA_s\cos\alpha=P(A_0-A_f)(1+\mu\cot\alpha)\tag{i}
+$$
+
+**3. Find $P$ from the frictionless case.** With $\mu=0$, (i) must give the ideal force:
+
+$$
+P(A_0-A_f)=A_f\bar Y_f\ln\frac{A_0}{A_f}\tag{ii}
+$$
+
+**4. Put (ii) in (i)** and divide by the drawn area $A_f$:
+
+$$
+\sigma_d=\frac F{A_f}=\bar Y_f(1+\mu\cot\alpha)\ln\frac{A_0}{A_f}
+$$
+
+**5. Include redundant work.** It raises the flow stress by the factor $\phi$:
+
+$$
+\boxed{\sigma_d=\bar Y_f\left(1+\frac{\mu}{\tan\alpha}\right)\phi\,\ln\frac{A_0}{A_f}},\qquad \phi=0.88+0.12\frac{D}{L_c}
+$$
+
+This is the **Schey equation**. Steps 1–4 are the Johnson and Rowe analysis in Dieter (640), and step 5 is his Eq. 19-11 (641). Then $F=\sigma_dA_f$ and power $=Fv_f$.
+
+::: {.callout-note title="Sources disagree"}
+Several of the class notes use the *initial* area $A_0$ in step 3 and divide by $A_0$ at the end. The result for $\sigma_d$ is the same. Dieter and the Schey equation use $A_f$, which is correct because the pull acts on the drawn wire. Always use $F=\sigma_dA_f$.
+:::
+
+## The other derivation: Sachs {#sec-sachs}
+
+Dieter (639–640) and Bhaduri (662–665) balance the forces on a thin slice instead. This gives the version with back pull, so it is worth knowing. For a slice of diameter $D$ with $B=\mu\cot\alpha$:
+
+$$
+D\,d\sigma_x=-2\left[\sigma_x+p(1+B)\right]dD
+$$
+
+For wire the yield condition is $p+\sigma_x=\sigma_0$. Put $p=\sigma_0-\sigma_x$:
+
+$$
+\frac{d\sigma_x}{B\sigma_x-\sigma_0(1+B)}=\frac{2\,dD}{D}
+$$
+
+Integrate from the entry ($D=D_0$, $\sigma_x=\sigma_b$, the back pull) to the exit ($D=D_f$):
+
+$$
+\boxed{\sigma_d=\sigma_0\,\frac{1+B}{B}\left[1-(1-r)^B\right]+\sigma_b(1-r)^B}
+$$
+
+With strain hardening, use $\bar Y_f$ for $\sigma_0$. Redundant work is not included.
+
+**The two compared** (Dieter 640–641). A 10 mm stainless wire, $r=0.20$, $\alpha=6°$, $\mu=0.09$, $\sigma=1300\,\varepsilon^{0.30}$ MPa. Here $B=0.857$, $\varepsilon=0.223$ and $\bar Y_f=637$ MPa.
+
+- Sachs: $637\times\dfrac{1.857}{0.857}\left[1-0.8^{0.857}\right]=240$ MPa
+- Force balance: $637\times1.857\times\ln1.25=264$ MPa
+
+::: {.callout-warning title="Correction"}
+Dieter then gives the force as 12.06 kN and the power at 3 m/s as 36.18 kW. He has reduced the *diameter* by 20%, from 10 to 8 mm. A 20% reduction in *area* leaves $0.8\times78.5=62.8$ mm², so the force is $240\times62.8=15.1$ kN and the power is 45 kW.
+:::
+
+# Effect of die angle and reduction {#sec-angle}
+
+**Q 16-5c: Discuss the effect of die angle and reduction on the work done. Q 19-8d, 20 CT-3: Describe the impact of increasing the die angle.**
+
+![Parts of the energy against half die angle, at constant $\mu$ and reduction. $U_p$ is the ideal work, $U_f$ friction, $U_r$ redundant and $U_T$ the total. Dieter Fig. 19-7, p. 644.](../images/05-wire-drawing/dieter-19-7-optimum.jpg){width=38%}
+
+**As the die angle increases (same reduction):**
+
+1. **Ideal work $w_i$ does not change.** It depends only on the reduction.
+2. **Friction work $w_f$ falls.** The contact area $(A_0-A_f)/\sin\alpha$ is smaller.
+3. **Redundant work $w_r$ rises.** The metal turns more sharply on entering and leaving.
+4. **The total falls, reaches a minimum at the optimum angle $\alpha^*$, then rises.**
+
+Other effects of a **large** angle:
+
+- higher $\Delta$, so higher die pressure and a deeper wear ring (Wright 91–92)
+- tension at the centre and a risk of [centre burst](#sec-burst)
+- a harder surface and higher residual stress (@sec-residual)
+- at very large angles, a **dead zone** of stuck metal forms in the die, and beyond that the surface is **shaved** off (Bhaduri 669–670)
+
+**As the reduction increases (same angle):**
+
+1. Ideal work rises as $\ln\dfrac1{1-r}$, so the draw stress rises.
+2. $\Delta$ falls, so redundant work becomes a smaller *share* of the total, and efficiency generally rises.
+3. The optimum angle moves to higher values.
+4. The limit comes when the draw stress reaches the strength of the drawn wire (@sec-max).
+
+![Drawing force against die angle for several reductions in area (RA). "Theory of Wiredrawing" (2008), Fig. 4, after Wistreich (course reading).](../images/05-wire-drawing/optimum-die-angle.png){width=55%}
+
+## Finding the optimum die angle {#sec-optimum}
+
+**Q 18 CT4-2: How do you find the minimum die angle in wire drawing?** (This means the angle that gives the minimum force.)
+
+**By experiment or graph.** Draw the same wire at the same reduction and lubrication through dies of different angle, and measure the force. Plot $\sigma_d$ against $\alpha$. The lowest point is $\alpha^*$.
+
+**By calculation.** Write the draw stress in terms of $\alpha$ and set the derivative to zero. For small angles $\tan\alpha\approx\sin\alpha\approx\alpha$, and $\Delta=c\,\alpha$ with $c=\left[1+\sqrt{1-r}\right]^2/r$. The teacher's equation gives
+
+$$
+\frac{\sigma_d}{\bar Y_f\,\varepsilon}=\left(1+\frac\mu\alpha\right)(0.88+0.12\,c\,\alpha)
+=\underbrace{0.88+0.12\,c\mu}_{\text{constant}}+\underbrace{\frac{0.88\mu}{\alpha}}_{\text{friction}}+\underbrace{0.12\,c\,\alpha}_{\text{redundant}}
+$$
+
+Differentiate with respect to $\alpha$:
+
+$$
+-\frac{0.88\mu}{\alpha^2}+0.12\,c=0\quad\Rightarrow\quad
+\boxed{\alpha^*=\sqrt{\frac{0.88\,\mu}{0.12\,c}}=\frac{2.71\sqrt{\mu r}}{1+\sqrt{1-r}}\ \text{rad}}
+$$
+
+So $\alpha^*$ **increases with friction and with reduction**, as the graph shows.
+
+This version is worked out here from the teacher's $\phi$. Wright (35) does the same with $\phi=0.8+\Delta/4.4$ and gets $1.89$ in place of $2.71$. For $\mu=0.07$, $r=0.36$, the constants give 13.7° and 9.5°.
+
+**In practice:**
+
+- The curve is flat near the minimum. In the 2.5 → 2.0 mm problem below, $\sigma_d$ stays between 94.8 and 96.8 MPa from 10° to 20°.
+- Angles *below* the optimum are often chosen, because low $\Delta$ gives less die wear, less hardening and less risk of centre burst (Wright 92–93).
+- Common half angles are 6–10° (Dieter 643). Typical optimum values are 24° for aluminium, 12° for copper and 6° for steel (Bhaduri 669).
+
+## Friction up and die angle down together {#sec-both}
+
+**Q 20-3b: How would the force change if friction increases while the die angle is reduced, and why might the two effects not cancel?**
+
+**Answer: the force normally rises.** The two changes do not oppose each other in the friction term. They **add**.
+
+1. The friction term is $\mu\cot\alpha$. A higher $\mu$ raises it, and a smaller $\alpha$ raises it *again*, because the contact length is longer. The two multiply.
+2. The only saving is in redundant work, which falls with $\alpha$. At small angles it is already a small part of the total, so there is little to save.
+3. The two depend on different things: friction on $\mu$ and contact area, redundant work on $\Delta$. There is no reason for equal and opposite changes.
+4. More friction also means more heat. The lubricant may break down, and $\mu$ then rises further.
+
+**Example**, $r=0.20$, using the Schey equation:
+
+| | $\alpha=12°$, $\mu=0.05$ | $\alpha=6°$, $\mu=0.10$ | Change |
+|---|---:|---:|---|
+| Friction factor $1+\mu\cot\alpha$ | 1.24 | 1.95 | +58% |
+| Redundant factor $\phi$ | 1.33 | 1.11 | −17% |
+| $\sigma_d/(\bar Y_f\varepsilon)$ | 1.64 | 2.16 | **+31%** |
+
+**When the force could stay the same or fall:** if the die started well *above* the optimum angle, and friction rose only slightly. A lower angle can also help a thick lubricant film to form, which lowers $\mu$ (Wright 91). So the net effect depends on where the die is relative to $\alpha^*$, and $\alpha^*$ itself moves up when $\mu$ rises.
+
+# Maximum reduction per pass {#sec-max}
+
+## Derivation with all the work included {#sec-rmax}
+
+**Q 18 CT4-1: Calculate the maximum reduction possible considering all the work done.**
+
+The drawn wire carries the pull. The limit is reached when the draw stress equals the flow stress of the wire leaving the die, $\sigma_d=\sigma_\varepsilon$.
+
+![The limit is where the draw stress curve meets the flow curve. Losses ($\eta<1$) raise the draw stress curve, so the two meet sooner. Dieter Fig. 19-8, p. 644.](../images/05-wire-drawing/dieter-19-8-drawability.jpg){width=50%}
+
+With $\sigma=K\varepsilon^n$ and friction and redundant work included through $\eta$ (Dieter 644–645):
+
+$$
+\sigma_d=\frac1\eta\int_0^\varepsilon K\varepsilon^n\,d\varepsilon=\frac{K\varepsilon^n\cdot\varepsilon}{\eta(n+1)}=\frac{\sigma_\varepsilon\,\varepsilon}{\eta(n+1)}
+$$
+
+Setting $\sigma_d=\sigma_\varepsilon$:
+
+$$
+\varepsilon_\text{max}=\eta(n+1)
+\quad\Rightarrow\quad
+\left(\frac{A_0}{A_f}\right)_\text{max}=e^{\eta(n+1)}
+\quad\Rightarrow\quad
+\boxed{r_\text{max}=1-e^{-\eta(n+1)}}
+$$
+
+**With typical losses,** $\eta=0.65$ and $n=0$: $r_\text{max}=1-e^{-0.65}=0.478\approx\mathbf{48\%}$.
+
+## Proof of 63% {#sec-63}
+
+**Q 17-6a: Prove that the maximum possible reduction in wire drawing is 63%.**
+
+**State the conditions first:** ideal work only, with no friction and no redundant work ($\eta=1$), and a perfectly plastic metal that does not strain harden ($n=0$, so $\sigma=Y$ is constant).
+
+$$
+\sigma_d=Y\ln\frac{A_0}{A_f}=Y\ln\frac1{1-r}
+$$
+
+The wire outside the die yields when $\sigma_d=Y$, so
+
+$$
+\ln\frac1{1-r_\text{max}}=1\;\Rightarrow\;\frac1{1-r_\text{max}}=e\;\Rightarrow\;
+r_\text{max}=1-\frac1e=1-\frac1{2.718}=0.632\approx\mathbf{63\%}
+$$
+
+For example, a 10 mm rod could at best be drawn to 6.1 mm in one pass (Kalpakjian 433).
+
+## Why the limit rises with $n$ {#sec-n}
+
+**Q 18-8c: Explain why the maximum reduction per pass should increase as $n$ increases.**
+
+- The equation gives $\varepsilon_\text{max}=\eta(n+1)$, which rises with $n$.
+- **Physical reason:** the metal hardens as it passes through the die. The draw stress depends on the *average* flow stress, $\bar Y_f=\sigma_\varepsilon/(n+1)$, while the wire that carries the pull has the *final* flow stress $\sigma_\varepsilon$. The larger $n$ is, the stronger the exit wire is compared with the average, so it can carry a bigger reduction before yielding.
+
+| $r_\text{max}$ | $n=0$ | $n=0.2$ | $n=0.5$ |
+|---|---:|---:|---:|
+| $\eta=1$ | 63% | 70% | 78% |
+| $\eta=0.65$ | 48% | 54% | 62% |
+
+After several passes the wire is already hardened and $n$ falls towards zero, so the allowable reduction falls too (Dieter 645).
+
+## Working limit
+
+Real passes stay well below the maximum. The pull is rarely above 60% of the strength of the drawn wire (Wright 3). Breaks become frequent when $\sigma_d/\bar Y_f$ goes above about 0.7 (Wright 168), because even very small flaws then grow.
+
+# Back pull {#sec-backpull}
+
+**Q 17 CT4-2: Describe the effect of back pull during wire drawing.**
+
+**Back pull (back tension)** is a tension on the wire on the *entry* side of the die. Some is always present in multi-die drawing.
+
+From the [Sachs equation](#sec-sachs):
+
+$$
+\sigma_d=\sigma_0\,\frac{1+B}{B}\left[1-(1-r)^B\right]+\sigma_b(1-r)^B
+$$
+
+1. **The draw stress rises**, but by less than $\sigma_b$, because friction falls.
+2. **The die pressure falls.** At yield $p+\sigma_x=\sigma_0$, so more axial tension $\sigma_x$ means less pressure $p$.
+3. **Friction, die wear and heating fall** with the pressure.
+
+**Example**, $r=0.20$, $\alpha=8°$, $\mu=0.07$ (no hardening):
+
+| $\sigma_b/\sigma_0$ | $\sigma_d/\sigma_0$ | Load on the die, relative |
+|---:|---:|---:|
+| 0 | 0.32 | 100% |
+| 0.1 | 0.41 | 89% |
+| 0.3 | 0.58 | 66% |
+
+: The die load is the drawing force minus the back pull force.
+
+| Advantages | Disadvantages |
+|---|---|
+| Die load down by up to one third | Larger drawing force |
+| Longer die life (probably a small gain) | Smaller maximum reduction per pass |
+| Cooler wire, so less strain aging | More passes for the same total |
+| More even hardness across the wire | Less ductility in high-carbon wire, and more tension at the centre, so a greater risk of internal cracks |
+
+: Ferrous Wire 254, 275–277; Wright 41.
+
+**Limit:** when the drawing force reaches the breaking strength of the drawn wire, it breaks. Because the disadvantages outweigh the gains, back pull is rarely used on purpose (Ferrous Wire 277).
+
+# Worked problems {#sec-problems}
+
+**Method for every Schey problem:** areas → $\varepsilon$ → $\bar Y_f$ → $D$ and $L_c$ → $\phi$ → $\sigma_d$ → $F=\sigma_dA_f$.
+
+The "entrance angle" in these questions is used directly as $\alpha$.
+
+## 2.5 mm to 2.0 mm {#sec-p-20}
+
+**Q 17-6b, 19-8c, 20B-2b, 20 CT-2:** *Wire is drawn through a die with entrance angle 15°, from 2.5 mm to 2.0 mm. $K$ = 205 MPa, $\mu$ = 0.07, $n$ = 0.2. Find the draw stress and the draw force.*
+
+**Areas and strain**
+
+$$
+A_0=\frac\pi4(2.5)^2=4.909\ \text{mm}^2,\quad A_f=\frac\pi4(2.0)^2=3.142\ \text{mm}^2,\quad
+\varepsilon=\ln\frac{4.909}{3.142}=0.446
+$$
+
+**Average flow stress**
+
+$$
+\bar Y_f=\frac{K\varepsilon^n}{1+n}=\frac{205(0.446)^{0.2}}{1.2}=145.4\ \text{MPa}
+$$
+
+**Redundant work factor**
+
+$$
+D=\frac{2.5+2.0}2=2.25\ \text{mm},\quad L_c=\frac{2.5-2.0}{2\sin15°}=0.966\ \text{mm},\quad
+\phi=0.88+0.12\,\frac{2.25}{0.966}=1.16
+$$
+
+**Draw stress**
+
+$$
+\sigma_d=145.4\left(1+\frac{0.07}{\tan15°}\right)(1.16)(0.446)=\mathbf{94.9\ MPa}
+$$
+
+**Draw force**
+
+$$
+F=\sigma_dA_f=94.9\times3.142=\mathbf{298\ N}
+$$
+
+**Check:** the drawn wire has a flow stress of $205(0.446)^{0.2}=174$ MPa, so the pull is 54% of it and the pass is possible. The efficiency is $1/(1.261\times1.16)=0.68$.
+
+::: {.callout-note title="Two things to watch"}
+- The course notes print **94.1 MPa and 295.5 N**. Their steps are right, but the last multiplication gives 94.9 MPa.
+- The 17 series paper does not give $n$. Say what you assume. With $n=0.2$, as in the other papers, the answer is as above. With $n=0$ (no hardening), $\bar Y_f=205$ MPa, $\sigma_d=133.8$ MPa and $F=420$ N.
+:::
+
+## 2.5 mm to 2.1 mm {#sec-p-21}
+
+**Q 17 CT4-3:** *Wire of 2.5 mm is drawn through a 2.1 mm opening. Entrance angle 18°, $\mu$ = 0.08, $K$ = 450 MPa, $n$ = 0.26. Find (a) the area reduction, (b) the draw stress and (c) the draw force.*
+
+**(a)** $A_0=4.909$ mm², $\;A_f=\dfrac\pi4(2.1)^2=3.464$ mm²
+
+$$
+r=\frac{4.909-3.464}{4.909}=0.294=\mathbf{29.4\%}
+$$
+
+**(b)**
+
+$$
+\varepsilon=\ln\frac{4.909}{3.464}=0.349,\qquad \bar Y_f=\frac{450(0.349)^{0.26}}{1.26}=271.6\ \text{MPa}
+$$
+
+$$
+D=2.30\ \text{mm},\quad L_c=\frac{2.5-2.1}{2\sin18°}=0.647\ \text{mm},\quad \phi=0.88+0.12\,\frac{2.30}{0.647}=1.306
+$$
+
+$$
+\sigma_d=271.6\left(1+\frac{0.08}{\tan18°}\right)(1.306)(0.349)=\mathbf{154.2\ MPa}
+$$
+
+**(c)** $F=154.2\times3.464=\mathbf{534\ N}$
+
+# Curling effect and the strength of drawn steel {#sec-curling}
+
+## What curling is {#sec-curl}
+
+**Q 16-5a, 17 CT4-4, 18 CT4-4: What is the curling effect in wire drawing?**
+
+**FCC metals** (copper, aluminium, austenitic steel): the grains lengthen along the wire and get thinner in *all* directions across it.
+
+**BCC metals** (ferritic and pearlitic steel): the grains lengthen along the wire, but seen in cross section they become flat ribbons that **bend and fold around each other**. This is the **curling effect**.
+
+![Folded structure of drawn steel wire. Course notes.](../images/05-wire-drawing/curling.jpg){width=50%}
+
+**Cause**
+
+1. Drawing turns the grains until a $\langle110\rangle$ direction lies along the wire axis. This is the fibre texture of BCC metals (Dieter 238; Meyers 398).
+2. In this position the active slip directions let each grain get thinner in only **one** transverse direction. The grain deforms in *plane strain* and becomes a ribbon.
+3. The wire as a whole must stay round. Neighbouring ribbons can only stay in contact if they **bend around one another**.
+
+**Result:** the bending needs extra dislocations, so the wire hardens more than an FCC metal would.
+
+[The course notes describe the folding and the extra dislocations, but not why it happens. Steps 2–3 are from W. F. Hosford, [*Microstructural Changes During Deformation of [011] Fiber-Textured Metals*](https://www.onemine.org/documents/institute-of-metals-division-microstructural-changes-during-deformation-of-011-fiber-textured-metals), AIME, 1964 (abstract).]{.small}
+
+## Ferritic or austenitic stainless steel? {#sec-stainless}
+
+**Q 20-3c (first part): Which is susceptible to curling, and why?**
+
+**Ferritic stainless steel**, because it is **BCC**. It develops the single $\langle110\rangle$ fibre texture, its grains deform in plane strain, and they must curl to stay together.
+
+**Austenitic stainless steel is FCC.** Its fibre texture is $\langle111\rangle+\langle100\rangle$ (Meyers 398). More slip directions are then balanced around the wire axis, so the grains can get thinner evenly in all transverse directions and do not need to curl.
+
+Austenitic steel still hardens strongly in drawing, for a different reason: lean grades such as 301 partly transform to martensite as they deform (Wright 235–236).
+
+## Effect of carbon {#sec-carbon}
+
+**Q 20-3c (second part): Effect of C% on strain hardening of cold drawn wire. Q 17-8a: Sources of additional strength in high-carbon wire compared with low-carbon steel.**
+
+![Strength of cold drawn wire against true strain, for different carbon contents. Course notes. The lowest mark, "5", should read 0.5 GPa.](../images/05-wire-drawing/carbon-hardening.png){width=50%}
+
+More carbon raises both the **starting strength** and the **rate of hardening**. In the course notes, low-carbon wire strengthens about linearly with strain and high-carbon wire exponentially.
+
+**Sources of the extra strength in high-carbon wire**
+
+1. **More pearlite.** Hard cementite plates block dislocations in the ferrite between them. The Brinell hardness is about 650 for cementite and 82 for iron (Ferrous Wire 240).
+2. **Finer spacing with strain.** Drawing thins the plates and brings them closer together, so dislocations have less room to move. The spacing becomes even smaller than after patenting (Bhaduri 656).
+3. **Folding of the lamellae.** Ferrite and, if thin enough, cementite plates bend and curl, which stores extra dislocations in both (Merged).
+4. **More ferrite–cementite interface**, which raises the stored energy and the folding (Merged).
+5. **Strain aging.** High-carbon wire gets hotter in drawing, which raises its strength further (Ferrous Wire 248).
+
+Low-carbon steel has little pearlite, so it gains mainly from dislocations and curling in the ferrite.
+
+**The cementite must be thin to bend without breaking.** Plates thicker than about 0.1 µm do not deform plastically (Ferrous Wire 255). That is why high-carbon rod is patented before drawing.
+
+## Patenting {#sec-patent}
+
+**Patenting** heats steel above its upper critical temperature, then transforms it in a lead or salt bath to **fine pearlite**. It gives the best combination of strength and ductility for drawing (Dieter 638). Strengths can reach 4.8 GPa (Bhaduri 656).
+
+::: {.callout-note title="Sources disagree"}
+**Lead bath temperature:** about 300 °C in the recorded lecture and 315 °C in Dieter (638), but 450–550 °C in Bhaduri (656) and 510–649 °C in *Ferrous Wire* (478). The higher range fits the purpose: fine pearlite forms near 500–600 °C, while near 300 °C the product is bainite. If asked, give about 500 °C and mention the lecture's value.
+
+**Carbon content:** above 0.25% C in Dieter (638), above 0.45% C in Bhaduri (656).
+:::
+
+# Dieless (frictionless) drawing {#sec-dieless}
+
+**Q 17-6c, 20B-8a: How does dieless wire drawing work? Discuss schematically, with advantages.**
+
+![Principle of dieless drawing. "Theory of Wiredrawing" (2008), Fig. 9, after Dixon (course reading).](../images/05-wire-drawing/dieless.png){width=55%}
+
+1. A heating unit (such as an induction coil) heats a **short length** of the moving wire quickly.
+2. The wire is **pulled in simple tension** by two capstans, the exit one running faster. Only the hot, soft part yields and gets thinner.
+3. A quenching unit just behind **cools it at once**. The thin part becomes strong again, so the thinning stops before a neck can grow and break.
+
+**The speeds set the reduction.** From constant volume, $A_0v_0=A_fv_f$, so
+
+$$
+r=1-\frac{A_f}{A_0}=1-\frac{v_0}{v_f}
+$$
+
+With no die there is no die friction and no redundant work from a die.
+
+| Advantages | Disadvantages |
+|---|---|
+| No die friction, die wear or lubricant | Expensive equipment |
+| Large reduction in a single pass | The final diameter is hard to control: heating, cooling, force and speed must all be steady |
+| Many sizes from a few starting sizes, by changing the speed | The structure changes, because the wire is heated and quenched |
+| No stock of dies, and little labour | |
+
+(Merged, "Dieless drawing"; the speed relation and the last disadvantage are added here.) A recent version heats the wire with a laser, to make clean fine wire for filters and conductors (Huda 145).
+
+# Tube drawing {#sec-tube}
+
+**Q 20B-2a: Illustrate the tube drawing process, mentioning the advantages of drawing.** For the advantages, give the [list above](#sec-advantages) together with the reasons below.
+
+Tubes made hot, by extrusion or piercing, are finished by cold drawing. It gives closer tolerances, a better surface, higher strength, thinner walls or smaller diameters than hot working can, and irregular shapes (Dieter 646).
+
+![The basic types of tube drawing. Course notes.](../images/05-wire-drawing/tube-types.png){width=60%}
+
+| Method | Inside support | Advantages | Limits |
+|---|---|---|---|
+| **(a) Sinking** | None | Simplest | Wall thickens slightly, uneven bore, high redundant strain, lowest limiting deformation |
+| **(b) Fixed plug** | Plug held on a rod | Controls the bore. More accurate than sinking | Plug friction limits the reduction to about 30%. Rod limits the length |
+| **(c) Floating plug** | Shaped plug that holds its own position | Reduction up to 45%, lower load, long coiled lengths | Plug design and lubrication are critical |
+| **(d) Moving mandrel** | Long hard rod that moves with the tube | Least friction. Mandrel friction helps to pull the tube | Mandrel must be removed by reeling, which enlarges the tube slightly |
+
+: Dieter 646–647; Bhaduri 671–672. {tbl-colwidths="[17,23,30,30]"}
+
+**Why the mandrel lowers the force.** It moves faster than the metal still in the die, so its friction drags the metal *forward*, against the die friction. In the draw stress equation (Dieter 647):
+
+$$
+B'_\text{plug}=\frac{\mu_1+\mu_2}{\tan\alpha-\tan\beta},\qquad
+B'_\text{mandrel}=\frac{\mu_1-\mu_2}{\tan\alpha-\tan\beta}
+$$
+
+where $\mu_1$ is at the die, $\mu_2$ at the plug or mandrel, and $\beta$ is the plug half angle. With a fixed plug the two frictions add. With a mandrel they subtract.
+
+# Heat, defects and residual stress
+
+## Heat
+
+Nearly all the work becomes heat, so the average temperature rise in one pass is (Wright 44)
+
+$$
+\Delta T\approx\frac{\sigma_d}{\rho C}
+$$
+
+**Example (Wright 45):** steel with $\sigma_d=330$ MPa, $\rho=7.8$ g/cm³ and $C=0.461$ J/g·°C gives $\Delta T=330/(7.8\times0.461)=92$ °C in *one* pass. The surface is briefly much hotter, because friction heat is made there.
+
+Over many dies the heat builds up. It breaks down the lubricant and causes strain aging in high-carbon steel. The dies remove little of it (Dieter 637–638), so the drums, and in wet drawing the wire itself, are cooled.
+
+## Defects {#sec-burst}
+
+| Defect | Cause | Remedy |
+|---|---|---|
+| **Centre burst** (chevron, cupping) | Tension at the centre from high $\Delta$: large angle, light reduction | Smaller die angle, larger reduction, clean and sound rod |
+| **Seams, slivers, pipe** | Already in the starting rod | Better rod, inspection |
+| **Scratches, die marks** | Poor lubrication, worn die, scale | Clean the rod, polish the die |
+| **Crow's feet** | Local sticking to the die | Better lubrication |
+| **Breaks** | Draw stress too high, flaws, bad welds | Lower reduction and friction |
+
+: Dieter 638; Wright 38, 66–67, 92, 164–167; Kalpakjian 436. {tbl-colwidths="[24,42,34]"}
+
+::: {.callout-note title="Reading Dieter on centre burst"}
+Dieter (638) says it "will occur for low die angles at low reductions, and as $\alpha$ increases the critical reduction for freedom from center burst increases". This does **not** mean that low angles are dangerous. At a low angle only very light passes burst. At a larger angle, heavier passes burst too. Both parts say the same thing: keep $\Delta$ low.
+:::
+
+## Residual stress {#sec-residual}
+
+| Reduction | Surface | Centre | Effect |
+|---|---|---|---|
+| Very light | Compression | Tension | Better fatigue life |
+| Normal commercial | **Tension** | Compression | Risk of stress-corrosion cracking; warping if a layer is machined off |
+
+The change comes at about 1% reduction in Dieter (648) and "a few percent" in Kalpakjian (436). The recorded lecture calls 10–15% light and 25–30% heavy.
+
+![Longitudinal residual stress in cold-drawn brass wire. It increases with the half die angle and is highest at reductions of 15 to 35%. Dieter Fig. 19-10, p. 649.](../images/05-wire-drawing/dieter-19-10-residual.jpg){width=50%}
+
+# Formula sheet
+
+| Quantity | Formula |
+|---|---|
+| Constant volume | $v_0D_0^2=v_fD_f^2$ |
+| Reduction, strain | $r=1-(D_f/D_0)^2$, $\quad\varepsilon=\ln(A_0/A_f)=\ln\frac1{1-r}$ |
+| Average flow stress | $\bar Y_f=K\varepsilon^n/(n+1)$ |
+| Contact length | $L_c=(D_0-D_f)/(2\sin\alpha)$ |
+| Zone shape | $\Delta=D/L_c=\frac{\sin\alpha}r\left[1+\sqrt{1-r}\right]^2$ |
+| Redundant factor | $\phi=0.88+0.12\,D/L_c$ |
+| Draw stress (Schey) | $\sigma_d=\bar Y_f(1+\mu/\tan\alpha)\,\phi\,\varepsilon$ |
+| Draw stress with back pull (Sachs) | $\sigma_d=\bar Y_f\frac{1+B}B\left[1-(1-r)^B\right]+\sigma_b(1-r)^B$, $\;B=\mu\cot\alpha$ |
+| Force, power | $F=\sigma_dA_f$, $\quad$ Power $=Fv_f$ |
+| Efficiency | $\eta=w_i/(w_i+w_f+w_r)$ |
+| Maximum reduction | $r_\text{max}=1-e^{-\eta(n+1)}$; 63% for $\eta=1$, $n=0$ |
+| Optimum half angle | $\alpha^*=2.71\sqrt{\mu r}\,/\,(1+\sqrt{1-r})$ rad, from the Schey $\phi$ |
+| Temperature rise | $\Delta T\approx\sigma_d/(\rho C)$ |
+
+: {tbl-colwidths="[35,65]"}
+
+The [merged notes](../merged/05-wire-drawing.qmd) also cover die wear, cooling, metal fibres, hydrostatic and ultrasonic drawing, and computer analysis, none of which has been asked so far.

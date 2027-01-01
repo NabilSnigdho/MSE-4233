@@ -88,7 +88,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-7a .q}
-[Q.7(a)]{.qn} [06]{.qm} Identify practical situations when you will prefer diamond die over other conventional dies in wire drawing and explain why copper/brass coating is better as lubricant for drawing high strength steel wire.
+[Q.7(a)]{.qn} [06]{.qm} [Identify practical situations when you will prefer diamond die over other conventional dies in wire drawing](../personal/05-wire-drawing.qmd#sec-diamond) and [explain why copper/brass coating is better as lubricant for drawing high strength steel wire.](../personal/05-wire-drawing.qmd#sec-copper)
 :::
 
 ::: {#q-18-7b .q}
@@ -102,7 +102,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-8a .q}
-[Q.8(a)]{.qn} [06]{.qm} Derive an expression of drawing stress for wire drawing.
+[Q.8(a)]{.qn} [06]{.qm} [Derive an expression of drawing stress for wire drawing.](../personal/05-wire-drawing.qmd#sec-derive)
 :::
 
 ::: {#q-18-8b .q}
@@ -110,7 +110,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-8c .q}
-[(c)]{.qn} [02]{.qm} Explain why the maximum reduction process in drawing should increase as the strain hardening exponent, n increases.
+[(c)]{.qn} [02]{.qm} [Explain why the maximum reduction process in drawing should increase as the strain hardening exponent, n increases.](../personal/05-wire-drawing.qmd#sec-n)
 
 [Handwritten on the scan: "per pass" in place of "process".]{.qnote}
 :::
@@ -191,11 +191,11 @@ Time: 30 Minutes
 Time: 30 Minutes · Marks: 30
 
 ::: {#q-18-ct4-1 .q}
-[Q. 01]{.qn} [04]{.qm} Calculate the maximum reduction possible considering all the work done in wire drawing.
+[Q. 01]{.qn} [04]{.qm} [Calculate the maximum reduction possible considering all the work done in wire drawing.](../personal/05-wire-drawing.qmd#sec-rmax)
 :::
 
 ::: {#q-18-ct4-2 .q}
-[Q. 02]{.qn} [04]{.qm} How to find out a minimum die angle in wire drawing process? Explain.
+[Q. 02]{.qn} [04]{.qm} [How to find out a minimum die angle in wire drawing process? Explain.](../personal/05-wire-drawing.qmd#sec-optimum)
 :::
 
 ::: {#q-18-ct4-3 .q}
@@ -205,5 +205,5 @@ Time: 30 Minutes · Marks: 30
 :::
 
 ::: {#q-18-ct4-4 .q}
-[Q. 04]{.qn} [03]{.qm} ExplaiPn the curling effect in wire drawing.
+[Q. 04]{.qn} [03]{.qm} [ExplaiPn the curling effect in wire drawing.](../personal/05-wire-drawing.qmd#sec-curl)
 :::

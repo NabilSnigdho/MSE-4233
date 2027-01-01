@@ -54,7 +54,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20-3a .q}
-[Q.3(a)]{.qn} [03]{.qm}[CO2]{.qco} Name some die materials and lubricants for wire drawing. Prove that
+[Q.3(a)]{.qn} [03]{.qm}[CO2]{.qco} Name some [die materials](../personal/05-wire-drawing.qmd#sec-die-materials) and [lubricants](../personal/05-wire-drawing.qmd#sec-lube) for wire drawing. [Prove that](../personal/05-wire-drawing.qmd#sec-delta)
 
 $$\Delta = Sin\alpha\,\frac{[1+(1-\pi)^{0.5}]^2}{\pi}$$
 
@@ -62,11 +62,11 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-3b .q}
-[(b)]{.qn} [04]{.qm}[CO3]{.qco} In a wire drawing process, how would the required drawing force change if friction at the die workpiece interface increases while the die angle is simultaneously reduced and why might these two effects not simply cancel each other out in practice? Discuss in brief.
+[(b)]{.qn} [04]{.qm}[CO3]{.qco} [In a wire drawing process, how would the required drawing force change if friction at the die workpiece interface increases while the die angle is simultaneously reduced and why might these two effects not simply cancel each other out in practice? Discuss in brief.](../personal/05-wire-drawing.qmd#sec-both)
 :::
 
 ::: {#q-20-3c .q}
-[(c)]{.qn} [03]{.qm}[CO3]{.qco} During wire drawing of ferritic and austenitic stainless steel, which one is susceptible to curling effect and why? Also explain the effect of C% on the strain hardening behaviors of cold draw wire
+[(c)]{.qn} [03]{.qm}[CO3]{.qco} [During wire drawing of ferritic and austenitic stainless steel, which one is susceptible to curling effect and why?](../personal/05-wire-drawing.qmd#sec-stainless) [Also explain the effect of C% on the strain hardening behaviors of cold draw wire](../personal/05-wire-drawing.qmd#sec-carbon)
 :::
 
 ::: {#q-20-4a .q}
@@ -166,11 +166,11 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-2a .q}
-[Q.2(a)]{.qn} [03]{.qm}[CO2]{.qco} Illustrate the tube drawing process with mentioning the advantages of drawing.
+[Q.2(a)]{.qn} [03]{.qm}[CO2]{.qco} [Illustrate the tube drawing process](../personal/05-wire-drawing.qmd#sec-tube) with [mentioning the advantages of drawing.](../personal/05-wire-drawing.qmd#sec-advantages)
 :::
 
 ::: {#q-20b-2b .q}
-[(b)]{.qn} [05]{.qm}[CO2]{.qco} Wire is drawn through a draw die with entrance angle = 15°. Starting diameter is 2.5 mm and final diameter = 2 mm. The co-efficient of friction of the work die interface = 0.07. The metal has a strength co-efficient k =205 MPa and strain hardening exponent n= 0.2. Determine the draw stress and draw force in this operation.
+[(b)]{.qn} [05]{.qm}[CO2]{.qco} [Wire is drawn through a draw die with entrance angle = 15°. Starting diameter is 2.5 mm and final diameter = 2 mm. The co-efficient of friction of the work die interface = 0.07. The metal has a strength co-efficient k =205 MPa and strain hardening exponent n= 0.2. Determine the draw stress and draw force in this operation.](../personal/05-wire-drawing.qmd#sec-p-20)
 :::
 
 ::: {#q-20b-2c .q}
@@ -232,7 +232,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-7b .q}
-[(b)]{.qn} [03]{.qm}[CO2]{.qco} Derive an expression of drawing stress for wire drawing.
+[(b)]{.qn} [03]{.qm}[CO2]{.qco} [Derive an expression of drawing stress for wire drawing.](../personal/05-wire-drawing.qmd#sec-derive)
 :::
 
 ::: {#q-20b-7c .q}
@@ -240,7 +240,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-8a .q}
-[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} Discuss schematically the frictionless wire drawing process along with its advantages.
+[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} [Discuss schematically the frictionless wire drawing process along with its advantages.](../personal/05-wire-drawing.qmd#sec-dieless)
 :::
 
 ::: {#q-20b-8b .q}
@@ -321,13 +321,13 @@ Total Marks: 20 · Time: 20 Minutes
 Total Marks: 20 · Time: 20 Minutes
 
 ::: {#q-20-ct-wire-1 .q}
-[01]{.qn} [05]{.qm} Briefly describe wire drawing process with suitable illustration.
+[01]{.qn} [05]{.qm} [Briefly describe wire drawing process with suitable illustration.](../personal/05-wire-drawing.qmd#sec-describe)
 :::
 
 ::: {#q-20-ct-wire-2 .q}
-[02]{.qn} [07]{.qm} Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5mm and final diameter 2.0 mm. The metal has a strength coefficient 205 MPa and the coefficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]
+[02]{.qn} [07]{.qm} [Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5mm and final diameter 2.0 mm. The metal has a strength coefficient 205 MPa and the coefficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]](../personal/05-wire-drawing.qmd#sec-p-20)
 :::
 
 ::: {#q-20-ct-wire-3 .q}
-[03]{.qn} [08]{.qm} Define deformation efficiency discussing the different work done in wiredrawing and briefly describe the impact of increasing die angle on wire drawing process.
+[03]{.qn} [08]{.qm} [Define deformation efficiency discussing the different work done in wiredrawing](../personal/05-wire-drawing.qmd#sec-work) and [briefly describe the impact of increasing die angle on wire drawing process.](../personal/05-wire-drawing.qmd#sec-angle)
 :::

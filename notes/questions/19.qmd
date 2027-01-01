@@ -119,9 +119,9 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-8c .q}
-[(c)]{.qn} [04]{.qm} Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5 mm and final diameter 2.0 mm. The metal has a strength co-efficient 205 MPa and the co-efficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]
+[(c)]{.qn} [04]{.qm} [Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5 mm and final diameter 2.0 mm. The metal has a strength co-efficient 205 MPa and the co-efficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]](../personal/05-wire-drawing.qmd#sec-p-20)
 :::
 
 ::: {#q-19-8d .q}
-[(d)]{.qn} [03]{.qm} What is deformation efficiency? Briefly describe the impact of increasing die angle on wire drawing process.
+[(d)]{.qn} [03]{.qm} [What is deformation efficiency?](../personal/05-wire-drawing.qmd#sec-work) [Briefly describe the impact of increasing die angle on wire drawing process.](../personal/05-wire-drawing.qmd#sec-angle)
 :::

@@ -97,17 +97,17 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-6a .q}
-[Q.6(a)]{.qn} [04]{.qm} Prove that, maximum reduction possible in wiredrawing is 63%.
+[Q.6(a)]{.qn} [04]{.qm} [Prove that, maximum reduction possible in wiredrawing is 63%.](../personal/05-wire-drawing.qmd#sec-63)
 :::
 
 ::: {#q-17-6b .q}
-[(b)]{.qn} [04]{.qm} Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5mm and final diameter 2.0 mm. The metal has a strength coefficient 205 MPa and the coefficient of friction is 0.07. Determine the actual draw stress and corresponding draw force in this operation.
+[(b)]{.qn} [04]{.qm} [Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5mm and final diameter 2.0 mm. The metal has a strength coefficient 205 MPa and the coefficient of friction is 0.07. Determine the actual draw stress and corresponding draw force in this operation.](../personal/05-wire-drawing.qmd#sec-p-20)
 
 [On the scan, "actual" and "corresponding" are struck out by hand.]{.qnote}
 :::
 
 ::: {#q-17-6c .q}
-[(c)]{.qn} [04]{.qm} Define deformation efficiency discussing the different work done in wiredrawing. How does dieless wiredrawing work?
+[(c)]{.qn} [04]{.qm} [Define deformation efficiency discussing the different work done in wiredrawing.](../personal/05-wire-drawing.qmd#sec-work) [How does dieless wiredrawing work?](../personal/05-wire-drawing.qmd#sec-dieless)
 :::
 
 ::: {#q-17-7a .q}
@@ -123,7 +123,7 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-8a .q}
-[Q.8(a)]{.qn} [02]{.qm} Compared to low carbon steel, what are the sources of additional strength in cold drawn high carbon steel?
+[Q.8(a)]{.qn} [02]{.qm} [Compared to low carbon steel, what are the sources of additional strength in cold drawn high carbon steel?](../personal/05-wire-drawing.qmd#sec-carbon)
 :::
 
 ::: {#q-17-8b .q}
@@ -215,17 +215,17 @@ Marks: 30
 [The time on the scan is overwritten by hand, and the printed figure is unclear.]{.qnote}
 
 ::: {#q-17-ct4-1 .q}
-[Q. 01]{.qn} [04]{.qm} Derive an expression of degree of redundant deformation.
+[Q. 01]{.qn} [04]{.qm} [Derive an expression of degree of redundant deformation.](../personal/05-wire-drawing.qmd#sec-delta)
 :::
 
 ::: {#q-17-ct4-2 .q}
-[Q. 02]{.qn} [04]{.qm} Describe the effect of back pull during wiredrawing.
+[Q. 02]{.qn} [04]{.qm} [Describe the effect of back pull during wiredrawing.](../personal/05-wire-drawing.qmd#sec-backpull)
 :::
 
 ::: {#q-17-ct4-3 .q}
-[Q. 03]{.qn} [10]{.qm} A spool of wire has a starting diameter of 2.5 mm. It is drawn through a die with an opening that is to 2.1 mm. The entrance angel of the die is 18° degrees. Coefficient of friction at the work-die interface is 0.08. The work metal has a strength coefficient of 450 MPa and a strain hardening coefficient of 0.26. The drawing is performed at room temperature. Determine (a) area reduction, (b) draw stress, and (c) draw force required for the operation.
+[Q. 03]{.qn} [10]{.qm} [A spool of wire has a starting diameter of 2.5 mm. It is drawn through a die with an opening that is to 2.1 mm. The entrance angel of the die is 18° degrees. Coefficient of friction at the work-die interface is 0.08. The work metal has a strength coefficient of 450 MPa and a strain hardening coefficient of 0.26. The drawing is performed at room temperature. Determine (a) area reduction, (b) draw stress, and (c) draw force required for the operation.](../personal/05-wire-drawing.qmd#sec-p-21)
 :::
 
 ::: {#q-17-ct4-4 .q}
-[Q. 04]{.qn} [02]{.qm} What does it mean by curling effect in wiredrawing?
+[Q. 04]{.qn} [02]{.qm} [What does it mean by curling effect in wiredrawing?](../personal/05-wire-drawing.qmd#sec-curl)
 :::

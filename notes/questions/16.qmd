@@ -70,15 +70,15 @@ iii) Use separate answer script for each section.
 ### SECTION-B
 
 ::: {#q-16-5a .q}
-[Q.5 (a)]{.qn} [02]{.qm} What is curling effect in wire drawing?
+[Q.5 (a)]{.qn} [02]{.qm} [What is curling effect in wire drawing?](../personal/05-wire-drawing.qmd#sec-curl)
 :::
 
 ::: {#q-16-5b .q}
-[(b)]{.qn} [06]{.qm} Prove that, draw stress of wire drawing is $\sigma_d = y'(1+\mu\, cot\alpha)\theta \ln(\frac{A_0}{A_f})$, where the symbols represent their usual meanings.
+[(b)]{.qn} [06]{.qm} [Prove that, draw stress of wire drawing is $\sigma_d = y'(1+\mu\, cot\alpha)\theta \ln(\frac{A_0}{A_f})$, where the symbols represent their usual meanings.](../personal/05-wire-drawing.qmd#sec-derive)
 :::
 
 ::: {#q-16-5c .q}
-[(c)]{.qn} [04]{.qm} Provide list of some die materials. Discuss the effect of die angle and reduction on workdone in wire drawing.
+[(c)]{.qn} [04]{.qm} [Provide list of some die materials.](../personal/05-wire-drawing.qmd#sec-die-materials) [Discuss the effect of die angle and reduction on workdone in wire drawing.](../personal/05-wire-drawing.qmd#sec-angle)
 :::
 
 ::: {#q-16-6a .q}
@@ -110,7 +110,7 @@ The initial temperature of the billet was 1050 °C and the rolling time for the 
 ::: {#q-16-8a .q}
 [Q.8 (a)]{.qn} [12]{.qm} Briefly discuss the followings:
 
-[(i) Wire Drawing]{#q-16-8a-i}\
+[[(i) Wire Drawing](../personal/05-wire-drawing.qmd#sec-describe)]{#q-16-8a-i}\
 [(ii) [Hydrostatic Extrusion](../personal/04-extrusion.qmd#sec-hydro)]{#q-16-8a-ii}\
 [(iii) [Internal Oxide Stringers](../personal/04-extrusion.qmd#sec-stringers)]{#q-16-8a-iii}
 :::
