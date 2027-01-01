@@ -46,11 +46,11 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20-2b .q}
-[(b)]{.qn} [04]{.qm} Define dynamic recrystallization. Describe the process of microstructural development during dynamic recrystallization with proper schematics.
+[(b)]{.qn} [04]{.qm} [Define dynamic recrystallization. Describe the process of microstructural development during dynamic recrystallization with proper schematics.](../personal/07-tmcp-recrystallization.qmd#sec-drx)
 :::
 
 ::: {#q-20-2c .q}
-[(c)]{.qn} [02]{.qm}[CO1]{.qco} Briefly explain the possible effect of different types of 2^nd^ phase particles on the recrystallization.
+[(c)]{.qn} [02]{.qm}[CO1]{.qco} [Briefly explain the possible effect of different types of 2^nd^ phase particles on the recrystallization.](../personal/07-tmcp-recrystallization.qmd#sec-particles)
 :::
 
 ::: {#q-20-3a .q}
@@ -70,15 +70,15 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-4a .q}
-[Q.4(a)]{.qn} [02]{.qm}[CO2]{.qco} Explain why is TMCP considered more advanced that TMT from metallurgical perspective.
+[Q.4(a)]{.qn} [02]{.qm}[CO2]{.qco} [Explain why is TMCP considered more advanced that TMT from metallurgical perspective.](../personal/07-tmcp-recrystallization.qmd#sec-vs-tmt)
 :::
 
 ::: {#q-20-4b .q}
-[(b)]{.qn} [04]{.qm}[CO2]{.qco} Differentiate among DP steel TRIP steel and BH steel regarding their processing scheme. Also construct a flowchart for production of BH steel.
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} [Differentiate among DP steel TRIP steel and BH steel regarding their processing scheme.](../personal/07-tmcp-recrystallization.qmd#sec-compare) [Also construct a flowchart for production of BH steel.](../personal/07-tmcp-recrystallization.qmd#sec-bh-flow)
 :::
 
 ::: {#q-20-4c .q}
-[(c)]{.qn} [04]{.qm}[CO2]{.qco} How does TMCP refine grain structure through controlled rolling and cooling and what roles do recrystallization, phase transformations and microalloying elements play in achieving high strength and toughness in steels?
+[(c)]{.qn} [04]{.qm}[CO2]{.qco} [How does TMCP refine grain structure through controlled rolling and cooling and what roles do recrystallization, phase transformations and microalloying elements play in achieving high strength and toughness in steels?](../personal/07-tmcp-recrystallization.qmd#sec-refine)
 :::
 
 ### SECTION-B
@@ -154,7 +154,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-1a .q}
-[Q.1(a)]{.qn} [03]{.qm}[CO3]{.qco} [Differentiate between recovery and strain aging.](../personal/01-fundamentals.qmd#sec-aging) Explain the mechanism of recovery with neat sketches.
+[Q.1(a)]{.qn} [03]{.qm}[CO3]{.qco} [Differentiate between recovery and strain aging.](../personal/01-fundamentals.qmd#sec-aging) [Explain the mechanism of recovery with neat sketches.](../personal/07-tmcp-recrystallization.qmd#sec-recovery-mech)
 :::
 
 ::: {#q-20b-1b .q}
@@ -190,15 +190,15 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-4a .q}
-[Q.4(a)]{.qn} [03]{.qm}[CO2]{.qco} Define TMCP. Describe its main advantages in steel production.
+[Q.4(a)]{.qn} [03]{.qm}[CO2]{.qco} [Define TMCP. Describe its main advantages in steel production.](../personal/07-tmcp-recrystallization.qmd#sec-tmcp)
 :::
 
 ::: {#q-20b-4b .q}
-[(b)]{.qn} [04]{.qm}[CO2]{.qco} Discuss about the microstructural control during TMCP. Also explain the micro alloying effect on steel after TMCP.
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} [Discuss about the microstructural control during TMCP.](../personal/07-tmcp-recrystallization.qmd#sec-control) [Also explain the micro alloying effect on steel after TMCP.](../personal/07-tmcp-recrystallization.qmd#sec-micro)
 :::
 
 ::: {#q-20b-4c .q}
-[(c)]{.qn} [03]{.qm}[CO2]{.qco} Explain how thermo-mechanical processing through cold rolling route improves mechanical properties of a low carbon TRIP steel.
+[(c)]{.qn} [03]{.qm}[CO2]{.qco} [Explain how thermo-mechanical processing through cold rolling route improves mechanical properties of a low carbon TRIP steel.](../personal/07-tmcp-recrystallization.qmd#sec-trip)
 :::
 
 ### SECTION-B {#backlog-b}
@@ -305,15 +305,15 @@ Time :30 Minutes · Marks: 20
 Total Marks: 20 · Time: 20 Minutes
 
 ::: {#q-20-ct-tmcp-1 .q}
-[01]{.qn} [10]{.qm} Why TMCP? Illustrate and explain the microstructural control during TMCP and also describe the effects of microalloying element on steel during this process.
+[01]{.qn} [10]{.qm} [Why TMCP?](../personal/07-tmcp-recrystallization.qmd#sec-tmcp) [Illustrate and explain the microstructural control during TMCP](../personal/07-tmcp-recrystallization.qmd#sec-control) and also [describe the effects of microalloying element on steel during this process.](../personal/07-tmcp-recrystallization.qmd#sec-micro)
 :::
 
 ::: {#q-20-ct-tmcp-2 .q}
-[02]{.qn} [06]{.qm} What is the difference between BH2 and BH3 steel? Briefly explain the tensile behaviors of steel sheet after pain bake hardening using neat sketches.
+[02]{.qn} [06]{.qm} [What is the difference between BH2 and BH3 steel?](../personal/07-tmcp-recrystallization.qmd#sec-bh3) [Briefly explain the tensile behaviors of steel sheet after pain bake hardening using neat sketches.](../personal/07-tmcp-recrystallization.qmd#sec-bh-tensile)
 :::
 
 ::: {#q-20-ct-tmcp-3 .q}
-[03]{.qn} [04]{.qm} Illustrate and explain the processing scheme and structural evolution during the 2 step heat treatment of TRIP steel.
+[03]{.qn} [04]{.qm} [Illustrate and explain the processing scheme and structural evolution during the 2 step heat treatment of TRIP steel.](../personal/07-tmcp-recrystallization.qmd#sec-trip)
 :::
 
 ## Class test 02, wire drawing (13/04/2026) {#ct-wire}

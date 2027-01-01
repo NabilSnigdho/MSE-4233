@@ -75,7 +75,7 @@ Fig. Q1(a)
 :::
 
 ::: {#q-17-4c .q}
-[(c)]{.qn} [05]{.qm} Schematically explain the structural change in recovery and recrystallization.
+[(c)]{.qn} [05]{.qm} [Schematically explain the structural change in recovery and recrystallization.](../personal/07-tmcp-recrystallization.qmd#sec-structure)
 :::
 
 ### SECTION-B

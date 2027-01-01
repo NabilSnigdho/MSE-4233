@@ -30,11 +30,11 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-2a .q}
-[Q.2(a)]{.qn} [03]{.qm} What is recovery? Briefly describe the structural changes during recovery and microstructural development during recrystallization process with suitable schematic.
+[Q.2(a)]{.qn} [03]{.qm} [What is recovery?](../personal/07-tmcp-recrystallization.qmd#sec-recovery) [Briefly describe the structural changes during recovery](../personal/07-tmcp-recrystallization.qmd#sec-recovery-structure) and [microstructural development during recrystallization process with suitable schematic.](../personal/07-tmcp-recrystallization.qmd#sec-rex)
 :::
 
 ::: {#q-19-2b .q}
-[(b)]{.qn} [03]{.qm} Illustrate typical flow curves during cold and hot deformation of metals. Briefly describe the grain growth mechanism with neat sketches.
+[(b)]{.qn} [03]{.qm} [Illustrate typical flow curves during cold and hot deformation of metals.](../personal/07-tmcp-recrystallization.qmd#sec-flowcurves) [Briefly describe the grain growth mechanism with neat sketches.](../personal/07-tmcp-recrystallization.qmd#sec-growth)
 :::
 
 ::: {#q-19-2c .q}
@@ -58,15 +58,15 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-4a .q}
-[Q.4(a)]{.qn} [04]{.qm} Briefly describe TMT process with suitable illustration of heat flow during the process.
+[Q.4(a)]{.qn} [04]{.qm} [Briefly describe TMT process with suitable illustration of heat flow during the process.](../personal/07-tmcp-recrystallization.qmd#sec-tmt)
 :::
 
 ::: {#q-19-4b .q}
-[(b)]{.qn} [04]{.qm} What does it mean by "BH2" steel? Explain the processing scheme and structural changes in TRIP steel with neat sketch.
+[(b)]{.qn} [04]{.qm} [What does it mean by "BH2" steel?](../personal/07-tmcp-recrystallization.qmd#sec-bh2) [Explain the processing scheme and structural changes in TRIP steel with neat sketch.](../personal/07-tmcp-recrystallization.qmd#sec-trip)
 :::
 
 ::: {#q-19-4c .q}
-[(c)]{.qn} [04]{.qm} What is TMCP? Briefly describe the microstructural control during TMCP and effects of microalloying element on steel in this process with proper schematic diagram.
+[(c)]{.qn} [04]{.qm} [What is TMCP?](../personal/07-tmcp-recrystallization.qmd#sec-tmcp) [Briefly describe the microstructural control during TMCP](../personal/07-tmcp-recrystallization.qmd#sec-control) and [effects of microalloying element on steel in this process with proper schematic diagram.](../personal/07-tmcp-recrystallization.qmd#sec-micro)
 :::
 
 ### SECTION-B

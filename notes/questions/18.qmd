@@ -34,7 +34,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-2b .q}
-[(b)]{.qn} [05]{.qm} Define dynamic recrystallization and polygonization. Discuss about the microstructural development during recrystallization with neat sketch.
+[(b)]{.qn} [05]{.qm} [Define dynamic recrystallization](../personal/07-tmcp-recrystallization.qmd#sec-drx) and [polygonization.](../personal/07-tmcp-recrystallization.qmd#sec-polygon) [Discuss about the microstructural development during recrystallization with neat sketch.](../personal/07-tmcp-recrystallization.qmd#sec-rex)
 :::
 
 ::: {#q-18-2c .q}

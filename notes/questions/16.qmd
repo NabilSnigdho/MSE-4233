@@ -57,7 +57,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-16-4a .q}
-[Q.4 (a)]{.qn} [06]{.qm} What is dynamic recrystallization? Discuss the development of microstructure during dynamic recrystallization.
+[Q.4 (a)]{.qn} [06]{.qm} [What is dynamic recrystallization? Discuss the development of microstructure during dynamic recrystallization.](../personal/07-tmcp-recrystallization.qmd#sec-drx)
 :::
 
 ::: {#q-16-4b .q}

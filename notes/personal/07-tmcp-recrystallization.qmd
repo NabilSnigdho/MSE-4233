@@ -1,0 +1,794 @@
+---
+title: "Cold and hot working, recrystallization and TMCP"
+subtitle: "Study notes: course notes, textbooks and past questions combined"
+number-sections: true
+toc-depth: 3
+---
+
+These notes follow the scope and notation of the [merged course notes](../merged/07-tmcp-recrystallization.qmd) and add explanation, missing steps and examples from the textbooks.
+
+| Short name | Source |
+|---|---|
+| **Merged** | The merged course notes, which list the original slides, book chapters and lecture notes |
+| **Ch. 2**, **Ch. 8** | Chapters 2 and 8 of the course book, as used in the merged notes |
+| **Dieter** | Dieter, *Mechanical Metallurgy*, SI Metric ed. |
+| **Bhaduri** | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* |
+| **Meyers** | Meyers & Chawla, *Mechanical Behavior of Materials*, 2nd ed. |
+| **Kalpakjian** | Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 8th ed. SI |
+| **Huda** | Huda, *Metal Forming Processes*, 2024 |
+| **Gupta** | Gupta, *Steel Rolling: Principle, Process & Application*, 2021 |
+| **Altan** | Altan & Tekkaya, *Sheet Metal Forming: Fundamentals* |
+
+: {tbl-colwidths="[15,85]"}
+
+Page numbers are printed pages. **Q** marks a past question: "Q 19-4b" is the 19 series semester final, question 4(b); "CT" is a class test; "20B" is the 20 series backlog paper. The full papers are under [Questions](../questions/index.qmd).
+
+**Symbols (the teacher's).** $T_m$ is the melting point and $T_{rex}$ the recrystallization temperature. Fractions such as $0.4\,T_m$ are **in kelvin**. $D$ is grain size, $d$ subgrain size, $\gamma$ austenite, $\alpha$ ferrite. SFE is stacking-fault energy. $T_{NR}$ is the temperature below which austenite no longer recrystallizes between passes.
+
+# What gets asked
+
+| Topic | Asked in | Where |
+|---|---|---|
+| Dynamic recrystallization: definition and microstructure | 16-4a, 18-2b, 20-2b | @sec-drx |
+| Recovery: definition, mechanism, structural changes; polygonization | 17-4c, 18-2b, 19-2a, 20B-1a | @sec-recovery |
+| Microstructure during recrystallization | 17-4c, 18-2b, 19-2a | @sec-rex |
+| TMCP: what, why, advantages | 19-4c, 20B-4a, 20 CT | @sec-tmcp |
+| Microstructural control during TMCP; effect of microalloying | 19-4c, 20-4c, 20B-4b, 20 CT | @sec-control, @sec-micro |
+| TRIP steel: processing and structure | 19-4b, 20B-4c, 20 CT | @sec-trip |
+| Bake hardening: BH2, tensile curve, flowchart | 19-4b, 20-4b, 20 CT | @sec-bh |
+| DP, TRIP and BH compared | 20-4b | @sec-compare |
+| TMT; why TMCP is more advanced | 19-4a, 20-4a | @sec-tmt, @sec-vs-tmt |
+| Cold and hot flow curves | 19-2b | @sec-flowcurves |
+| Grain growth mechanism | 19-2b | @sec-growth |
+| Second phase particles and recrystallization | 20-2c | @sec-particles |
+
+: {tbl-colwidths="[50,30,20]"}
+
+**If time is short:** learn TMCP control with the niobium table, which came up in the 19 series paper and in all three 20 series papers. Then learn dynamic recrystallization, the two-step TRIP treatment, and recovery with its sketches. Questions on the pros and cons of hot and cold working are answered in [Fundamentals](01-fundamentals.qmd#sec-hotcold).
+
+# Cold, warm and hot working {#sec-working}
+
+**Cold working** is plastic deformation below the recrystallization temperature, so strain hardening stays. **Hot working** is deformation at a temperature *and strain rate* where softening keeps pace with the deformation (Dieter 524). The comparison table is in [Fundamentals](01-fundamentals.qmd#sec-hotcold).
+
+The limit is not a fixed temperature:
+
+- Lead and tin recrystallize at room temperature, so working them there is *hot* working. Tungsten at 1100 °C is *cold* worked (Dieter 525).
+- Huda (66) gives $0.4\,T_m$ for tin as 202 K = −71 °C, and for copper as 543 K = 270 °C.
+
+## What cold work does
+
+1. Dislocations multiply, from $10^4$–$10^6$ to about $10^{10}$ per mm² (Bhaduri 418), and block each other.
+2. Hardness and strength rise to about 2.5–3 times the annealed value, and ductility falls sharply (Bhaduri 418).
+3. Equiaxed grains become elongated, and at very high strain fibrous. Properties become directional.
+4. A small part of the work stays in the metal as **stored energy**. This is the driving force for recovery and recrystallization.
+
+$$
+\%CW=\frac{A_0-A_d}{A_0}\times100
+$$
+
+**How much energy is stored?** The course notes give 1–10% (Ch. 2) and 1–15% (slides). Meyers (393–394) calculates it for copper with $\rho=10^{15}$ m⁻², $G=48.3$ GPa and $b=0.25$ nm:
+
+$$
+U=\frac{\rho Gb^2}{2}=1.5\times10^6\ \text{J/m}^3
+$$
+
+The work done to a strain of 0.5 is $1.41\times10^8$ J/m³, so only about **1%** is stored. (Meyers prints 1.4%, but these numbers give 1.1%.) The rest becomes heat.
+
+## Strain rate and necking
+
+Hot metal is sensitive to strain rate, $\sigma=C\dot\varepsilon^{\,m}$. Typical values are $m\le0.05$ cold, 0.05–0.4 hot and 0.3–0.85 superplastic (Merged, "Strain rate sensitivity"). With both strain and strain rate hardening, a small reduction in section changes at the rate
+
+$$
+\frac{d\dot A}{dA}=\dot\varepsilon\,\frac{1-(n/\varepsilon)-m}{m}
+$$
+
+The neck starts to grow when this stops being negative, so the uniform strain is
+
+$$
+\boxed{\varepsilon_u=\frac{n}{1-m}}
+$$
+
+With $m=0$ this is the Considère result, $\varepsilon_u=n$. With $n=0.2$ and $m=0.5$ it is 0.4, twice as much. The full derivation is in the [merged notes](../merged/07-tmcp-recrystallization.qmd#sec-necking-m).
+
+## Choosing the hot working temperature {#sec-hottemp}
+
+| Limit | Set by |
+|---|---|
+| **Upper** | Melting or excessive oxidation. Usually 50 °C below the melting point, because segregated regions melt first. A thin liquid film at the grain boundaries makes the metal crumble: **hot shortness** (Dieter 527–528) |
+| **Lower** | The lowest temperature at which recrystallization removes the hardening in the time available (Dieter 527) |
+
+: {tbl-colwidths="[15,85]"}
+
+- **Heavier deformation** lowers the lower limit, because it lowers $T_{rex}$.
+- **Fast working** makes more heat, so the starting temperature must be lower to stay clear of hot shortness.
+- **Finish just above the minimum $T_{rex}$ with a fairly large last reduction.** This gives fine grains that have no time to grow (Dieter 528).
+
+For steel, the teacher's formula is (wt%):
+
+$$
+\begin{aligned}
+T_m=1537-(&88C+8Si+5Mn+5Cu+1.5Cr\\
+&+4Ni+2Mo+2V+30P+25S)\ °\text{C}
+\end{aligned}
+$$
+
+$$
+T_{rex}\approx0.4\,T_m\ \text{(both in K)}
+$$
+
+**Example.** 0.40 C, 0.25 Si, 0.80 Mn: $T_m=1537-41.2=1495.8$ °C $=1769$ K, so $T_{rex}\approx708$ K $\approx435$ °C. Convert to kelvin *before* multiplying by 0.4.
+
+## Warm working
+
+Warm working is done between room temperature and the recrystallization range. Compared with cold forging it needs lower loads and fewer anneals. Compared with hot forging it gives better accuracy and surface, and uses less energy (Dieter 530).
+
+# Annealing: the overall picture {#sec-structure}
+
+**Q 17-4c: Schematically explain the structural change in recovery and recrystallization (5 marks).**
+
+The cold-worked state has a higher internal energy than the annealed state. It is mechanically stable but **not thermodynamically stable**, so on heating the metal goes back to a strain-free condition (Dieter 233). This is **annealing**. It is a change of microstructure, not a phase transformation. It has three stages:
+
+![Structure at each stage of annealing a cold-worked metal. Drawn for this page after the descriptions in Dieter 233–235 and Bhaduri 418–419.](../images/07-tmcp-recrystallization/annealing-structures.svg)
+
+| | Recovery | Recrystallization | Grain growth |
+|---|---|---|---|
+| **Driving force** | Stored energy | Stored energy | Grain boundary energy |
+| **What moves** | Point defects and dislocations | High-angle boundaries | High-angle boundaries |
+| **Grains** | Same grains | New strain-free, equiaxed grains | The same kind of grains, but larger |
+| **Dislocation density** | Falls slightly; rearranged | Falls to the annealed level | Stays low |
+| **Strength** | Almost unchanged | Falls sharply | Falls slowly |
+| **Ductility** | Almost unchanged | Restored | May fall if grains get coarse |
+| **Conductivity** | Recovers quickly | Little further change | Little change |
+| **Internal stress** | Mostly removed | Removed | None |
+
+: Merged, "Softening"; Dieter 233–235; Huda 63–64. {tbl-colwidths="[19,27,28,26]"}
+
+![Property changes in the three stages. Dieter Fig. 6-30, p. 233.](../images/07-tmcp-recrystallization/dieter-6-30-annealing.jpg){width=55%}
+
+**The cold-work–anneal cycle.** Annealing between cold working steps restores ductility, so the metal can be worked much further. To finish with a chosen strength, anneal fully and *then* cold work by the right amount. Partly softening a hard metal is less reliable, because recrystallization is fast and sensitive to small temperature changes (Dieter 529–530).
+
+# Recovery {#sec-recovery}
+
+**Q 19-2a: What is recovery?**
+
+**Recovery** is the restoration of the physical properties of a cold-worked metal at a low annealing temperature, **without any observable change in the microstructure** (Dieter 233). Lattice defects are removed or rearranged, but no new grains form.
+
+- **Driving force:** the stored energy of cold work.
+- **Changes:** electrical conductivity and internal stress recover quickly, because they depend on point defects and lattice strain.
+- **Hardly changes:** strength and hardness, because most dislocations remain.
+- **Use:** **stress-relief annealing.** It removes residual stress, which could cause stress corrosion cracking or distortion, and keeps the strength (Bhaduri 420).
+
+**Effect of the metal.** In high-SFE metals (Al, ferrite) cross-slip and climb are easy, so there is much recovery. In low-SFE metals (brass, austenitic stainless steel) they are difficult, so there is little recovery before recrystallization (Ch. 2, pp. 22–23).
+
+## Mechanisms {#sec-recovery-mech}
+
+**Q 20B-1a: Explain the mechanism of recovery with neat sketches.**
+
+In order of increasing temperature:
+
+1. **Point defects disappear.** Vacancies and interstitials diffuse to dislocations, grain boundaries and surfaces.
+2. **Dislocations annihilate.** Two dislocations of opposite sign attract, meet by climb or cross-slip, and cancel.
+3. **Polygonization.** The dislocations left over, mostly of one sign, line up into walls. These are low-angle boundaries.
+4. **Coalescence.** Walls merge and subgrains grow.
+
+![Annihilation, polygonization and coalescence in a bent crystal. The circled pairs cancel. Course book Ch. 2, Fig. 16, p. 23.](../images/07-tmcp-recrystallization/recovery-mechanisms.png){width=55%}
+
+The other half of this question, recovery against strain aging, is in [Fundamentals](01-fundamentals.qmd#sec-aging).
+
+## Polygonization {#sec-polygon}
+
+**Q 18-2b: Define polygonization.**
+
+**Polygonization** is the rearrangement of the excess dislocations of one sign into low-angle boundaries during recovery, which divides a bent grain into slightly tilted, nearly strain-free **subgrains**.
+
+![Polygonization. Left: a bent crystal with dislocations along its slip planes. Right: after annealing they have climbed into vertical walls, and the smooth curve has become a polygon. Dieter Fig. 6-6, p. 196.](../images/07-tmcp-recrystallization/dieter-6-6-polygonization.jpg){width=80%}
+
+- **Why it happens:** edge dislocations of the same sign repel when side by side on one slip plane. Stacked one above another, the compressed side of one meets the stretched side of the next, so their strain fields partly cancel.
+- **How:** by **climb**, which needs diffusion, and so heat.
+- **Tilt angle of the wall:** $\theta\approx b/D$, where $D$ here is the *spacing of the dislocations* in the wall (Dieter 194).
+- Edge dislocations form **tilt** boundaries, and screw dislocations form **twist** boundaries.
+- It is also called *recrystallization in situ* (Dieter 195). It is most visible after a small strain of 1–10%.
+
+## Structural changes {#sec-recovery-structure}
+
+**Q 19-2a: Briefly describe the structural changes during recovery.**
+
+![From tangles, through cells, to subgrains. Course book Ch. 2, Fig. 19, p. 25.](../images/07-tmcp-recrystallization/recovery-structure.png){width=80%}
+
+1. **Random tangles** rearrange into **cells**: thick, tangled walls around cleaner interiors. In high-SFE metals this already happens during deformation.
+2. **Free dislocations inside the cells** are removed.
+3. **Cell walls collapse** into thin, neat subgrain boundaries.
+4. **Subgrains grow**, which lowers the energy further: $d^{\,n}-d_0^{\,n}=k_3t$, with $n$ between 2 and 7.
+
+None of this is visible in an optical microscope: the *grains* look the same.
+
+# Recrystallization {#sec-recryst}
+
+**Recrystallization** is the replacement of the cold-worked structure by a new set of **strain-free grains** (Dieter 234). Strain hardening is removed, strength falls and ductility returns.
+
+## Development of the microstructure {#sec-rex}
+
+**Q 18-2b, 19-2a: Discuss the microstructural development during recrystallization with a neat sketch.**
+
+Sketch pictures (a) to (e) of the [figure above](#sec-structure), then describe:
+
+1. **Start.** Elongated grains with a high dislocation density, partly recovered into subgrains.
+2. **Nucleation.** Small strain-free regions appear where the lattice is most distorted: grain boundaries, deformation and shear bands, and around large hard particles. There are two main mechanisms (Dieter 234–235):
+    - **Strain-induced boundary migration.** Part of an existing grain boundary bulges into the neighbour with the *higher* dislocation density and leaves a clean region behind.
+    - **Subgrain growth.** A subgrain grows until its boundary has a large enough misorientation to move quickly. This is the main mechanism at high strains.
+3. **Growth.** The high-angle boundary sweeps through the deformed metal and removes the dislocations in its path.
+4. **Impingement.** The new grains meet. When no deformed metal is left, **primary recrystallization** is complete, and the grains are fine and equiaxed.
+5. **After that,** further heating only causes [grain growth](#sec-growth).
+
+![Strain-induced boundary migration: the boundary moves into the side with more dislocations. RR slide 8 (course slides).](../images/07-tmcp-recrystallization/boundary-migration.png){width=60%}
+
+**It is not like solidification.** The driving force is too small for classical nucleation. The "nucleus" is already present as a subgrain in the deformed metal. Only subgrains with a misorientation above about 10–15° have mobile boundaries, so only a few become grains (Ch. 2, pp. 27–28). The speed of the boundary is mobility times pressure:
+
+$$
+V=M\left(\alpha\rho Gb^2+\frac{2\gamma_b}{r}\right)
+$$
+
+The first term comes from the dislocations and the second from the curvature of the boundary.
+
+## Recrystallization temperature {#sec-trex}
+
+$T_{rex}$ is the temperature at which a heavily cold-worked metal **recrystallizes completely in 1 hour** (Dieter 235; Kalpakjian 75; Ch. 2). Some of the course slides use 50% in 1 hour. It is not a fixed property:
+
+| Change | $T_{rex}$ | Recrystallized grain size |
+|---|---|---|
+| More cold work | Lower | **Finer** (more nuclei) |
+| Finer starting grains | Lower | Finer |
+| Longer time | Lower. Doubling the time is worth only about 10 °C | Coarser |
+| Higher annealing temperature | – | Coarser |
+| Solutes and impurities | **Higher** (solute drag) | Finer if they are insoluble particles |
+| Higher working temperature | Higher (less energy stored) | – |
+| Faster heating | – | Finer |
+
+: Dieter 235; Bhaduri 419–420; Merged. {tbl-colwidths="[30,36,34]"}
+
+A **critical amount of cold work**, about 5–7%, is needed before anything happens (Bhaduri 418). Just above it very few nuclei form, so the grains are very coarse.
+
+**Purity matters.** 99.999% aluminium recrystallizes near 75 °C, and commercial aluminium near 275 °C (Merged). In steel, $T_{rex}\approx0.4\,T_m$. The 18-8 stainless steel problem (Q 20-2a) is in [Fundamentals](01-fundamentals.qmd#sec-trec).
+
+## Kinetics
+
+The recrystallized fraction $X$ after time $t$ follows the **Avrami equation** (Huda 64):
+
+$$
+X=1-\exp(-kt^n),\qquad \text{rate}=\frac1{t_{0.5}}
+$$
+
+**Example (Huda 68–69).** With $n=3.5$ and 50% complete after 150 s, when is 98% complete?
+
+$$
+k=\frac{-\ln(1-0.5)}{150^{3.5}}=1.68\times10^{-8}
+$$
+
+$$
+t=\left[\frac{-\ln(1-0.98)}{k}\right]^{1/3.5}=\mathbf{246\ s}
+$$
+
+The curve of $X$ against $\log t$ is S-shaped: slow while nuclei form, then fast, then slow as the grains meet.
+
+## Effect of second phase particles {#sec-particles}
+
+**Q 20-2c: Briefly explain the possible effect of different types of second phase particles on recrystallization.**
+
+Particles act in two opposite ways:
+
+- **Help nucleation:** particle stimulated nucleation (**PSN**). Dislocations pile up around a large, hard particle, and the distorted zone around it gives nuclei. The new grains have random orientations.
+- **Hinder growth:** **Zener pinning.** A boundary that meets a particle loses some of its area. It must create that area again to break away, so the particle holds it back.
+
+| Type of particle | Nucleation | Growth | Net effect |
+|---|---|---|---|
+| **Large, hard, non-shearable** (over about 1 µm) | Helped by PSN | Weak pinning | Faster; finer, random grains |
+| **Fine and closely spaced** (e.g. NbC, AlN) | Not helped | Strong pinning | Slower or stopped |
+| **Coherent** (e.g. Cu–3% Co) | No effect | Pinned | Slower |
+| **Shearable, pores, gas bubbles** | No effect | Pinned | Slower |
+| **Brittle plates that fracture** (some carbides) | May help, by localizing strain | Pinned | Depends on the amount |
+| **Soft second phase** | No effect: no deformed zone | Pinned, most if continuous | Slower |
+| **Precipitating during the anneal** | Hindered, because recovery is slowed | Strong pinning | Much slower |
+
+: Course book Ch. 2, pp. 29–30. The last column is a summary made for this page. {tbl-colwidths="[30,24,20,26]"}
+
+The dislocation density around a particle, and the limiting grain size with pinning, are
+
+$$
+\rho=\frac{3F_vs}{rb},\qquad D_\text{Zener}=\frac{4r}{3F_v}
+$$
+
+where $F_v$ is the volume fraction, $r$ the particle radius, $s$ the shear strain and $b$ the Burgers vector.
+
+**Example.** At $F_v=0.01$, particles of $r=0.1$ µm limit the grain size to $4(0.1)/0.03\approx13$ µm. Particles of 0.05 µm limit it to about 7 µm. **Finer particles and more of them give finer grains.**
+
+# Grain growth {#sec-growth}
+
+**Q 19-2b: Briefly describe the grain growth mechanism with neat sketches.**
+
+**Grain growth** is the increase in *average* grain size when a fully recrystallized metal is heated further. Large grains grow and small ones disappear.
+
+**Driving force.** Grain boundaries carry energy. Larger grains mean less boundary area per volume, so the total energy falls (Dieter 234). The driving force is much smaller than for recrystallization, so growth is slower at the same temperature (Dieter 235).
+
+**Mechanism**
+
+![Left: flat boundaries between hexagonal grains do not move. Right: an atom of the small grain G1 has 3 neighbours and gains a fourth by jumping to the large grain G2, so the boundary moves into G1. RR slides 11–12 (course slides).](../images/07-tmcp-recrystallization/grain-growth-atoms.png)
+
+1. The boundary of a small grain is **curved outwards** (convex).
+2. An atom on the convex side has **fewer neighbours** than one on the concave side, so its energy is higher.
+3. Atoms therefore jump from the small grain to the large one.
+4. The boundary moves the **opposite way, towards the centre of the small grain**, until that grain vanishes.
+5. In two dimensions, grains with fewer than 6 sides shrink, and those with more than 6 grow. Hexagons with flat sides and 120° corners are balanced.
+
+**Rate.** Huda (65) uses $D_t-D_0=kt^n$. For 347H steel at 900 °C, grains of 31.4 µm grew to 48.3 µm in 30 min but only to 54.2 µm in 480 min (Huda 70). Growth slows down with time.
+
+**Slowed by** fine particles, solutes and lower temperature.
+
+**Abnormal grain growth** (secondary recrystallization): a few grains grow very large at the expense of the rest. It is still driven by surface energy, not by stored energy (Dieter 236).
+
+**Effects:** lower strength (Hall–Petch), lower toughness, and a rough **orange peel** surface on forming (Kalpakjian 76).
+
+# Dynamic recovery and recrystallization {#sec-dynamic}
+
+**Dynamic** processes happen *during* deformation. **Static** ones happen between passes or afterwards (Dieter 535).
+
+## Flow curves, cold and hot {#sec-flowcurves}
+
+**Q 19-2b: Illustrate typical flow curves during cold and hot deformation of metals.**
+
+![Flow curves in cold and hot deformation. CH slide 59 (course slides).](../images/07-tmcp-recrystallization/dynamic-flow-curves.png){width=60%}
+
+| Curve | Shape | Reason |
+|---|---|---|
+| **Cold working** | Rises all the time | Too cold for softening, so dislocations pile up |
+| **Hot, dynamic recovery** | Rises, then **flat** | Dislocations are removed as fast as they form |
+| **Hot, dynamic recrystallization** | Rises to a **peak**, falls, then flat | Hardening until new soft grains form; then a balance |
+
+: {tbl-colwidths="[30,28,42]"}
+
+A higher temperature or a lower strain rate lowers both hot curves.
+
+::: {.callout-note title="Which hot curve is higher?"}
+The course figure draws the recrystallization curve *below* the recovery curve. Dieter draws it *above*, and says that the dislocation density and flow stress are higher in dynamic recrystallization (Dieter 534–536). The two curves belong to different metals, so their heights are only schematic. What matters is the **shape**: a plateau against a peak. For this course, draw the teacher's version.
+
+![(a) Dynamic recovery; (b) dynamic recrystallization. Dieter Fig. 15-19, p. 534.](../images/07-tmcp-recrystallization/dieter-15-19-hot-curves.jpg){width=45%}
+:::
+
+## Dynamic recrystallization {#sec-drx}
+
+**Q 16-4a, 18-2b, 20-2b: Define dynamic recrystallization. Describe the development of microstructure during it, with schematics (4–6 marks).**
+
+**Definition.** Dynamic recrystallization (DRX) is the formation and growth of new strain-free grains **during** hot deformation, once the dislocation density reaches a critical value. It is the main softening process in hot working of fcc metals except aluminium: copper, nickel, austenitic stainless steel, and austenite in steel (Dieter 529, 536).
+
+**Why these metals?** They have low SFE, so dislocations are widely split and cannot easily cross-slip or climb. Recovery is slow, and stored energy builds up until recrystallization starts.
+
+![Structure and flow stress during (a) dynamic recovery and (b) dynamic recrystallization. Course book Ch. 2, Fig. 22, p. 32.](../images/07-tmcp-recrystallization/dynamic-softening.png){width=85%}
+
+**Development of the microstructure** (curve b):
+
+1. **Initial structure.** Equiaxed grains with few dislocations.
+2. **Hardening.** Dislocations multiply, grains elongate, and the stress rises steeply.
+3. **First new grains.** At a **critical strain**, just before the peak stress, small strain-free grains form along the old grain boundaries.
+4. **Necklace structure.** New grains cover the old boundaries like beads on a string, then spread inwards layer by layer. The stress falls.
+5. **Dynamic equilibrium.** The new grains are deformed in turn, harden, and recrystallize again. Hardening and softening balance, and the stress is steady. The structure is a mixture of fresh and deformed grains that stays **equiaxed**, with a constant average size.
+
+**Grain size.** The steady grain size is *smaller* at lower temperature and higher strain rate, and then the flow stress is higher: $\sigma=\sigma_2+k_2D_{rex}^{-n_2}$, with $n_2\approx0.5$–0.8 (Merged). One large peak is usual. Several peaks appear at high temperature and low strain rate, when each round of recrystallization finishes before the next begins.
+
+| | Dynamic recovery | Dynamic recrystallization |
+|---|---|---|
+| Metals | High SFE: Al, α-iron, most bcc | Low SFE: Cu, Ni, γ-iron |
+| Mechanism | Cross-slip and climb | New grains form and grow |
+| Grains | **Elongated**, with equiaxed subgrains of 1–10 µm | **New equiaxed grains** |
+| Flow curve | Plateau | Peak, then plateau |
+| After deformation | Structure can be kept by fast cooling | Static recrystallization follows at once, so it is hard to keep |
+
+: Dieter 535–536; Merged. {tbl-colwidths="[20,40,40]"}
+
+**Importance**
+
+- It restores ductility during working, so very large strains are possible.
+- It refines the grains.
+- Moving boundaries isolate small cavities, so they do not join into a crack (Dieter 536).
+- **Risk:** the drop in stress can localize the flow into **shear bands** (Dieter 536).
+
+**Metadynamic recrystallization:** nuclei formed during deformation go on growing after it stops.
+
+# TMCP {#sec-tmcp}
+
+**Q 19-4c, 20B-4a, 20 CT-1: What is TMCP? Why TMCP? Describe its main advantages in steel production.**
+
+**Definition.** The **thermo-mechanical control process** is a way of controlling the microstructure of steel by combining **controlled rolling** with **controlled (accelerated) cooling**, so that the required strength and toughness come straight from the rolling mill, without a separate heat treatment. It controls slab **reheating**, **rolling** and **cooling** together. It was developed in Japan in the early 1980s (Ch. 8, p. 206).
+
+$$
+\text{TMCP}=\underbrace{\text{TMR}}_{\text{controlled rolling}}+\underbrace{\text{AcC}}_{\text{accelerated cooling}}
+$$
+
+![Conventional rolling, controlled rolling (TMR), and TMR with accelerated cooling. Course book Ch. 8, Fig. 1, p. 206.](../images/07-tmcp-recrystallization/tmcp-schedule.png){width=50%}
+
+**Why it was needed.** Conventional rolling only gave the right *shape*. The structure was coarse, banded ferrite and pearlite. Better properties needed more alloying, which harms weldability, or an extra heat treatment, which costs money. **Only grain refinement raises strength and toughness together,** and TMCP is a way to get very fine grains.
+
+**Advantages**
+
+1. **Higher strength and better toughness** together, from fine acicular ferrite.
+2. **Lower carbon equivalent** at the same strength, so fewer alloying elements.
+3. **Better weldability:** less risk of cold cracking, less preheating, and high heat input welding is possible.
+4. **Lower cost:** no separate normalizing or quenching and tempering, which also saves energy.
+5. **Wide choice of properties from one steel,** about 500 to over 800 MPa tensile strength, by changing the cooling.
+6. **Uniform, consistent quality.**
+7. **Better resistance to hydrogen cracking** in sour gas pipes, because fast cooling stops carbon from collecting in the centre of the plate.
+
+[Sources: Ch. 8, pp. 206–214; TMCP slides 2–14.]{.small}
+
+$$
+C_{eq}=C+\frac{Mn}6+\frac{Si}{24}\ \text{(TMCP plate)}
+$$
+
+$$
+CE=C+\frac{Mn}6+\frac{Cr+Mo+V}5+\frac{Ni+Cu}{15}\ \text{(pipe steel)}
+$$
+
+**Uses:** ship plate, offshore structures, LPG tanks, line pipe, bridges and tall buildings.
+
+**Limits.** Rolling at low temperature needs high forces, so the mill must be strong. Waiting for the plate to cool lowers productivity (Ch. 8, p. 228).
+
+## Microstructural control {#sec-control}
+
+**Q 19-4c, 20B-4b, 20 CT-1: Illustrate and explain the microstructural control during TMCP.**
+
+![Thermal cycle and structure at each step. TMCP slide 11 (course slides).](../images/07-tmcp-recrystallization/thermal-cycle.jpg){width=65%}
+
+| Step | Temperature | What happens | Aim |
+|---|---|---|---|
+| **1. Reheating** | About 1100 °C, lower than the usual 1200–1250 °C | Microalloys partly dissolve. Undissolved particles pin $\gamma$ boundaries | Small starting $\gamma$ grains |
+| **2. Roughing** | Above $T_{NR}$ (above about 900 °C) | $\gamma$ recrystallizes after each pass | Finer equiaxed $\gamma$ |
+| **3. Holding** | Cooling through $T_{NR}$ | No rolling | Avoids rolling while $\gamma$ recrystallizes only partly, which gives mixed grain sizes |
+| **4. Finishing** | Below $T_{NR}$ (about 800 °C) | $\gamma$ no longer recrystallizes. It is flattened into **pancakes** full of deformation bands | Many nucleation sites for $\alpha$ |
+| **5. Accelerated cooling** | From above $A_3$ to about 500 °C, at 10–15 °C/s at most | $\alpha$ nucleates on boundaries **and inside** the grains, and has little time to grow | Very fine $\alpha$, with some bainite |
+| **6. Air cooling** | Below 500 °C | Fine carbides precipitate in $\alpha$ | Extra strength |
+
+: Merged, "How the microstructure is controlled" and "Conventional and controlled rolling compared". {tbl-colwidths="[17,23,35,25]"}
+
+**The cooling pattern decides the final structure:**
+
+![Microstructural control during TMCP. TMCP slide 7 (course slides); also course book Ch. 8, Fig. 4, p. 209.](../images/07-tmcp-recrystallization/microstructure-control.jpg){width=80%}
+
+| Cooling after rolling | Structure | Result |
+|---|---|---|
+| Air cooling | Ferrite + pearlite | Moderate strength, good toughness |
+| Accelerated cooling (ACC) | Fine ferrite + bainite | High strength and toughness |
+| Direct quenching (DQ) | Martensite | Highest strength, low toughness |
+| Direct quenching and tempering (DQ-T) | Tempered martensite with precipitates | High strength and good toughness |
+
+: {tbl-colwidths="[34,34,32]"}
+
+**Too fast is harmful:** too much bainite adds strength but lowers toughness (Ch. 8, p. 228).
+
+Together, controlled rolling and accelerated cooling raise the yield strength by about **50 MPa** and lower the fracture transition temperature by about **70 °C** (Ch. 8, p. 228).
+
+## Effect of microalloying elements {#sec-micro}
+
+**Q 19-4c, 20B-4b, 20 CT-1: Describe the effect of microalloying elements on steel in TMCP.**
+
+**Microalloying** means adding less than about 0.1% of **Nb, Ti or V** to a low carbon steel. They form very stable carbides, nitrides and carbonitrides. Yield strength rises from about 210 MPa in mild steel to 350–550 MPa (Bhaduri 242).
+
+![Niobium at each stage of TMCP, compared with a steel without niobium. TMCP slide 8 (course slides); also course book Ch. 8, Fig. 5, p. 210.](../images/07-tmcp-recrystallization/niobium.jpg){width=80%}
+
+| Stage | Precipitates | Without Nb | With Nb |
+|---|---|---|---|
+| **Reheating,** 1000 °C or more | about 300 nm | $\gamma$ grains grow | Particles **pin the boundaries** |
+| **Finish rolling,** about 800 °C | about 50 nm | $\gamma$ recrystallizes | Fine particles formed on dislocations **stop recrystallization**, so $\gamma$ stays pancaked |
+| **Transformation,** about 600 °C | 1 nm (text) or 10 nm (figure) | $\alpha$ forms only at $\gamma$ boundaries | $\alpha$ also forms on ledges and deformation bands; precipitates **harden the ferrite** |
+
+: Course book Ch. 8, pp. 209–211. {tbl-colwidths="[22,17,24,37]"}
+
+| Element | Main role |
+|---|---|
+| **Nb** | Best at retarding recrystallization. Raises $T_{NR}$, so finishing can be done hotter and with less force |
+| **Ti** | TiN is stable above 1200 °C, so it stops $\gamma$ grain growth in reheating and in the weld heat affected zone |
+| **V** | Dissolves above about 1000 °C and precipitates late, so it mainly gives **precipitation strengthening**. Weak effect on recrystallization |
+| **Al** | AlN pins grain boundaries and ties up nitrogen |
+
+: Ch. 8, pp. 228–229. For refining ferrite at equal content, Bhaduri (242) ranks Nb > Ti > V. {tbl-colwidths="[12,88]"}
+
+**Some niobium must stay dissolved for the later stages.** Precipitates formed early are too coarse to strengthen the ferrite. The solubility (wt%, $T$ in K) is
+
+$$
+\log_{10}\left([Nb]\left[C+\tfrac{12}{14}N\right]\right)=2.26-\frac{6770}{T}
+$$
+
+The course book prints this with a wrong minus sign; see the [merged notes](../merged/07-tmcp-recrystallization.qmd#sec-niobium).
+
+**Example (made for this page).** At what temperature does all the niobium dissolve in a steel with 0.03% Nb, 0.08% C and 0.005% N?
+
+$$
+[Nb][C+\tfrac{12}{14}N]=0.03\times0.0843=2.53\times10^{-3}
+$$
+
+$$
+T=\frac{6770}{2.26-\log_{10}(2.53\times10^{-3})}=\frac{6770}{4.857}=1394\ \text{K}\approx\mathbf{1121\ °C}
+$$
+
+Reheating is therefore a **compromise**: hot enough to dissolve niobium, but cool enough to avoid coarse $\gamma$.
+
+::: {.callout-note title="Sources differ on reheating"}
+The course book limits reheating to about 1100 °C for controlled rolling. Bhaduri (242) heats to about 1300 °C to dissolve the microalloying elements fully. For this course use the lower value and give the reason: small starting grains.
+:::
+
+## How TMCP refines the grains {#sec-refine}
+
+**Q 20-4c: How does TMCP refine grain structure through controlled rolling and cooling, and what roles do recrystallization, phase transformation and microalloying play in achieving high strength and toughness?**
+
+Ferrite nucleates mostly at austenite boundaries, so the fineness of the ferrite depends on the austenite just before it transforms (Meyers 586). **More nucleation sites and less growth give finer grains.**
+
+| Role | Contribution |
+|---|---|
+| **Recrystallization** | *Used* above $T_{NR}$: repeated recrystallization breaks up coarse $\gamma$. *Prevented* below $T_{NR}$: strain builds up and the $\gamma$ grains become pancakes, with more boundary area and with deformation bands |
+| **Phase transformation** | Accelerated cooling lowers the transformation temperature. This raises the driving force and the nucleation rate and slows growth. Meyers (586) gives 5–10 µm ferrite. Bainite adds strength |
+| **Microalloying** | Pins $\gamma$ in reheating, raises $T_{NR}$, and precipitates in ferrite |
+
+: {tbl-colwidths="[22,78]"}
+
+**Why both strength and toughness improve.** The yield strength follows Hall–Petch:
+
+$$
+\sigma_y=\sigma_i+k_yD^{-1/2}
+$$
+
+- **Strength:** grain boundaries stop dislocations, so finer grains need a higher stress.
+- **Toughness:** a cleavage crack must change direction at every grain boundary, and shorter pile-ups start fewer cracks. The transition temperature therefore falls.
+- **Precipitation and bainite** add strength but cost some toughness. Grain refinement more than makes up for it.
+
+**Example (made for this page).** With $k_y=0.71$ MN m$^{-3/2}$ for bcc iron (Bhaduri 27), refining ferrite from 20 µm to 5 µm gives
+
+$$
+\Delta\sigma_y=0.71\left(\frac1{\sqrt{5\times10^{-6}}}-\frac1{\sqrt{20\times10^{-6}}}\right)\approx\mathbf{159\ MPa}
+$$
+
+# TMT bars {#sec-tmt}
+
+**Q 19-4a: Briefly describe the TMT process with a suitable illustration of heat flow during the process (4 marks).**
+
+**TMT** (thermo-mechanical treatment) makes strong, ductile reinforcing bars by **quenching the surface** of the hot bar straight after rolling and letting the **heat of the core temper it**. It is also sold as Tempcore or Thermax (Gupta 489).
+
+![Temperature of the surface, mid-radius and core in the three stages, with the structures above. TMT slide 40 (course slides).](../images/07-tmcp-recrystallization/tmt-stages.png){width=70%}
+
+| Stage | Heat flow | Surface | Core |
+|---|---|---|---|
+| **1. Quenching** (water box, just after the last stand) | Surface → **water**, very fast | Falls below $M_s$: **martensite** | Still hot austenite |
+| **2. Self-tempering** (in air) | Core → **surface** | Reheated to roughly 600–700 °C in the figure: **tempered martensite** | Cools |
+| **3. Final cooling** (cooling bed) | Whole bar → **air** | No further change | Austenite → **ferrite + pearlite** |
+
+: Merged, "TMT bars"; Gupta 70, 489. {tbl-colwidths="[25,23,29,23]"}
+
+![Cross section: a tempered martensite rim, a thin bainite ring and a ferrite–pearlite core. TMT slide 41 (course slides).](../images/07-tmcp-recrystallization/tmt-microstructure.jpg){width=55%}
+
+- **Rim:** strong. **Core:** soft and ductile, about 65–75% of the section (Gupta 70).
+- **Strength:** the treatment adds 150–250 MPa. Common grades have yield strengths of 415, 500, 550 and 600 MPa (Gupta 489).
+- **Low carbon** is enough, so the bar stays **weldable** and bends well, without costly Nb or V (Gupta 69–71).
+- **Controlled by** the finishing temperature, the quenching time and the water flow. A *lower* tempering temperature gives higher strength and lower ductility.
+- In the water box, **pressure** matters most. The filling factor (bar diameter ÷ pipe diameter)² must be neither too low, which leaves a steam jacket, nor too high, which leaves a thin film that boils (Merged, "Heat removal in the water box").
+
+## Why TMCP is more advanced than TMT {#sec-vs-tmt}
+
+**Q 20-4a: Explain why TMCP is considered more advanced than TMT from a metallurgical perspective (2 marks).**
+
+TMT changes the structure only **after** rolling, and only by cooling. TMCP controls the structure **at every step**, from reheating to final cooling.
+
+| | TMT bar | TMCP |
+|---|---|---|
+| What is controlled | Cooling after rolling | Reheating, deformation **and** cooling |
+| Austenite before cooling | As rolled; not conditioned | Refined, then pancaked below $T_{NR}$ |
+| Main strengthening | Hard tempered martensite rim | **Grain refinement** through the section, plus bainite and precipitates |
+| Microalloying | Not needed | Used at each stage |
+| Structure | **Different** at rim and core | Fine and nearly **uniform** |
+| Toughness | Good | Very good: grain refinement lowers the transition temperature |
+| Products | Reinforcing bar | Plate, line pipe, ships, offshore structures |
+
+: Made from the two descriptions above. {tbl-colwidths="[24,36,40]"}
+
+**In one line:** TMT makes a strong skin on a soft core, while TMCP designs the austenite first and so refines the whole section. TMT is still the better choice for rebar, because it is simple and cheap.
+
+# Steels for car bodies {#sec-cars}
+
+Car body sheet must be easy to form *and* strong in service. BH, DP and TRIP steels all get round this conflict by becoming stronger **during or after forming**.
+
+## Bake hardening steel {#sec-bh}
+
+A **bake hardening (BH) steel** is a low carbon sheet steel that is soft when pressed and gains yield strength when the paint is baked. The mechanism is **strain aging**:
+
+1. The sheet is made with a little **carbon or nitrogen in solution**.
+2. **Pressing** creates many new dislocations.
+3. **Baking** at about 170 °C for 20–30 min lets the carbon diffuse to the dislocations and **lock** them.
+
+![Pressing creates dislocations, and baking locks them with carbon. Course book Ch. 8, Fig. 15, p. 220.](../images/07-tmcp-recrystallization/bake-press.jpg){width=65%}
+
+The yield strength rises by about 50 MPa, so door panels and hoods resist dents and can be thinner. The tensile strength hardly changes (Altan 76). Steels with *no* free carbon or nitrogen cannot bake harden.
+
+::: {.callout-note title="Sources differ on IF steel"}
+The course book says IF (interstitial-free) steels show **no** bake hardening, because Ti or Nb ties up all the carbon. Altan (76) lists *continuously annealed* IF steels among those that do. The mechanism is the same in both: bake hardening appears only if some carbon is left in solution. In the exam, give the teacher's answer.
+:::
+
+### Flowchart for making BH steel {#sec-bh-flow}
+
+**Q 20-4b: Construct a flowchart for the production of BH steel.**
+
+![Production of BH steel and its use. Drawn for this page from course book Ch. 8, Fig. 13, p. 218, and the text on pp. 218–220.](../images/07-tmcp-recrystallization/bh-flowchart.svg)
+
+**The key step is fast cooling after annealing.** Slow cooling would let the carbon precipitate, and nothing would be left to lock the dislocations. This is why continuous annealing is preferred. The course book figure, however, shows a batch cycle of 700 °C for 12 h, and Altan (76) accepts both routes for plain low carbon steel.
+
+### BH2 {#sec-bh2}
+
+**Q 19-4b: What does "BH2" steel mean?**
+
+**BH2** is the increase in yield strength on baking, measured after a **2% tensile pre-strain**. The 2% stands for the strain of press forming.
+
+$$
+\boxed{BH_2=LYS-PS_{2\%}}
+$$
+
+$PS_{2\%}$ is the flow stress at 2% strain, and $LYS$ is the lower yield stress after baking (about 170 °C for 20 min). Work hardening is *not* included. A BH2 steel is a steel graded by this value.
+
+**Example.** If a sheet yields at 220 MPa, reaches 260 MPa at 2% strain, and has a lower yield stress of 305 MPa after baking, then the work hardening is $260-220=40$ MPa and $BH_2=305-260=45$ MPa. (Invented numbers.)
+
+### BH2 and BH3 {#sec-bh3}
+
+**Q 20 CT-2: What is the difference between BH2 and BH3 steel?**
+
+::: {.callout-warning title="BH3 is not in the course material"}
+None of the course files or textbooks defines BH3, and a web search did not find a definition either. The answer below is an **inference** from the definition of BH2. Ask the teacher to confirm it.
+:::
+
+By analogy, the number is the percentage of pre-strain before baking:
+
+| | BH2 | BH3 (inferred) |
+|---|---|---|
+| Pre-strain before baking | 2% | 3% |
+| Definition | $LYS-PS_{2\%}$ | $LYS-PS_{3\%}$ |
+| Work hardening before baking | Less | More |
+| Represents | Lightly formed panels | More heavily formed panels |
+
+: {tbl-colwidths="[34,30,36]"}
+
+More pre-strain makes more dislocations, so the same amount of free carbon is shared between more of them. The bake hardening part may therefore be a little smaller, while the final yield strength is higher because of the extra work hardening.
+
+### Tensile behaviour after paint baking {#sec-bh-tensile}
+
+**Q 20 CT-2: Briefly explain the tensile behaviour of steel sheet after paint bake hardening, using neat sketches.**
+
+![Tensile behaviour after 2% strain and baking. UYS and LYS: upper and lower yield stress. PS: stress at 2% pre-strain. Course book Ch. 8, Fig. 16, p. 220.](../images/07-tmcp-recrystallization/bake-hardening-curve.png){width=65%}
+
+1. **First loading.** The sheet yields smoothly at YS, because few dislocations are locked.
+2. **2% pre-strain.** The stress rises from YS to PS. This is **work hardening**. The sheet is then unloaded.
+3. **Baking,** 170 °C for 20 min. Carbon atoms move to the dislocations and pin them.
+4. **Reloading.** The stress must rise to the **upper yield stress** to tear the dislocations free. It then drops to the **lower yield stress**, with a short jagged plateau (Lüders strain). After that it hardens normally.
+5. **Total gain** $=(PS-YS)+(LYS-PS)=$ work hardening + bake hardening.
+
+The yield point has come back, which is the sign of strain aging (Dieter 201–202). The ductility falls slightly, but this does not matter because forming is finished.
+
+## Dual phase steel {#sec-dp}
+
+**DP steel** has islands of hard **martensite** in soft **ferrite**, 5–20% by volume in Meyers (590). It is made by **intercritical annealing**:
+
+![Processing of cold rolled DP steel. Course book Ch. 8, Fig. 17, p. 221.](../images/07-tmcp-recrystallization/dp-processing.png){width=60%}
+
+1. Cold roll.
+2. Soak between $A_1$ and $A_3$, at about 800 °C, to get ferrite + 10–20% austenite.
+3. Cool fast past the pearlite and bainite noses. The austenite becomes martensite.
+
+**Properties:** low yield strength, **no yield point**, very fast work hardening and a UTS of 500–1000 MPa. Martensite takes up more volume than austenite, so its formation leaves free dislocations in the ferrite around it. That is why yielding is smooth.
+
+**Use:** crash parts, beams and cross members.
+
+## TRIP steel {#sec-trip}
+
+**Q 19-4b, 20 CT-3: Explain the processing scheme and structural changes in TRIP steel with neat sketches. Q 20B-4c: Explain how thermo-mechanical processing through the cold rolling route improves the mechanical properties of a low carbon TRIP steel.**
+
+**TRIP** means *transformation induced plasticity*. The steel has **ferrite + bainite + 5–20% retained austenite** (Kalpakjian 178; about 10% in the course book), and some grades have a little martensite. During forming, the retained austenite turns into martensite.
+
+**Typical composition:** 0.1–0.2% C, about 1.5% Mn, and 0.7–1.5% Si or Al. Carbon and Mn stabilize the austenite. **Si or Al stops carbides forming**, so the carbon stays in the austenite.
+
+### Two-step heat treatment {#sec-trip-steps}
+
+![Two-step heat treatment after cold rolling. Course book Ch. 8, Fig. 18, p. 224.](../images/07-tmcp-recrystallization/trip-processing.png){width=75%}
+
+| Step | Structure |
+|---|---|
+| **Cold rolled sheet** | Deformed ferrite + pearlite |
+| Heating | Ferrite recrystallizes to fine grains |
+| **Step 1: intercritical soak,** just above $A_{c1}$, e.g. 750 °C for 4 min | Pearlite → carbon-rich **austenite**. Structure: $\alpha+\gamma$ |
+| Fast cooling to 350–400 °C | No new ferrite or pearlite |
+| **Step 2: bainite hold,** 350–400 °C | Part of $\gamma$ → **bainite**. Bainite rejects carbon into the remaining $\gamma$, so its $M_s$ falls **below room temperature** |
+| Cooling to room temperature | $\alpha$ + bainite + **retained austenite** |
+
+: Course book Ch. 8, pp. 223–225. The slides give 780–880 °C and 350–450 °C. {tbl-colwidths="[42,58]"}
+
+![Effect of the time at 350–400 °C (top row) on the structure at room temperature (bottom row). Course book Ch. 8, Fig. 19, p. 225.](../images/07-tmcp-recrystallization/trip-evolution.png){width=75%}
+
+| Hold time | At room temperature |
+|---|---|
+| None | Mostly martensite, little retained austenite |
+| Short | Bainite + some martensite + more retained austenite |
+| Right | Bainite + all the remaining austenite retained |
+| Too long | Austenite breaks down into carbides and ferrite, and the TRIP effect is lost |
+
+: {tbl-colwidths="[20,80]"}
+
+### How this improves the properties {#sec-trip-why}
+
+**During straining,** martensite forms first where the strain is highest. That spot becomes harder, so the strain moves elsewhere. This **delays necking**, so strength and ductility are high together (Meyers 606–607).
+
+![Retained austenite is used up as the strain rises. Course book Ch. 8, Fig. 20, p. 226.](../images/07-tmcp-recrystallization/retained-austenite.png){width=50%}
+
+| Processing step | Improvement |
+|---|---|
+| Cold rolling, then recrystallization | Fine ferrite: strength and ductility |
+| Low intercritical soak | Fine austenite, rich in carbon |
+| Bainite hold | Strong bainite; stable austenite |
+| Forming | Austenite → martensite: high work hardening, $n\approx0.23$ |
+| Crash | Very stable austenite transforms only at high strain, so it absorbs energy |
+
+: Merged, "TRIP steels"; $n$ from Kalpakjian Table 5.4, p. 177. {tbl-colwidths="[38,62]"}
+
+**Hot rolling route.** The austenite is deformed below its recrystallization temperature, cooled to about 400 °C and held for bainite. The structure is finer, but the process is hard to control (Merged).
+
+## DP, TRIP and BH compared {#sec-compare}
+
+**Q 20-4b: Differentiate among DP, TRIP and BH steel regarding their processing scheme.**
+
+| | BH | DP | TRIP |
+|---|---|---|---|
+| **Annealing** | Below or near $A_1$ (about 700 °C): recrystallize | Intercritical, about 800 °C | Intercritical, just above $A_{c1}$, about 750 °C |
+| **Cooling** | Fast enough to keep C in solution | Very fast, **straight** to below $M_s$ | Fast, **stopped** at 350–400 °C |
+| **Second hold** | None at the mill. Baked at 170 °C after forming | None | **350–400 °C**, to form bainite |
+| **Key alloying** | Very low C, with a little free C or N | Mn, Cr, Mo for hardenability | C, Mn, and high Si or Al |
+| **Structure** | Ferrite + solute carbon | Ferrite + martensite | Ferrite + bainite + retained austenite |
+| **Hardens by** | Carbon locking dislocations in **paint baking** | Martensite; fast work hardening | Austenite → martensite in **forming** |
+| **UTS** | 340–370 MPa | 600–1000 MPa | 600–800 MPa |
+| **$n$** | 0.13–0.18 | 0.13–0.14 | 0.23–0.24 |
+| **Elongation** | 32–36% | 15–27% | 29–30% |
+| **Use** | Outer panels: doors, hoods | Beams, crash parts | Cross members, bumper reinforcements |
+
+: Merged, "Steels for car bodies"; UTS, $n$ and elongation for the grades in Kalpakjian Table 5.4, p. 177. {tbl-colwidths="[16,28,28,28]"}
+
+**In one line:** BH is a *single* anneal plus paint baking, DP is *one* intercritical step plus a quench, and TRIP is *two* steps, with a bainite hold that saves the austenite.
+
+## Al-killed steel for deep drawing {#sec-al}
+
+Not asked so far, but it is in the course. Fine **AlN** controls the texture. Grains with $\langle111\rangle$ normal to the sheet have the highest driving force and recrystallize in spite of the AlN, while other orientations are held back. This texture gives a high $\bar r$ and good deep drawing.
+
+- **Soak above 1200 °C** to dissolve the AlN: $\log[Al][N]=-6770/T+1.033$.
+- **Coil below 600 °C,** so that no coarse AlN forms.
+- **Heat slowly in annealing,** so that fine AlN forms just *before* recrystallization.
+
+**Problem (course book, p. 216).** Find the wt% N that fully uses the Al at a solution temperature of 1200 °C, with 0.05% total Al and 0.005% O.
+
+$$
+Al=0.05-1.125(0.005)=0.0444,\qquad [Al][N]=10^{-6770/1473+1.033}=2.73\times10^{-4}
+$$
+
+$$
+N=\frac{2.73\times10^{-4}}{0.0444}\approx\mathbf{0.0062\ wt\%}
+$$
+
+# Formula sheet
+
+| Quantity | Formula or value |
+|---|---|
+| Cold work | $\%CW=100(A_0-A_d)/A_0$ |
+| Uniform strain | $\varepsilon_u=n/(1-m)$ |
+| Melting point, $T_{rex}$ of steel | $1537-(88C+8Si+5Mn+\dots)$ °C; $T_{rex}\approx0.4\,T_m$ in K |
+| Polygon wall | $\theta\approx b/D$, $D$ = dislocation spacing |
+| Subgrain growth | $d^{\,n}-d_0^{\,n}=k_3t$ |
+| Boundary velocity | $V=M(\alpha\rho Gb^2+2\gamma_b/r)$ |
+| Avrami | $X=1-\exp(-kt^n)$ |
+| Zener grain size | $D=4r/(3F_v)$ |
+| Hall–Petch | $\sigma_y=\sigma_i+k_yD^{-1/2}$ |
+| Nb solubility | $\log_{10}([Nb][C+\frac{12}{14}N])=2.26-6770/T$ |
+| Carbon equivalent | $C+\frac{Mn}6+\frac{Cr+Mo+V}5+\frac{Ni+Cu}{15}$ |
+| Bake hardening | $BH_2=LYS-PS_{2\%}$; 170 °C, 20 min; about +50 MPa |
+| DP | About 800 °C, then quench |
+| TRIP | About 750 °C for 4 min, then hold at 350–400 °C |
+| TMCP | Finish below $T_{NR}$; cool at 10–15 °C/s at most, to about 500 °C |
+
+: {tbl-colwidths="[32,68]"}
+
+**Also in the merged notes:** [solute and particle hardening](../merged/07-tmcp-recrystallization.qmd#sec-second-phase), [TMCP applications](../merged/07-tmcp-recrystallization.qmd#sec-tmcp-applications), the Zn–Al example and the history of pipeline steels, none of which has been asked so far. Patenting is in the [wire drawing notes](05-wire-drawing.qmd#sec-patent), and work hardening stages and anisotropy are in [Fundamentals](01-fundamentals.qmd#sec-stages).
