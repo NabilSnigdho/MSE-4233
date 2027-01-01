@@ -28,7 +28,7 @@ Page numbers are printed pages. **Q** marks a past question: "Q 19-5b" is the 19
 |---|---|---|
 | Friction hill for sticking friction: derive | 17 CT, 18-3b, 18 CT, 19-5b, 20-5a, 20 CT | @sec-sticking, @sec-disk |
 | Upsetting a cylinder, cold heading a nail: force | 16-3c, 16 CT, 18-3c, 18 CT, 19-5c, 20-5c, 20 CT | @sec-problems |
-| Effects of friction; significance of the friction hill | 17-2b, 17 CT, 18 CT, 19-6b, 20B-6c, 20 CT | @sec-friction, @sec-significance |
+| Effects of friction; significance of the friction hill | 17-2b, 17 CT, 19-6b, 20B-6c, 20 CT | @sec-friction, @sec-significance |
 | Impressions in die drop forging | 16 CT, 17-2a, 17 CT, 18-3a | @sec-impressions |
 | Grain flow, crane hook, forged bolt | 17 CT, 18-8b, 19-5a, 20 CT | @sec-flow |
 | Defects, causes and remedies | 16-2b, 16 CT, 17-2d, 17 CT, 18 CT, 20B-8c | @sec-defects |
@@ -579,7 +579,7 @@ This is the sliding formula above with a slightly larger constant: $\dfrac{2\mu 
 
 ## What the friction hill tells us {#sec-significance}
 
-**Q 17-2b, 18 CT, 19-6b, 20B-6c, 20 CT: What does the friction hill represent, and what is its significance? (2–3 marks)**
+**Q 17-2b, 19-6b, 20B-6c, 20 CT: What does the friction hill represent, and what is its significance? (2–3 marks)**
 
 The **friction hill** is the curve of die pressure across the contact, lowest at the edges and highest at the centre.
 
@@ -751,7 +751,7 @@ A=\frac{60\,436}{37.905}=1594\ \text{mm}^2,\qquad D=45.06\ \text{mm},\qquad K_f=
 $$
 
 $$
-Y_f=600(0.0025)^{0.12}=292.4\ \text{MPa}\quad\Rightarrow\quad F=1.095\times292.4\times1594=\mathbf{511\ kN}
+Y_f=600(0.0025)^{0.12}=292.4\ \text{MPa}\quad\Rightarrow\quad F=1.095\times292.4\times1594=\mathbf{510\ kN}
 $$
 
 Using the given yield strength, 285 MPa, gives 498 kN. Either is acceptable if you say which you used.

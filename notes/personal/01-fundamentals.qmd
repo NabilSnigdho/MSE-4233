@@ -259,6 +259,24 @@ $$
 
 ![Strain aging of low-carbon steel. A: first loading. B: reloaded at once from $X$, with no yield point. C: reloaded after aging, when the yield point returns. Dieter Fig. 6-9, p. 202.](../images/01-fundamentals/dieter-6-9-strain-aging.jpg){width=55%}
 
+**Q 20B-1a: Differentiate between recovery and strain aging.**
+
+| | Recovery | Strain aging |
+|---|---|---|
+| What it is | Restoring the physical properties of a cold-worked metal, with no visible change in the microstructure | Strengthening of a cold-worked metal on standing or gentle heating, with return of the yield point |
+| What moves | Point defects and dislocations | Carbon and nitrogen atoms, which diffuse to the dislocations |
+| Effect on dislocations | Some annihilate; the rest form low-angle walls | They are pinned again by solute atmospheres |
+| Driving force | Stored energy of cold work | Lower energy of solute atoms at dislocations |
+| Strength | Falls slightly | Rises |
+| Ductility | Little change, or a small rise | Falls |
+| Conditions | Low annealing temperature | Days at room temperature, or hours at about 400 K |
+| Metals | Any cold-worked metal; greatest with high stacking-fault energy | Mainly low-carbon steel; needs solute atoms |
+| In practice | Useful: stress-relief annealing | Usually harmful: stretcher strains. Useful in bake hardening |
+
+: Dieter 201–202, 233. {tbl-colwidths="[18,41,41]"}
+
+The mechanism of recovery, the other half of this question, is in [TMCP and recrystallization](07-tmcp-recrystallization.qmd#sec-recovery-mech).
+
 # Strain hardening {#sec-hard}
 
 ## Definition and mechanism {#sec-harddef}

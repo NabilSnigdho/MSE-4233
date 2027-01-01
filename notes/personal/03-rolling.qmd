@@ -339,7 +339,7 @@ $$
 **To lower the load** (Kalpakjian 371): less friction, smaller rolls, smaller reductions per pass, a higher temperature, and strip tension.
 
 ::: {.callout-note title="Sources differ on speed"}
-The teacher's handout (Gupta 56) says speed has very little effect. Bhaduri (565) separates the two cases, as in the table.
+The teacher's handout (Gupta 57) says speed has very little effect. Bhaduri (565) separates the two cases, as in the table.
 :::
 
 ## Front and back tension {#sec-tension}
@@ -416,7 +416,7 @@ Use $R'$ for the lever arm too.
 : Textbook values: Bhaduri 543, and Dieter 596 for steel. {tbl-colwidths="[30,35,35]"}
 
 ::: {.callout-warning title="The class values are ten times too small"}
-The course takes $E$ of steel as 2.01 MN/mm². The real value is 0.201 MN/mm² (201 GPa), and both textbooks use it. So the course underestimates flattening by a factor of ten.
+The course takes $E$ of steel as 2.01 MN/mm². The real value is about 0.201 MN/mm² (201 GPa). Bhaduri (543) uses 207 GPa, and the $C$ in Dieter (596) corresponds to the same value. So the course underestimates flattening by a factor of ten.
 
 The solutions below use the **class value first**, because past solutions are marked with it, and then give the result with the **real value** (class $C\times10$). In the exam, write down the $E$ or $C$ that you use. If the question gives $E$, use that.
 
@@ -560,7 +560,18 @@ With $\Delta h_{max}=\mu^2R$:
 
 The maximum draft is proportional to $R$, so three times the diameter gives **three times the draft**. The value of 270 mm is impossible. It means that bite no longer limits the draft (the load and power will), and that the small-angle formula fails at $\mu=0.6$. The exact formula, $D(1-1/\sqrt{1+\mu^2})$, gives the last row.
 
-The course book solved this with 500 and 1500 as *radii*. The question says diameter.
+**The course book's method** uses the angle of bite, $\theta_{max}=\tan^{-1}\mu$, with $L_p\approx\sqrt{R\Delta h}$:
+
+$$
+\sin\theta_{max}=\frac{\sqrt{R\Delta h}}{R}\quad\Rightarrow\quad\Delta h_{max}=R\sin^2\theta_{max}=\frac{\mu^2R}{1+\mu^2}
+$$
+
+| | $D$ = 500 mm | $D$ = 1500 mm |
+|---|---|---|
+| Cold, $\theta_{max}=5.71°$ | 2.48 mm (1%) | 7.43 mm (3%) |
+| Hot, $\theta_{max}=30.96°$ | 66 mm (26.5%) | 199 mm (79%) |
+
+The class solution is the first table, with $\mu^2R$. If you use it, add that 108% cannot happen, and why. The book itself put in 500 and 1500 as *radii*, so its printed answers are about twice these. The question says diameter.
 
 ## Cast iron rolls, steel strip {#sec-p-ci}
 

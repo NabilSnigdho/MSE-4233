@@ -169,7 +169,7 @@ Also calculate the force required for the 3^rd^ step.
 Time: 30 Minutes
 
 ::: {#q-18-ct3-1 .q}
-[1.]{.qn} [03]{.qm} [What are the significant of friction hill in forging?](../personal/02-forging.qmd#sec-significance) [How does rolling differ from forging in metallurgical point of view?](../personal/03-rolling.qmd#sec-vs-forging)
+[1.]{.qn} [03]{.qm} [What are the significant of friction hill in forging?](../personal/03-rolling.qmd#sec-hill) [How does rolling differ from forging in metallurgical point of view?](../personal/03-rolling.qmd#sec-vs-forging)
 
 [Handwritten on the scan: "rolling?" in place of the first "forging?".]{.qnote}
 :::
