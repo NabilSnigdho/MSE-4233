@@ -38,22 +38,22 @@ iii) Use separate answer script for each section.
 
 [(i) Chevron Cracking]{#q-16-2b-i}\
 [(ii) [Lüders Band](../personal/01-fundamentals.qmd#sec-luders)]{#q-16-2b-ii}\
-[(iii) Cold Shuts]{#q-16-2b-iii}\
+[(iii) [Cold Shuts](../personal/02-forging.qmd#sec-coldshut)]{#q-16-2b-iii}\
 [(iv) Alligatoring]{#q-16-2b-iv}
 :::
 
 ::: {#q-16-3a .q}
-[Q.3 (a)]{.qn} [03]{.qm} Briefly discuss a steam drop hammer forging with neat sketch.
+[Q.3 (a)]{.qn} [03]{.qm} [Briefly discuss a steam drop hammer forging with neat sketch.](../personal/02-forging.qmd#sec-steam)
 :::
 
 ::: {#q-16-3b .q}
-[(b)]{.qn} [05]{.qm} Prove that, $P_{mean} = (1+\frac{\mu a}{h})$, where the symbols represent the usual meaning in forging.
+[(b)]{.qn} [05]{.qm} [Prove that, $P_{mean} = (1+\frac{\mu a}{h})$, where the symbols represent the usual meaning in forging.](../personal/02-forging.qmd#sec-sliding)
 
 [Handwritten on the scan: a symbol that looks like σ, added before the bracket.]{.qnote}
 :::
 
 ::: {#q-16-3c .q}
-[(c)]{.qn} [04]{.qm} A cylindrical part is warm upset in an open die. The initial diameter is 50 mm and the initial height is 45 mm. The height after forging is 25 mm. The co-efficient of friction is 0.20. The yield strength, strength co-efficient and strain hardening exponent of the work material is 280 MPa, 600 MPa and 0.12 respectively. Determine the force in the operation (a) just at the yield point is reached (yield at strain = 0.002), (b) at the height of 35 mm.
+[(c)]{.qn} [04]{.qm} [A cylindrical part is warm upset in an open die. The initial diameter is 50 mm and the initial height is 45 mm. The height after forging is 25 mm. The co-efficient of friction is 0.20. The yield strength, strength co-efficient and strain hardening exponent of the work material is 280 MPa, 600 MPa and 0.12 respectively. Determine the force in the operation (a) just at the yield point is reached (yield at strain = 0.002), (b) at the height of 35 mm.](../personal/02-forging.qmd#sec-p-16)
 :::
 
 ::: {#q-16-4a .q}
@@ -146,15 +146,15 @@ Time: 30 Minutes · Marks: 17
 :::
 
 ::: {#q-16-ct2-2 .q}
-[2]{.qn} [5]{.qm} Discuss the forging defects with causes and remedies.
+[2]{.qn} [5]{.qm} [Discuss the forging defects with causes and remedies.](../personal/02-forging.qmd#sec-defects)
 :::
 
 ::: {#q-16-ct2-3 .q}
-[3]{.qn} [4]{.qm} Discuss the different impressions of die drop forging.
+[3]{.qn} [4]{.qm} [Discuss the different impressions of die drop forging.](../personal/02-forging.qmd#sec-impressions)
 :::
 
 ::: {#q-16-ct2-4 .q}
-[4]{.qn} [6]{.qm} A hot upset-forging operation is performed in an open die. Initial diameter of the cylindrical work part = 30 mm, and its height = 50 mm. The part is upset to an average diameter = 45 mm. The work metal at this elevated temperature yields at 90 MPa. Coefficient of friction at the die-work interface = 0.40. Determine (a) the final height of the part and (b) the maximum force in the operation.
+[4]{.qn} [6]{.qm} [A hot upset-forging operation is performed in an open die. Initial diameter of the cylindrical work part = 30 mm, and its height = 50 mm. The part is upset to an average diameter = 45 mm. The work metal at this elevated temperature yields at 90 MPa. Coefficient of friction at the die-work interface = 0.40. Determine (a) the final height of the part and (b) the maximum force in the operation.](../personal/02-forging.qmd#sec-p-hot)
 :::
 
 ## Class test 03 {#ct3}

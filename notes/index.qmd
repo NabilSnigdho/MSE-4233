@@ -9,6 +9,7 @@ Notes will be added here by topic.
 Course notes and textbooks combined, with past questions answered.
 
 1. [Fundamentals of elasticity and plasticity](personal/01-fundamentals.qmd)
+2. [Forging](personal/02-forging.qmd)
 
 ## Questions
 

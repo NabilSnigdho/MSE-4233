@@ -1,0 +1,922 @@
+---
+title: "Forging"
+subtitle: "Study notes: course notes, textbooks and past questions combined"
+number-sections: true
+toc-depth: 3
+---
+
+These notes follow the scope and notation of the [merged course notes](../merged/02-forging.qmd) and add explanation, missing steps and examples from the textbooks.
+
+| Short name | Source |
+|---|---|
+| **Merged** | The merged course notes, which list the original slides, book chapter and lecture notes |
+| **Dieter** | Dieter, *Mechanical Metallurgy*, SI Metric ed. |
+| **Bhaduri** | Bhaduri, *Mechanical Properties and Working of Metals and Alloys* |
+| **Kalpakjian** | Kalpakjian & Schmid, *Manufacturing Engineering and Technology*, 8th ed. SI |
+| **Huda** | Huda, *Metal Forming Processes*, 2024 |
+| **Schuler** | Schuler, *Metal Forming Handbook*, 1998 |
+
+: {tbl-colwidths="[15,85]"}
+
+Page numbers are printed pages. **Q** marks a past question: "Q 19-5b" is the 19 series semester final, question 5(b); "CT" is a class test; "20B" is the 20 series backlog paper. The full papers are under [Questions](../questions/index.qmd).
+
+**Symbols (the teacher's).** $\sigma_0$ yield or flow stress in simple tension, $k$ critical shear stress, $P$ die pressure, $\bar P$ mean pressure, $h$ thickness, $\mu$ coefficient of friction. The workpiece is **$2a$ wide**, so $a$ is the *half* width (or the radius of a cylinder). $2k=\sigma_0$ for Tresca and $2k=1.155\,\sigma_0$ for plane strain.
+
+# What gets asked
+
+| Topic | Asked in | Where |
+|---|---|---|
+| Friction hill for sticking friction: derive | 17 CT, 18-3b, 18 CT, 19-5b, 20-5a, 20 CT | @sec-sticking, @sec-disk |
+| Upsetting a cylinder, cold heading a nail: force | 16-3c, 16 CT, 18-3c, 18 CT, 19-5c, 20-5c, 20 CT | @sec-problems |
+| Effects of friction; significance of the friction hill | 17-2b, 17 CT, 18 CT, 19-6b, 20B-6c, 20 CT | @sec-friction, @sec-significance |
+| Impressions in die drop forging | 16 CT, 17-2a, 17 CT, 18-3a | @sec-impressions |
+| Grain flow, crane hook, forged bolt | 17 CT, 18-8b, 19-5a, 20 CT | @sec-flow |
+| Defects, causes and remedies | 16-2b, 16 CT, 17-2d, 17 CT, 18 CT, 20B-8c | @sec-defects |
+| Rules of upset forging | 17-2a, 20-5b | @sec-rules |
+| Loads at the start and end of forging a billet | 17-2c, 20B-7c | @sec-p-billet |
+| Mean pressure for sliding friction: prove | 16-3b | @sec-sliding |
+| Press forging against drop forging | 18 CT | @sec-press |
+| Steam drop hammer | 16-3a | @sec-steam |
+| Designing the finisher die | 20-5b | @sec-finisher |
+
+: {tbl-colwidths="[48,34,18]"}
+
+**If time is short:** learn the sticking friction derivation with its diagram (5–10 marks almost every year) and the $F=K_fY_fA$ problems. Then learn the friction hill's significance, the impressions, and the defects table.
+
+# Forging and its equipment
+
+**Forging** is the plastic shaping of metal by compressing it between dies, by hammering or pressing. Over 90% of it is done hot (Bhaduri 465).
+
+| By | Classes |
+|---|---|
+| Speed of loading | **Impact** (hammer, drop) and **press** |
+| Die | **Open**: flat or simple dies that leave the metal free to spread. Large or few parts. **Closed** (impression): die halves carry the shape. Small parts in large numbers |
+| The teacher's four types | Smith, drop, press, and machine (upset) |
+
+: Dieter 564; Bhaduri 464–465; Merged, "Types of forging". {tbl-colwidths="[24,76]"}
+
+**Basic operations** (Dieter 565–566; Bhaduri 465–470)
+
+| Operation | What it does |
+|---|---|
+| Upsetting | Height falls, section grows |
+| Drawing down, cogging | Section falls, length grows, in many small *bites* |
+| Fullering | Moves metal **away** from a region |
+| Edging | **Gathers** metal into a region |
+| Swaging | Drawing down a round bar between concave dies |
+| Piercing, punching | Makes a cavity, or a hole |
+| Coining | Closed-die cold forging for fine detail. Needs 5–6 times the flow stress, and no lubricant, which would be trapped in the detail |
+
+: {tbl-colwidths="[28,72]"}
+
+## Forgeability {#sec-forgeability}
+
+**Forgeability** is the ability of a metal to deform in forging without cracking. Two simple tests measure it (Kalpakjian 401):
+
+- **Upsetting test:** upset a cylinder until cracks appear on the barrelled surface. More reduction means better forgeability.
+- **Hot-twist test:** twist a hot bar until it fails, at several temperatures. The temperature that allows the most turns is the best forging temperature.
+
+In decreasing order (Kalpakjian 402): aluminium alloys (400–550 °C), magnesium, copper, carbon and low-alloy steels (850–1150 °C), stainless steels, titanium (700–950 °C), and last the superalloys, molybdenum and tungsten alloys. The full table and the notes on light alloys are in the [merged notes](../merged/02-forging.qmd#forgeability-of-metals).
+
+## Steam drop hammer {#sec-steam}
+
+**Q 16-3a: Briefly discuss steam drop hammer forging with a neat sketch (3 marks).**
+
+![Board (gravity) hammer and steam hammer. Forging slides, slide 19 (course slides).](../images/02-forging/hammers.png){width=75%}
+
+- The ram and upper die hang from a **piston** in a cylinder. The lower die sits on a heavy anvil.
+- Steam or air enters **below** the piston to lift the ram, and **above** it to drive the ram down. Gravity and steam pressure act together.
+- The workpiece is shaped by repeated blows. The blow energy is
+
+$$
+\boxed{E=\tfrac12mv^2+pAH \;\;\text{or}\;\; E=(mg+pA)H}
+$$
+
+::: {.callout-note title="Two meanings of v"}
+Dieter (570) prints both forms. They agree only if $\tfrac12mv^2$ stands for the energy from *gravity alone*, $mgH$. If $v$ is the real speed at impact, $\tfrac12mv^2$ is already the whole energy. Use $(mg+pA)H$, which is also the teacher's form, $(w+PA)H$.
+:::
+
+- **Advantages over the board hammer:** more energy for the same ram, and the blow can be *controlled* by the steam pressure. A board hammer has a fixed mass and fall. Power hammers are therefore preferred for closed-die work (Dieter 570).
+- **Drawbacks:** noise, ground shock, and less accuracy than a press. The **counterblow hammer** reduces the shock by driving two rams against each other.
+
+*Example (Huda 109).* A 130 kg ram falls 2 m, with steam at 780 kPa on a 12 cm piston: $E=(130\times9.81+780\,000\times0.0113)\times2=\mathbf{20.2\ kJ}$. Gravity alone would give 2.6 kJ.
+
+## Energy and blow efficiency
+
+A hammer is an **energy-limited** machine: the metal deforms until the energy is used up. So
+
+$$
+\eta\,mgH = V\int_0^\varepsilon\sigma\,d\varepsilon \;\approx\; \sigma_f\,\varepsilon V\ \ (\text{hot},\ n=0)
+$$
+
+where the **blow efficiency** $\eta$ is the fraction of the energy that deforms the work. The rest goes into noise, heat and the foundation.
+
+| Blow | Load and displacement | $\eta$, teacher | $\eta$, Bhaduri 474 |
+|---|---|---|---|
+| Soft | small load, large displacement | up to 0.9 | 0.8–0.9 |
+| Hard | large load, small displacement | 0.3 and above | 0.2–0.5 |
+
+| Machine | Limited by | Speed (m/s) |
+|---|---|---:|
+| Gravity hammer | energy | 3.6–4.8 |
+| Power hammer | energy | 3.0–9.0 |
+| Mechanical press | stroke | 0.06–1.5 |
+| Hydraulic press | load | 0.06–0.30 |
+
+: Dieter 567–568 and Table 16-1. {tbl-colwidths="[40,30,30]"}
+
+## Press forging against drop forging {#sec-press}
+
+**Q 18 CT: Advantages and disadvantages of press forging over drop forging (5 marks).**
+
+**Press forging** squeezes the metal slowly and continuously, usually in one stroke per die. **Drop forging** uses repeated blows.
+
+**Advantages of press forging**
+
+1. **Deformation reaches the centre.** The structure and properties are uniform across the section. A hammer works mainly the surface layers, so a large ingot can stay as-cast inside (Bhaduri 465).
+2. **Better accuracy** and smaller draft angles, since ejectors can push the part out. Less machining is needed.
+3. **Lighter dies.** A mechanical press squeezes instead of striking, so its dies can be less massive and last longer than a hammer's (Dieter 570).
+4. One stroke replaces many blows, and the process is easy to automate.
+5. Less noise and ground vibration.
+6. A hydraulic press gives its **full load anywhere in the stroke**, which suits large forgings and extrusion-type flow (Dieter 571).
+
+**Disadvantages**
+
+1. **High cost** of the machine, so large production runs are needed.
+2. **Long die contact.** A hammer touches the work for only 1–10 ms (Dieter 570). In a press the work cools, becomes stronger, and may crack.
+3. Dies get hotter and wear, especially in slow hydraulic presses. Heated dies are often needed.
+4. All the blows of a mechanical press are equal, so preliminary and finishing steps may need separate machines (Dieter 571).
+
+# Open-die forging: cogging
+
+![Cogging. The shaded area, of length $b$, is about to be deformed. Course book Fig. 8, p. 10.](../images/02-forging/cogging.png){width=50%}
+
+Only a small bite is pressed at a time, so a modest machine can forge a long bar. As the thickness falls from $h_0$ to $h_1$ the bar gets longer and also **spreads**:
+
+$$
+S=\frac{\ln(w_1/w_0)}{\ln(h_0/h_1)},\qquad 1-S=\frac{\ln(l_1/l_0)}{\ln(h_0/h_1)}
+$$
+
+The two add to 1 because the volume is constant. $S=1$ means all spread and $S=0$ all elongation.
+
+$S$ depends mainly on the **bite ratio** $b/w_0$. Dieter (577) gives the first expression below and Bhaduri (477) the second, both for the experiments of Tomlinson and Stringer:
+
+$$
+S=\frac{b/w_0}{1+b/w_0}\qquad\text{or}\qquad S=0.14+0.36\frac b{w_0}-0.054\left(\frac b{w_0}\right)^2
+$$
+
+So a **narrow bite elongates** and a **wide bite spreads**. Practical limits (Dieter 577):
+
+- $h_0/h_1\le1.3$ per pass, or **laps** form at the step;
+- $b/h\ge\frac13$, or the centre is not worked.
+
+# Die drop (closed-die) forging {#sec-closed}
+
+**Q 17-2a: What is die drop forging?** It is forging in **closed, matching dies** fixed to the tup and anvil of a drop hammer. The heated stock is struck until it fills the cavity between the dies. Shaped dies replace the flat tools of smith forging, so complex parts can be made in large numbers and to close dimensions. The dies usually have several impressions, which the work passes through in turn.
+
+## The impressions {#sec-impressions}
+
+**Q 16 CT, 17 CT, 18-3a: Discuss the different impressions (operations) in die drop forging (4–5 marks).**
+
+![A die with several impressions, and the stock after each. Forging slides, slide 21 (course slides).](../images/02-forging/impressions.png){width=55%}
+
+| Step | Purpose |
+|---|---|
+| 1. **Fullering** | Reduces the section of part of the stock and lengthens it. Moves metal away from the middle |
+| 2. **Edging** (preform) | Gathers the right amount of metal at each section. The teacher calls it the most important step |
+| 3. **Bending** | Only for curved parts. Done after edging; improves the grain flow |
+| 4. **Blocking** (semi-finishing) | Brings the work close to the final shape, with large radii. No flash in the teacher's scheme. Usually the **greatest change of shape**, which spares the finishing die (Dieter 566) |
+| 5. **Finishing** | Gives the exact shape. Excess metal comes out as **flash**, which shows that the cavity is full |
+| 6. **Trimming** | Cuts off the flash in a separate die |
+
+: Merged, "Die drop forging"; Dieter 566; Bhaduri 478. {tbl-colwidths="[28,72]"}
+
+Example: a connecting rod goes through all of these. Several steps are used because metal does not flow easily into deep or sharp corners in one blow. A gradual change of shape avoids laps and lowers the load and die wear.
+
+**Preform rules** (Dieter 578–580)
+
+1. Area at each section = finished area + flash.
+2. Concave radii larger than on the finished part.
+3. Section **higher and narrower** than the final one, so that the metal fills by *upsetting* (easy) and not by *extrusion* (hard).
+
+## Flash {#sec-flash}
+
+![Flash and gutter. Part of the course book's Fig. 15, p. 15.](../images/02-forging/flash-gutter.png){width=42%}
+
+**Flash does two jobs** (Dieter 566):
+
+1. It is a **safety valve** for the excess metal.
+2. It **controls the escape of metal**. The flash is thin and wide, so it has a high friction hill, and it cools quickly. Squeezing metal out through it becomes harder than filling the last corner of the die, so the cavity fills.
+
+The flash passes through the narrow **land** and then opens into the **gutter**, which stops a wide flash from forming and overloading the die.
+
+| Forging pressure rises when | Because |
+|---|---|
+| the flash is **thinner** | higher $a/h$, faster cooling |
+| the flash land is **wider** | more friction |
+
+Typical values: thickness 3% of the maximum forging thickness, and land 2–5 times the flash thickness (Kalpakjian 404).
+
+![Load against stroke. Redrawn from the course book's Fig. 16, p. 16.](../images/02-forging/load-stroke.svg){width=62%}
+
+- **To $P_1$:** the cavity is mostly filled at low load, and flash begins.
+- **$P_1$ to $P_2$:** load rises sharply as the corners fill. At $P_2$ the cavity is full.
+- **$P_2$ to $P_3$:** the dies close to size. All the flow is now in the flash.
+
+The area under the curve is the forging energy.
+
+## Designing the finisher die {#sec-finisher}
+
+**Q 20-5b (second part): Explain how a finisher die should be designed.**
+
+The finisher is designed **first**, and the blocker and preforms are worked out backwards from it.
+
+1. **Start from the drawing** of the machined part. Add machining allowance and simplify details that are hard to forge. Note the material.
+2. **Parting line:** at the largest section and, if possible, in one plane, to avoid side thrust (Kalpakjian 404).
+3. **Draft:** taper on the walls so that the part comes out. External 3–5°, internal 7–10°. The internal angle is larger because the forging shrinks *onto* the inner projections as it cools (Kalpakjian 404).
+4. **Radii:** as large as the design allows. Sharp corners cause cold shuts, die wear and die cracking.
+5. **Flash and gutter:** a compromise. Thin and wide enough to fill the die, but not so much that the die breaks by fatigue.
+6. **Estimate load and stress,** by the slab method or FEM, and keep them below the limits of the die and machine. Place the cavities around the **centre of loading** to avoid tilting the ram.
+7. **Die material:** strong and tough when hot, hardenable, and resistant to wear and to mechanical and thermal shock. Usually Cr–Ni–Mo–V die steel (Kalpakjian 405).
+
+![Rib, web and draft angle. Thin webs and tall ribs are the hardest to fill, because they cool fast and have much friction surface. Dieter Fig. 16-4, p. 567.](../images/02-forging/dieter-16-4-rib-web.jpg){width=38%}
+
+## Estimating the load
+
+$$
+F=C\,\sigma_fA
+$$
+
+$A$ is the projected area *including the flash*, and $C$ allows for friction and complexity (Kalpakjian 394–396):
+
+| Shape | $C$ |
+|---|---|
+| Simple, no flash | 3–5 |
+| Simple, with flash | 5–8 |
+| Complex, with flash | 8–12 |
+
+# Upset forging {#sec-upset}
+
+**Upset forging** (heading) gathers metal at the end of a bar to form a head: bolts, rivets, valves, nails. The bar is gripped in split dies and a heading tool strikes its free end.
+
+## The three rules {#sec-rules}
+
+**Q 17-2a, 20-5b: Write down the fundamental rules for designing parts in upset forging (1½–3 marks).**
+
+The danger is **buckling** of the free length. $L$ is the unsupported length, $d$ the bar diameter and $D$ the die cavity diameter.
+
+1. **Free upsetting:** $L\le3d$ can be upset in one blow.
+2. **Longer bars, $L>3d$:** possible in one blow only inside a die cavity with $D\le1.5d$. The wall then stops the bar from bending far.
+3. **If $L>3d$ and $D\le1.5d$,** the length *beyond the face of the die* must be at most $d$.
+
+![Rule 1 (left) and rule 2 (right). Forging slides, slides 23–24 (course slides).](../images/02-forging/upset-rules-1-2.png){width=75%}
+
+::: {.callout-note title="Sources disagree on rule 3"}
+The slides and lecture notes say $1.5d$ beyond the die. The course book (p. 13) and Bhaduri (467) say $d$. The textbook value is used here. Write $1.5d$ if your answer has to match the slides, and name the source if there is room.
+:::
+
+Practice is stricter than rule 1. Schuler (477) limits $h_0/d_0$ to 2.3 for one stroke, 4.5 for two and 8.0 for three. Huda (106) plans two operations once the ratio passes 2.
+
+# Grain flow {#sec-flow}
+
+## What it is and why it matters {#sec-grainflow}
+
+**Q 19-5a: Importance of grain flow in forged components, and its effect on mechanical properties (3 marks).**
+
+**Grain flow** (fibre structure) is the lining up of inclusions, second phases and segregation along the direction of greatest deformation. It is seen as flow lines on an etched section. All wrought metals have it. It is **not** a defect.
+
+![Left: grain flow in cast, machined and forged parts. Centre: bolts. Right: an etched forging. Forging slides, slide 41 (course slides).](../images/02-forging/grain-flow.png)
+
+**Effect on properties**
+
+- **Along the fibres:** high ductility, toughness and fatigue strength.
+- **Across the fibres:** these are lower, because the inclusions lie flat across the load and act as crack starters.
+- **Yield and tensile strength hardly change** with direction. Dieter (323) found no such variation in a 4340 steel forging, while reduction of area fell sharply.
+
+![Reduction of area against the angle between the specimen and the forging direction, 4340 steel. Dieter Fig. 8-31, p. 323.](../images/02-forging/dieter-8-31-fibre.jpg){width=48%}
+
+**Why it is important**
+
+- Fibres that follow the contour lie along the main stress, so the strength is where it is needed.
+- Where fibres meet the surface end-on (**end grains**), the surface is attacked more easily by corrosion and becomes rough, which raises stress (Kalpakjian 403). Good die design avoids this.
+- Too much deformation in one direction makes the transverse properties poor. Reduction is often limited to 50–70% (Dieter 583).
+
+::: {.callout-note title="Sources differ"}
+The teacher's notes say that *strength* and toughness are greater along the fibres. Dieter's data show the effect mainly in **ductility**, and Bhaduri (511) adds impact and fatigue properties. In the exam, name ductility, toughness and fatigue strength first.
+:::
+
+## Fibre control as forging's main advantage {#sec-fibre}
+
+**Q 18-8b: "The control of the fibre flow is the principal advantage of forging over all other working processes." Evaluate (4 marks).**
+
+**For the statement**
+
+- Rolling, drawing and extrusion have essentially **one axis** of deformation. Their fibres run straight along the product.
+- Forging can move metal in **several directions**, by choosing the sequence of fullering, edging, bending and finishing. The fibres can be made to follow a crankshaft, a hook or a bolt head.
+- Service stress is usually triaxial with one large component. Lining the fibres up with it uses the metal efficiently. An isotropic part has strength to spare in the other directions.
+- Casting has no fibres, and machining cuts through them.
+
+**Limits**
+
+- It works only if the die and preform are well designed. Poor design gives *improper grain flow*, which is a defect.
+- The transverse direction stays weaker, so the gain is lost if the load direction is not known.
+- Forging has other real advantages: closing pores, refining grains, and saving metal. Cross rolling also gives some control.
+
+**Verdict:** the statement is justified. Other processes also refine grains and close pores, but only forging can direct the fibres in three dimensions.
+
+## Why a forged crane hook performs so well {#sec-hook}
+
+**Q 20 CT: "Forged crank hook shows excellent performance." Justify (3 marks).** ("Crank" is printed for "crane".)
+
+![Grain flow in forged and machined parts and a hook. Forging slides, slide 42 (course slides).](../images/02-forging/grain-flow-bolt-hook.png)
+
+1. A loaded hook is bent and pulled at once. The **inner side is in tension**, and the stress is three-dimensional.
+2. In a forged hook the fibres are bent **around the curve**, so they lie along this tension. A crack would have to cut across them.
+3. In a hook cut from plate, the fibres run straight and come out at the curved surface. Cracks can start there and run *between* the fibres.
+4. Forging also closes pores and refines the grains, which gives the toughness and fatigue strength that repeated, sudden loads need.
+
+## Why a forged bolt is stronger than a machined one {#sec-bolt}
+
+**Q 17 CT (2 marks).**
+
+- **Forged:** the head is upset, so the fibres turn and follow the contour from shank to head. They are not cut.
+- **Machined:** the head is left by cutting away a thicker bar, so the fibres are cut and end at the surface under the head. That is where the head shears off.
+- Machining marks and sharp corners concentrate stress. Cold heading also strain hardens the metal.
+
+# Friction in forging
+
+## Effects of friction {#sec-friction}
+
+**Q 17-2b, 17 CT, 20B-6c: Discuss the effects of friction on forging.**
+
+![Barrelling in open-die forging. Redrawn from the course book's Fig. 23, p. 23.](../images/02-forging/barrelling.svg){width=75%}
+
+1. **Barrelling.** Friction holds the faces while the middle spreads. Hot work between cold dies barrels even more, because the chilled faces are stronger (Kalpakjian 391).
+2. **Redundant work.** The deformation is no longer uniform, so it needs extra energy.
+3. **Higher pressure and load.** The pressure climbs from the edge to the centre: the friction hill.
+4. **Cracks.** Bulging causes circumferential tension and internal cracks. Sticking friction can shear the metal below the surface.
+5. **Die wear** and heating.
+6. **A useful effect:** friction in the flash holds the metal back so that the die fills.
+
+**To reduce it:** use a lubricant, smooth or heated dies, or concave dies. A lubricant also insulates the work from the cold die and helps it release (Kalpakjian 405).
+
+## Sliding or sticking
+
+| | Sliding (Coulomb) | Sticking |
+|---|---|---|
+| Friction stress | $\tau=\mu P$ | $\tau=k$ |
+| Condition | $\mu P<k$ | $\mu P$ would exceed $k$; always so when $\mu\ge0.5$ |
+| At the surface | Metal slides on the die | Metal stays still, and shear takes place inside it |
+| Typical of | Cold working, lubricated | Hot working |
+
+: {tbl-colwidths="[22,36,42]"}
+
+**Why 0.5?** The friction stress can never exceed $k$. The pressure is at least $2k$, so $\mu P=k$ needs $\mu$ of no more than $k/2k=0.5$.
+
+Dieter (542) gives 0.577. That is for a *cylinder* with the von Mises criterion, where $P\ge\sigma_0$ and $k=\sigma_0/\sqrt3$. The teacher uses 0.5.
+
+## The slab: equilibrium and yield {#sec-slab}
+
+**Q 20-5a, 20 CT: these steps start every friction hill derivation.**
+
+A strip of thickness $h$, width $2a$ and length $l$ is pressed in **plane strain** ($l$ does not change).
+
+**Assumptions:** uniform deformation with no barrelling; $P$ constant through the thickness; $P$ and $Q$ principal stresses; no strain hardening.
+
+![Forces on a vertical element of width $dx$. Redrawn from the course book's Fig. 25, p. 24.](../images/02-forging/friction-element.svg){width=72%}
+
+**Equilibrium.** $Q$ is the horizontal stress. The metal flows outwards, so friction $\tau$ acts **inwards** on the top and bottom faces. Measuring $x$ outwards from the centre:
+
+$$
+Qhl-(Q+dQ)hl-2\tau\,l\,dx=0 \quad\Rightarrow\quad \frac{dQ}{dx}=-\frac{2\tau}{h}\tag{1}
+$$
+
+**Yield.** $P$ is the largest and $Q$ the smallest compressive stress:
+
+$$
+P-Q=2k=\text{constant}\quad\Rightarrow\quad dP=dQ
+$$
+
+Put this into (1):
+
+$$
+\boxed{\frac{dP}{dx}=-\frac{2\tau}{h}}\tag{2}
+$$
+
+**Boundary condition.** The edge $x=a$ is free, so $Q=0$ and $P=2k$.
+
+(Here $Q$ is on the inner face and $Q+dQ$ on the outer one. The figure labels them the other way round. The result is the same: $Q$ falls towards the edge.)
+
+## Sticking friction {#sec-sticking}
+
+**Q 17 CT, 18-3b, 18 CT, 20-5a, 20 CT: Derive the friction hill for sticking friction (5–10 marks).** Write @sec-slab first, then:
+
+Put $\tau=k$ into (2) and integrate:
+
+$$
+\int dP=-\frac{2k}{h}\int dx\quad\Rightarrow\quad P=-\frac{2kx}{h}+C
+$$
+
+At $x=a$, $P=2k$, so $C=2k+\dfrac{2ka}{h}$. Then
+
+$$
+\boxed{P=2k\left(1+\frac{a-x}{h}\right)}\tag{3}
+$$
+
+- **Edge:** $P_{min}=2k$
+- **Centre:** $P_{max}=2k\left(1+\dfrac ah\right)$
+- **Mean:** the sides are straight, so the mean is halfway:
+
+$$
+\boxed{\bar P=2k\left(1+\frac{a}{2h}\right)}\tag{4}
+$$
+
+- **Load:** $F=\bar P\,(2a\,l)$
+
+![Friction hills for $a/h=4$. The lower band is homogeneous deformation and the part above it is friction. After the course book's Fig. 26 and the teacher's *Friction Derivation*, pp. 2–4.](../images/02-forging/friction-hills.svg)
+
+Dieter's (16-14) and (16-15) on p. 574 are the same, with $\sigma_0'=2k=1.155\,\sigma_0$.
+
+[**How friction changes the pressure distribution (Q 20-5a).**]{#sec-pressure} Without friction, $P=2k$ everywhere. With friction it rises towards the centre: exponentially for sliding and in a straight line for sticking. The edge value does not change. The rise is steeper for a larger $\mu$ and a larger $a/h$.
+
+## Sliding friction {#sec-sliding}
+
+**Q 16-3b: Prove that $P_{mean}=\left(1+\dfrac{\mu a}{h}\right)$ (5 marks).** As printed, this is the mean pressure *divided by the yield stress*. Write @sec-slab first, then:
+
+Put $\tau=\mu P$ into (2):
+
+$$
+\int\frac{dP}{P}=-\frac{2\mu}{h}\int dx\quad\Rightarrow\quad\ln P=-\frac{2\mu x}{h}+C
+$$
+
+At $x=a$, $P=2k$, so $C=\ln 2k+\dfrac{2\mu a}{h}$ and
+
+$$
+\boxed{P=2k\exp\left[\frac{2\mu(a-x)}{h}\right]}\tag{5}
+$$
+
+For small $\mu$, $e^y\approx1+y$:
+
+$$
+P\approx2k\left[1+\frac{2\mu(a-x)}{h}\right]\tag{6}
+$$
+
+So $P_{min}=2k$ at the edge, and $P_{max}=2k\left(1+\dfrac{2\mu a}{h}\right)$ at the centre. The sides of (6) are straight, so
+
+$$
+\bar P=\frac{P_{min}+P_{max}}2\quad\Rightarrow\quad\boxed{\frac{\bar P}{2k}=1+\frac{\mu a}{h}}\tag{7}
+$$
+
+**How good is the approximation?** Averaging (5) exactly gives (Dieter 573)
+
+$$
+\frac{\bar P}{2k}=\frac{e^{2\mu a/h}-1}{2\mu a/h}
+$$
+
+| $a/h$ | (7), $\mu=0.1$ | Exact, $\mu=0.1$ | Sticking, (4) |
+|---:|---:|---:|---:|
+| 1 | 1.10 | 1.11 | 1.5 |
+| 2 | 1.20 | 1.23 | 2.0 |
+| 4 | 1.40 | 1.53 | 3.0 |
+| 8 | 1.80 | 2.47 | 5.0 |
+
+: Mean pressure over $2k$, calculated from the formulas. Equation (7) is poor for thin, wide pieces.
+
+## Sliding at the edge, sticking in the middle {#sec-mixed}
+
+Often both occur. Near the edge $P$ is low and the metal slides. Further in, $\mu P$ reaches $k$ and it sticks. Setting $\mu P=k$ in (5) gives the boundary (Dieter 574):
+
+$$
+x_1=a-\frac{h}{2\mu}\ln\frac1{2\mu}
+$$
+
+The metal slides for $x>x_1$ and sticks for $x<x_1$. If $x_1\le0$, it slides everywhere. If $\mu\ge0.5$, it sticks everywhere.
+
+**Worked example (Dieter 574–575).** A lead block 25 × 25 × 150 mm is pressed to 6.25 × 100 × 150 mm. $\sigma_0=6.9$ MPa and $\mu=0.25$. Find the load.
+
+*The 150 mm side does not change, so this is plane strain:* $2k=1.155\times6.9=7.97$ MPa, $a=50$ mm, $h=6.25$ mm.
+
+$$
+x_1=50-\frac{6.25}{0.5}\ln2=41.3\ \text{mm}
+$$
+
+It sticks over the inner 41.3 mm of the 50 mm half width, so use sticking friction for the whole piece:
+
+$$
+\bar P=7.97\left(1+\frac{50}{2\times6.25}\right)=39.8\ \text{MPa},\qquad F=39.8\times100\times150=\mathbf{597\ kN}
+$$
+
+![The true hill for this example: sliding at the edges and sticking in the middle. Calculated from equations (2) and (5).](../images/02-forging/mixed-friction-hill.svg){width=72%}
+
+Adding the two zones of this hill gives 554 kN, so full sticking overestimates the load by about 8%. Using the sliding formula to the centre would give a false peak of 435 MPa.
+
+## Cylindrical billet {#sec-disk}
+
+**Q 19-5b: A cylindrical billet is forged between flat dies. Derive the forging load for sticking friction by slab analysis (5 marks).**
+
+The teacher's notes derive the strip only. For a cylinder of radius $a$ the slab is a **sector of a ring**. The steps are Dieter's (540–542) and Bhaduri's (499–503).
+
+![Element of a flat disk, of angle $d\theta$ and width $dr$.](../images/02-forging/disk-element.svg){width=85%}
+
+**1. Radial equilibrium**, with compression positive and friction $\tau$ acting inwards on two faces:
+
+$$
+\sigma_rh\,r\,d\theta-(\sigma_r+d\sigma_r)h(r+dr)\,d\theta+2\sigma_\theta h\,dr\sin\frac{d\theta}2-2\tau r\,d\theta\,dr=0
+$$
+
+Use $\sin\frac{d\theta}2\approx\frac{d\theta}2$, drop the product of small terms, and divide by $d\theta$:
+
+$$
+-\sigma_rh\,dr-hr\,d\sigma_r+\sigma_\theta h\,dr-2\tau r\,dr=0
+$$
+
+**2. Symmetry.** The radial and hoop strains are equal, so $\sigma_\theta=\sigma_r$. Two terms cancel:
+
+$$
+\frac{d\sigma_r}{dr}=-\frac{2\tau}{h}
+$$
+
+**3. Yield.** With two equal stresses, von Mises and Tresca both give $P-\sigma_r=\sigma_0$, so $dP=d\sigma_r$. Use $\sigma_0$ here, *not* $1.155\,\sigma_0$, because this is not plane strain.
+
+**4. Sticking friction**, $\tau=k$. Integrate, with $P=\sigma_0$ at $r=a$:
+
+$$
+P=\sigma_0+\frac{2k}{h}(a-r)
+$$
+
+**5. Load.** Each ring has area $2\pi r\,dr$:
+
+$$
+F=\int_0^a P\,2\pi r\,dr=\pi a^2\left(\sigma_0+\frac{2ka}{3h}\right)
+$$
+
+| | Tresca, $k=\sigma_0/2$ | Von Mises, $k=\sigma_0/\sqrt3$ |
+|---|---|---|
+| Pressure | $P=\sigma_0\left[1+\dfrac{a-r}{h}\right]$ | $P=\sigma_0\left[1+\dfrac{2(a-r)}{\sqrt3\,h}\right]$ |
+| **Load** | $\boxed{F=\pi a^2\sigma_0\left(1+\dfrac{a}{3h}\right)}$ | $\boxed{F=\pi a^2\sigma_0\left(1+\dfrac{2a}{3\sqrt3\,h}\right)}$ |
+
+: {tbl-colwidths="[16,40,44]"}
+
+Tresca matches the teacher's $k=\sigma_0/2$. Von Mises is the textbook form (Bhaduri 503). State which one you use.
+
+The mean is **not** halfway up the hill here. The peak covers only a small area, so the friction term is a third of its peak value, and not half as in the strip.
+
+**Sliding friction** gives $P=\sigma_0\,e^{2\mu(a-r)/h}$, and for small $\mu$ the load is (Kalpakjian 392)
+
+$$
+F=\pi a^2\sigma_0\left(1+\frac{2\mu a}{3h}\right)
+$$
+
+## The shape factor $K_f$ {#sec-kf}
+
+For upsetting problems the teacher uses
+
+$$
+\boxed{F=K_fY_fA},\qquad K_f=1+\frac{0.4\mu D}{h},\qquad Y_f=K\varepsilon^n,\qquad\varepsilon=\ln\frac{h_0}h
+$$
+
+This is the sliding formula above with a slightly larger constant: $\dfrac{2\mu a}{3h}=\dfrac{0.33\mu D}h$. The extra allows for barrelling. In hot work $n=0$, so $Y_f$ is the yield stress.
+
+## What the friction hill tells us {#sec-significance}
+
+**Q 17-2b, 18 CT, 19-6b, 20B-6c, 20 CT: What does the friction hill represent, and what is its significance? (2–3 marks)**
+
+The **friction hill** is the curve of die pressure across the contact, lowest at the edges and highest at the centre.
+
+1. **It gives the load.** The area under the curve is the forging load per unit length. The mean height is $\bar P$.
+2. **It separates the work.** The part below $2k$ is needed for deformation itself. The part above is spent on friction and can be reduced by lubrication.
+3. **It shows the effect of shape.** The height depends on $a/h$, so **thin, wide pieces need very high loads**. This sets a practical limit on how thin a section can be forged.
+4. **It shows where the die is most stressed:** at the centre. This guides die design and machine choice.
+5. **It explains die filling.** A thin flash has a large $a/h$, so its hill blocks the escape of metal.
+6. **It locates the neutral plane.** Metal flows outwards on both sides of the peak.
+
+![Mean pressure on a disk against $a/h$ for different $\mu$. Dieter Fig. 15-23, p. 541.](../images/02-forging/dieter-15-23-mean-pressure.jpg){width=52%}
+
+## Friction hill in forging and in rolling {#sec-hillcompare}
+
+**Q 19-6b: Differentiate the friction hill for forging and rolling.**
+
+| | Forging | Rolling |
+|---|---|---|
+| Contact | Flat dies, width $2a$ | Arc of contact, $L_p=\sqrt{R\,\Delta h}$ |
+| Peak | At the **centre** | At the **neutral point**, which can be anywhere in the arc |
+| Shape | Symmetrical | Not symmetrical |
+| Edge pressures | Equal, $2k$ | Higher at the exit than at the entry, because the metal work hardens on the way |
+| Direction of friction | Inwards from both edges | Forwards before the neutral point, backwards after it |
+| Changed by | $\mu$, $a/h$ | $\mu$, $L_p/\bar h$, and also **front and back tension** |
+| Thickness | The same across the contact | Falls from entry to exit |
+| $\bar P$, sliding | $2k\left(1+\dfrac{\mu a}{h}\right)$ | $2k\left(1+\dfrac{\mu L_p}{2\bar h}\right)$ |
+| $\bar P$, sticking | $2k\left(1+\dfrac{a}{2h}\right)$ | $2k\left(1+\dfrac{L_p}{4\bar h}\right)$ |
+
+: Merged, "What the friction hill tells us", and the [merged rolling notes](../merged/03-rolling.qmd#the-friction-hill). $\bar h$ is the mean thickness. {tbl-colwidths="[20,36,44]"}
+
+The formulas are the same if $2a$ is replaced by $L_p$.
+
+# Forging defects {#sec-defects}
+
+**Q 16 CT: Discuss the forging defects with causes and remedies (5 marks).**
+
+![(a) Cracking at the flash, (b) cold shut, (c) internal cracks from secondary tension. Dieter Fig. 16-11, p. 582.](../images/02-forging/dieter-16-11-defects.jpg){width=62%}
+
+| Defect | Cause | Remedy |
+|---|---|---|
+| **Incomplete penetration:** cast structure left in the core | Light, rapid blows | Use a press; slower, heavier working |
+| **Surface cracking** | Surface worked too cold; hot shortness | See @sec-surface |
+| **Cracking at the flash:** runs into the part on trimming | Flash too thin | See @sec-flashcrack |
+| **Cold shut (fold, lap)** | Metal folds on itself without welding | See @sec-coldshut |
+| **Scale pockets, underfill** | Loose scale or lubricant in die recesses; too little or too cold metal | Descale; correct stock volume and temperature |
+| **Internal cracks** | Circumferential tension from barrelling | Lubricate; concave dies; closed dies |
+| **Buckling** | Free length too long in upsetting | Follow @sec-rules |
+| **Flakes:** small cracks at the centre of large forgings | Hydrogen in the steel together with residual stress from fast cooling (Dieter 585) | Cool very slowly, in ash or a furnace; vacuum-degassed steel |
+| **Residual stress, warping** | Uneven deformation or cooling; quenching | Slow, even cooling; stress relief |
+| **Die shift** | Die halves out of line | Align the dies |
+| **Improper grain flow** | Poor die design | Redesign the preform or die |
+
+: Merged, "Forging defects"; Dieter 581–585; Bhaduri 508–511. {tbl-colwidths="[32,34,34]"}
+
+Incomplete penetration is found by **macroetching** a cross-section.
+
+## Surface cracking {#sec-surface}
+
+**Q 17-2d, 17 CT: Causes and remedies of surface cracking (2 marks).**
+
+| Cause | Remedy |
+|---|---|
+| Too much surface working at **too low a temperature** | Raise the forging temperature; reheat between steps; heat the dies |
+| **Hot shortness:** sulfur from the furnace gas or the steel forms low-melting FeS at the grain boundaries | Low-sulfur fuel and steel; enough Mn to tie up the sulfur as MnS |
+| Steep **temperature difference** between surface and centre (Bhaduri 509) | Heat and cool slowly and evenly |
+| **Sticking friction**, with high shear at the surface | Lubricate |
+| Surface flaws already in the stock | Clean and condition the stock |
+
+: {tbl-colwidths="[52,48]"}
+
+The manganese remedy is standard steelmaking practice and is not in the forging chapters. The course notes say only "control sulfur".
+
+## Cracking at the flash {#sec-flashcrack}
+
+The crack runs from the flash into the body when the flash is trimmed. It is more common when the flash is thin compared with the forging.
+
+**Remedies** (Dieter 582): thicker flash; move the flash to a less critical region; **trim hot**; or stress relieve before cold trimming.
+
+## Cold shut {#sec-coldshut}
+
+**Q 16-2b(iii), 17 CT, 18 CT: What is a cold shut? Causes and remedies (2–3 marks).**
+
+A **cold shut** (fold or lap) is a surface discontinuity formed when two surfaces of metal **fold against each other without welding completely**. It looks like a fine crack and acts as a stress raiser, so it can start fatigue cracks.
+
+![Cold shuts in forged parts. Forging slides, slide 51 (course slides); right: course book Fig. 33.](../images/02-forging/cold-shut.jpg){width=60%}
+
+**Causes** (Dieter 582; Bhaduri 510)
+
+- **Die radius too small:** metal shoots past a sharp corner, then folds back as the cavity fills. This is the most common cause.
+- Metal chilled by the die, so that it cannot weld.
+- Oxide or scale on the meeting surfaces.
+- High friction.
+- A fin from one step pressed into the surface by the next.
+
+**Prevention**
+
+- Larger fillet and corner radii.
+- Better preform, so that the metal keeps flowing in one direction.
+- Correct forging temperature, heated dies, descaled stock and good lubrication.
+- In cogging, keep $h_0/h_1\le1.3$.
+
+**Removing one that has formed.** It is a surface defect, so a shallow cold shut can be ground or machined out if the allowance permits. Otherwise the part is scrapped. (This is general practice; the sources give only prevention.)
+
+## Orange peel {#sec-orange}
+
+**Q 20B-8c(i): Short note on orange peel in forging (2 marks).**
+
+**Orange peel** is a rough, pebbled surface on regions that have been heavily deformed.
+
+- **Cause:** **coarse grains.** Each grain deforms by a different amount according to its orientation, so the grains stand out in relief (Dieter 676).
+- **Where:** on *free* surfaces, such as the bulged side of an upset cylinder. Surfaces pressed against the die are smoothed by it. It also appears in bulk deformation, not only in sheet (Kalpakjian 76).
+- **Worse with** larger grains and larger strain.
+- **Remedy:** fine-grained stock. Avoid overheating and long soaking, which make the grains grow.
+- **Effect:** mainly appearance and finish.
+
+The course notes cover it under sheet metal only ([merged notes](../merged/06-sheet-metal.qmd#orange-peel)).
+
+# Solved past problems {#sec-problems}
+
+**Method for a cylinder**
+
+1. Volume is constant: $V=\frac\pi4D_0^2h_0$, so $A=V/h$ and $D=\sqrt{4A/\pi}$.
+2. $\varepsilon=\ln(h_0/h)$ and $Y_f=K\varepsilon^n$ (hot: $Y_f$ = yield stress).
+3. $K_f=1+0.4\mu D/h$, with $D$ and $h$ **at that moment**.
+4. $F=K_fY_fA$. The maximum is at the end of the stroke.
+
+## Warm upsetting, 50 × 45 mm {#sec-p-16}
+
+**Q 16-3c. $D_0$ = 50 mm, $h_0$ = 45 mm, final height 25 mm, $\mu$ = 0.20, yield strength 280 MPa, $K$ = 600 MPa, $n$ = 0.12. Find the force (a) at yield (strain 0.002) and (b) at a height of 35 mm.**
+
+$$
+V=\frac\pi4(50)^2(45)=88\,357\ \text{mm}^3
+$$
+
+**(a)** $h=45-0.002(45)=44.91$ mm, $A=1967$ mm², $D=50.05$ mm.
+
+$$
+Y_f=600(0.002)^{0.12}=284.7\ \text{MPa},\qquad K_f=1+\frac{0.4(0.2)(50.05)}{44.91}=1.089
+$$
+
+$$
+F=1.089\times284.7\times1967=\mathbf{610\ kN}
+$$
+
+With the given yield strength, 280 MPa, it is 600 kN. The course book's solution uses $K\varepsilon^n$.
+
+**(b)** $h=35$ mm:
+
+$$
+\varepsilon=\ln\frac{45}{35}=0.2513,\quad Y_f=600(0.2513)^{0.12}=508.4\ \text{MPa},\quad A=2524\ \text{mm}^2,\quad D=56.7\ \text{mm}
+$$
+
+$$
+K_f=1+\frac{0.08(56.7)}{35}=1.130,\qquad F=1.130\times508.4\times2524=\mathbf{1450\ kN}
+$$
+
+(At the final height of 25 mm the same steps give 2417 kN.)
+
+## Warm upsetting at yield, 45 × 38 mm {#sec-p-18}
+
+**Q 18-3c. $D_0$ = 45 mm, $h_0$ = 38 mm, final height 23 mm. Find the force just at yield, where the strain is 0.0025. $\mu$ = 0.20, yield strength 285 MPa, $K$ = 600 MPa, $n$ = 0.12.**
+
+$$
+V=\frac\pi4(45)^2(38)=60\,436\ \text{mm}^3,\qquad h=38(1-0.0025)=37.905\ \text{mm}
+$$
+
+$$
+A=\frac{60\,436}{37.905}=1594\ \text{mm}^2,\qquad D=45.06\ \text{mm},\qquad K_f=1+\frac{0.08(45.06)}{37.905}=1.095
+$$
+
+$$
+Y_f=600(0.0025)^{0.12}=292.4\ \text{MPa}\quad\Rightarrow\quad F=1.095\times292.4\times1594=\mathbf{511\ kN}
+$$
+
+Using the given yield strength, 285 MPa, gives 498 kN. Either is acceptable if you say which you used.
+
+## Hot upsetting, 30 × 50 mm {#sec-p-hot}
+
+**Q 16 CT. $D_0$ = 30 mm, $h_0$ = 50 mm, upset to 45 mm diameter. Yield stress 90 MPa, $\mu$ = 0.40. Find (a) the final height and (b) the maximum force.**
+
+$$
+h_f=50\left(\frac{30}{45}\right)^2=\mathbf{22.2\ mm}
+$$
+
+Hot work, so $n=0$ and $Y_f=90$ MPa. The force is greatest at the end:
+
+$$
+A_f=\frac\pi4(45)^2=1590\ \text{mm}^2,\qquad K_f=1+\frac{0.4(0.4)(45)}{22.2}=1.324
+$$
+
+$$
+F=1.324\times90\times1590=\mathbf{189.5\ kN}
+$$
+
+## Perfectly plastic billet with barrelling {#sec-p-19}
+
+**Q 19-5c. $h_0$ = 60 mm, $D_0$ = 80 mm, final height 30 mm. Perfectly plastic, strength coefficient 180 MPa, $\mu$ = 0.20. Find the forging force.**
+
+Perfectly plastic means $n=0$, so $Y_f=K=180$ MPa at any strain.
+
+$$
+D=80\sqrt{\frac{60}{30}}=113.1\ \text{mm},\qquad A=\frac\pi4(113.1)^2=10\,053\ \text{mm}^2
+$$
+
+$$
+K_f=1+\frac{0.4(0.2)(113.1)}{30}=1.302,\qquad F=1.302\times180\times10\,053=\mathbf{2.36\ MN}
+$$
+
+Kalpakjian's formula, $1+2\mu a/3h$, gives 2.26 MN. The shape factor allows for barrelling, which the question mentions, so use $K_f$.
+
+## Cold heading a nail, 600 MPa {#sec-p-nail1}
+
+**Q 18 CT. $K$ = 600 MPa, $n$ = 0.22, $\mu$ = 0.14. Wire 5 mm; head 9.5 mm in diameter and 1.6 mm thick; nail 120 mm long. Find (a) the length of stock that must project and (b) the maximum punch force.**
+
+**(a)** Volume of stock = volume of head:
+
+$$
+h_0=1.6\left(\frac{9.5}{5}\right)^2=\mathbf{5.78\ mm}
+$$
+
+This is $1.16d$, well inside rule 1, so it does not buckle.
+
+**(b)** At the end of the stroke:
+
+$$
+\varepsilon=\ln\frac{5.78}{1.6}=1.284,\qquad Y_f=600(1.284)^{0.22}=633.9\ \text{MPa}
+$$
+
+$$
+A=\frac\pi4(9.5)^2=70.9\ \text{mm}^2,\qquad K_f=1+\frac{0.4(0.14)(9.5)}{1.6}=1.333
+$$
+
+$$
+F=1.333\times633.9\times70.9=\mathbf{59.9\ kN}
+$$
+
+The nail length is not needed.
+
+## Cold heading a nail, 550 MPa {#sec-p-nail2}
+
+**Q 20-5c. $K$ = 550 MPa, $n$ = 0.25, $\mu$ = 0.15. Wire 5 mm; head 9.5 mm in diameter and 1.5 mm thick; nail 115 mm long. Find the force (i) at yield (strain 0.002) and (ii) at the maximum.** (The printed question has words missing; "head" is added here, as in the handwritten note on one copy.)
+
+Projecting length: $h_0=1.5\left(\dfrac{9.5}{5}\right)^2=5.415$ mm.
+
+**(i)** $h=5.415(0.998)=5.404$ mm, $A=19.67$ mm², $D=5.005$ mm.
+
+$$
+Y_f=550(0.002)^{0.25}=116.3\ \text{MPa},\qquad K_f=1+\frac{0.4(0.15)(5.005)}{5.404}=1.056
+$$
+
+$$
+F=1.056\times116.3\times19.67=\mathbf{2.42\ kN}
+$$
+
+**(ii)**
+
+$$
+\varepsilon=\ln\frac{5.415}{1.5}=1.284,\qquad Y_f=550(1.284)^{0.25}=585.4\ \text{MPa},\qquad K_f=1+\frac{0.06(9.5)}{1.5}=1.38
+$$
+
+$$
+F=1.38\times585.4\times70.9=\mathbf{57.3\ kN}
+$$
+
+## Stainless steel cylinder, 40% reduction {#sec-p-304}
+
+**Q 20 CT. 304 stainless steel, 150 mm in diameter and 100 mm high, cold forged to a 40% reduction in height. $\mu$ = 0.2, $n$ = 0.4. Find the force at the end of the stroke.**
+
+The third digit of $K$ cannot be read on the scan ("12?0 MPa"). **1200 MPa is assumed here.**
+
+$$
+h=60\ \text{mm},\qquad A=\frac{\frac\pi4(150)^2(100)}{60}=29\,452\ \text{mm}^2,\qquad D=193.6\ \text{mm}
+$$
+
+$$
+\varepsilon=\ln\frac{100}{60}=0.511,\qquad Y_f=1200(0.511)^{0.4}=917\ \text{MPa},\qquad K_f=1+\frac{0.08(193.6)}{60}=1.258
+$$
+
+$$
+F=1.258\times917\times29\,452=\mathbf{34.0\ MN}
+$$
+
+The force is proportional to $K$, so for another value multiply by $K/1200$. For example, 1270 MPa gives 36.0 MN. The question follows Kalpakjian's Example 14.1 (392–393), whose formula $1+2\mu a/3h$ gives 32.8 MN.
+
+## Long billet: loads at the start and end {#sec-p-billet}
+
+**Q 17-2c, 20B-7c. A 26 m billet is forged from one of 18 m × 0.8 m × 0.3 m. The width stays constant (plane strain). The tool bite is 0.4 m. The yield stress is 50 MN/m² at the start and 150 MN/m² at the end. Calculate and compare the loads.**
+
+**Final thickness**, from constant volume at constant width:
+
+$$
+18\times0.3=26\,h_2\quad\Rightarrow\quad h_2=0.2077\ \text{m}
+$$
+
+**What is $2a$?** It is the contact length in the direction in which the metal *flows*. The width is fixed, so the metal flows along the billet, and the contact in that direction is the bite: $2a=0.4$ m, $a=0.2$ m. The contact area is $0.4\times0.8=0.32$ m².
+
+Hot forging, so friction is **sticking**, and plane strain gives $2k=1.155\,\sigma_0$:
+
+$$
+F=1.155\,\sigma_0\left(1+\frac a{2h}\right)A
+$$
+
+$$
+F_1=1.155\times50\left(1+\frac{0.2}{2\times0.3}\right)(0.32)=\mathbf{24.6\ MN}
+$$
+
+$$
+F_2=1.155\times150\left(1+\frac{0.2}{2\times0.2077}\right)(0.32)=\mathbf{82.1\ MN}
+$$
+
+**Comparison:** the final load is 3.3 times the first. The yield stress is three times higher, and the friction term grows from 1.33 to 1.48 as the billet gets thinner.
+
+::: {.callout-note title="Another method from the October 2026 lecture"}
+The latest lecture notes take $2a$ as the billet *width* ([merged notes, Problem 2](../merged/02-forging.qmd#sec-problem-2)). With $a=0.4$ m this gives $F_1=30.8$ MN and $F_2=108.8$ MN. It treats the metal as flowing across the width, which the question rules out. The bite method is the course book's. Ask which one is expected.
+:::
+
+# Formula sheet
+
+| Quantity | Formula |
+|---|---|
+| Drop hammer, steam hammer | $E=mgH$, $\quad E=(mg+pA)H$ |
+| Blow efficiency | $\eta=\sigma_f\varepsilon V/E$ |
+| Spread and elongation | $S=\dfrac{\ln(w_1/w_0)}{\ln(h_0/h_1)}$, $\quad1-S=\dfrac{\ln(l_1/l_0)}{\ln(h_0/h_1)}$ |
+| Slab equation | $\dfrac{dP}{dx}=-\dfrac{2\tau}h$, $\quad P=2k$ at $x=a$ |
+| Strip, sticking | $P=2k\left(1+\dfrac{a-x}h\right)$, $\quad\bar P=2k\left(1+\dfrac a{2h}\right)$ |
+| Strip, sliding | $P=2k\,e^{2\mu(a-x)/h}$, $\quad\bar P\approx2k\left(1+\dfrac{\mu a}h\right)$ |
+| Sliding–sticking boundary | $x_1=a-\dfrac h{2\mu}\ln\dfrac1{2\mu}$ |
+| Cylinder, sticking | $F=\pi a^2\sigma_0\left(1+\dfrac a{3h}\right)$ (Tresca) |
+| Cylinder, sliding | $F=\pi a^2\sigma_0\left(1+\dfrac{2\mu a}{3h}\right)$ |
+| Upsetting (teacher) | $F=K_fY_fA$, $\quad K_f=1+\dfrac{0.4\mu D}h$ |
+| Closed die | $F=C\sigma_fA$, $\;C$ = 3–12 |
+| Upset rules | $L\le3d$; else $D\le1.5d$, with at most $d$ beyond the die |
+
+: {tbl-colwidths="[32,68]"}
+
+::: {.callout-warning title="Check what a means"}
+The course book and the formula sheet sometimes use $a$ for the **full** width. The sticking mean then reads $2k(1+a/4h)$. It is the same result. See the [table in the merged notes](../merged/02-forging.qmd#sec-a-warning).
+:::
+
+For the course book's own worked problems and its corrections, see the [merged notes](../merged/02-forging.qmd#worked-problems).

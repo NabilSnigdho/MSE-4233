@@ -35,19 +35,19 @@ Fig. Q1(a)
 :::
 
 ::: {#q-17-2a .q}
-[Q.2(a)]{.qn} [03]{.qm} What is die drop forging? Write down the fundamental rules for designing a part in upset forging.
+[Q.2(a)]{.qn} [03]{.qm} [What is die drop forging?](../personal/02-forging.qmd#sec-closed) [Write down the fundamental rules for designing a part in upset forging.](../personal/02-forging.qmd#sec-rules)
 :::
 
 ::: {#q-17-2b .q}
-[(b)]{.qn} [03]{.qm} Discuss the effects of friction on forging? What are the significance of friction hill?
+[(b)]{.qn} [03]{.qm} [Discuss the effects of friction on forging?](../personal/02-forging.qmd#sec-friction) [What are the significance of friction hill?](../personal/02-forging.qmd#sec-significance)
 :::
 
 ::: {#q-17-2c .q}
-[(c)]{.qn} [04]{.qm} A 26 m steel billet was made from a 18 m×0.8 m×0.3 m billet by forging. Calculate and compare the loads required at the commencement and the completion of forging. Assume plain strain condition, so that the width remains constant throughout. The tool bite is 0.4 m and the tensile yield stress of the steel is 50 MN/m^2^ and 150 MN/m^2^ at the start and completion of forging respectively.
+[(c)]{.qn} [04]{.qm} [A 26 m steel billet was made from a 18 m×0.8 m×0.3 m billet by forging. Calculate and compare the loads required at the commencement and the completion of forging. Assume plain strain condition, so that the width remains constant throughout. The tool bite is 0.4 m and the tensile yield stress of the steel is 50 MN/m^2^ and 150 MN/m^2^ at the start and completion of forging respectively.](../personal/02-forging.qmd#sec-p-billet)
 :::
 
 ::: {#q-17-2d .q}
-[(d)]{.qn} [02]{.qm} What are causes and remedies of surface cracking during forging?
+[(d)]{.qn} [02]{.qm} [What are causes and remedies of surface cracking during forging?](../personal/02-forging.qmd#sec-surface)
 :::
 
 ::: {#q-17-3a .q}
@@ -143,19 +143,19 @@ Fig. Q5(a)
 Time:30 Minutes · Marks:20
 
 ::: {#q-17-ct1-1 .q}
-[Q.01]{.qn} [02]{.qm} Why forged bolt is stronger than machined bolt?
+[Q.01]{.qn} [02]{.qm} [Why forged bolt is stronger than machined bolt?](../personal/02-forging.qmd#sec-bolt)
 :::
 
 ::: {#q-17-ct1-2 .q}
-[Q.02]{.qn} [03]{.qm} What are the causes and remedies of cold shut and cracking in forging?
+[Q.02]{.qn} [03]{.qm} [What are the causes and remedies of cold shut](../personal/02-forging.qmd#sec-coldshut) and [cracking in forging?](../personal/02-forging.qmd#sec-surface)
 :::
 
 ::: {#q-17-ct1-3 .q}
-[Q.03]{.qn} [05]{.qm} Discuss different types of operations in die drop forging.
+[Q.03]{.qn} [05]{.qm} [Discuss different types of operations in die drop forging.](../personal/02-forging.qmd#sec-impressions)
 :::
 
 ::: {#q-17-ct1-4 .q}
-[Q.04]{.qn} [10]{.qm} What are the effects of friction in forging? Derive an expression of friction hill for sticking friction.
+[Q.04]{.qn} [10]{.qm} [What are the effects of friction in forging?](../personal/02-forging.qmd#sec-friction) [Derive an expression of friction hill for sticking friction.](../personal/02-forging.qmd#sec-sticking)
 :::
 
 ## Class test 02 {#ct2}

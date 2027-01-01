@@ -84,15 +84,15 @@ Where symbols have their usual meanings.
 ### SECTION-B
 
 ::: {#q-20-5a .q}
-[Q.5(a)]{.qn} [04]{.qm}[CO3]{.qco} Using Slab method, derive the expression of forging pressure for a strip influencing by friction and explain how friction changes pressure distribution across the contact length.
+[Q.5(a)]{.qn} [04]{.qm}[CO3]{.qco} [Using Slab method, derive the expression of forging pressure for a strip influencing by friction](../personal/02-forging.qmd#sec-slab) and [explain how friction changes pressure distribution across the contact length.](../personal/02-forging.qmd#sec-pressure)
 :::
 
 ::: {#q-20-5b .q}
-[(b)]{.qn} [03]{.qm}[CO3]{.qco} Write down the rules of designing parts by upset forging. Explain how a finisher die should be designed.
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} [Write down the rules of designing parts by upset forging.](../personal/02-forging.qmd#sec-rules) [Explain how a finisher die should be designed.](../personal/02-forging.qmd#sec-finisher)
 :::
 
 ::: {#q-20-5c .q}
-[(c)]{.qn} [03]{.qm}[CO3]{.qco} A cold heading operation is performed to produce the head on a steel on a steel nail. The strength coefficient for the steel is 550MPa, the strain hardening exponent is 0.25 and friction coefficient is 0.15. The wire stock out of which the nail is made of 5 mm in diameter of 9.5 mm and a thickness 1.5 mm. The final length of the nail is 115 mm. Determine the force in operation. (i) Just as the yield point is reduced (yield at strain =0.002), (ii) Maximum force that the punch must apply to form the head in this open die operation.
+[(c)]{.qn} [03]{.qm}[CO3]{.qco} [A cold heading operation is performed to produce the head on a steel on a steel nail. The strength coefficient for the steel is 550MPa, the strain hardening exponent is 0.25 and friction coefficient is 0.15. The wire stock out of which the nail is made of 5 mm in diameter of 9.5 mm and a thickness 1.5 mm. The final length of the nail is 115 mm. Determine the force in operation. (i) Just as the yield point is reduced (yield at strain =0.002), (ii) Maximum force that the punch must apply to form the head in this open die operation.](../personal/02-forging.qmd#sec-p-nail2)
 
 [Handwritten on one copy, to go between "diameter" and "of 9.5", as far as it can be read: "The head is to have 9.5".]{.qnote}
 :::
@@ -224,7 +224,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-6c .q}
-[(c)]{.qn} [02]{.qm}[CO3]{.qco} Discuss the effects of friction on forging. What is the significance of friction hill?
+[(c)]{.qn} [02]{.qm}[CO3]{.qco} [Discuss the effects of friction on forging.](../personal/02-forging.qmd#sec-friction) [What is the significance of friction hill?](../personal/02-forging.qmd#sec-significance)
 :::
 
 ::: {#q-20b-7a .q}
@@ -236,7 +236,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-7c .q}
-[(c)]{.qn} [04]{.qm}[CO3]{.qco} A 26 m steel billet was made from a 18 m×0.8 m×0.3 m billet by forging. Calculate and compare the loads required at the commencement and the completion of forging. Assume plain strain condition, so that the width remains constant throughout. The tool bite is 0.4 m and the tensile yield stress of the steel is 50 MN/m^2^ and 150 MN/m^2^ at the start and completion of forging respectively.
+[(c)]{.qn} [04]{.qm}[CO3]{.qco} [A 26 m steel billet was made from a 18 m×0.8 m×0.3 m billet by forging. Calculate and compare the loads required at the commencement and the completion of forging. Assume plain strain condition, so that the width remains constant throughout. The tool bite is 0.4 m and the tensile yield stress of the steel is 50 MN/m^2^ and 150 MN/m^2^ at the start and completion of forging respectively.](../personal/02-forging.qmd#sec-p-billet)
 :::
 
 ::: {#q-20b-8a .q}
@@ -250,7 +250,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 ::: {#q-20b-8c .q}
 [(c)]{.qn} [04]{.qm}[CO2]{.qco} Write short notes on the following defects:
 
-[(i) Orange peel in forging]{#q-20b-8c-i}\
+[(i) [Orange peel in forging](../personal/02-forging.qmd#sec-orange)]{#q-20b-8c-i}\
 [(ii) Axial hole in extrusion.]{#q-20b-8c-ii}
 :::
 
@@ -261,19 +261,19 @@ Time: 30 Minutes · Marks: 20 · 2020 Series
 [The top left corner of the scan is folded over, so the test number and the first question number are hidden.]{.qnote}
 
 ::: {#q-20-ct-forging-1 .q}
-[Q.1]{.qn} [03]{.qm} Write down the significant of friction hill in forging.
+[Q.1]{.qn} [03]{.qm} [Write down the significant of friction hill in forging.](../personal/02-forging.qmd#sec-significance)
 :::
 
 ::: {#q-20-ct-forging-2 .q}
-[Q.2]{.qn} [03]{.qm} "Forged crank hook shows excellent performance"- justify the statement
+[Q.2]{.qn} [03]{.qm} ["Forged crank hook shows excellent performance"- justify the statement](../personal/02-forging.qmd#sec-hook)
 :::
 
 ::: {#q-20-ct-forging-3 .q}
-[Q.3]{.qn} [08]{.qm} Analysis a forging slab and deduce an expression for sticking friction.
+[Q.3]{.qn} [08]{.qm} [Analysis a forging slab and deduce an expression for sticking friction.](../personal/02-forging.qmd#sec-sticking)
 :::
 
 ::: {#q-20-ct-forging-4 .q}
-[Q.4]{.qn} [06]{.qm} A solid cylindrical piece made of 304 stainless steel is 150 mm in diameter and 100 mm high. It is forged by an open die forging operation at room temperature with flat dies to a 40% reduction in height. Assuming that the coefficient of friction is 0.2, calculate the forging force at the end of the stroke. Assume that the strength hardening coefficient (K) and strain hardening exponent (n) of the selected material are 12?0 MPa and 0.4 respectively.
+[Q.4]{.qn} [06]{.qm} [A solid cylindrical piece made of 304 stainless steel is 150 mm in diameter and 100 mm high. It is forged by an open die forging operation at room temperature with flat dies to a 40% reduction in height. Assuming that the coefficient of friction is 0.2, calculate the forging force at the end of the stroke. Assume that the strength hardening coefficient (K) and strain hardening exponent (n) of the selected material are 12?0 MPa and 0.4 respectively.](../personal/02-forging.qmd#sec-p-304)
 
 [The third digit of K is worn away on the scan, so it is shown as "?".]{.qnote}
 :::

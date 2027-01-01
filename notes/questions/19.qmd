@@ -72,15 +72,15 @@ iii) Use separate answer script for each section.
 ### SECTION-B
 
 ::: {#q-19-5a .q}
-[Q.5(a)]{.qn} [03]{.qm} Discuss the importance of grain flow in forged components. How does it affect the mechanical properties?
+[Q.5(a)]{.qn} [03]{.qm} [Discuss the importance of grain flow in forged components. How does it affect the mechanical properties?](../personal/02-forging.qmd#sec-grainflow)
 :::
 
 ::: {#q-19-5b .q}
-[(b)]{.qn} [05]{.qm} A cylindrical billet of steel is forged between two flat dies. Derive the expression for forging load for sticking friction using slab analysis.
+[(b)]{.qn} [05]{.qm} [A cylindrical billet of steel is forged between two flat dies. Derive the expression for forging load for sticking friction using slab analysis.](../personal/02-forging.qmd#sec-disk)
 :::
 
 ::: {#q-19-5c .q}
-[(c)]{.qn} [04]{.qm} A cylindrical billet of initial height $h_0 = 60\ mm$ and $D_0 = 80\ mm$ is forged between flat dies to a final height $h = 30\ mm$. The billet is perfectly plastic with a strength co-efficient of 180 MPa. Assume, $\mu = 0.20$. Due to high friction, the billet experiences barreling during deformation. Calculate the forging force.
+[(c)]{.qn} [04]{.qm} [A cylindrical billet of initial height $h_0 = 60\ mm$ and $D_0 = 80\ mm$ is forged between flat dies to a final height $h = 30\ mm$. The billet is perfectly plastic with a strength co-efficient of 180 MPa. Assume, $\mu = 0.20$. Due to high friction, the billet experiences barreling during deformation. Calculate the forging force.](../personal/02-forging.qmd#sec-p-19)
 :::
 
 ::: {#q-19-6a .q}
@@ -88,7 +88,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-6b .q}
-[(b)]{.qn} [03]{.qm} What does the friction hill represent? Differentiate the friction hill for forging and rolling.
+[(b)]{.qn} [03]{.qm} [What does the friction hill represent?](../personal/02-forging.qmd#sec-significance) [Differentiate the friction hill for forging and rolling.](../personal/02-forging.qmd#sec-hillcompare)
 :::
 
 ::: {#q-19-6c .q}

@@ -42,15 +42,15 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-3a .q}
-[Q.3(a)]{.qn} [04]{.qm} Discuss about the different impression in die drop forging.
+[Q.3(a)]{.qn} [04]{.qm} [Discuss about the different impression in die drop forging.](../personal/02-forging.qmd#sec-impressions)
 :::
 
 ::: {#q-18-3b .q}
-[(b)]{.qn} [05]{.qm} Derive an expression of friction hill for sticking friction in forging.
+[(b)]{.qn} [05]{.qm} [Derive an expression of friction hill for sticking friction in forging.](../personal/02-forging.qmd#sec-sticking)
 :::
 
 ::: {#q-18-3c .q}
-[(c)]{.qn} [03]{.qm} An initial diameter of 45 mm and height of 38 mm cylindrical part is warm upset forged in an open die. If the height after the forging is 23 mm, find out the force in operation just as yield point reached where the yielding strain is 0.0025. Take $\mu = 0.20$, yielding strength is 285 MPa , *K = 600 MPa and n = 0.12.*
+[(c)]{.qn} [03]{.qm} [An initial diameter of 45 mm and height of 38 mm cylindrical part is warm upset forged in an open die. If the height after the forging is 23 mm, find out the force in operation just as yield point reached where the yielding strain is 0.0025. Take $\mu = 0.20$, yielding strength is 285 MPa , *K = 600 MPa and n = 0.12.*](../personal/02-forging.qmd#sec-p-18)
 :::
 
 ::: {#q-18-4a .q}
@@ -106,7 +106,7 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-18-8b .q}
-[(b)]{.qn} [04]{.qm} "The control of the fiber flow is the principle advantages of forging over all other working processes"- Evaluate this ascertain.
+[(b)]{.qn} [04]{.qm} ["The control of the fiber flow is the principle advantages of forging over all other working processes"- Evaluate this ascertain.](../personal/02-forging.qmd#sec-fibre)
 :::
 
 ::: {#q-18-8c .q}
@@ -120,22 +120,22 @@ iii) Use separate answer script for each section.
 Time: 30 Minutes
 
 ::: {#q-18-ct1-1 .q}
-[Q.1]{.qn} [7]{.qm} Derive an expression of friction hill for sticking friction due to forging.
+[Q.1]{.qn} [7]{.qm} [Derive an expression of friction hill for sticking friction due to forging.](../personal/02-forging.qmd#sec-sticking)
 :::
 
 ::: {#q-18-ct1-2 .q}
-[Q.2]{.qn} [6]{.qm} A cold heading operation is performed to produce the head on a steel nail. The strength coefficient for this steel is 600MPa, and the strain hardening exponent is 0.22. Coeff. of friction at die work interface is 0.14 The wire stock out of which the nail is made is 5 mm in diameter. The head is to have a diameter of 9.5 mm and a thickness of 1.6mm. The final length of nail is 120 mm.
+[Q.2]{.qn} [6]{.qm} [A cold heading operation is performed to produce the head on a steel nail. The strength coefficient for this steel is 600MPa, and the strain hardening exponent is 0.22. Coeff. of friction at die work interface is 0.14 The wire stock out of which the nail is made is 5 mm in diameter. The head is to have a diameter of 9.5 mm and a thickness of 1.6mm. The final length of nail is 120 mm.](../personal/02-forging.qmd#sec-p-nail1)
 
 [(a) What length of stock must project out of the die in order to provide sufficient volume of material for this upsetting operation?]{#q-18-ct1-2-a}\
 [(b) and what is max force that the punch must apply to form the head in this open die operation?]{#q-18-ct1-2-b}
 :::
 
 ::: {#q-18-ct1-3 .q}
-[Q.3]{.qn} [5]{.qm} Write down the advantages and disadvantages of press forging over drop forging.
+[Q.3]{.qn} [5]{.qm} [Write down the advantages and disadvantages of press forging over drop forging.](../personal/02-forging.qmd#sec-press)
 :::
 
 ::: {#q-18-ct1-4 .q}
-[Q.4]{.qn} [2]{.qm} What is cold shut in forging products? How can it be removed?
+[Q.4]{.qn} [2]{.qm} [What is cold shut in forging products? How can it be removed?](../personal/02-forging.qmd#sec-coldshut)
 :::
 
 ## Class test 02 {#ct2}
@@ -169,7 +169,7 @@ Also calculate the force required for the 3^rd^ step.
 Time: 30 Minutes
 
 ::: {#q-18-ct3-1 .q}
-[1.]{.qn} [03]{.qm} What are the significant of friction hill in forging? How does rolling differ from forging in metallurgical point of view?
+[1.]{.qn} [03]{.qm} [What are the significant of friction hill in forging?](../personal/02-forging.qmd#sec-significance) How does rolling differ from forging in metallurgical point of view?
 
 [Handwritten on the scan: "rolling?" in place of the first "forging?".]{.qnote}
 :::
