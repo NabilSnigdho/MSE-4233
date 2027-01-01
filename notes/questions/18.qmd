@@ -68,23 +68,23 @@ iii) Use separate answer script for each section.
 ### SECTION-B
 
 ::: {#q-18-5a .q}
-[Q.5(a)]{.qn} [04]{.qm} Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.
+[Q.5(a)]{.qn} [04]{.qm} [Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.](../personal/03-rolling.qmd#sec-maxdraft)
 :::
 
 ::: {#q-18-5b .q}
-[(b)]{.qn} [04]{.qm} Briefly discuss the effect of different roll tensions on the friction hill in rolling.
+[(b)]{.qn} [04]{.qm} [Briefly discuss the effect of different roll tensions on the friction hill in rolling.](../personal/03-rolling.qmd#sec-tension)
 :::
 
 ::: {#q-18-5c .q}
-[(c)]{.qn} [04]{.qm} A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. If the mean yield stress is 670 N/mm^2^ and the mill runs at 150 rpm, calculate the rolling load by considering roll flattening. ($E = 2.01\ N/mm^2 and\ \vartheta = 0.35$)
+[(c)]{.qn} [04]{.qm} [A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. If the mean yield stress is 670 N/mm^2^ and the mill runs at 150 rpm, calculate the rolling load by considering roll flattening. ($E = 2.01\ N/mm^2 and\ \vartheta = 0.35$)](../personal/03-rolling.qmd#sec-p-hot)
 :::
 
 ::: {#q-18-6a .q}
-[Q.6(a)]{.qn} [06]{.qm} What do you understand by mill modules? Discuss how this can affect the accuracy of gauge control of the rolled product.
+[Q.6(a)]{.qn} [06]{.qm} [What do you understand by mill modules? Discuss how this can affect the accuracy of gauge control of the rolled product.](../personal/03-rolling.qmd#sec-spring)
 :::
 
 ::: {#q-18-6b .q}
-[(b)]{.qn} [06]{.qm} The dimension of roll opening of the first stand of an intermediate rolling is 60 × 60 *mm*^2^, where billet is 30000 × 100 × 100 *mm*^3^ enters after the final roughing stand at 1000°C. The roller is very smooth and included angle at neutral point is 20°. Other conditions are: working roll diameter = 700 *mm*, rotation of roller= 85 *rpm*, forward slip = 10%, strain hardening exponent at 1000°C = 0.25 and average specific heat 0.166 kcal/Kg°C. Calculate the temperature of the rolled product just after leaving this intermediate stand. Assume reasonable value for any missing date.
+[(b)]{.qn} [06]{.qm} [The dimension of roll opening of the first stand of an intermediate rolling is 60 × 60 *mm*^2^, where billet is 30000 × 100 × 100 *mm*^3^ enters after the final roughing stand at 1000°C. The roller is very smooth and included angle at neutral point is 20°. Other conditions are: working roll diameter = 700 *mm*, rotation of roller= 85 *rpm*, forward slip = 10%, strain hardening exponent at 1000°C = 0.25 and average specific heat 0.166 kcal/Kg°C. Calculate the temperature of the rolled product just after leaving this intermediate stand. Assume reasonable value for any missing date.](../personal/03-rolling.qmd#sec-p-intermediate)
 :::
 
 ::: {#q-18-7a .q}
@@ -169,21 +169,21 @@ Also calculate the force required for the 3^rd^ step.
 Time: 30 Minutes
 
 ::: {#q-18-ct3-1 .q}
-[1.]{.qn} [03]{.qm} [What are the significant of friction hill in forging?](../personal/02-forging.qmd#sec-significance) How does rolling differ from forging in metallurgical point of view?
+[1.]{.qn} [03]{.qm} [What are the significant of friction hill in forging?](../personal/02-forging.qmd#sec-significance) [How does rolling differ from forging in metallurgical point of view?](../personal/03-rolling.qmd#sec-vs-forging)
 
 [Handwritten on the scan: "rolling?" in place of the first "forging?".]{.qnote}
 :::
 
 ::: {#q-18-ct3-2 .q}
-[2.]{.qn} [04]{.qm} Deduce an expression of deformation rate for rolling in the case of slipping friction.
+[2.]{.qn} [04]{.qm} [Deduce an expression of deformation rate for rolling in the case of slipping friction.](../personal/03-rolling.qmd#sec-slipping)
 :::
 
 ::: {#q-18-ct3-3 .q}
-[3.]{.qn} [05]{.qm} Discuss about different strip tensions that affect the pressure distribution on rolling. Which arrangement of those tensions do you prefer for industrial applications and why?
+[3.]{.qn} [05]{.qm} [Discuss about different strip tensions that affect the pressure distribution on rolling. Which arrangement of those tensions do you prefer for industrial applications and why?](../personal/03-rolling.qmd#sec-tension)
 :::
 
 ::: {#q-18-ct3-4 .q}
-[4.]{.qn} [08]{.qm} Chilled iron strip of 400 mm wide and 25 mm thick is rolled using an 1800 mm dia. roll at 250rpm. The thickness is reduced to 20mm. If μ = 0.35 and λ = 0.45 for cold rolling, calculate the rolling load, torque and power required to roll the metal. Consider roll flattening and take the yield stress 650 MPa for cold rolling
+[4.]{.qn} [08]{.qm} [Chilled iron strip of 400 mm wide and 25 mm thick is rolled using an 1800 mm dia. roll at 250rpm. The thickness is reduced to 20mm. If μ = 0.35 and λ = 0.45 for cold rolling, calculate the rolling load, torque and power required to roll the metal. Consider roll flattening and take the yield stress 650 MPa for cold rolling](../personal/03-rolling.qmd#sec-p-chilled)
 :::
 
 ## Class test 04 {#ct4}
@@ -199,7 +199,7 @@ Time: 30 Minutes · Marks: 30
 :::
 
 ::: {#q-18-ct4-3 .q}
-[Q. 03]{.qn} [09]{.qm} A mild steel billet 0.3% carbon of diameter 50 mm is rolled to 30 mm diameter rod by 7 seconds. The starting hot rolling temperature was 927°C. If the length of the initial stock being 35 m, determine the temperature of the product after a single pass. Yield stress of the steel is 450 MPa.
+[Q. 03]{.qn} [09]{.qm} [A mild steel billet 0.3% carbon of diameter 50 mm is rolled to 30 mm diameter rod by 7 seconds. The starting hot rolling temperature was 927°C. If the length of the initial stock being 35 m, determine the temperature of the product after a single pass. Yield stress of the steel is 450 MPa.](../personal/03-rolling.qmd#sec-p-billet)
 
 [Handwritten on the scan: "initial" in place of "starting hot rolling", and "n = 0.25" added.]{.qnote}
 :::

@@ -84,27 +84,27 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-19-6a .q}
-[Q.6(a)]{.qn} [04]{.qm} Define mill spring in rolling. Explain how knowledge of mill modulus can help an engineer to correct the roll gap to achieve the desired strip thickness.
+[Q.6(a)]{.qn} [04]{.qm} [Define mill spring in rolling. Explain how knowledge of mill modulus can help an engineer to correct the roll gap to achieve the desired strip thickness.](../personal/03-rolling.qmd#sec-spring)
 :::
 
 ::: {#q-19-6b .q}
-[(b)]{.qn} [03]{.qm} [What does the friction hill represent?](../personal/02-forging.qmd#sec-significance) [Differentiate the friction hill for forging and rolling.](../personal/02-forging.qmd#sec-hillcompare)
+[[(b)](../personal/03-rolling.qmd#sec-hill)]{.qn} [03]{.qm} [What does the friction hill represent?](../personal/02-forging.qmd#sec-significance) [Differentiate the friction hill for forging and rolling.](../personal/02-forging.qmd#sec-hillcompare)
 :::
 
 ::: {#q-19-6c .q}
-[(c)]{.qn} [05]{.qm} A low carbon steel strip is reduced from 6 mm to 3.5 mm thickness using chilled cast iron rolls of diameter 600 mm and width 350 mm. The roll speed is 25 rpm. The average flow stress is 180 MPa, $\mu = 0.12$. Find out the maximum possible reduction. Considering friction and roll flattening calculate rolling load, torque, and power of the process.
+[(c)]{.qn} [05]{.qm} [A low carbon steel strip is reduced from 6 mm to 3.5 mm thickness using chilled cast iron rolls of diameter 600 mm and width 350 mm. The roll speed is 25 rpm. The average flow stress is 180 MPa, $\mu = 0.12$. Find out the maximum possible reduction. Considering friction and roll flattening calculate rolling load, torque, and power of the process.](../personal/03-rolling.qmd#sec-p-chilled2)
 :::
 
 ::: {#q-19-7a .q}
-[Q.7(a)]{.qn} [03]{.qm} Define roll pass design. Write down the characteristics and importance of roll pass design.
+[Q.7(a)]{.qn} [03]{.qm} [Define roll pass design. Write down the characteristics and importance of roll pass design.](../personal/03-rolling.qmd#sec-rpd-def)
 :::
 
 ::: {#q-19-7b .q}
-[(b)]{.qn} [03]{.qm} Derive an expression of rate of deformation for slipping friction in rolling.
+[(b)]{.qn} [03]{.qm} [Derive an expression of rate of deformation for slipping friction in rolling.](../personal/03-rolling.qmd#sec-slipping)
 :::
 
 ::: {#q-19-7c .q}
-[(c)]{.qn} [06]{.qm} A hot steel strip undergoes 2 rolling passes, each reducing thickness by 20%. The entry temperature is 1200°C and time between each pass is 6 seconds. If the initial thickness of the strip is 25 mm —
+[(c)]{.qn} [06]{.qm} [A hot steel strip undergoes 2 rolling passes, each reducing thickness by 20%. The entry temperature is 1200°C and time between each pass is 6 seconds. If the initial thickness of the strip is 25 mm —](../personal/03-rolling.qmd#sec-p-strip)
 
 [(i) calculate temperature change due to radiation between each pass.]{#q-19-7c-i}\
 [(ii) if 80% deformation work converts to heat and deformation energy is 250 MJ/m^3^ per pass calculate the final temperature in each pass.]{#q-19-7c-ii}

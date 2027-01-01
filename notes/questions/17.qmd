@@ -81,7 +81,7 @@ Fig. Q1(a)
 ### SECTION-B
 
 ::: {#q-17-5a .q}
-[Q.5(a)]{.qn} [04]{.qm} In a certain sheet metal rolling process, various defects, as shown in Fig. Q5(a), were observed. Discuss the possible reasons of formation of these defects. (Please refer to the figure on the next page)
+[Q.5(a)]{.qn} [04]{.qm} [In a certain sheet metal rolling process, various defects, as shown in Fig. Q5(a), were observed. Discuss the possible reasons of formation of these defects.](../personal/03-rolling.qmd#sec-camber-defects) (Please refer to the figure on the next page)
 
 ![](../images/questions/17-fig-q5a.png){width=70% fig-alt="Four rolled sheets with different defects, labelled a to d"}
 
@@ -89,11 +89,11 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-5b .q}
-[(b)]{.qn} [05]{.qm} Calculate the rolling load to reduce steel 600 mm wide, 30 mm thick by 20%. Roll diameter 800 mm, flow stress of steel 150MPa. Assume μ = 0.15.
+[(b)]{.qn} [05]{.qm} [Calculate the rolling load to reduce steel 600 mm wide, 30 mm thick by 20%. Roll diameter 800 mm, flow stress of steel 150MPa. Assume μ = 0.15.](../personal/03-rolling.qmd#sec-p-load)
 :::
 
 ::: {#q-17-5c .q}
-[(c)]{.qn} [03]{.qm} A strip 185 mm wide, 2.5 mm thick is reduced 30% in cold rolling mill with 650 mm diameter rolls. Given that the coefficient of friction = 0.15 and mean yield stress of steel reduction = 675 N/mm^2^. If mill runs at 100 rpm, calculate the power required.
+[(c)]{.qn} [03]{.qm} [A strip 185 mm wide, 2.5 mm thick is reduced 30% in cold rolling mill with 650 mm diameter rolls. Given that the coefficient of friction = 0.15 and mean yield stress of steel reduction = 675 N/mm^2^. If mill runs at 100 rpm, calculate the power required.](../personal/03-rolling.qmd#sec-p-power)
 :::
 
 ::: {#q-17-6a .q}
@@ -111,15 +111,15 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-7a .q}
-[Q.7(a)]{.qn} [04]{.qm} What are the purposes of the roll pass design? Define breakdown and skin pass.
+[Q.7(a)]{.qn} [04]{.qm} [What are the purposes of the roll pass design?](../personal/03-rolling.qmd#sec-rpd-def) [Define breakdown and skin pass.](../personal/03-rolling.qmd#sec-passes)
 :::
 
 ::: {#q-17-7b .q}
-[(b)]{.qn} [06]{.qm} A mild steel billet of 0.3% carbon of diameter 80 mm is rolled to 35 mm diameter rod. The initial temperature of the billet was 900°C. It takes 10 sec to deform from 40 m long billet to a rod. If the density of steel is 7850 kg/m^3^, and yield stress is 500 MPa, calculate the temperature of rod after deformation (consider radiation and deformation).
+[(b)]{.qn} [06]{.qm} [A mild steel billet of 0.3% carbon of diameter 80 mm is rolled to 35 mm diameter rod. The initial temperature of the billet was 900°C. It takes 10 sec to deform from 40 m long billet to a rod. If the density of steel is 7850 kg/m^3^, and yield stress is 500 MPa, calculate the temperature of rod after deformation (consider radiation and deformation).](../personal/03-rolling.qmd#sec-p-billet)
 :::
 
 ::: {#q-17-7c .q}
-[(c)]{.qn} [02]{.qm} Discuss automatic gauge control in rolling machine.
+[(c)]{.qn} [02]{.qm} [Discuss automatic gauge control in rolling machine.](../personal/03-rolling.qmd#sec-agc)
 :::
 
 ::: {#q-17-8a .q}
@@ -131,7 +131,7 @@ Fig. Q5(a)
 :::
 
 ::: {#q-17-8c .q}
-[(c)]{.qn} [02]{.qm} In metallurgical terms, how does rolling process differ from forging?
+[(c)]{.qn} [02]{.qm} [In metallurgical terms, how does rolling process differ from forging?](../personal/03-rolling.qmd#sec-vs-forging)
 :::
 
 ::: {#q-17-8d .q}
@@ -193,19 +193,19 @@ Time: 30 Minutes · Marks:20
 [The test number on the scan is changed to 3 by hand.]{.qnote}
 
 ::: {#q-17-ct3-1 .q}
-[1.]{.qn} [04]{.qm} Which arrangement of roll tension do you prefer for rolling operation? Justify your answer by proper schematics.
+[1.]{.qn} [04]{.qm} [Which arrangement of roll tension do you prefer for rolling operation? Justify your answer by proper schematics.](../personal/03-rolling.qmd#sec-tension)
 :::
 
 ::: {#q-17-ct3-2 .q}
-[2.]{.qn} [03]{.qm} Derive an expression of rate of deformation with sticking friction.
+[2.]{.qn} [03]{.qm} [Derive an expression of rate of deformation with sticking friction.](../personal/03-rolling.qmd#sec-sticking)
 :::
 
 ::: {#q-17-ct3-3 .q}
-[3.]{.qn} [09]{.qm} Aluminium strip of 400mm wide and 25 mm thick is rolled using a 1800 mm dia. Roll at 250rpm. The thickness is reduced to 20mm. Calculate the rolling load, torque and power required to roll the metal. Take the specific roll pressure 250Mpa for hot rolling.
+[3.]{.qn} [09]{.qm} [Aluminium strip of 400mm wide and 25 mm thick is rolled using a 1800 mm dia. Roll at 250rpm. The thickness is reduced to 20mm. Calculate the rolling load, torque and power required to roll the metal. Take the specific roll pressure 250Mpa for hot rolling.](../personal/03-rolling.qmd#sec-p-al)
 :::
 
 ::: {#q-17-ct3-4 .q}
-[4.]{.qn} [04]{.qm} Suppose an industry will produce external thread shaft for heavy-duty applications. As an engineer of this company, your boss asked you to choose a method for producing the product. What procedure will you follow and why?
+[4.]{.qn} [04]{.qm} [Suppose an industry will produce external thread shaft for heavy-duty applications. As an engineer of this company, your boss asked you to choose a method for producing the product. What procedure will you follow and why?](../personal/03-rolling.qmd#sec-thread)
 :::
 
 ## Class test 04 {#ct4}

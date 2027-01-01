@@ -10,6 +10,7 @@ Course notes and textbooks combined, with past questions answered.
 
 1. [Fundamentals of elasticity and plasticity](personal/01-fundamentals.qmd)
 2. [Forging](personal/02-forging.qmd)
+3. [Rolling and roll pass design](personal/03-rolling.qmd)
 
 ## Questions
 

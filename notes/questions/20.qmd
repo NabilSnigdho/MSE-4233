@@ -110,15 +110,15 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-7a .q}
-[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} Define roll separating force. Explain how different forces produced during rolling are used for finding an optimum roll gap for maximum draft possible.
+[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} [Define roll separating force. Explain how different forces produced during rolling are used for finding an optimum roll gap for maximum draft possible.](../personal/03-rolling.qmd#sec-sepforce)
 :::
 
 ::: {#q-20-7b .q}
-[(b)]{.qn} [04]{.qm}[CO3]{.qco} A 0.1% carbon steel strip 50 mm wide and 5 mm thick was rolled in one pass by 30% reduction at 1060°C when homogenous yield stress was 1.05 kN/mm^2^. The chilled iron roll having diameter of 340 mm and μ of 0.40 at the roll strip interface. Calculate (i) rolling force, (ii) torque in one pass, (iii) power.
+[(b)]{.qn} [04]{.qm}[CO3]{.qco} [A 0.1% carbon steel strip 50 mm wide and 5 mm thick was rolled in one pass by 30% reduction at 1060°C when homogenous yield stress was 1.05 kN/mm^2^. The chilled iron roll having diameter of 340 mm and μ of 0.40 at the roll strip interface. Calculate (i) rolling force, (ii) torque in one pass, (iii) power.](../personal/03-rolling.qmd#sec-p-20)
 :::
 
 ::: {#q-20-7c .q}
-[(c)]{.qn} [03]{.qm}[CO2]{.qco} Write short note on [(i) Alligatoring]{#q-20-7c-i} [(ii) [Luder bands](../personal/01-fundamentals.qmd#sec-luders)]{#q-20-7c-ii} [(iii) Chevron cracking in extrusion.]{#q-20-7c-iii}
+[(c)]{.qn} [03]{.qm}[CO2]{.qco} Write short note on [(i) [Alligatoring](../personal/03-rolling.qmd#sec-alligator)]{#q-20-7c-i} [(ii) [Luder bands](../personal/01-fundamentals.qmd#sec-luders)]{#q-20-7c-ii} [(iii) Chevron cracking in extrusion.]{#q-20-7c-iii}
 :::
 
 ::: {#q-20-8a .q}
@@ -126,7 +126,7 @@ Where symbols have their usual meanings.
 :::
 
 ::: {#q-20-8b .q}
-[(b)]{.qn} [05]{.qm}[CO3]{.qco} A 0.2% carbon steel square billet (120 mm × 10mm) of length 12 m is to be rolled from 1140°C for the production of 12 mm deformed bars in several passes consisting of 4 roughing and intermediate passes. Note that 4 slitting process will be used if necessary and considering the mill condition, in any pass not more that 30% reduction will be possible. Each pass takes 5 seconds. The average specific heat of the steel at high temperature is0.166 Kcal/kg°C. density of steel is 7850 kg/m^3^. Yield stress is 250 MPa. (i) Design the rolling schedule. (ii) Compute the final temperature after first pass. (Consider radiation and work hardening)
+[(b)]{.qn} [05]{.qm}[CO3]{.qco} [A 0.2% carbon steel square billet (120 mm × 10mm) of length 12 m is to be rolled from 1140°C for the production of 12 mm deformed bars in several passes consisting of 4 roughing and intermediate passes. Note that 4 slitting process will be used if necessary and considering the mill condition, in any pass not more that 30% reduction will be possible. Each pass takes 5 seconds. The average specific heat of the steel at high temperature is0.166 Kcal/kg°C. density of steel is 7850 kg/m^3^. Yield stress is 250 MPa. (i) Design the rolling schedule. (ii) Compute the final temperature after first pass. (Consider radiation and work hardening)](../personal/03-rolling.qmd#sec-p-schedule)
 :::
 
 ::: {#q-20-8c .q}
@@ -204,23 +204,23 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 ### SECTION-B {#backlog-b}
 
 ::: {#q-20b-5a .q}
-[Q.5(a)]{.qn} [03]{.qm}[CO3]{.qco} Discuss the factors that affect the rolling load.
+[Q.5(a)]{.qn} [03]{.qm}[CO3]{.qco} [Discuss the factors that affect the rolling load.](../personal/03-rolling.qmd#sec-factors)
 :::
 
 ::: {#q-20b-5b .q}
-[(b)]{.qn} [03]{.qm}[CO3]{.qco} Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} [Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.](../personal/03-rolling.qmd#sec-maxdraft)
 :::
 
 ::: {#q-20b-5c .q}
-[(c)]{.qn} [04]{.qm}[CO3]{.qco} A mild steel billet of 0.3% carbon of diameter 80 mm is rolled to 35 mm diameter rod. The initial temperature of the billet was 900°C. It takes 10 sec to deform from 40 m long billet to a rod. If the density of steel is 7850 kg/m^3^, and yield stress is 500 MPa, calculate the temperature of rod after deformation (consider radiation and deformation).
+[(c)]{.qn} [04]{.qm}[CO3]{.qco} [A mild steel billet of 0.3% carbon of diameter 80 mm is rolled to 35 mm diameter rod. The initial temperature of the billet was 900°C. It takes 10 sec to deform from 40 m long billet to a rod. If the density of steel is 7850 kg/m^3^, and yield stress is 500 MPa, calculate the temperature of rod after deformation (consider radiation and deformation).](../personal/03-rolling.qmd#sec-p-billet)
 :::
 
 ::: {#q-20b-6a .q}
-[Q.6(a)]{.qn} [03]{.qm}[CO3]{.qco} Derive an expression of rate of deformation with slipping friction in rolling.
+[Q.6(a)]{.qn} [03]{.qm}[CO3]{.qco} [Derive an expression of rate of deformation with slipping friction in rolling.](../personal/03-rolling.qmd#sec-slipping)
 :::
 
 ::: {#q-20b-6b .q}
-[(b)]{.qn} [05]{.qm}[CO3]{.qco} A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. Given that μ = 2.0 and the mean yield stress is 670 N/mm^2^. If the mill runs at 150 rpm, calculate the rolling load and power required to roll the metal. (Consider roll flattening).
+[(b)]{.qn} [05]{.qm}[CO3]{.qco} [A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. Given that μ = 2.0 and the mean yield stress is 670 N/mm^2^. If the mill runs at 150 rpm, calculate the rolling load and power required to roll the metal. (Consider roll flattening).](../personal/03-rolling.qmd#sec-p-hot)
 :::
 
 ::: {#q-20b-6c .q}
@@ -228,7 +228,7 @@ CO3: To analyze the mechanics and deformation behavior for both cold and hot wor
 :::
 
 ::: {#q-20b-7a .q}
-[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} Define roll pass design. Write the characteristics and importance of roll pass design.
+[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} [Define roll pass design. Write the characteristics and importance of roll pass design.](../personal/03-rolling.qmd#sec-rpd-def)
 :::
 
 ::: {#q-20b-7b .q}
@@ -283,21 +283,21 @@ Time: 30 Minutes · Marks: 20 · 2020 Series
 Time :30 Minutes · Marks: 20
 
 ::: {#q-20-ct-rolling-1 .q}
-[Q.1]{.qn} [05]{.qm} The roll tension is increased at the front and back the roll pressure can be reduced along the arc of contact
+[Q.1]{.qn} [05]{.qm} [The roll tension is increased at the front and back the roll pressure can be reduced along the arc of contact](../personal/03-rolling.qmd#sec-tension)
 
 [Handwritten on the scan: "Justify", above the question.]{.qnote}
 :::
 
 ::: {#q-20-ct-rolling-2 .q}
-[Q.2]{.qn} [05]{.qm} Derive equations for length of deformed zone and maximum draft possible for a rolling.
+[Q.2]{.qn} [05]{.qm} [Derive equations for length of deformed zone and maximum draft possible for a rolling.](../personal/03-rolling.qmd#sec-maxdraft)
 :::
 
 ::: {#q-20-ct-rolling-3 .q}
-[Q.3]{.qn} [04]{.qm} Explain how is mill modulus used to control strip thickness in industrial rolling.
+[Q.3]{.qn} [04]{.qm} [Explain how is mill modulus used to control strip thickness in industrial rolling.](../personal/03-rolling.qmd#sec-spring)
 :::
 
 ::: {#q-20-ct-rolling-4 .q}
-[Q.4]{.qn} [06]{.qm} Aluminum strip of 450 mm wide and 35 mm thick is rolled using an 1800 mm diameter cast iron roll at 275 rpm. The thickness is reduced to 20 mm. if the yield stress of the aluminum is 410 N/mm^2^ at room temperature, find out the rolling load taking into account roll flattening and friction. Also find torque and power required to deformed the strip.
+[Q.4]{.qn} [06]{.qm} [Aluminum strip of 450 mm wide and 35 mm thick is rolled using an 1800 mm diameter cast iron roll at 275 rpm. The thickness is reduced to 20 mm. if the yield stress of the aluminum is 410 N/mm^2^ at room temperature, find out the rolling load taking into account roll flattening and friction. Also find torque and power required to deformed the strip.](../personal/03-rolling.qmd#sec-p-al2)
 :::
 
 ## Class test 01, TMCP (06/04/2026) {#ct-tmcp}

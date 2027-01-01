@@ -39,7 +39,7 @@ iii) Use separate answer script for each section.
 [(i) Chevron Cracking]{#q-16-2b-i}\
 [(ii) [Lüders Band](../personal/01-fundamentals.qmd#sec-luders)]{#q-16-2b-ii}\
 [(iii) [Cold Shuts](../personal/02-forging.qmd#sec-coldshut)]{#q-16-2b-iii}\
-[(iv) Alligatoring]{#q-16-2b-iv}
+[(iv) [Alligatoring](../personal/03-rolling.qmd#sec-alligator)]{#q-16-2b-iv}
 :::
 
 ::: {#q-16-3a .q}
@@ -82,19 +82,19 @@ iii) Use separate answer script for each section.
 :::
 
 ::: {#q-16-6a .q}
-[Q.6 (a)]{.qn} [06]{.qm} A 0.1% carbon steel strip 50 mm wide and 5 mm thick was rolled in one pass to 3.5 mm at 1060°C, when the homogeneous yield stress was 1.05 kN/mm^2^. The roll diameter was 340 mm. Find the magnitude of the rolling load taking into account roll flattening, if the rolls were made of cast iron.
+[Q.6 (a)]{.qn} [06]{.qm} [A 0.1% carbon steel strip 50 mm wide and 5 mm thick was rolled in one pass to 3.5 mm at 1060°C, when the homogeneous yield stress was 1.05 kN/mm^2^. The roll diameter was 340 mm. Find the magnitude of the rolling load taking into account roll flattening, if the rolls were made of cast iron.](../personal/03-rolling.qmd#sec-p-ci)
 :::
 
 ::: {#q-16-6b .q}
-[(b)]{.qn} [06]{.qm} Determine the maximum reduction possible on a piece of steel 250 mm thick during cold rolling when μ=0.1 and during hot rolling when μ=0.6. What would be the effect on the maximum draft if the roll diameter was changed from 500 mm to 1.5 m?
+[(b)]{.qn} [06]{.qm} [Determine the maximum reduction possible on a piece of steel 250 mm thick during cold rolling when μ=0.1 and during hot rolling when μ=0.6. What would be the effect on the maximum draft if the roll diameter was changed from 500 mm to 1.5 m?](../personal/03-rolling.qmd#sec-p-bite)
 :::
 
 ::: {#q-16-7a .q}
-[Q.7 (a)]{.qn} [03]{.qm} What is roll pass design? Explain the factors that affect the rolling load.
+[Q.7 (a)]{.qn} [03]{.qm} [What is roll pass design?](../personal/03-rolling.qmd#sec-rpd-def) [Explain the factors that affect the rolling load.](../personal/03-rolling.qmd#sec-factors)
 :::
 
 ::: {#q-16-7b .q}
-[(b)]{.qn} [06]{.qm} A cast iron round billet of 120 mm diameter and 6.5 m long is rolled to 30 mm diameter rod with 6 passes. The sequence of the passes are:
+[(b)]{.qn} [06]{.qm} [A cast iron round billet of 120 mm diameter and 6.5 m long is rolled to 30 mm diameter rod with 6 passes. The sequence of the passes are:](../personal/03-rolling.qmd#sec-p-castiron)
 
 | No. of passes | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ The initial temperature of the billet was 1050 °C and the rolling time for the 
 :::
 
 ::: {#q-16-7c .q}
-[(c)]{.qn} [03]{.qm} Write down the advantages and disadvantages of thread rolling.
+[(c)]{.qn} [03]{.qm} [Write down the advantages and disadvantages of thread rolling.](../personal/03-rolling.qmd#sec-thread)
 :::
 
 ::: {#q-16-8a .q}
@@ -142,7 +142,7 @@ The initial temperature of the billet was 1050 °C and the rolling time for the 
 Time: 30 Minutes · Marks: 17
 
 ::: {#q-16-ct2-1 .q}
-[1]{.qn} [2]{.qm} Why does rolled thread mostly use instead of machined thread?
+[1]{.qn} [2]{.qm} [Why does rolled thread mostly use instead of machined thread?](../personal/03-rolling.qmd#sec-thread)
 :::
 
 ::: {#q-16-ct2-2 .q}
@@ -186,17 +186,17 @@ Time: 30 minutes · Marks:17
 Time: 30 Minutes · Marks: 20
 
 ::: {#q-16-ct4-1 .q}
-[1.]{.qn} [6]{.qm} Prove that, Maximum draft for roiling $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meaning.
+[1.]{.qn} [6]{.qm} [Prove that, Maximum draft for roiling $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meaning.](../personal/03-rolling.qmd#sec-maxdraft)
 :::
 
 ::: {#q-16-ct4-2 .q}
-[2.]{.qn} [3]{.qm} Discuss three high rolling mill with neat sketch.
+[2.]{.qn} [3]{.qm} [Discuss three high rolling mill with neat sketch.](../personal/03-rolling.qmd#sec-threehigh)
 :::
 
 ::: {#q-16-ct4-3 .q}
-[3.]{.qn} [3]{.qm} How can automatic gauge control be done?
+[3.]{.qn} [3]{.qm} [How can automatic gauge control be done?](../personal/03-rolling.qmd#sec-agc)
 :::
 
 ::: {#q-16-ct4-4 .q}
-[4.]{.qn} [8]{.qm} A 0.1% carbon steel strip 50 mm wide and 6 mm thick was rolled in one pass to 3.8 mm at 1060°C when the homogeneous yield stress was 1.05kN/mm^2^. The roll diameter was 350mm. Find the magnitude of the rolling load both considering and not considering roll flattening, if the rolls were made of cast iron.
+[4.]{.qn} [8]{.qm} [A 0.1% carbon steel strip 50 mm wide and 6 mm thick was rolled in one pass to 3.8 mm at 1060°C when the homogeneous yield stress was 1.05kN/mm^2^. The roll diameter was 350mm. Find the magnitude of the rolling load both considering and not considering roll flattening, if the rolls were made of cast iron.](../personal/03-rolling.qmd#sec-p-ci)
 :::
