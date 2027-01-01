@@ -1,0 +1,333 @@
+---
+title: "20 series"
+toc-depth: 3
+---
+
+Questions as printed. A question that is a link goes to its answer in the study notes.
+
+## Semester final {#final}
+
+B.Sc. Engineering 4^th^ Year Even Semester Examination 2024\
+Course No.: **MSE 4233** · Course Title: **Industrial Metal Working Processes**\
+Full Marks: **60** · Time: **Three hours**
+
+N.B: i) Answer six questions, taking any three from each section.\
+ii) Figures in the margin indicate full marks.\
+iii) Use separate answer script for each section.\
+iv) CO stands for Course Outcome, which are as follows:\
+CO1: To develop fundamental understanding of elasticity, plasticity and the kinematics of metal working process.\
+CO2: To understand the basics of forming processes, applications and defects.\
+CO3: To analyze the mechanics and deformation behavior for both cold and hot working
+
+### SECTION-A
+
+::: {.q .qhead}
+[Marks]{.qm}[CO]{.qco}
+:::
+
+::: {#q-20-1a .q}
+[Q.1(a)]{.qn} [03]{.qm}[CO1]{.qco} [Explain why industrial metal working processes are more efficient and sustainable than subtractive manufacturing methods.](../personal/01-fundamentals.qmd#sec-why)
+:::
+
+::: {#q-20-1b .q}
+[(b)]{.qn} [03]{.qm}[CO1]{.qco} [Define stain hardening.](../personal/01-fundamentals.qmd#sec-harddef) [Derive the expressions for elastic and plastic work done during tensile deformation.](../personal/01-fundamentals.qmd#sec-work)
+:::
+
+::: {#q-20-1c .q}
+[(c)]{.qn} [02]{.qm}[CO1]{.qco} Discuss the effects of [strain rate](../personal/01-fundamentals.qmd#sec-rate) and [grain orientation](../personal/01-fundamentals.qmd#sec-orient) on the deformation behaviors of materials.
+:::
+
+::: {#q-20-1d .q}
+[(d)]{.qn} [02]{.qm}[CO1]{.qco} [Write down the advantages and disadvantages of working processes.](../personal/01-fundamentals.qmd#sec-hotcold)
+:::
+
+::: {#q-20-2a .q}
+[Q.2(a)]{.qn} [04]{.qm}[CO1]{.qco} [Express the concept of plastic anisotropy.](../personal/01-fundamentals.qmd#sec-aniso) [Briefly explain work hardening stages](../personal/01-fundamentals.qmd#sec-stages) and [find out the T~rec~ for 18-8 stainless steel](../personal/01-fundamentals.qmd#sec-trec)
+:::
+
+::: {#q-20-2b .q}
+[(b)]{.qn} [04]{.qm} Define dynamic recrystallization. Describe the process of microstructural development during dynamic recrystallization with proper schematics.
+:::
+
+::: {#q-20-2c .q}
+[(c)]{.qn} [02]{.qm}[CO1]{.qco} Briefly explain the possible effect of different types of 2^nd^ phase particles on the recrystallization.
+:::
+
+::: {#q-20-3a .q}
+[Q.3(a)]{.qn} [03]{.qm}[CO2]{.qco} Name some die materials and lubricants for wire drawing. Prove that
+
+$$\Delta = Sin\alpha\,\frac{[1+(1-\pi)^{0.5}]^2}{\pi}$$
+
+Where symbols have their usual meanings.
+:::
+
+::: {#q-20-3b .q}
+[(b)]{.qn} [04]{.qm}[CO3]{.qco} In a wire drawing process, how would the required drawing force change if friction at the die workpiece interface increases while the die angle is simultaneously reduced and why might these two effects not simply cancel each other out in practice? Discuss in brief.
+:::
+
+::: {#q-20-3c .q}
+[(c)]{.qn} [03]{.qm}[CO3]{.qco} During wire drawing of ferritic and austenitic stainless steel, which one is susceptible to curling effect and why? Also explain the effect of C% on the strain hardening behaviors of cold draw wire
+:::
+
+::: {#q-20-4a .q}
+[Q.4(a)]{.qn} [02]{.qm}[CO2]{.qco} Explain why is TMCP considered more advanced that TMT from metallurgical perspective.
+:::
+
+::: {#q-20-4b .q}
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} Differentiate among DP steel TRIP steel and BH steel regarding their processing scheme. Also construct a flowchart for production of BH steel.
+:::
+
+::: {#q-20-4c .q}
+[(c)]{.qn} [04]{.qm}[CO2]{.qco} How does TMCP refine grain structure through controlled rolling and cooling and what roles do recrystallization, phase transformations and microalloying elements play in achieving high strength and toughness in steels?
+:::
+
+### SECTION-B
+
+::: {#q-20-5a .q}
+[Q.5(a)]{.qn} [04]{.qm}[CO3]{.qco} Using Slab method, derive the expression of forging pressure for a strip influencing by friction and explain how friction changes pressure distribution across the contact length.
+:::
+
+::: {#q-20-5b .q}
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} Write down the rules of designing parts by upset forging. Explain how a finisher die should be designed.
+:::
+
+::: {#q-20-5c .q}
+[(c)]{.qn} [03]{.qm}[CO3]{.qco} A cold heading operation is performed to produce the head on a steel on a steel nail. The strength coefficient for the steel is 550MPa, the strain hardening exponent is 0.25 and friction coefficient is 0.15. The wire stock out of which the nail is made of 5 mm in diameter of 9.5 mm and a thickness 1.5 mm. The final length of the nail is 115 mm. Determine the force in operation. (i) Just as the yield point is reduced (yield at strain =0.002), (ii) Maximum force that the punch must apply to form the head in this open die operation.
+
+[Handwritten on one copy, to go between "diameter" and "of 9.5", as far as it can be read: "The head is to have 9.5".]{.qnote}
+:::
+
+::: {#q-20-6a .q}
+[Q.6(a)]{.qn} [04]{.qm}[CO3]{.qco} "Deep drawing considered a combination of bending stretching and compression"- Justify the statement by analysis the stress development during the deep drawing of a cup.
+:::
+
+::: {#q-20-6b .q}
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} Differentiate between sheet hydroforming and tube hydroforming processes with suitable illustration. Briefly explain the influence of blank holder force and internal pressure on the strain mode during hydroforming.
+:::
+
+::: {#q-20-6c .q}
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} Define super plasticity. Write down the criteria for superplastic formation.
+:::
+
+::: {#q-20-7a .q}
+[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} Define roll separating force. Explain how different forces produced during rolling are used for finding an optimum roll gap for maximum draft possible.
+:::
+
+::: {#q-20-7b .q}
+[(b)]{.qn} [04]{.qm}[CO3]{.qco} A 0.1% carbon steel strip 50 mm wide and 5 mm thick was rolled in one pass by 30% reduction at 1060°C when homogenous yield stress was 1.05 kN/mm^2^. The chilled iron roll having diameter of 340 mm and μ of 0.40 at the roll strip interface. Calculate (i) rolling force, (ii) torque in one pass, (iii) power.
+:::
+
+::: {#q-20-7c .q}
+[(c)]{.qn} [03]{.qm}[CO2]{.qco} Write short note on [(i) Alligatoring]{#q-20-7c-i} [(ii) [Luder bands](../personal/01-fundamentals.qmd#sec-luders)]{#q-20-7c-ii} [(iii) Chevron cracking in extrusion.]{#q-20-7c-iii}
+:::
+
+::: {#q-20-8a .q}
+[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} Define extrusion ratio. Briefly describe extrusion variables and show their effects and deformation during extrusion process with neat sketches.
+:::
+
+::: {#q-20-8b .q}
+[(b)]{.qn} [05]{.qm}[CO3]{.qco} A 0.2% carbon steel square billet (120 mm × 10mm) of length 12 m is to be rolled from 1140°C for the production of 12 mm deformed bars in several passes consisting of 4 roughing and intermediate passes. Note that 4 slitting process will be used if necessary and considering the mill condition, in any pass not more that 30% reduction will be possible. Each pass takes 5 seconds. The average specific heat of the steel at high temperature is0.166 Kcal/kg°C. density of steel is 7850 kg/m^3^. Yield stress is 250 MPa. (i) Design the rolling schedule. (ii) Compute the final temperature after first pass. (Consider radiation and work hardening)
+:::
+
+::: {#q-20-8c .q}
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} Aluminum alloy (2xxx series) has to be extruded for producing cross section for window railings. There are four types of extrusion methods. Name the types and select one that will be suitable for superior product quality and justify your answer.
+:::
+
+## Backlog {#backlog}
+
+B.Sc. Engineering 4^th^ Year Backlog Examination 2024\
+Course No.: **MSE 4233** · Course Title: **Industrial Metal Working Processes**\
+Full Marks: **60** · Time: **Three hours**
+
+N.B: i) Answer six questions, taking any three from each section.\
+ii) Figures in the margin indicate full marks.\
+iii) Use separate answer script for each section.\
+iv) CO stands for Course Outcome, which are as follows:\
+CO1: To develop fundamental understanding of elasticity, plasticity and the kinematics of metal working process.\
+CO2: To understand the basics of forming processes, applications and defects.\
+CO3: To analyze the mechanics and deformation behavior for both cold and hot working.
+
+### SECTION-A {#backlog-a}
+
+::: {.q .qhead}
+[Marks]{.qm}[CO]{.qco}
+:::
+
+::: {#q-20b-1a .q}
+[Q.1(a)]{.qn} [03]{.qm}[CO3]{.qco} [Differentiate between recovery and strain aging.](../personal/01-fundamentals.qmd#sec-aging) Explain the mechanism of recovery with neat sketches.
+:::
+
+::: {#q-20b-1b .q}
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} [Briefly explain the pros and cons of cold working and hot working.](../personal/01-fundamentals.qmd#sec-hotcold)
+:::
+
+::: {#q-20b-1c .q}
+[(c)]{.qn} [04]{.qm}[CO1]{.qco} [In a tensile test of metallic alloy, two pairs of values of stress and strain were measured after the specimen had yielded; (i) true stress 217 MPa and true strain 0.35 and (iii) true stress 259 MPa and true strain 0.68. Determine the strength co-efficient and strain hardening exponent.](../personal/01-fundamentals.qmd#sec-p-kn)
+:::
+
+::: {#q-20b-2a .q}
+[Q.2(a)]{.qn} [03]{.qm}[CO2]{.qco} Illustrate the tube drawing process with mentioning the advantages of drawing.
+:::
+
+::: {#q-20b-2b .q}
+[(b)]{.qn} [05]{.qm}[CO2]{.qco} Wire is drawn through a draw die with entrance angle = 15°. Starting diameter is 2.5 mm and final diameter = 2 mm. The co-efficient of friction of the work die interface = 0.07. The metal has a strength co-efficient k =205 MPa and strain hardening exponent n= 0.2. Determine the draw stress and draw force in this operation.
+:::
+
+::: {#q-20b-2c .q}
+[(c)]{.qn} [02]{.qm}[CO2]{.qco} What is chevron, meaning in extruded products? How would you prevent these defects in extrusion?
+:::
+
+::: {#q-20b-3a .q}
+[Q.3(a)]{.qn} [04]{.qm}[CO3]{.qco} Discuss about the force and stress distribution of a deep drawing cylindrical cup from a circular sheet metal bank with neat sketch.
+:::
+
+::: {#q-20b-3b .q}
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} Define spring back in sheet metal. How does residual stress develop in sheet metals? Explain with bending stress diagram.
+:::
+
+::: {#q-20b-3c .q}
+[(c)]{.qn} [03]{.qm}[CO1]{.qco} Write down the criteria for superplastic formation. Also discuss the thermoforming process for superplastic formation.
+:::
+
+::: {#q-20b-4a .q}
+[Q.4(a)]{.qn} [03]{.qm}[CO2]{.qco} Define TMCP. Describe its main advantages in steel production.
+:::
+
+::: {#q-20b-4b .q}
+[(b)]{.qn} [04]{.qm}[CO2]{.qco} Discuss about the microstructural control during TMCP. Also explain the micro alloying effect on steel after TMCP.
+:::
+
+::: {#q-20b-4c .q}
+[(c)]{.qn} [03]{.qm}[CO2]{.qco} Explain how thermo-mechanical processing through cold rolling route improves mechanical properties of a low carbon TRIP steel.
+:::
+
+### SECTION-B {#backlog-b}
+
+::: {#q-20b-5a .q}
+[Q.5(a)]{.qn} [03]{.qm}[CO3]{.qco} Discuss the factors that affect the rolling load.
+:::
+
+::: {#q-20b-5b .q}
+[(b)]{.qn} [03]{.qm}[CO3]{.qco} Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.
+:::
+
+::: {#q-20b-5c .q}
+[(c)]{.qn} [04]{.qm}[CO3]{.qco} A mild steel billet of 0.3% carbon of diameter 80 mm is rolled to 35 mm diameter rod. The initial temperature of the billet was 900°C. It takes 10 sec to deform from 40 m long billet to a rod. If the density of steel is 7850 kg/m^3^, and yield stress is 500 MPa, calculate the temperature of rod after deformation (consider radiation and deformation).
+:::
+
+::: {#q-20b-6a .q}
+[Q.6(a)]{.qn} [03]{.qm}[CO3]{.qco} Derive an expression of rate of deformation with slipping friction in rolling.
+:::
+
+::: {#q-20b-6b .q}
+[(b)]{.qn} [05]{.qm}[CO3]{.qco} A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. Given that μ = 2.0 and the mean yield stress is 670 N/mm^2^. If the mill runs at 150 rpm, calculate the rolling load and power required to roll the metal. (Consider roll flattening).
+:::
+
+::: {#q-20b-6c .q}
+[(c)]{.qn} [02]{.qm}[CO3]{.qco} Discuss the effects of friction on forging. What is the significance of friction hill?
+:::
+
+::: {#q-20b-7a .q}
+[Q.7(a)]{.qn} [03]{.qm}[CO2]{.qco} Define roll pass design. Write the characteristics and importance of roll pass design.
+:::
+
+::: {#q-20b-7b .q}
+[(b)]{.qn} [03]{.qm}[CO2]{.qco} Derive an expression of drawing stress for wire drawing.
+:::
+
+::: {#q-20b-7c .q}
+[(c)]{.qn} [04]{.qm}[CO3]{.qco} A 26 m steel billet was made from a 18 m×0.8 m×0.3 m billet by forging. Calculate and compare the loads required at the commencement and the completion of forging. Assume plain strain condition, so that the width remains constant throughout. The tool bite is 0.4 m and the tensile yield stress of the steel is 50 MN/m^2^ and 150 MN/m^2^ at the start and completion of forging respectively.
+:::
+
+::: {#q-20b-8a .q}
+[Q.8(a)]{.qn} [03]{.qm}[CO2]{.qco} Discuss schematically the frictionless wire drawing process along with its advantages.
+:::
+
+::: {#q-20b-8b .q}
+[(b)]{.qn} [03]{.qm}[CO2]{.qco} Explain the effects of extrusion variables that influence the force required to cause extrusion.
+:::
+
+::: {#q-20b-8c .q}
+[(c)]{.qn} [04]{.qm}[CO2]{.qco} Write short notes on the following defects:
+
+[(i) Orange peel in forging]{#q-20b-8c-i}\
+[(ii) Axial hole in extrusion.]{#q-20b-8c-ii}
+:::
+
+## Class test on forging {#ct-forging}
+
+Time: 30 Minutes · Marks: 20 · 2020 Series
+
+[The top left corner of the scan is folded over, so the test number and the first question number are hidden.]{.qnote}
+
+::: {#q-20-ct-forging-1 .q}
+[Q.1]{.qn} [03]{.qm} Write down the significant of friction hill in forging.
+:::
+
+::: {#q-20-ct-forging-2 .q}
+[Q.2]{.qn} [03]{.qm} "Forged crank hook shows excellent performance"- justify the statement
+:::
+
+::: {#q-20-ct-forging-3 .q}
+[Q.3]{.qn} [08]{.qm} Analysis a forging slab and deduce an expression for sticking friction.
+:::
+
+::: {#q-20-ct-forging-4 .q}
+[Q.4]{.qn} [06]{.qm} A solid cylindrical piece made of 304 stainless steel is 150 mm in diameter and 100 mm high. It is forged by an open die forging operation at room temperature with flat dies to a 40% reduction in height. Assuming that the coefficient of friction is 0.2, calculate the forging force at the end of the stroke. Assume that the strength hardening coefficient (K) and strain hardening exponent (n) of the selected material are 12?0 MPa and 0.4 respectively.
+
+[The third digit of K is worn away on the scan, so it is shown as "?".]{.qnote}
+:::
+
+## Class test 02, rolling (Pabitro sir) {#ct-rolling}
+
+Time :30 Minutes · Marks: 20
+
+::: {#q-20-ct-rolling-1 .q}
+[Q.1]{.qn} [05]{.qm} The roll tension is increased at the front and back the roll pressure can be reduced along the arc of contact
+
+[Handwritten on the scan: "Justify", above the question.]{.qnote}
+:::
+
+::: {#q-20-ct-rolling-2 .q}
+[Q.2]{.qn} [05]{.qm} Derive equations for length of deformed zone and maximum draft possible for a rolling.
+:::
+
+::: {#q-20-ct-rolling-3 .q}
+[Q.3]{.qn} [04]{.qm} Explain how is mill modulus used to control strip thickness in industrial rolling.
+:::
+
+::: {#q-20-ct-rolling-4 .q}
+[Q.4]{.qn} [06]{.qm} Aluminum strip of 450 mm wide and 35 mm thick is rolled using an 1800 mm diameter cast iron roll at 275 rpm. The thickness is reduced to 20 mm. if the yield stress of the aluminum is 410 N/mm^2^ at room temperature, find out the rolling load taking into account roll flattening and friction. Also find torque and power required to deformed the strip.
+:::
+
+## Class test 01, TMCP (06/04/2026) {#ct-tmcp}
+
+Total Marks: 20 · Time: 20 Minutes
+
+::: {#q-20-ct-tmcp-1 .q}
+[01]{.qn} [10]{.qm} Why TMCP? Illustrate and explain the microstructural control during TMCP and also describe the effects of microalloying element on steel during this process.
+:::
+
+::: {#q-20-ct-tmcp-2 .q}
+[02]{.qn} [06]{.qm} What is the difference between BH2 and BH3 steel? Briefly explain the tensile behaviors of steel sheet after pain bake hardening using neat sketches.
+:::
+
+::: {#q-20-ct-tmcp-3 .q}
+[03]{.qn} [04]{.qm} Illustrate and explain the processing scheme and structural evolution during the 2 step heat treatment of TRIP steel.
+:::
+
+## Class test 02, wire drawing (13/04/2026) {#ct-wire}
+
+Total Marks: 20 · Time: 20 Minutes
+
+::: {#q-20-ct-wire-1 .q}
+[01]{.qn} [05]{.qm} Briefly describe wire drawing process with suitable illustration.
+:::
+
+::: {#q-20-ct-wire-2 .q}
+[02]{.qn} [07]{.qm} Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5mm and final diameter 2.0 mm. The metal has a strength coefficient 205 MPa and the coefficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]
+:::
+
+::: {#q-20-ct-wire-3 .q}
+[03]{.qn} [08]{.qm} Define deformation efficiency discussing the different work done in wiredrawing and briefly describe the impact of increasing die angle on wire drawing process.
+:::

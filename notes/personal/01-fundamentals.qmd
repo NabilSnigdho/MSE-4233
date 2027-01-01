@@ -18,7 +18,7 @@ These notes follow the scope and notation of the [merged course notes](../merged
 
 : {tbl-colwidths="[15,85]"}
 
-Page numbers are printed pages. **Q** marks a past question: "Q 19-1b" is the 19 series semester final, question 1(b); "CT" is a class test; "20B" is the 20 series backlog paper.
+Page numbers are printed pages. **Q** marks a past question: "Q 19-1b" is the 19 series semester final, question 1(b); "CT" is a class test; "20B" is the 20 series backlog paper. The full papers are under [Questions](../questions/index.qmd).
 
 **Symbols (the teacher's).** $E$ Young's modulus, $\eta$ shear modulus ($G$ in the textbooks), $K$ bulk modulus *or* strength coefficient, $\nu$ Poisson's ratio, $n$ strain hardening exponent, $m$ strain rate sensitivity. $\sigma_n, \varepsilon_n$ are engineering values and $\sigma_t, \varepsilon_t$ true values. $\sigma_y$ is the uniaxial yield stress ($\sigma_0$ in Dieter).
 
@@ -53,7 +53,7 @@ Page numbers are printed pages. **Q** marks a past question: "Q 19-1b" is the 19
 
 Almost all the work of elastic deformation is stored and given back on unloading (Dieter 52). In plastic deformation most of it becomes heat, and only about 10% stays in the metal, mainly as dislocations (Dieter 231).
 
-## The four elastic constants
+## The four elastic constants {#sec-constants}
 
 **Q 16 CT: What are the elastic constants? Q 19-1a: Define modulus of rigidity.**
 
@@ -116,7 +116,7 @@ $$
 
 **Limits of $\nu$.** $K$ and $\eta$ must be positive, so $1-2\nu>0$ and $1+\nu>0$, giving $-1<\nu<0.5$. Most metals are near 0.33. In plastic flow the volume is constant ($\Delta=0$), so $\nu$ is taken as $\tfrac12$ (Dieter 74; Bhaduri 7).
 
-## Idealised stress–strain curves
+## Idealised stress–strain curves {#sec-ideal}
 
 **Q 16 CT: Draw rigid, linear elastic and plastic behaviour.**
 
@@ -139,7 +139,7 @@ Dieter (71) adds that a heavily cold-worked ductile metal comes close to rigid�
 
 Engineering values divide by the *original* dimensions. In plastic deformation the area and length change a great deal, so the instantaneous dimensions are needed (Dieter 72).
 
-## Derivation
+## Derivation {#sec-derive}
 
 **Q 16-1a, 16 CT, 18-2c, 19-1a: Determine the relations between true and engineering stress and strain (3–4 marks).**
 
@@ -255,13 +255,13 @@ $$
 - Give the sheet a light **skin-pass (temper) rolling** or roller levelling, to strain it past the yield-point elongation, and form it *before it ages*.
 - Tie up the carbon and nitrogen with Al, V, Ti, Nb or B.
 
-**Strain aging.** If the strained steel is left for days at room temperature, or hours at about 400 K, carbon and nitrogen diffuse back to the dislocations. The yield point returns at a higher stress and ductility falls (Dieter 201). Recovery is the opposite kind of change: it *softens* the metal as dislocations rearrange and annihilate (Q 20B-1a).
+[**Strain aging.**]{#sec-aging} If the strained steel is left for days at room temperature, or hours at about 400 K, carbon and nitrogen diffuse back to the dislocations. The yield point returns at a higher stress and ductility falls (Dieter 201). Recovery is the opposite kind of change: it *softens* the metal as dislocations rearrange and annihilate (Q 20B-1a).
 
 ![Strain aging of low-carbon steel. A: first loading. B: reloaded at once from $X$, with no yield point. C: reloaded after aging, when the yield point returns. Dieter Fig. 6-9, p. 202.](../images/01-fundamentals/dieter-6-9-strain-aging.jpg){width=55%}
 
 # Strain hardening {#sec-hard}
 
-## Definition and mechanism
+## Definition and mechanism {#sec-harddef}
 
 **Q 17-4b, 20-1b: Define strain hardening. Describe the mechanism.**
 
@@ -285,7 +285,7 @@ $$
 
 where $\sigma_i$ is the friction stress of the lattice, $b$ the Burgers vector and $\alpha$ a constant.
 
-## Three stages of work hardening
+## Three stages of work hardening {#sec-stages}
 
 **Q 20-2a: Briefly explain the work hardening stages.**
 
@@ -364,7 +364,7 @@ The amount is given as $\%CW=\dfrac{A_0-A_d}{A_0}\times100$.
 - **Hot working:** recovery and recrystallization keep pace with hardening, so the flow stress stays nearly constant (Dieter 524).
 - **Annealing after cold work:** only softening acts.
 
-## Recrystallization temperature of 18-8 steel
+## Recrystallization temperature of 18-8 steel {#sec-trec}
 
 **Q 20-2a: Find $T_{rec}$ for 18-8 stainless steel.**
 
@@ -427,7 +427,7 @@ A high $m$ delays the growth of a neck. The thin region strains faster, so it be
 
 **$n$ or $m$?** Strain hardening ($n$) controls the *start* of necking and matters in cold forming. Rate hardening ($m$) controls how fast the neck *grows* and matters in hot and superplastic forming.
 
-## Grain orientation
+## Grain orientation {#sec-orient}
 
 **Q 20-1c: Effect of grain orientation on deformation.**
 
@@ -500,7 +500,7 @@ If a metal is strained plastically in one direction, unloaded, and then loaded i
 
 The metal is therefore not simply "harder" after cold work. It is harder in the direction it was strained and softer in reverse.
 
-## Parameters
+## Parameters {#sec-param}
 
 **Q 17-1a: Derive $\beta_{\sigma1},\beta_{\sigma2},\beta_{\sigma3},\beta_\varepsilon,\beta_E$ and discuss the impact on metal working (6 marks).** The paper prints the first three as $\beta_{\alpha1}$ and so on.
 
@@ -536,7 +536,7 @@ $$
 Dieter (237) uses one measure, the *Bauschinger strain* $\beta$: the difference in strain between the tension and compression curves at a given stress. The teacher uses the ratios above. Use the teacher's.
 :::
 
-## Causes
+## Causes {#sec-causes}
 
 **Q 17-1b (3 marks), 18-1b (5 marks with consequences).**
 
@@ -549,7 +549,7 @@ Dieter (237) uses one measure, the *Bauschinger strain* $\beta$: the difference 
 
 **What makes it larger:** more dislocations and more (or finer) precipitates give more back stress. Incoherent particles are bypassed by bowing, so their *spacing* matters. Coherent ones are cut, so their *strength* matters (Merged, "Causes: back stress").
 
-## Consequences
+## Consequences {#sec-conseq}
 
 - **Work softening** when a cold-worked metal is stressed in reverse. Roller levelling of drawn bar and rolled sheet bends the metal back and forth, which **lowers the yield strength and raises the elongation** (Dieter 237). This is useful when more cold drawing follows.
 - **Lower strength in service** if a part cold formed in tension later carries compression. Meyers (187–188) warns that the drop is significant and grows with pre-strain, so design must allow for it.
@@ -559,7 +559,7 @@ Dieter (237) uses one measure, the *Bauschinger strain* $\beta$: the difference 
 
 # Yield criteria {#sec-yield}
 
-## What a yield criterion is
+## What a yield criterion is {#sec-criterion}
 
 **Q 16-1b, 16 CT, 19-1b.** A **yield criterion** is a mathematical rule that predicts when plastic deformation begins under *any combination* of stresses. It is needed because a tensile test gives the yield stress for one simple case only, while forming involves stresses in two or three directions.
 
@@ -570,7 +570,7 @@ A valid criterion for ductile metals must (Dieter 76)
 
 Both point to the **stress deviator**, the part of the stress left after removing the mean stress $\sigma_m=\frac13(\sigma_1+\sigma_2+\sigma_3)$. The mean part changes only the volume. The deviator changes the shape.
 
-## Von Mises criterion
+## Von Mises criterion {#sec-mises}
 
 **Q 16-1b: Derive the von Mises criterion and reduce it for principal plane stress (6 marks).**
 
@@ -639,9 +639,9 @@ $$
 
 where $\sigma_y'$ is the normal stress in the $y$ direction, written with a prime only to separate it from the yield stress.
 
-## Tresca criterion
+## Tresca criterion {#sec-tresca}
 
-**Q 16 CT: Describe the Tresca criterion for uniaxial tension and pure shear (3 marks).**
+**Q 16 CT: Describe the Tresca criterion for uniaxial tension and pure shear (4 marks with the definition of a yield criterion).**
 
 **Statement.** Yielding begins when the maximum shear stress reaches the value it has at yield in simple tension.
 
@@ -765,7 +765,7 @@ Use the teacher's figures, with $T_m$ in kelvin.
 
 # Solved past problems {#sec-problems}
 
-## Find $n$ from the average flow stress
+## Find $n$ from the average flow stress {#sec-p-n}
 
 **Q 16-1c. Find $n$ if the average flow stress is ¾ of the final flow stress.**
 
@@ -773,7 +773,7 @@ $$
 \frac{K\varepsilon^n}{1+n}=\frac34K\varepsilon^n \;\Rightarrow\; 1+n=\frac43 \;\Rightarrow\; n=\mathbf{0.333}
 $$
 
-## Average flow stress when $\sigma=K$
+## Average flow stress when $\sigma=K$ {#sec-p-avg}
 
 **Q 17-1c. $K$ = 700 MPa, $n$ = 0.27. Find the average flow stress if the metal is subjected to a stress equal to its strength coefficient.**
 
@@ -783,7 +783,7 @@ $$
 \bar\sigma_f=\frac{K(1)^n}{1+n}=\frac{700}{1.27}=\mathbf{551\ MPa}
 $$
 
-## $K$ and $n$ from two points
+## $K$ and $n$ from two points {#sec-p-kn}
 
 **Q 19-1c, 20B-1c. $\sigma$ = 217 MPa at $\varepsilon$ = 0.35, and 259 MPa at 0.68.**
 
@@ -799,7 +799,7 @@ $$
 
 Check with the second point: $287(0.68)^{0.2664}=259$ MPa.
 
-## Stepped tensile bar
+## Stepped tensile bar {#sec-p-bar}
 
 **Q 18-1c. A bar has two regions, initially 2.00 cm and 1.85 cm in diameter. After stretching they measure 1.80 cm and 1.60 cm. Find $n$.**
 
@@ -820,7 +820,7 @@ $$
 
 This is high for a real metal (the usual range is 0.1–0.5), but it follows from the data. The course book's version, with 1.9, 1.893 and 1.698 cm, gives 0.304.
 
-## True and engineering tensile strength
+## True and engineering tensile strength {#sec-p-uts}
 
 **Q 19-2d. $\sigma=100\,000\,\varepsilon^{0.50}$ psi. Find the true and engineering UTS.**
 
@@ -836,7 +836,7 @@ $$
 
 Kalpakjian (90–91) solves the same problem with $K$ = 700 MPa, giving 495 and 300 MPa.
 
-## Cold-rolled copper bar
+## Cold-rolled copper bar {#sec-p-copper}
 
 **Q 16-4b. A copper bar is cold rolled to give a tensile strength of at least 360 MPa. The final area is 22.43 mm², $K$ = 450 MPa and $n$ = 0.33. Find (i) the tensile strength of the annealed material and (ii) the initial diameter (6 marks).**
 
@@ -862,7 +862,7 @@ $$
 
 The reduction in area is $1-e^{-0.509}=40\%$. No official solution is available, so state the assumption in (ii) in the exam.
 
-## Bronze bar: extension and work
+## Bronze bar: extension and work {#sec-p-bronze}
 
 **Q 16 CT. A bronze bar 1.7 m long and 50 mm in diameter carries 70 MN/m². $E$ = 85 GN/m². Find the extension and the work done.**
 
@@ -874,7 +874,7 @@ $$
 F=\sigma A=70\times10^6\times\frac{\pi(0.05)^2}{4}=137.4\ \text{kN},\qquad W=\tfrac12Fl=\mathbf{96.2\ J}
 $$
 
-## Brass wire: strength coefficient
+## Brass wire: strength coefficient {#sec-p-brass}
 
 **Q 16 CT. $E$ for brass is 8.96 × 10¹¹ Pa. A 120 N weight hangs from an 8 m brass wire of 1.5 mm diameter. $n$ = 0.3. Find $K$.**
 

@@ -1,0 +1,18 @@
+---
+title: "Questions"
+---
+
+Past MSE 4233 questions, as printed and without answers.
+
+| Series | Papers |
+|---|---|
+| [16](16.qmd) | [Semester final 2020](16.qmd#final); class tests [01](16.qmd#ct1), [02](16.qmd#ct2), [03](16.qmd#ct3), [04](16.qmd#ct4) |
+| [17](17.qmd) | [Semester final 2021](17.qmd#final); class tests [01](17.qmd#ct1), [02](17.qmd#ct2), [03](17.qmd#ct3), [04](17.qmd#ct4) |
+| [18](18.qmd) | [Semester final 2022](18.qmd#final); class tests [01](18.qmd#ct1), [02](18.qmd#ct2), [03](18.qmd#ct3), [04](18.qmd#ct4) |
+| [19](19.qmd) | [Semester final 2023](19.qmd#final) |
+| [20](20.qmd) | [Semester final 2024](20.qmd#final); [backlog 2024](20.qmd#backlog); class tests on [forging](20.qmd#ct-forging), [rolling](20.qmd#ct-rolling), [TMCP](20.qmd#ct-tmcp), [wire drawing](20.qmd#ct-wire) |
+
+: {tbl-colwidths="[12,88]"}
+
+- **Links are answers.** Click a question to open its answer in the study notes. If only part of a question is a link, only that part is answered. Plain text has no answer yet.
+- **Spelling and values are as printed,** including mistakes. Changes written on the papers by hand are given in a small note under the question.

@@ -1,0 +1,127 @@
+---
+title: "19 series"
+toc-depth: 3
+---
+
+Questions as printed. A question that is a link goes to its answer in the study notes. There are no class tests for this series in the collection.
+
+## Semester final {#final}
+
+B.Sc. Engineering 4^th^ Year Even Semester Examination 2023\
+Course No.: **MSE 4233** · Course Title: **Industrial Metal Working Process**\
+Full Marks: **72** · Time: **Three hours**
+
+N.B: i) Answer any six questions, taking three from each section.\
+ii) Figures in the margin indicate full marks.\
+iii) Use separate answer script for each section.
+
+### SECTION-A
+
+::: {#q-19-1a .q}
+[Q.1(a)]{.qn} [04]{.qm} [Define modulus of rigidity.](../personal/01-fundamentals.qmd#sec-constants) [Determine the relationship between true stress and engineering stress & true strain and engineering strain.](../personal/01-fundamentals.qmd#sec-derive)
+:::
+
+::: {#q-19-1b .q}
+[(b)]{.qn} [04]{.qm} [What is yield criterion?](../personal/01-fundamentals.qmd#sec-criterion) [Briefly discuss the effects of strain hardening rate in metal working.](../personal/01-fundamentals.qmd#sec-effects)
+:::
+
+::: {#q-19-1c .q}
+[(c)]{.qn} [04]{.qm} [In a tensile test, two pairs of values of stress and strain were measured for the specimen metal after it had yielded — (i) true stress = 217 MPa and true strain = 0.35, and (ii) true stress = 259 MPa and true strain = 0.68. Based on these data points, determine the strength co-efficient and strain hardening exponent.](../personal/01-fundamentals.qmd#sec-p-kn)
+:::
+
+::: {#q-19-2a .q}
+[Q.2(a)]{.qn} [03]{.qm} What is recovery? Briefly describe the structural changes during recovery and microstructural development during recrystallization process with suitable schematic.
+:::
+
+::: {#q-19-2b .q}
+[(b)]{.qn} [03]{.qm} Illustrate typical flow curves during cold and hot deformation of metals. Briefly describe the grain growth mechanism with neat sketches.
+:::
+
+::: {#q-19-2c .q}
+[(c)]{.qn} [03]{.qm} [Write down the pros and cons of hot working and cold working process.](../personal/01-fundamentals.qmd#sec-hotcold)
+:::
+
+::: {#q-19-2d .q}
+[(d)]{.qn} [03]{.qm} [Assume that a material has a true stress curve given by $\sigma = 100000\varepsilon^{0.50}\ psi$. Calculate the true ultimate tensile strength and the engineering UTS of this material.](../personal/01-fundamentals.qmd#sec-p-uts)
+:::
+
+::: {#q-19-3a .q}
+[Q.3(a)]{.qn} [03]{.qm} Define spring back. Discuss how does residual stress develop in a sheet metal with bending stress diagram.
+:::
+
+::: {#q-19-3b .q}
+[(b)]{.qn} [05]{.qm} Explain the force and stress distribution of a deep drawing cylindrical cup made from a circular sheet metal blank with neat sketch.
+:::
+
+::: {#q-19-3c .q}
+[(c)]{.qn} [04]{.qm} Write down the criteria of superplastic formation. Briefly discuss the fastest mode of superplastic formation process with neat sketch.
+:::
+
+::: {#q-19-4a .q}
+[Q.4(a)]{.qn} [04]{.qm} Briefly describe TMT process with suitable illustration of heat flow during the process.
+:::
+
+::: {#q-19-4b .q}
+[(b)]{.qn} [04]{.qm} What does it mean by "BH2" steel? Explain the processing scheme and structural changes in TRIP steel with neat sketch.
+:::
+
+::: {#q-19-4c .q}
+[(c)]{.qn} [04]{.qm} What is TMCP? Briefly describe the microstructural control during TMCP and effects of microalloying element on steel in this process with proper schematic diagram.
+:::
+
+### SECTION-B
+
+::: {#q-19-5a .q}
+[Q.5(a)]{.qn} [03]{.qm} Discuss the importance of grain flow in forged components. How does it affect the mechanical properties?
+:::
+
+::: {#q-19-5b .q}
+[(b)]{.qn} [05]{.qm} A cylindrical billet of steel is forged between two flat dies. Derive the expression for forging load for sticking friction using slab analysis.
+:::
+
+::: {#q-19-5c .q}
+[(c)]{.qn} [04]{.qm} A cylindrical billet of initial height $h_0 = 60\ mm$ and $D_0 = 80\ mm$ is forged between flat dies to a final height $h = 30\ mm$. The billet is perfectly plastic with a strength co-efficient of 180 MPa. Assume, $\mu = 0.20$. Due to high friction, the billet experiences barreling during deformation. Calculate the forging force.
+:::
+
+::: {#q-19-6a .q}
+[Q.6(a)]{.qn} [04]{.qm} Define mill spring in rolling. Explain how knowledge of mill modulus can help an engineer to correct the roll gap to achieve the desired strip thickness.
+:::
+
+::: {#q-19-6b .q}
+[(b)]{.qn} [03]{.qm} What does the friction hill represent? Differentiate the friction hill for forging and rolling.
+:::
+
+::: {#q-19-6c .q}
+[(c)]{.qn} [05]{.qm} A low carbon steel strip is reduced from 6 mm to 3.5 mm thickness using chilled cast iron rolls of diameter 600 mm and width 350 mm. The roll speed is 25 rpm. The average flow stress is 180 MPa, $\mu = 0.12$. Find out the maximum possible reduction. Considering friction and roll flattening calculate rolling load, torque, and power of the process.
+:::
+
+::: {#q-19-7a .q}
+[Q.7(a)]{.qn} [03]{.qm} Define roll pass design. Write down the characteristics and importance of roll pass design.
+:::
+
+::: {#q-19-7b .q}
+[(b)]{.qn} [03]{.qm} Derive an expression of rate of deformation for slipping friction in rolling.
+:::
+
+::: {#q-19-7c .q}
+[(c)]{.qn} [06]{.qm} A hot steel strip undergoes 2 rolling passes, each reducing thickness by 20%. The entry temperature is 1200°C and time between each pass is 6 seconds. If the initial thickness of the strip is 25 mm —
+
+[(i) calculate temperature change due to radiation between each pass.]{#q-19-7c-i}\
+[(ii) if 80% deformation work converts to heat and deformation energy is 250 MJ/m^3^ per pass calculate the final temperature in each pass.]{#q-19-7c-ii}
+:::
+
+::: {#q-19-8a .q}
+[Q.8(a)]{.qn} [02]{.qm} Differentiate between hydrostatic extrusion and impact extrusion.
+:::
+
+::: {#q-19-8b .q}
+[(b)]{.qn} [03]{.qm} What are extrusion variables? Briefly describe the effect of ram travel on extrusion.
+:::
+
+::: {#q-19-8c .q}
+[(c)]{.qn} [04]{.qm} Wire is drawn through a draw die with entrance angle 15°. Starting diameter is 2.5 mm and final diameter 2.0 mm. The metal has a strength co-efficient 205 MPa and the co-efficient of friction is 0.07. Determine the draw stress and corresponding draw force in this operation. \[n=0.2\]
+:::
+
+::: {#q-19-8d .q}
+[(d)]{.qn} [03]{.qm} What is deformation efficiency? Briefly describe the impact of increasing die angle on wire drawing process.
+:::

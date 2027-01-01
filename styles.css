@@ -1,1 +1,17 @@
 /* css styles */
+
+/* Past question papers: number on the left, marks (and CO) on the right */
+.q {
+  position: relative;
+  padding: 0.25rem 3rem 0.25rem 4.5rem;
+  margin-bottom: 0.5rem;
+}
+.q:has(.qco) { padding-right: 6rem; }
+.q > p { margin-bottom: 0.4rem; }
+.q .qn { position: absolute; left: 0; width: 4.2rem; text-align: right; padding-right: 0.5rem; }
+.q .qm { position: absolute; right: 0; }
+.q .qm:has(+ .qco) { right: 3.2rem; }
+.q .qco { position: absolute; right: 0; }
+.q:target { background: rgba(255, 193, 7, 0.2); }
+.qhead { min-height: 2rem; font-weight: bold; }
+.qnote { font-size: 0.85em; font-style: italic; opacity: 0.8; }

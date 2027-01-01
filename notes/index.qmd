@@ -10,6 +10,10 @@ Course notes and textbooks combined, with past questions answered.
 
 1. [Fundamentals of elasticity and plasticity](personal/01-fundamentals.qmd)
 
+## Questions
+
+[Past questions](questions/index.qmd) from the 16 to 20 series, as printed, with links to the answers.
+
 ## Merged course notes
 
 Everything from the course slides, book chapters and lecture notes on a topic, merged into one page.

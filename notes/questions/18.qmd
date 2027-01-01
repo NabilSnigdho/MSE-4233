@@ -1,0 +1,209 @@
+---
+title: "18 series"
+toc-depth: 3
+---
+
+Questions as printed. A question that is a link goes to its answer in the study notes.
+
+## Semester final {#final}
+
+B.Sc. Engineering 4^th^ Year Even Semester Examination 2022\
+Course No.: **MSE 4233** · Course Title: **Industrial Metal Working Process**\
+Full Marks: **72** · Time: **Three hours**
+
+N.B: i) Answer any six questions, taking three from each section.\
+ii) Figures in the margin indicate full marks.\
+iii) Use separate answer script for each section.
+
+### SECTION-A
+
+::: {#q-18-1a .q}
+[Q.1(a)]{.qn} [03]{.qm} [Why is it necessary to study metal forming processes with compare to other manufacturing processes?](../personal/01-fundamentals.qmd#sec-why)
+:::
+
+::: {#q-18-1b .q}
+[(b)]{.qn} [05]{.qm} Discuss about the [causes](../personal/01-fundamentals.qmd#sec-causes) and [consequence](../personal/01-fundamentals.qmd#sec-conseq) of Bauschinger effect.
+:::
+
+::: {#q-18-1c .q}
+[(c)]{.qn} [04]{.qm} [A tensile bar was machined with a stepped gauge section consisting of two regions of different diameters. The initial diameter of two the regions were 2.00 cm and 1.85 cm. After a certain amount of stretching in tension, the diameter of two the regions were measured as 1.80 cm and 1.60 cm respectively. Find strain-hardening exponent for the materials.](../personal/01-fundamentals.qmd#sec-p-bar)
+:::
+
+::: {#q-18-2a .q}
+[Q.2(a)]{.qn} [04]{.qm} Discuss the effect of [cold working](../personal/01-fundamentals.qmd#sec-effects) and [rate of deformation](../personal/01-fundamentals.qmd#sec-rate) on metal forming processes.
+:::
+
+::: {#q-18-2b .q}
+[(b)]{.qn} [05]{.qm} Define dynamic recrystallization and polygonization. Discuss about the microstructural development during recrystallization with neat sketch.
+:::
+
+::: {#q-18-2c .q}
+[(c)]{.qn} [03]{.qm} [Determine the relationships between true stress and engineering stress, true strain and engineering strain.](../personal/01-fundamentals.qmd#sec-derive)
+:::
+
+::: {#q-18-3a .q}
+[Q.3(a)]{.qn} [04]{.qm} Discuss about the different impression in die drop forging.
+:::
+
+::: {#q-18-3b .q}
+[(b)]{.qn} [05]{.qm} Derive an expression of friction hill for sticking friction in forging.
+:::
+
+::: {#q-18-3c .q}
+[(c)]{.qn} [03]{.qm} An initial diameter of 45 mm and height of 38 mm cylindrical part is warm upset forged in an open die. If the height after the forging is 23 mm, find out the force in operation just as yield point reached where the yielding strain is 0.0025. Take $\mu = 0.20$, yielding strength is 285 MPa , *K = 600 MPa and n = 0.12.*
+:::
+
+::: {#q-18-4a .q}
+[Q.4(a)]{.qn} [03]{.qm} Explain why and how various factors influence spring back in bending of sheet metals?
+:::
+
+::: {#q-18-4b .q}
+[(b)]{.qn} [03]{.qm} Elongation to failure values of magnesium alloys are 100% at 250°C, 250% at 300°C at a very low rate (10^-4^ s^-1^). Can you declare this alloy as superplastic based on the information? Develop your judgment for this HCP alloy.
+:::
+
+::: {#q-18-4c .q}
+[(c)]{.qn} [06]{.qm} Hydroforming is a new technique used in transportation industries. Why this method of forming is important in these industries? Explain sheet hydroforming and tube hydroforming processes with the help of schematics of blank holder force v~s~ pressure.
+:::
+
+### SECTION-B
+
+::: {#q-18-5a .q}
+[Q.5(a)]{.qn} [04]{.qm} Prove that, maximum draft in rolling, $\Delta h_{max}=\mu^2R$, where the symbols represent the usual meanings.
+:::
+
+::: {#q-18-5b .q}
+[(b)]{.qn} [04]{.qm} Briefly discuss the effect of different roll tensions on the friction hill in rolling.
+:::
+
+::: {#q-18-5c .q}
+[(c)]{.qn} [04]{.qm} A strip of steel 180 mm wide, 3 mm thick is reduced 35% in a hot rolling mill with 600 mm diameter roll. If the mean yield stress is 670 N/mm^2^ and the mill runs at 150 rpm, calculate the rolling load by considering roll flattening. ($E = 2.01\ N/mm^2 and\ \vartheta = 0.35$)
+:::
+
+::: {#q-18-6a .q}
+[Q.6(a)]{.qn} [06]{.qm} What do you understand by mill modules? Discuss how this can affect the accuracy of gauge control of the rolled product.
+:::
+
+::: {#q-18-6b .q}
+[(b)]{.qn} [06]{.qm} The dimension of roll opening of the first stand of an intermediate rolling is 60 × 60 *mm*^2^, where billet is 30000 × 100 × 100 *mm*^3^ enters after the final roughing stand at 1000°C. The roller is very smooth and included angle at neutral point is 20°. Other conditions are: working roll diameter = 700 *mm*, rotation of roller= 85 *rpm*, forward slip = 10%, strain hardening exponent at 1000°C = 0.25 and average specific heat 0.166 kcal/Kg°C. Calculate the temperature of the rolled product just after leaving this intermediate stand. Assume reasonable value for any missing date.
+:::
+
+::: {#q-18-7a .q}
+[Q.7(a)]{.qn} [06]{.qm} Identify practical situations when you will prefer diamond die over other conventional dies in wire drawing and explain why copper/brass coating is better as lubricant for drawing high strength steel wire.
+:::
+
+::: {#q-18-7b .q}
+[(b)]{.qn} [04]{.qm} To produce a seamless plain carbon steel pipe of inner diameter 4 mm, would you recommended extrusion process? Support your answer with proper plan of the extrusion process or alternative process.
+:::
+
+::: {#q-18-7c .q}
+[(c)]{.qn} [02]{.qm} What is chevron meaning in extruded products? How would you prevent these defects in extrusion?
+
+[Handwritten on the scan: "marking" in place of "meaning".]{.qnote}
+:::
+
+::: {#q-18-8a .q}
+[Q.8(a)]{.qn} [06]{.qm} Derive an expression of drawing stress for wire drawing.
+:::
+
+::: {#q-18-8b .q}
+[(b)]{.qn} [04]{.qm} "The control of the fiber flow is the principle advantages of forging over all other working processes"- Evaluate this ascertain.
+:::
+
+::: {#q-18-8c .q}
+[(c)]{.qn} [02]{.qm} Explain why the maximum reduction process in drawing should increase as the strain hardening exponent, n increases.
+
+[Handwritten on the scan: "per pass" in place of "process".]{.qnote}
+:::
+
+## Class test 01 {#ct1}
+
+Time: 30 Minutes
+
+::: {#q-18-ct1-1 .q}
+[Q.1]{.qn} [7]{.qm} Derive an expression of friction hill for sticking friction due to forging.
+:::
+
+::: {#q-18-ct1-2 .q}
+[Q.2]{.qn} [6]{.qm} A cold heading operation is performed to produce the head on a steel nail. The strength coefficient for this steel is 600MPa, and the strain hardening exponent is 0.22. Coeff. of friction at die work interface is 0.14 The wire stock out of which the nail is made is 5 mm in diameter. The head is to have a diameter of 9.5 mm and a thickness of 1.6mm. The final length of nail is 120 mm.
+
+[(a) What length of stock must project out of the die in order to provide sufficient volume of material for this upsetting operation?]{#q-18-ct1-2-a}\
+[(b) and what is max force that the punch must apply to form the head in this open die operation?]{#q-18-ct1-2-b}
+:::
+
+::: {#q-18-ct1-3 .q}
+[Q.3]{.qn} [5]{.qm} Write down the advantages and disadvantages of press forging over drop forging.
+:::
+
+::: {#q-18-ct1-4 .q}
+[Q.4]{.qn} [2]{.qm} What is cold shut in forging products? How can it be removed?
+:::
+
+## Class test 02 {#ct2}
+
+Time: 30 Minutes · Marks: 30
+
+::: {#q-18-ct2-1 .q}
+[Q. 01]{.qn} [04]{.qm} Discuss the bending effect on the strain along the circumstance of a sheet metal.
+:::
+
+::: {#q-18-ct2-2 .q}
+[Q. 02]{.qn} [05]{.qm} Write down the criteria of superplastic formation. Discuss the fast superplastic formation process with suitable figures.
+:::
+
+::: {#q-18-ct2-3 .q}
+[Q. 03]{.qn} [04]{.qm} Write down the advantages and disadvantage of hydroforming process over deep drawing.
+:::
+
+::: {#q-18-ct2-4 .q}
+[Q. 04]{.qn} [07]{.qm} A 200 mm dia blank is to be drawn to a 50 mm cup having tensile strength is 200 MPa. Estimate the number of drawing required using the drawing ratio given below
+
+| Draw | 1^st^ | 2^nd^ | 3^rd^ | 4^th^ | 5^th^ | 5^th^ |
+|---|---|---|---|---|---|---|
+| Ratio | 1.43 | 1.33 | 1.25 | 1.19 | 1.14 | 1.10 |
+
+Also calculate the force required for the 3^rd^ step.
+:::
+
+## Class test 03 {#ct3}
+
+Time: 30 Minutes
+
+::: {#q-18-ct3-1 .q}
+[1.]{.qn} [03]{.qm} What are the significant of friction hill in forging? How does rolling differ from forging in metallurgical point of view?
+
+[Handwritten on the scan: "rolling?" in place of the first "forging?".]{.qnote}
+:::
+
+::: {#q-18-ct3-2 .q}
+[2.]{.qn} [04]{.qm} Deduce an expression of deformation rate for rolling in the case of slipping friction.
+:::
+
+::: {#q-18-ct3-3 .q}
+[3.]{.qn} [05]{.qm} Discuss about different strip tensions that affect the pressure distribution on rolling. Which arrangement of those tensions do you prefer for industrial applications and why?
+:::
+
+::: {#q-18-ct3-4 .q}
+[4.]{.qn} [08]{.qm} Chilled iron strip of 400 mm wide and 25 mm thick is rolled using an 1800 mm dia. roll at 250rpm. The thickness is reduced to 20mm. If μ = 0.35 and λ = 0.45 for cold rolling, calculate the rolling load, torque and power required to roll the metal. Consider roll flattening and take the yield stress 650 MPa for cold rolling
+:::
+
+## Class test 04 {#ct4}
+
+Time: 30 Minutes · Marks: 30
+
+::: {#q-18-ct4-1 .q}
+[Q. 01]{.qn} [04]{.qm} Calculate the maximum reduction possible considering all the work done in wire drawing.
+:::
+
+::: {#q-18-ct4-2 .q}
+[Q. 02]{.qn} [04]{.qm} How to find out a minimum die angle in wire drawing process? Explain.
+:::
+
+::: {#q-18-ct4-3 .q}
+[Q. 03]{.qn} [09]{.qm} A mild steel billet 0.3% carbon of diameter 50 mm is rolled to 30 mm diameter rod by 7 seconds. The starting hot rolling temperature was 927°C. If the length of the initial stock being 35 m, determine the temperature of the product after a single pass. Yield stress of the steel is 450 MPa.
+
+[Handwritten on the scan: "initial" in place of "starting hot rolling", and "n = 0.25" added.]{.qnote}
+:::
+
+::: {#q-18-ct4-4 .q}
+[Q. 04]{.qn} [03]{.qm} ExplaiPn the curling effect in wire drawing.
+:::

@@ -14,8 +14,26 @@ website:
         text: Home
       - href: notes/index.qmd
         text: Notes
+      - href: notes/questions/index.qmd
+        text: Questions
   sidebar:
-    contents: notes
+    - id: notes
+      title: Notes
+      contents:
+        - notes/index.qmd
+        - section: Study notes
+          contents: notes/personal/*.qmd
+        - section: Merged course notes
+          contents: notes/merged/*.qmd
+    - id: questions
+      title: Questions
+      contents:
+        - notes/questions/index.qmd
+        - notes/questions/16.qmd
+        - notes/questions/17.qmd
+        - notes/questions/18.qmd
+        - notes/questions/19.qmd
+        - notes/questions/20.qmd
 
 format:
   html:
